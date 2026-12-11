@@ -1,139 +1,255 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f1ea">
-  <meta name="description" content="Tạo thiệp cưới online đẹp, cá nhân hóa và chia sẻ dễ dàng cùng ThiepWedding.">
+  <meta name="theme-color" content="#f7f2eb">
+  <meta name="description" content="ThiepWedding - Thiệp cưới online tinh tế, cá nhân hóa và dễ dàng chia sẻ.">
   <title>ThiepWedding – Thiệp cưới online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="#" aria-label="ThiepWedding trang chủ">Thiep<span>Wedding</span></a>
-  <nav><a href="#mau-thiep">Mẫu thiệp</a><a href="#cach-lam">Cách tạo thiệp</a></nav>
-  <a class="nav-cta" href="#tao-thiep">Tạo thiệp</a>
+  <a class="brand" href="#">Thiep<span>Wedding</span></a>
+  <nav>
+    <a href="#mau-thiep">Bộ sưu tập</a>
+    <a href="#tao-thiep">Tạo thiệp</a>
+    <a href="#cach-lam">Hướng dẫn</a>
+  </nav>
+  <a class="top-cta" href="#tao-thiep">Tạo thiệp <span>↗</span></a>
 </header>
 
 <main>
   <section class="hero">
-    <div class="hero-copy">
-      <p class="eyebrow">A LITTLE LOVE, A FOREVER STORY</p>
-      <h1>Thiệp cưới online<br><em>mang dấu ấn riêng</em></h1>
-      <p class="lead">Tạo lời mời thật đặc biệt cho ngày trọng đại. Chọn mẫu, thêm câu chuyện của hai bạn và chia sẻ chỉ bằng một đường link.</p>
-      <a class="button" href="#mau-thiep">Khám phá mẫu thiệp <span>→</span></a>
-      <p class="tiny-note">Đẹp trên điện thoại · Dễ dàng chia sẻ · Cá nhân hóa</p>
-    </div>
-    <div class="hero-art">
-      <div class="invitation-card">
-        <div class="flower">✿</div>
-        <p class="script">Together with our families</p>
-        <p class="smallcaps">WE INVITE YOU TO CELEBRATE</p>
-        <h2>Minh Anh<br><i>&</i> Hoàng Nam</h2>
-        <div class="thin-line"></div>
-        <p class="date">20 . 12 . 2026</p>
-        <p class="smallcaps">HAPPILY EVER AFTER</p>
+    <div class="hero-content">
+      <p class="eyebrow"><span></span> YOUR LOVE, YOUR STORY</p>
+      <h1>Một lời mời,<br> <em>ngàn cảm xúc.</em></h1>
+      <p class="hero-desc">Thiệp cưới online mang dấu ấn riêng của hai bạn. Chọn phong cách yêu thích, cá nhân hóa từng chi tiết và gửi lời mời đến những người thân yêu.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="#mau-thiep">Khám phá mẫu thiệp <span>→</span></a>
+        <a class="text-button" href="#tao-thiep">Tạo thiệp ngay</a>
       </div>
+      <div class="hero-notes">
+        <span>✦ Thiết kế tinh tế</span>
+        <span>✦ Tối ưu điện thoại</span>
+        <span>✦ Chia sẻ dễ dàng</span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-orbit orbit-one"></div>
+      <div class="hero-orbit orbit-two"></div>
+      <div class="hero-invitation">
+        <div class="hero-flower">✳</div>
+        <p class="hero-script">Together with our families</p>
+        <p class="micro-label">WE ARE GETTING MARRIED</p>
+        <h2>Minh Anh<br><i>&</i><br>Hoàng Nam</h2>
+        <div class="ornament-line"><span>✦</span></div>
+        <p class="hero-date">20 · 12 · 2026</p>
+        <p class="micro-label">SAVE THE DATE</p>
+      </div>
+      <span class="floating-note note-top">The beginning<br>of forever</span>
+      <span class="floating-note note-bottom">Made with love ♡</span>
     </div>
   </section>
 
-  <section class="section" id="mau-thiep">
+  <section class="collection section" id="mau-thiep">
     <div class="section-heading">
-      <p class="eyebrow">THE COLLECTION</p>
-      <h2>Mẫu thiệp được yêu thích</h2>
-      <p>Chọn phong cách phù hợp với câu chuyện tình yêu của bạn.</p>
+      <p class="eyebrow">THE WEDDING COLLECTION</p>
+      <h2>Sáu phong cách,<br><em>một câu chuyện tình yêu.</em></h2>
+      <p>Chọn thiết kế khiến hai bạn cảm thấy đây chính là ngày của mình.</p>
     </div>
-    <div class="templates">
-      <button class="template active" data-template="garden">
-        <div class="sample sample-garden"><span>✿</span><b>Minh Anh & Nam</b><small>20 · 12 · 2026</small></div>
-        <strong>Garden Romance</strong><small>Hoa lá · Thanh lịch</small>
+
+    <div class="template-grid">
+      <button class="template-card active" type="button" data-template="ivory">
+        <div class="template-art theme-ivory">
+          <span class="art-flower">✳</span>
+          <small>THE WEDDING OF</small>
+          <strong>Minh Anh <i>&</i> Nam</strong>
+          <span class="art-date">20 · 12 · 2026</span>
+        </div>
+        <span class="template-info"><strong>01. Ivory Gold</strong><small>Trắng kem · Vàng champagne</small></span>
       </button>
-      <button class="template" data-template="classic">
-        <div class="sample sample-classic"><span>❧</span><b>Minh Anh & Nam</b><small>20 · 12 · 2026</small></div>
-        <strong>Classic Elegance</strong><small>Cổ điển · Sang trọng</small>
+
+      <button class="template-card" type="button" data-template="rose">
+        <div class="template-art theme-rose">
+          <span class="art-flower">❀</span>
+          <small>THE WEDDING OF</small>
+          <strong>Minh Anh <i>&</i> Nam</strong>
+          <span class="art-date">20 · 12 · 2026</span>
+        </div>
+        <span class="template-info"><strong>02. Rose Romance</strong><small>Hồng phấn · Hoa hồng</small></span>
       </button>
-      <button class="template" data-template="modern">
-        <div class="sample sample-modern"><span>Ｍ</span><b>Minh Anh & Nam</b><small>20 · 12 · 2026</small></div>
-        <strong>Modern Minimal</strong><small>Tối giản · Hiện đại</small>
+
+      <button class="template-card" type="button" data-template="black">
+        <div class="template-art theme-black">
+          <span class="art-flower">✦</span>
+          <small>THE WEDDING OF</small>
+          <strong>Minh Anh <i>&</i> Nam</strong>
+          <span class="art-date">20 · 12 · 2026</span>
+        </div>
+        <span class="template-info"><strong>03. Black Luxury</strong><small>Đen huyền bí · Vàng kim</small></span>
+      </button>
+
+      <button class="template-card" type="button" data-template="beige">
+        <div class="template-art theme-beige">
+          <span class="art-flower">◌</span>
+          <small>OUR SPECIAL DAY</small>
+          <strong>Minh Anh <i>&</i> Nam</strong>
+          <span class="art-date">20 · 12 · 2026</span>
+        </div>
+        <span class="template-info"><strong>04. Korean Beige</strong><small>Be tối giản · Nhẹ nhàng</small></span>
+      </button>
+
+      <button class="template-card" type="button" data-template="red">
+        <div class="template-art theme-red">
+          <span class="art-flower">囍</span>
+          <small>LỄ THÀNH HÔN</small>
+          <strong>Minh Anh <i>&</i> Nam</strong>
+          <span class="art-date">20 · 12 · 2026</span>
+        </div>
+        <span class="template-info"><strong>05. Red Tradition</strong><small>Đỏ truyền thống · Vàng</small></span>
+      </button>
+
+      <button class="template-card" type="button" data-template="garden">
+        <div class="template-art theme-garden">
+          <span class="art-flower">❀</span>
+          <small>GROWING IN LOVE</small>
+          <strong>Minh Anh <i>&</i> Nam</strong>
+          <span class="art-date">20 · 12 · 2026</span>
+        </div>
+        <span class="template-info"><strong>06. Garden Wedding</strong><small>Xanh lá · Hoa cỏ</small></span>
       </button>
     </div>
+    <p class="collection-note">Chạm vào một mẫu để chọn phong cách cho thiệp của bạn.</p>
   </section>
 
   <section class="builder section" id="tao-thiep">
     <div class="section-heading">
-      <p class="eyebrow">MAKE IT YOURS</p>
-      <h2>Tạo thiệp của bạn</h2>
-      <p>Điền thông tin bên dưới để xem bản xem trước trực tiếp.</p>
+      <p class="eyebrow">MAKE IT PERSONAL</p>
+      <h2>Tạo nên tấm thiệp <em>của riêng bạn.</em></h2>
+      <p>Thay đổi thông tin và xem kết quả ngay bên cạnh.</p>
     </div>
-    <div class="builder-grid">
+
+    <div class="builder-layout">
       <form id="inviteForm" class="form-panel">
-        <h3>Thông tin cặp đôi</h3>
-        <label>Tên cô dâu<input id="bride" maxlength="50" value="Minh Anh" required></label>
-        <label>Tên chú rể<input id="groom" maxlength="50" value="Hoàng Nam" required></label>
-        <div class="two">
+        <div class="form-title">
+          <span class="step-number">01</span>
+          <div><h3>Thông tin cặp đôi</h3><p>Hãy bắt đầu với câu chuyện của hai bạn.</p></div>
+        </div>
+
+        <label>Tên cô dâu
+          <input id="bride" maxlength="50" value="Minh Anh" required>
+        </label>
+        <label>Tên chú rể
+          <input id="groom" maxlength="50" value="Hoàng Nam" required>
+        </label>
+
+        <div class="form-title sub-title">
+          <span class="step-number">02</span>
+          <div><h3>Ngày trọng đại</h3><p>Thời gian và địa điểm tổ chức.</p></div>
+        </div>
+        <div class="input-row">
           <label>Ngày cưới<input id="date" type="date" value="2026-12-20" required></label>
           <label>Giờ đón khách<input id="time" type="time" value="17:30"></label>
         </div>
-        <label>Địa điểm tổ chức<input id="venue" maxlength="120" value="Trung tâm tiệc cưới..." placeholder="Tên nhà hàng / tư gia"></label>
-        <label>Địa chỉ hoặc link Google Maps<input id="map" maxlength="300" placeholder="Dán link Google Maps tại đây"></label>
-        <label>Lời mời<textarea id="message" rows="3">Trân trọng kính mời bạn đến chung vui và chứng kiến khoảnh khắc hạnh phúc của chúng mình.</textarea></label>
-        <h3>Tiện ích thiệp</h3>
-        <label>Link nhạc nền (MP3)<input id="music" type="url" placeholder="https://.../nhac.mp3"></label>
-        <label>Số tài khoản nhận mừng cưới<input id="bank" maxlength="40" placeholder="Số tài khoản (tùy chọn)"></label>
-        <label>Ngân hàng<input id="bankName" maxlength="60" placeholder="Tên ngân hàng"></label>
-        <label>Chủ tài khoản<input id="accountName" maxlength="80" placeholder="Tên chủ tài khoản"></label>
-        <button class="button full" type="submit">Cập nhật bản xem trước</button>
-        <p class="form-hint">Bản demo chưa lưu dữ liệu lên máy chủ và chưa phát hành link riêng.</p>
+        <label>Địa điểm tổ chức
+          <input id="venue" maxlength="120" value="Trung tâm tiệc cưới..." placeholder="Tên nhà hàng hoặc tư gia">
+        </label>
+        <label>Địa chỉ hoặc link Google Maps
+          <input id="map" maxlength="300" placeholder="Dán địa chỉ hoặc link Google Maps">
+        </label>
+
+        <div class="form-title sub-title">
+          <span class="step-number">03</span>
+          <div><h3>Lời nhắn yêu thương</h3><p>Một lời mời chân thành gửi đến khách quý.</p></div>
+        </div>
+        <label>Lời mời
+          <textarea id="message" rows="4">Trân trọng kính mời bạn đến chung vui và chứng kiến khoảnh khắc hạnh phúc của chúng mình.</textarea>
+        </label>
+
+        <div class="form-title sub-title">
+          <span class="step-number">04</span>
+          <div><h3>Tiện ích bổ sung</h3><p>Nhạc nền và thông tin mừng cưới.</p></div>
+        </div>
+        <label>Link nhạc nền MP3
+          <input id="music" type="url" placeholder="https://.../nhac.mp3">
+        </label>
+        <label>Số tài khoản nhận mừng cưới
+          <input id="bank" maxlength="40" placeholder="Số tài khoản (tùy chọn)">
+        </label>
+        <label>Ngân hàng
+          <input id="bankName" maxlength="60" placeholder="Tên ngân hàng">
+        </label>
+        <label>Chủ tài khoản
+          <input id="accountName" maxlength="80" placeholder="Tên chủ tài khoản">
+        </label>
+        <button class="button primary full" type="submit">Cập nhật bản xem trước <span>→</span></button>
+        <p class="form-hint">Đây là bản xem trước trên trình duyệt, chưa lưu thiệp lên máy chủ.</p>
       </form>
 
       <div class="preview-column">
-        <div class="preview-label">BẢN XEM TRƯỚC</div>
-        <article class="live-card" id="liveCard">
-          <div class="preview-flower">❀</div>
-          <p class="script">Together with our families</p>
-          <p class="smallcaps">TRÂN TRỌNG KÍNH MỜI</p>
-          <h2><span id="pBride">Minh Anh</span><br><i>&</i><br><span id="pGroom">Hoàng Nam</span></h2>
-          <p class="preview-message" id="pMessage">Trân trọng kính mời bạn đến chung vui và chứng kiến khoảnh khắc hạnh phúc của chúng mình.</p>
-          <div class="thin-line"></div>
-          <p class="date" id="pDate">Chủ nhật, 20 tháng 12, 2026</p>
-          <p id="pTime">17:30</p>
-          <p class="venue" id="pVenue">Trung tâm tiệc cưới...</p>
-          <div class="countdown" id="countdown">Đang tính ngày cưới...</div>
-          <a id="mapLink" class="text-link" href="#" target="_blank" rel="noopener" hidden>📍 Xem bản đồ</a>
-          <button id="musicButton" class="music-button" type="button">♫ Bật nhạc nền</button>
-          <audio id="audio" loop></audio>
-          <div class="gift-area">
-            <p class="smallcaps">WEDDING GIFT</p>
-            <div id="giftQr" class="qr-placeholder">QR mừng cưới<br>sẽ hiển thị tại đây</div>
-            <p id="giftDetails">Thông tin mừng cưới (nếu có)</p>
+        <div class="preview-topline"><span>LIVE PREVIEW</span><span class="preview-dot">● ĐANG XEM TRƯỚC</span></div>
+        <article class="live-card theme-ivory" id="liveCard">
+          <div class="preview-inner">
+            <div class="preview-flower" id="previewFlower">✳</div>
+            <p class="preview-script">Together with our families</p>
+            <p class="preview-kicker" id="previewKicker">WE ARE GETTING MARRIED</p>
+            <h2><span id="pBride">Minh Anh</span><br><i>&</i><br><span id="pGroom">Hoàng Nam</span></h2>
+            <div class="preview-divider"><span>✦</span></div>
+            <p class="preview-message" id="pMessage">Trân trọng kính mời bạn đến chung vui và chứng kiến khoảnh khắc hạnh phúc của chúng mình.</p>
+            <p class="preview-date" id="pDate">Chủ nhật, 20 tháng 12, 2026</p>
+            <p class="preview-time" id="pTime">17:30</p>
+            <p class="preview-venue" id="pVenue">Trung tâm tiệc cưới...</p>
+            <div class="countdown" id="countdown">Đang tính ngày cưới...</div>
+            <a id="mapLink" class="map-link" href="#" target="_blank" rel="noopener" hidden>⌖ Xem chỉ đường</a>
+            <button id="musicButton" class="music-button" type="button">♫ Bật nhạc nền</button>
+            <audio id="audio" loop></audio>
+            <div class="gift-area">
+              <p class="preview-kicker">WEDDING GIFT</p>
+              <div id="giftQr" class="qr-placeholder">QR mừng cưới<br>sẽ hiển thị tại đây</div>
+              <p id="giftDetails">Thông tin mừng cưới (nếu có)</p>
+            </div>
+            <form id="rsvpForm" class="rsvp">
+              <p class="preview-kicker">KINDLY RSVP</p>
+              <input id="guestName" placeholder="Tên khách mời" required>
+              <select id="attendance">
+                <option value="yes">Mình sẽ tham dự</option>
+                <option value="no">Rất tiếc, mình không thể tham dự</option>
+              </select>
+              <input id="guestCount" type="number" min="1" max="20" value="2" aria-label="Số người tham dự">
+              <button type="submit">Gửi xác nhận</button>
+              <small id="rsvpStatus">Cảm ơn bạn đã phản hồi.</small>
+            </form>
           </div>
-          <form id="rsvpForm" class="rsvp">
-            <p class="smallcaps">KINDLY RSVP</p>
-            <input id="guestName" placeholder="Tên khách mời" required>
-            <select id="attendance"><option value="yes">Mình sẽ tham dự</option><option value="no">Rất tiếc, mình không thể tham dự</option></select>
-            <input id="guestCount" type="number" min="1" max="20" value="2" aria-label="Số người tham dự">
-            <button type="submit">Gửi xác nhận</button>
-            <small id="rsvpStatus">Cảm ơn bạn đã phản hồi.</small>
-          </form>
         </article>
-        <button id="shareButton" class="button outline full" type="button">Chia sẻ bản xem trước</button>
-        <p class="form-hint">QR và RSVP trong bản demo chỉ minh họa, chưa ghi nhận dữ liệu tập trung.</p>
+        <button id="shareButton" class="button secondary full" type="button">Chia sẻ trang xem trước ↗</button>
+        <p class="form-hint center">Bản xem trước chưa phải thiệp đã xuất bản. RSVP hiện chưa được lưu tập trung.</p>
       </div>
     </div>
   </section>
 
-  <section class="section how" id="cach-lam">
+  <section class="how section" id="cach-lam">
     <div class="section-heading">
-      <p class="eyebrow">SIMPLE & LOVELY</p><h2>Chỉ 3 bước đơn giản</h2>
+      <p class="eyebrow">A SIMPLE WAY TO SAY I DO</p>
+      <h2>Ba bước để gửi lời mời.</h2>
     </div>
-    <div class="steps">
-      <div><span>01</span><h3>Chọn mẫu</h3><p>Chọn phong cách thiệp yêu thích.</p></div>
-      <div><span>02</span><h3>Cá nhân hóa</h3><p>Thêm tên, ngày cưới, hình ảnh và lời mời.</p></div>
-      <div><span>03</span><h3>Chia sẻ</h3><p>Xuất bản và gửi thiệp đến mọi người.</p></div>
+    <div class="steps-grid">
+      <div class="step-card"><span>01</span><h3>Chọn phong cách</h3><p>Khám phá sáu thiết kế và chọn mẫu thiệp phù hợp.</p></div>
+      <div class="step-card"><span>02</span><h3>Cá nhân hóa</h3><p>Điền thông tin để tạo nên lời mời mang dấu ấn riêng.</p></div>
+      <div class="step-card"><span>03</span><h3>Gửi yêu thương</h3><p>Hoàn thiện thiệp và chia sẻ đến người thân, bạn bè.</p></div>
     </div>
   </section>
 </main>
-<footer><a class="brand" href="#">Thiep<span>Wedding</span></a><p>Trao lời mời – Gửi yêu thương.</p><small>© 2026 ThiepWedding. All rights reserved.</small></footer>
+
+<footer class="footer">
+  <a class="brand" href="#">Thiep<span>Wedding</span></a>
+  <p>Trao lời mời – Gửi yêu thương.</p>
+  <small>© 2026 ThiepWedding. All rights reserved.</small>
+</footer>
 <script src="app.js"></script>
 </body>
 </html>
