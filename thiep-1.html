@@ -1157,6 +1157,22 @@
 
       activeSlide = 0;
       renderDeck(CFG);
+      startAlbumAutoSlide();
+      const deckWrap = document.querySelector(".deck-wrap");
+      if (deckWrap && !deckWrap.dataset.autoBound) {
+        deckWrap.dataset.autoBound = "1";
+        deckWrap.addEventListener("mouseenter", stopAlbumAutoSlide);
+        deckWrap.addEventListener("mouseleave", startAlbumAutoSlide);
+        deckWrap.addEventListener("touchstart", stopAlbumAutoSlide, { passive: true });
+        deckWrap.addEventListener("touchend", () => setTimeout(startAlbumAutoSlide, 1400), { passive: true });
+      }
+      if (!window.__albumVisBound) {
+        window.__albumVisBound = true;
+        document.addEventListener("visibilitychange", () => {
+          if (document.hidden) stopAlbumAutoSlide();
+          else startAlbumAutoSlide();
+        });
+      }
       renderCalGrid(YY, MM, DD, mmLabel);
       initMapBox(CFG);
       initSchedule(CFG);
@@ -1190,6 +1206,25 @@
 
     function stepDeck(delta) {
       setDeck(activeSlide + delta, delta >= 0 ? 1 : -1);
+    }
+
+    let albumTimer = null;
+    const ALBUM_AUTO_MS = 2800;
+
+    function startAlbumAutoSlide() {
+      stopAlbumAutoSlide();
+      albumTimer = setInterval(() => {
+        if (!document.hidden) {
+          stepDeck(1);
+        }
+      }, ALBUM_AUTO_MS);
+    }
+
+    function stopAlbumAutoSlide() {
+      if (albumTimer) {
+        clearInterval(albumTimer);
+        albumTimer = null;
+      }
     }
 
     function renderCalGrid(YY, MM, DD, mmLabel) {
