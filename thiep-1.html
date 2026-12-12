@@ -1133,6 +1133,7 @@
       transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s ease-out;
     }
 
+    .cover-splash .special-text-pop,
     .is-visible .special-text-pop,
     .is-converged .special-text-pop {
       opacity: 1;
@@ -1657,8 +1658,12 @@
       const ddLabel = String(DD).padStart(2, "0");
       const mmLabel = String(MM).padStart(2, "0");
 
-      document.getElementById("splash-groom").textContent = shortPair(CFG.groom);
-      document.getElementById("splash-bride").textContent = shortPair(CFG.bride);
+      const splashGroomEl = document.getElementById("splash-groom");
+      const splashBrideEl = document.getElementById("splash-bride");
+      splashGroomEl.textContent = shortPair(CFG.groom) || "Hoàng Nam";
+      splashBrideEl.textContent = shortPair(CFG.bride) || "Thảo Vy";
+      splashGroomEl.classList.add("is-visible");
+      splashBrideEl.classList.add("is-visible");
       document.getElementById("splash-date").textContent = `${ddLabel} tháng ${mmLabel}, ${YY}`;
       document.getElementById("splash-guest").textContent = GUEST_NAME ? `Trân trọng kính mời: ${GUEST_NAME}` : "Thân Mời";
 
