@@ -1,27 +1,1154 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#74263e"><meta name="description" content="ThiepWedding – chọn mẫu thiệp cưới, cá nhân hóa và chia sẻ thiệp online.">
-<title>ThiepWedding – Thiệp cưới online</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thiệp wedding — Nền tảng Thiệp Cưới Online 4.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf7f5;
+      --surface: #ffffff;
+      --text: #221b18;
+      --muted: #6b5d56;
+      --border: #eadfd9;
+      --accent: #9f2b36;
+      --accent-soft: #fdf2f3;
+      --gold: #c59b52;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(34, 27, 24, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    button { cursor: pointer; border: none; transition: 0.2s ease; }
+    button:active { transform: scale(0.98); }
+
+    /* Top Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--accent);
+    }
+
+    .brand small {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 13px;
+    }
+
+    .nav-btn.active, .nav-btn:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover { opacity: 0.92; }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-weight: 500;
+    }
+
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Container */
+    .container { max-width: 1240px; margin: 0 auto; padding: 28px 20px 80px; }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Landing */
+    .hero {
+      background: linear-gradient(135deg, #fff 0%, #fdf2f3 100%);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 40px 28px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      margin-bottom: 36px;
+    }
+
+    .hero h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.15; margin-bottom: 12px; color: var(--accent); }
+    .hero p { max-width: 680px; margin: 0 auto 24px; color: var(--muted); font-size: 15px; }
+    .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+    .section-title { font-size: 28px; margin-bottom: 6px; }
+    .section-sub { color: var(--muted); margin-bottom: 20px; font-size: 14px; }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .theme-preview-box {
+      height: 150px;
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .price-tag { font-size: 24px; font-weight: 700; color: var(--accent); margin: 10px 0 14px; }
+    .feature-list { list-style: none; margin-bottom: 18px; font-size: 13.5px; color: var(--muted); }
+    .feature-list li { padding: 4px 0; }
+    .feature-list li::before { content: "✓ "; color: var(--accent); font-weight: 700; }
+
+    /* Editor Split */
+    .editor-grid {
+      display: grid;
+      grid-template-columns: minmax(320px, 440px) 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .editor-grid { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 5px; color: var(--text); }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .divider { height: 1px; background: var(--border); margin: 18px 0; }
+
+    /* Phone Frame Preview */
+    .phone-stage {
+      background: #ece5e0;
+      border-radius: 28px;
+      padding: 18px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .phone-frame {
+      width: 100%;
+      max-width: 410px;
+      min-height: 680px;
+      max-height: 82vh;
+      overflow-y: auto;
+      border-radius: 24px;
+      border: 8px solid #221b18;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.18);
+      position: relative;
+    }
+
+    /* Wedding Invitation Themes */
+    .invite-shell {
+      padding: 28px 20px 44px;
+      text-align: center;
+      position: relative;
+      min-height: 100%;
+    }
+
+    .theme-traditional {
+      background: #fff9f2;
+      color: #4a1518;
+      --inv-accent: #9e1b24;
+      --inv-gold: #c89d45;
+      --inv-card: #ffffff;
+      --inv-border: #edd3b3;
+    }
+
+    .theme-korean {
+      background: #f7f5f2;
+      color: #2c2a29;
+      --inv-accent: #5c534c;
+      --inv-gold: #9c8c7e;
+      --inv-card: #ffffff;
+      --inv-border: #e3ded8;
+    }
+
+    .theme-pastel {
+      background: #fff5f7;
+      color: #4b2833;
+      --inv-accent: #c95b78;
+      --inv-gold: #d49a6a;
+      --inv-card: #ffffff;
+      --inv-border: #f8d7df;
+    }
+
+    .demo-watermark {
+      display: inline-block;
+      background: rgba(0,0,0,0.06);
+      color: var(--inv-accent);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .guest-badge {
+      background: var(--inv-card);
+      border: 1px dashed var(--inv-accent);
+      color: var(--inv-accent);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      margin: 10px auto 16px;
+      max-width: 92%;
+    }
+
+    .couple-names {
+      font-size: 32px;
+      line-height: 1.2;
+      color: var(--inv-accent);
+      margin: 8px 0;
+    }
+
+    .couple-photo {
+      width: 170px;
+      height: 170px;
+      object-fit: cover;
+      border-radius: 999px;
+      border: 4px solid var(--inv-gold);
+      margin: 14px auto;
+      display: block;
+      background: #f3ece7;
+    }
+
+    .countdown-box {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 16px 0;
+    }
+
+    .cd-item {
+      background: var(--inv-card);
+      border: 1px solid var(--inv-border);
+      border-radius: 10px;
+      padding: 8px 4px;
+    }
+
+    .cd-num { font-size: 18px; font-weight: 700; color: var(--inv-accent); }
+    .cd-lbl { font-size: 11px; opacity: 0.75; }
+
+    .inv-card {
+      background: var(--inv-card);
+      border: 1px solid var(--inv-border);
+      border-radius: 14px;
+      padding: 14px;
+      margin: 14px 0;
+      text-align: left;
+      font-size: 13.5px;
+    }
+
+    .inv-card h4 {
+      color: var(--inv-accent);
+      font-size: 15px;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .qr-box {
+      text-align: center;
+      background: #fff;
+      border: 1px solid var(--inv-border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 14px;
+    }
+
+    .qr-box img { width: 175px; height: 175px; object-fit: contain; margin: 8px auto; display: block; }
+
+    /* Envelope Overlay */
+    .envelope-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(25, 15, 15, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .envelope-overlay.show { display: flex; }
+
+    .envelope-card {
+      background: #fffaf4;
+      border: 2px solid #d4a656;
+      border-radius: 20px;
+      padding: 32px 24px;
+      max-width: 380px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+      animation: popIn 0.35s ease;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .wax-seal {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #c93842, #7d151c);
+      color: #f9e4b7;
+      display: grid;
+      place-items: center;
+      margin: 18px auto 12px;
+      font-weight: 700;
+      font-size: 13px;
+      box-shadow: 0 6px 16px rgba(125,21,28,0.4);
+    }
+
+    /* Falling petals/hearts */
+    .petal {
+      position: fixed;
+      top: -24px;
+      pointer-events: none;
+      z-index: 40;
+      animation: fall linear forwards;
+      font-size: 16px;
+    }
+
+    @keyframes fall {
+      to { transform: translateY(105vh) rotate(360deg); opacity: 0.2; }
+    }
+
+    /* RSVP & Guestbook */
+    .rsvp-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #221b18;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      z-index: 200;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: 0.25s ease;
+      pointer-events: none;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: var(--accent-soft); color: var(--accent); }
+  </style>
 </head>
 <body>
-<div class="announcement">Lưu giữ ngày hạnh phúc theo cách thật riêng <span>✦</span> Thiệp online từ 99.000đ</div>
-<header class="header"><a class="brand" href="#home"><span class="brand-icon">♡</span><span>ThiepWedding<small>THIỆP CƯỚI ONLINE</small></span></a><button class="mobile-menu" id="mobileMenu" aria-label="Mở menu">☰</button><nav id="nav"><a href="#home">Trang chủ</a><a href="#templates">Mẫu thiệp</a><a href="#features">Tính năng</a><a href="#guide">Hướng dẫn</a><a href="#pricing">Bảng giá</a></nav><button class="btn btn-outline btn-sm" id="myInvites">Thiệp của tôi</button></header>
-<main id="home">
-<section class="hero"><div class="hero-copy"><div class="eyebrow"><i></i> YOUR LOVE STORY, BEAUTIFULLY TOLD</div><h1>Một lời mời.<br><em>Một câu chuyện tình yêu.</em></h1><p>Tạo thiệp cưới online mang dấu ấn riêng của hai bạn. Chọn thiết kế yêu thích, thêm hình ảnh và thông tin – sẵn sàng gửi đến những người thân yêu.</p><div class="hero-actions"><a class="btn" href="#templates">Khám phá mẫu thiệp <span>→</span></a><button class="text-btn" id="howBtn">Cách hoạt động <span>↗</span></button></div><div class="hero-proof"><span>✦ 6 thiết kế tuyển chọn</span><span>✦ Tối ưu điện thoại</span><span>✦ Link thiệp riêng</span></div></div><div class="hero-visual"><div class="hero-photo"><img src="assets/templates/ivory-gold.webp" alt="Thiết kế thiệp cưới Ivory Gold"><span class="photo-label">THE WEDDING COLLECTION · 2026</span></div><div class="hero-stamp">made with<br><b>♡</b><br>love</div><div class="hero-caption"><small>YOUR DAY, YOUR STORY</small><strong>Ngày vui trọn vẹn<br>trong từng chi tiết.</strong></div></div></section>
-<section class="trust-strip"><div><b>01</b><span>Chọn mẫu trước<br><small>Không cần nhập thông tin</small></span></div><div><b>02</b><span>Cá nhân hóa dễ dàng<br><small>Ảnh và nội dung của bạn</small></span></div><div><b>03</b><span>Chia sẻ tiện lợi<br><small>Một đường link riêng</small></span></div><div><b>04</b><span>Hiển thị mọi thiết bị<br><small>Đẹp trên điện thoại</small></span></div></section>
-<section class="section collection" id="templates"><div class="section-title"><div><div class="eyebrow">THE SIGNATURE COLLECTION</div><h2>Sáu phong cách,<br><em>một ngày đáng nhớ.</em></h2></div><p>Khám phá từng thiết kế như một tấm thiệp hoàn chỉnh. Bạn có thể xem toàn bộ nội dung mẫu trước khi quyết định tạo thiệp.</p></div><div class="filter-row"><span>ALL DESIGNS <b>06</b></span><span class="filter-note">Chọn “Xem thiệp mẫu” để trải nghiệm bản đầy đủ</span></div><div class="template-grid" id="templateGrid"></div></section>
-<section class="editorial" id="features"><div class="editorial-image"><img src="assets/templates/rose-romance.webp" alt="Thiết kế thiệp cưới lãng mạn"></div><div class="editorial-copy"><div class="eyebrow">MORE THAN AN INVITATION</div><h2>Không chỉ là thiệp mời.<br><em>Là nơi lưu giữ kỷ niệm.</em></h2><p>Mỗi thiệp là một không gian nhỏ của riêng hai bạn – từ lời mời, album ảnh đến bản đồ và lời xác nhận tham dự.</p><div class="feature-list"><div><b>✧</b><span><strong>Album ảnh kỷ niệm</strong><small>Chia sẻ những khoảnh khắc của hai bạn.</small></span></div><div><b>⌖</b><span><strong>Bản đồ địa điểm</strong><small>Khách mời dễ dàng tìm đường đến buổi tiệc.</small></span></div><div><b>♡</b><span><strong>Xác nhận tham dự</strong><small>Ghi nhận lời hồi đáp của khách mời khi kết nối backend.</small></span></div><div><b>♫</b><span><strong>Âm nhạc & lời chúc</strong><small>Tạo cảm xúc riêng cho trang thiệp.</small></span></div></div><a class="btn" href="#templates">Chọn thiết kế của bạn →</a></div></section>
-<section class="steps-section" id="guide"><div class="section-title centered"><div><div class="eyebrow">SIMPLE, THOUGHTFUL, PERSONAL</div><h2>Tạo thiệp theo cách<br><em>thật nhẹ nhàng.</em></h2></div><p>Chọn trước – điền sau. Bạn luôn được xem thiết kế trước khi bắt đầu.</p></div><div class="steps"><article><span>01</span><div class="step-icon">◇</div><h3>Chọn mẫu yêu thích</h3><p>Xem trước 6 mẫu thiệp và chọn phong cách phù hợp với ngày vui.</p></article><article><span>02</span><div class="step-icon">✎</div><h3>Thêm câu chuyện của bạn</h3><p>Điền tên, thời gian, địa điểm và tải ảnh vào khung có sẵn.</p></article><article><span>03</span><div class="step-icon">▧</div><h3>Kiểm tra thiệp</h3><p>Xem bản thiệp hoàn chỉnh trên điện thoại trước khi xuất bản.</p></article><article><span>04</span><div class="step-icon">↗</div><h3>Chia sẻ niềm vui</h3><p>Lưu bản nháp hoặc xuất bản đường link riêng sau khi kết nối dịch vụ.</p></article></div></section>
-<section class="pricing" id="pricing"><div><div class="eyebrow">SIMPLE & TRANSPARENT</div><h2>Một mức giá,<br><em>trọn vẹn ngày vui.</em></h2><p>Không gian thiệp cưới online riêng của hai bạn.</p></div><div class="price-card"><small>GÓI THIỆP CƯỚI ONLINE</small><div class="price">99.000<sup>đ</sup></div><p>Sử dụng trong 6 tháng kể từ ngày kích hoạt.</p><ul><li>Chọn 1 trong 6 mẫu thiết kế</li><li>Cá nhân hóa ảnh và thông tin</li><li>Trang thiệp tối ưu điện thoại</li><li>Đường link riêng để chia sẻ</li></ul><a class="btn" href="#templates">Bắt đầu chọn mẫu →</a><small class="price-foot">Thanh toán trực tuyến sẽ được bật khi cấu hình cổng thanh toán.</small></div></section>
-</main>
-<footer><a class="brand" href="#home"><span class="brand-icon">♡</span><span>ThiepWedding<small>THIỆP CƯỚI ONLINE</small></span></a><p>Gửi lời mời bằng tất cả sự trân trọng.</p><small>© <span id="year"></span> ThiepWedding</small></footer>
-<div class="overlay" id="previewOverlay" aria-hidden="true"><div class="overlay-backdrop" data-close="preview"></div><section class="preview-shell"><header class="preview-toolbar"><button class="plain-btn" data-close="preview">← Quay lại bộ sưu tập</button><span id="previewName">Ivory Gold</span><button class="btn btn-sm" id="previewCreate">Tạo thiệp này →</button></header><div class="preview-scroll" id="previewContent"></div></section></div>
-<div class="overlay" id="builderOverlay" aria-hidden="true"><div class="overlay-backdrop" data-close="builder"></div><section class="builder-shell"><header class="builder-top"><div><small>THIEPWEDDING STUDIO</small><h2 id="builderHeading">Tạo thiệp · Ivory Gold</h2></div><button class="close-btn" data-close="builder">×</button></header><div class="builder-progress"><span class="active">01 <small>Thông tin</small></span><i></i><span>02 <small>Hình ảnh</small></span><i></i><span>03 <small>Xem lại</small></span></div><div class="builder-body"><form id="builderForm"><div class="form-panel" data-step="1"><div class="form-intro"><div class="eyebrow">YOUR DETAILS</div><h3>Thông tin ngày trọng đại</h3><p>Những thông tin này sẽ được đặt vào các vị trí cố định của mẫu thiệp.</p></div><div class="form-grid"><label>Tên chú rể *<input name="groom" required maxlength="60" placeholder="Tên chú rể"></label><label>Tên cô dâu *<input name="bride" required maxlength="60" placeholder="Tên cô dâu"></label><label>Ngày cưới *<input name="date" type="date" required></label><label>Giờ đón khách<input name="time" type="time" value="10:30"></label><label class="wide">Tên địa điểm tổ chức *<input name="venue" required maxlength="120" placeholder="Ví dụ: Trung tâm tiệc cưới"></label><label class="wide">Địa chỉ<input name="address" maxlength="220" placeholder="Số nhà, đường, phường, tỉnh/thành"></label><label class="wide">Lời mời<textarea name="message" rows="3" maxlength="500">Trân trọng kính mời quý khách đến chung vui cùng gia đình chúng tôi.</textarea></label></div><div class="form-nav"><span class="muted">* Thông tin bắt buộc</span><button class="btn" type="button" id="toStep2">Tiếp tục: tải ảnh →</button></div></div><div class="form-panel hidden" data-step="2"><div class="form-intro"><div class="eyebrow">YOUR PHOTOS</div><h3>Chọn những khoảnh khắc đẹp</h3><p>Ảnh được xem trước tại thiết bị này. Giới hạn khuyến nghị: ảnh JPG/PNG/WebP, tối đa 8 MB mỗi ảnh.</p></div><label class="upload-card"><span>＋</span><b>Ảnh bìa / ảnh đôi</b><small>Chọn một ảnh làm ảnh chính</small><input type="file" name="cover" accept="image/jpeg,image/png,image/webp"></label><div class="upload-preview" id="coverPreview"></div><label class="upload-card"><span>▦</span><b>Album ảnh</b><small>Chọn tối đa 8 ảnh</small><input type="file" name="gallery" accept="image/jpeg,image/png,image/webp" multiple></label><div class="gallery-preview" id="galleryPreview"></div><div class="form-nav"><button class="btn btn-outline" type="button" id="backStep1">← Quay lại</button><button class="btn" type="submit">Xem lại thiệp →</button></div></div></form><aside class="builder-aside"><img id="builderTemplateImage" src="assets/templates/ivory-gold.webp" alt="Mẫu thiệp đã chọn"><div><b id="builderTemplateName">Ivory Gold</b><small>Thiết kế cố định · Chỉ thay ảnh và nội dung</small></div><p>Thay đổi thông tin không làm thay đổi màu sắc, hoa văn hoặc bố cục thiết kế.</p></aside></div></section></div>
-<div class="overlay" id="resultOverlay" aria-hidden="true"><div class="overlay-backdrop" data-close="result"></div><section class="result-shell"><header class="preview-toolbar"><button class="plain-btn" data-close="result">← Đóng</button><span>BẢN XEM TRƯỚC CỦA BẠN</span><button class="btn btn-sm" id="saveDraft">Lưu bản nháp</button></header><div class="preview-scroll" id="resultContent"></div><div class="result-note" id="resultNote">Bản nháp hiện được lưu trên trình duyệt của thiết bị này. Để tạo link riêng và đồng bộ nhiều thiết bị, cần kết nối Supabase.</div></section></div>
-<div class="overlay" id="dashboardOverlay" aria-hidden="true"><div class="overlay-backdrop" data-close="dashboard"></div><section class="dashboard-shell"><header class="builder-top"><div><small>YOUR WEDDING SPACE</small><h2>Thiệp của tôi</h2></div><button class="close-btn" data-close="dashboard">×</button></header><div class="dashboard-content" id="dashboardContent"></div></section></div>
-<div class="toast" id="toast" role="status"></div>
-<script src="app.js"></script>
-</body></html>
+
+  <header class="topbar">
+    <div class="brand">
+      <span>💍 Thiệp wedding</span>
+      <small>thiepwedding.vn</small>
+    </div>
+    <nav class="nav-tabs">
+      <button class="nav-btn active" data-view="landing" onclick="switchView('landing')">Trang chủ</button>
+      <button class="nav-btn" data-view="editor" onclick="switchView('editor')">Tạo & Chỉnh sửa</button>
+      <button class="nav-btn" data-view="guest" onclick="openGuestEnvelope()">Xem thiệp khách</button>
+      <button class="nav-btn" data-view="rsvp" onclick="switchView('rsvp')">RSVP & Khách mời</button>
+    </nav>
+    <button class="btn-primary" onclick="switchView('editor')">Tạo thiệp ngay</button>
+  </header>
+
+  <main class="container">
+    <!-- VIEW 1: LANDING -->
+    <section id="view-landing" class="view active">
+      <div class="hero">
+        <h1>Thiệp Mời Cưới Online Chuẩn 4.0</h1>
+        <p>Tự tay thiết kế thiệp cưới trên điện thoại chỉ trong 5 phút, cá nhân hóa lời mời cho từng khách, xác nhận tham dự tự động và gửi link qua Zalo siêu nhanh cùng <strong>Thiệp wedding</strong>.</p>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="switchView('editor')">Bắt đầu thiết kế miễn phí</button>
+          <button class="btn-outline" onclick="openGuestEnvelope()">Xem bản demo khách mời</button>
+        </div>
+      </div>
+
+      <h2 class="section-title">Kho giao diện thiệp nổi bật</h2>
+      <p class="section-sub">Chọn một phong cách để mở ngay trình chỉnh sửa trực tiếp.</p>
+      <div class="grid-3">
+        <div class="card">
+          <div>
+            <div class="theme-preview-box" style="background:#fff9f2;border:1px solid #edd3b3;color:#9e1b24;">
+              <span style="font-size:11px;letter-spacing:2px;">TRUYỀN THỐNG</span>
+              <div class="serif" style="font-size:26px;">Đỏ Son & Vàng Kim</div>
+              <small style="color:#6b5d56;">Sang trọng, ấm cúng gia đình hai họ</small>
+            </div>
+            <h3>Mẫu Truyền Thống Đỏ Vàng</h3>
+            <p style="font-size:13.5px;color:var(--muted);margin-top:6px;">Phù hợp tiệc cưới truyền thống, tách lịch Vu Quy – Thành Hôn rõ ràng.</p>
+          </div>
+          <button class="btn-primary" style="margin-top:16px;" onclick="selectThemeAndEdit('traditional')">Dùng mẫu này</button>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="theme-preview-box" style="background:#f7f5f2;border:1px solid #e3ded8;color:#3d352e;">
+              <span style="font-size:11px;letter-spacing:2px;">MINIMALIST</span>
+              <div class="serif" style="font-size:26px;">Tối Giản Hàn Quốc</div>
+              <small style="color:#6b5d56;">Tinh tế, hiện đại, tôn vinh ảnh cưới</small>
+            </div>
+            <h3>Mẫu Tối Giản Hàn Quốc</h3>
+            <p style="font-size:13.5px;color:var(--muted);margin-top:6px;">Bố cục thoáng đãng, chữ thanh mảnh, tối ưu trải nghiệm đọc trên iPhone.</p>
+          </div>
+          <button class="btn-primary" style="margin-top:16px;" onclick="selectThemeAndEdit('korean')">Dùng mẫu này</button>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="theme-preview-box" style="background:#fff5f7;border:1px solid #f8d7df;color:#b84564;">
+              <span style="font-size:11px;letter-spacing:2px;">ROMANTIC</span>
+              <div class="serif" style="font-size:26px;">Hồng Pastel Lãng Mạn</div>
+              <small style="color:#6b5d56;">Ngọt ngào, trẻ trung, hiệu ứng hoa rơi</small>
+            </div>
+            <h3>Mẫu Hồng Pastel Lãng Mạn</h3>
+            <p style="font-size:13.5px;color:var(--muted);margin-top:6px;">Lý tưởng cho tiệc cưới ngoài trời, tiệc báo hỷ hoặc cặp đôi trẻ.</p>
+          </div>
+          <button class="btn-primary" style="margin-top:16px;" onclick="selectThemeAndEdit('pastel')">Dùng mẫu này</button>
+        </div>
+      </div>
+
+      <h2 class="section-title">Bảng giá gói dịch vụ</h2>
+      <p class="section-sub">Dùng thử miễn phí trước khi kích hoạt link gửi khách chính thức.</p>
+      <div class="grid-3">
+        <div class="card">
+          <div>
+            <h3>Gói Dùng Thử</h3>
+            <div class="price-tag">0đ</div>
+            <ul class="feature-list">
+              <li>Chỉnh sửa đầy đủ nội dung & ảnh cưới</li>
+              <li>Xem trước trực tiếp trên điện thoại</li>
+              <li>Có nhãn dùng thử trên thiệp</li>
+            </ul>
+          </div>
+          <button class="btn-outline" onclick="switchView('editor')">Thử ngay</button>
+        </div>
+
+        <div class="card" style="border-color:var(--accent);">
+          <div>
+            <h3>Gói Tiêu Chuẩn</h3>
+            <div class="price-tag">199.000đ</div>
+            <ul class="feature-list">
+              <li>Xóa nhãn dùng thử, sử dụng 1 năm</li>
+              <li>Form xác nhận RSVP & sổ lưu bút</li>
+              <li>Tích hợp mã QR mừng cưới VietQR</li>
+            </ul>
+          </div>
+          <button class="btn-primary" onclick="openPaymentModal(199000, 'Gói Tiêu Chuẩn')">Kích hoạt 199.000đ</button>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3>Gói VIP Cá Nhân Hóa</h3>
+            <div class="price-tag">299.000đ</div>
+            <ul class="feature-list">
+              <li>Lưu trữ vĩnh viễn + toàn bộ giao diện</li>
+              <li>Tạo link riêng cho từng khách mời</li>
+              <li>Xuất danh sách RSVP ra tệp CSV</li>
+            </ul>
+          </div>
+          <button class="btn-primary" onclick="openPaymentModal(299000, 'Gói VIP Cá Nhân Hóa')">Kích hoạt 299.000đ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: LIVE EDITOR -->
+    <section id="view-editor" class="view">
+      <div class="editor-grid">
+        <div class="panel">
+          <h2 class="section-title" style="font-size:24px;">Chỉnh sửa thiệp cưới</h2>
+          <p class="section-sub">Mọi thay đổi được cập nhật ngay bên cạnh.</p>
+
+          <div class="form-group">
+            <label>Giao diện thiệp</label>
+            <select id="inp-theme" onchange="syncFromInputs()">
+              <option value="traditional">Truyền Thống Đỏ Vàng</option>
+              <option value="korean">Tối Giản Hàn Quốc</option>
+              <option value="pastel">Hồng Pastel Lãng Mạn</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Tên Chú Rể</label>
+              <input id="inp-groom" type="text" oninput="syncFromInputs()" />
+            </div>
+            <div class="form-group">
+              <label>Tên Cô Dâu</label>
+              <input id="inp-bride" type="text" oninput="syncFromInputs()" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Ngày tổ chức</label>
+              <input id="inp-date" type="date" oninput="syncFromInputs()" />
+            </div>
+            <div class="form-group">
+              <label>Giờ làm lễ</label>
+              <input id="inp-time" type="text" oninput="syncFromInputs()" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Địa điểm tổ chức</label>
+            <input id="inp-venue" type="text" oninput="syncFromInputs()" />
+          </div>
+
+          <div class="form-group">
+            <label>Link Google Maps chỉ đường</label>
+            <input id="inp-map" type="url" oninput="syncFromInputs()" />
+          </div>
+
+          <div class="form-group">
+            <label>Lời ngỏ trân trọng</label>
+            <textarea id="inp-message" rows="3" oninput="syncFromInputs()"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Ảnh cưới (tải từ máy hoặc dán link ảnh)</label>
+            <input type="file" accept="image/*" onchange="handlePhotoUpload(event)" style="margin-bottom:8px;" />
+            <input id="inp-photo" type="url" placeholder="https://..." oninput="syncFromInputs()" />
+          </div>
+
+          <div class="divider"></div>
+          <h3 style="font-size:20px;margin-bottom:10px;">Hộp mừng cưới VietQR</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Mã / Tên ngân hàng (VD: MB, VCB, ICB)</label>
+              <input id="inp-bank" type="text" oninput="syncFromInputs()" />
+            </div>
+            <div class="form-group">
+              <label>Số tài khoản</label>
+              <input id="inp-acc" type="text" oninput="syncFromInputs()" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Tên chủ tài khoản (không dấu)</label>
+            <input id="inp-accname" type="text" oninput="syncFromInputs()" />
+          </div>
+
+          <div class="divider"></div>
+          <h3 style="font-size:20px;margin-bottom:10px;">Cá nhân hóa link từng khách</h3>
+          <div class="form-group">
+            <label>Tên khách mời (VD: Anh Tuấn, Gia đình Bác Hùng)</label>
+            <div style="display:flex;gap:8px;">
+              <input id="inp-guest" type="text" placeholder="Nhập tên khách mời..." oninput="syncFromInputs()" />
+              <button class="btn-outline" onclick="copyPersonalizedLink()">Copy link</button>
+            </div>
+            <small id="guest-link-preview" style="display:block;margin-top:6px;color:var(--muted);word-break:break-all;"></small>
+          </div>
+
+          <div class="divider"></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn-primary" onclick="openPaymentModal(199000, 'Kích hoạt thiệp chính thức')">Thanh toán mở khóa (199.000đ)</button>
+            <button class="btn-outline" onclick="toggleMusic()">🎵 Bật/Tắt nhạc nền</button>
+            <button class="btn-outline" onclick="openGuestEnvelope()">Mở chế độ khách xem</button>
+          </div>
+        </div>
+
+        <div class="phone-stage">
+          <div id="preview-frame" class="phone-frame"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: GUEST INVITATION VIEW -->
+    <section id="view-guest" class="view">
+      <div style="max-width:460px;margin:0 auto;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px;flex-wrap:wrap;">
+          <button class="btn-outline" onclick="switchView('editor')">← Quay lại chỉnh sửa</button>
+          <button class="btn-outline" onclick="toggleMusic()">🎵 Nhạc nền</button>
+        </div>
+        <div id="guest-frame" class="phone-frame" style="max-width:100%;max-height:none;"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: RSVP & GUESTBOOK -->
+    <section id="view-rsvp" class="view">
+      <div class="panel" style="margin-bottom:24px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+          <div>
+            <h2 class="section-title" style="font-size:24px;">Danh sách xác nhận tham dự (RSVP)</h2>
+            <p class="section-sub" style="margin-bottom:0;">Tổng hợp khách mời và lời chúc gửi đến cặp đôi.</p>
+          </div>
+          <button class="btn-primary" onclick="exportCSV()">Xuất file CSV</button>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Khách mời</th>
+                <th>Trạng thái</th>
+                <th>Số người</th>
+                <th>Lời chúc</th>
+              </tr>
+            </thead>
+            <tbody id="rsvp-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Envelope Modal -->
+  <div id="envelope-modal" class="envelope-overlay">
+    <div class="envelope-card">
+      <div style="font-size:12px;letter-spacing:2px;color:#8c6239;font-weight:600;">THIỆP MỜI CƯỚI TRỰC TUYẾN</div>
+      <div id="env-guest-name" style="margin-top:10px;font-weight:600;color:#9f2b36;">Trân trọng kính mời</div>
+      <h2 id="env-couple" style="font-size:30px;color:#221b18;margin-top:4px;">Minh Anh & Thu Hà</h2>
+      <div class="wax-seal">♥</div>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">Chạm để mở phong bì và phát nhạc nền</p>
+      <button class="btn-primary" style="width:100%;" onclick="openInvitationFromEnvelope()">Mở thiệp ngay</button>
+    </div>
+  </div>
+
+  <!-- Payment Modal -->
+  <div id="payment-modal" class="envelope-overlay">
+    <div class="envelope-card" style="max-width:420px;text-align:left;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="font-size:22px;color:var(--accent);">Thanh toán VietQR</h3>
+        <button class="btn-outline" onclick="closePaymentModal()">Đóng</button>
+      </div>
+      <p id="pay-desc" style="font-size:13.5px;color:var(--muted);margin-bottom:10px;"></p>
+      <div class="qr-box" style="margin-top:0;">
+        <img id="pay-qr-img" alt="Mã thanh toán VietQR" />
+        <div id="pay-memo" style="font-weight:700;color:var(--accent);font-size:13px;margin-top:6px;"></div>
+      </div>
+      <button class="btn-primary" style="width:100%;margin-top:14px;" onclick="simulatePaymentSuccess()">Mô phỏng đã nhận chuyển khoản (Kích hoạt ngay)</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'thiep_wedding_state_v1';
+    const RSVP_KEY = 'thiep_wedding_rsvp_v1';
+
+    const defaultState = {
+      theme: 'traditional',
+      groom: 'Hoàng Minh',
+      bride: 'Lan Anh',
+      date: '2026-11-22',
+      time: '10:30',
+      venue: 'Trung tâm Tiệc cưới Hoàng Gia, Quảng Ninh',
+      map: 'https://maps.google.com/?q=Quang+Ninh',
+      message: 'Trân trọng kính mời gia đình và bạn bè đến chung vui cùng chúng tôi trong ngày trọng đại.',
+      photo: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80',
+      bank: 'MB',
+      acc: '0123456789',
+      accname: 'HOANG MINH',
+      guestName: '',
+      activated: false
+    };
+
+    const defaultRsvps = [
+      { name: 'Anh Tuấn & Gia đình', status: 'Tham dự', count: 2, wish: 'Chúc hai bạn trăm năm hạnh phúc viên mãn!' },
+      { name: 'Chị Mai Phương', status: 'Tham dự', count: 1, wish: 'Hạnh phúc mãi bền lâu nhé đôi uyên ương!' }
+    ];
+
+    let state = loadState();
+    let rsvps = loadRsvps();
+    let audioCtx = null;
+    let musicTimer = null;
+    let isPlayingMusic = false;
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        const params = new URLSearchParams(window.location.search);
+        const urlGuest = params.get('khach');
+        const merged = { ...defaultState, ...(saved || {}) };
+        if (urlGuest) merged.guestName = urlGuest;
+        return merged;
+      } catch {
+        return { ...defaultState };
+      }
+    }
+
+    function loadRsvps() {
+      try {
+        return JSON.parse(localStorage.getItem(RSVP_KEY)) || [...defaultRsvps];
+      } catch {
+        return [...defaultRsvps];
+      }
+    }
+
+    function saveAll() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      localStorage.setItem(RSVP_KEY, JSON.stringify(rsvps));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function switchView(viewName) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById(`view-${viewName}`).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.view === viewName);
+      });
+      if (viewName === 'editor') populateInputs();
+      if (viewName === 'rsvp') renderRsvpTable();
+      renderPreviews();
+    }
+
+    function selectThemeAndEdit(theme) {
+      state.theme = theme;
+      saveAll();
+      switchView('editor');
+    }
+
+    function populateInputs() {
+      document.getElementById('inp-theme').value = state.theme;
+      document.getElementById('inp-groom').value = state.groom;
+      document.getElementById('inp-bride').value = state.bride;
+      document.getElementById('inp-date').value = state.date;
+      document.getElementById('inp-time').value = state.time;
+      document.getElementById('inp-venue').value = state.venue;
+      document.getElementById('inp-map').value = state.map;
+      document.getElementById('inp-message').value = state.message;
+      document.getElementById('inp-photo').value = state.photo;
+      document.getElementById('inp-bank').value = state.bank;
+      document.getElementById('inp-acc').value = state.acc;
+      document.getElementById('inp-accname').value = state.accname;
+      document.getElementById('inp-guest').value = state.guestName;
+      updateGuestLinkPreview();
+    }
+
+    function syncFromInputs() {
+      state.theme = document.getElementById('inp-theme').value;
+      state.groom = document.getElementById('inp-groom').value.trim() || 'Chú Rể';
+      state.bride = document.getElementById('inp-bride').value.trim() || 'Cô Dâu';
+      state.date = document.getElementById('inp-date').value || '2026-11-22';
+      state.time = document.getElementById('inp-time').value.trim() || '10:30';
+      state.venue = document.getElementById('inp-venue').value.trim() || 'Tư gia & Trung tâm tiệc cưới';
+      state.map = document.getElementById('inp-map').value.trim() || 'https://maps.google.com';
+      state.message = document.getElementById('inp-message').value.trim();
+      state.photo = document.getElementById('inp-photo').value.trim() || defaultState.photo;
+      state.bank = document.getElementById('inp-bank').value.trim().toUpperCase() || 'MB';
+      state.acc = document.getElementById('inp-acc').value.trim() || '0123456789';
+      state.accname = document.getElementById('inp-accname').value.trim().toUpperCase() || 'THIEP WEDDING';
+      state.guestName = document.getElementById('inp-guest').value.trim();
+      saveAll();
+      updateGuestLinkPreview();
+      renderPreviews();
+    }
+
+    function handlePhotoUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.photo = reader.result;
+        document.getElementById('inp-photo').value = state.photo;
+        saveAll();
+        renderPreviews();
+        showToast('Đã tải ảnh cưới lên thiệp');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function getShareUrl(guestName) {
+      const base = `${window.location.origin}${window.location.pathname}`;
+      if (!guestName) return base;
+      return `${base}?khach=${encodeURIComponent(guestName)}`;
+    }
+
+    function updateGuestLinkPreview() {
+      const el = document.getElementById('guest-link-preview');
+      if (!el) return;
+      el.textContent = `Link riêng: ${getShareUrl(state.guestName)}`;
+    }
+
+    function copyPersonalizedLink() {
+      const url = getShareUrl(state.guestName);
+      navigator.clipboard?.writeText(url);
+      showToast('Đã sao chép link mời riêng');
+    }
+
+    function getVietQrUrl(bank, acc, amount, addInfo, accountName) {
+      const params = new URLSearchParams();
+      if (amount) params.set('amount', amount);
+      if (addInfo) params.set('addInfo', addInfo);
+      if (accountName) params.set('accountName', accountName);
+      return `https://img.vietqr.io/image/${encodeURIComponent(bank)}-${encodeURIComponent(acc)}-compact2.svg?${params.toString()}`;
+    }
+
+    function getCountdownParts(dateStr) {
+      const target = new Date(`${dateStr}T${state.time || '10:00'}:00`).getTime();
+      const diff = Math.max(0, target - Date.now());
+      return {
+        days: Math.floor(diff / (1000 * 60 * 60 * 24)),
+        hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
+        mins: Math.floor((diff / (1000 * 60)) % 60),
+        secs: Math.floor((diff / 1000) % 60)
+      };
+    }
+
+    function buildInvitationHTML(isInteractive) {
+      const cd = getCountdownParts(state.date);
+      const qrGift = getVietQrUrl(
+        state.bank,
+        state.acc,
+        '',
+        `Mung cuoi ${state.groom} & ${state.bride}`,
+        state.accname
+      );
+      const guestGreeting = state.guestName
+        ? `<div class="guest-badge">Trân trọng kính mời: <strong>${escapeHTML(state.guestName)}</strong></div>`
+        : '';
+      const watermark = state.activated
+        ? ''
+        : `<div class="demo-watermark">Bản xem thử — Thiệp wedding</div>`;
+
+      return `
+        <div class="invite-shell theme-${state.theme}">
+          ${watermark}
+          <div style="font-size:11px;letter-spacing:3px;text-transform:uppercase;opacity:0.8;">Save The Date</div>
+          <h2 class="couple-names">${escapeHTML(state.groom)} &amp; ${escapeHTML(state.bride)}</h2>
+          <div style="font-size:13px;opacity:0.85;">Ngày ${escapeHTML(state.date)} • ${escapeHTML(state.time)}</div>
+          ${guestGreeting}
+          <img class="couple-photo" src="${escapeHTML(state.photo)}" alt="Ảnh cưới ${escapeHTML(state.groom)} và ${escapeHTML(state.bride)}" onerror="this.src='${defaultState.photo}'" />
+          <p style="font-size:13.5px;margin:10px 0 14px;">${escapeHTML(state.message)}</p>
+
+          <div class="countdown-box">
+            <div class="cd-item"><div class="cd-num">${cd.days}</div><div class="cd-lbl">Ngày</div></div>
+            <div class="cd-item"><div class="cd-num">${cd.hours}</div><div class="cd-lbl">Giờ</div></div>
+            <div class="cd-item"><div class="cd-num">${cd.mins}</div><div class="cd-lbl">Phút</div></div>
+            <div class="cd-item"><div class="cd-num">${cd.secs}</div><div class="cd-lbl">Giây</div></div>
+          </div>
+
+          <div class="inv-card">
+            <h4>Thông Tin Hôn Lễ</h4>
+            <p><strong>Thời gian:</strong> ${escapeHTML(state.time)} — Ngày ${escapeHTML(state.date)}</p>
+            <p><strong>Địa điểm:</strong> ${escapeHTML(state.venue)}</p>
+            <div style="margin-top:10px;text-align:center;">
+              <a href="${escapeHTML(state.map)}" target="_blank" rel="noopener" style="display:inline-block;padding:8px 14px;border-radius:8px;background:var(--inv-accent);color:#fff;text-decoration:none;font-size:12.5px;font-weight:600;">Xem bản đồ chỉ đường</a>
+            </div>
+          </div>
+
+          <div class="inv-card">
+            <h4>Xác Nhận Tham Dự &amp; Lời Chúc</h4>
+            <div class="form-group" style="margin-bottom:8px;">
+              <input type="text" id="rsvp-name-${isInteractive ? 'live' : 'prev'}" placeholder="Tên của bạn" value="${escapeHTML(state.guestName)}" />
+            </div>
+            <div class="form-row" style="margin-bottom:8px;">
+              <select id="rsvp-status-${isInteractive ? 'live' : 'prev'}">
+                <option value="Tham dự">Sẽ tham dự</option>
+                <option value="Gửi lời chúc">Gửi lời chúc (không tham dự)</option>
+              </select>
+              <input type="number" id="rsvp-count-${isInteractive ? 'live' : 'prev'}" min="1" max="10" value="1" />
+            </div>
+            <div class="form-group" style="margin-bottom:8px;">
+              <textarea id="rsvp-wish-${isInteractive ? 'live' : 'prev'}" rows="2" placeholder="Gửi lời chúc đến cô dâu chú rể..."></textarea>
+            </div>
+            <button class="btn-primary" style="width:100%;background:var(--inv-accent);" onclick="submitRsvp('${isInteractive ? 'live' : 'prev'}')">Gửi xác nhận</button>
+
+            <div style="margin-top:12px;">
+              ${rsvps.slice(0, 4).map(r => `
+                <div class="rsvp-item">
+                  <strong>${escapeHTML(r.name)}</strong> • <span style="color:var(--inv-accent);font-weight:600;">${escapeHTML(r.status)}</span> (${r.count} khách)
+                  ${r.wish ? `<div style="margin-top:3px;color:var(--muted);">“${escapeHTML(r.wish)}”</div>` : ''}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="qr-box">
+            <div style="font-weight:700;color:var(--inv-accent);font-size:14px;">Hộp Mừng Cưới Online</div>
+            <small style="color:var(--muted);">${escapeHTML(state.bank)} • ${escapeHTML(state.acc)} • ${escapeHTML(state.accname)}</small>
+            <img src="${qrGift}" alt="Mã QR mừng cưới" />
+          </div>
+
+          <footer style="margin-top:24px;font-size:11.5px;opacity:0.7;">
+            Thiết kế bởi <strong>Thiệp wedding</strong> (thiepwedding.vn)
+          </footer>
+        </div>
+      `;
+    }
+
+    function renderPreviews() {
+      const pFrame = document.getElementById('preview-frame');
+      const gFrame = document.getElementById('guest-frame');
+      if (pFrame) pFrame.innerHTML = buildInvitationHTML(false);
+      if (gFrame) gFrame.innerHTML = buildInvitationHTML(true);
+    }
+
+    function submitRsvp(suffix) {
+      const nameEl = document.getElementById(`rsvp-name-${suffix}`);
+      const statusEl = document.getElementById(`rsvp-status-${suffix}`);
+      const countEl = document.getElementById(`rsvp-count-${suffix}`);
+      const wishEl = document.getElementById(`rsvp-wish-${suffix}`);
+      const name = (nameEl?.value || '').trim();
+      if (!name) {
+        showToast('Vui lòng nhập tên của bạn');
+        return;
+      }
+      rsvps.unshift({
+        name,
+        status: statusEl?.value || 'Tham dự',
+        count: Number(countEl?.value) || 1,
+        wish: (wishEl?.value || '').trim()
+      });
+      saveAll();
+      renderPreviews();
+      renderRsvpTable();
+      showToast('Đã ghi nhận xác nhận tham dự!');
+    }
+
+    function renderRsvpTable() {
+      const tbody = document.getElementById('rsvp-table-body');
+      if (!tbody) return;
+      tbody.innerHTML = rsvps.map(r => `
+        <tr>
+          <td><strong>${escapeHTML(r.name)}</strong></td>
+          <td>${escapeHTML(r.status)}</td>
+          <td>${Number(r.count) || 1}</td>
+          <td>${escapeHTML(r.wish || '')}</td>
+        </tr>
+      `).join('');
+    }
+
+    function exportCSV() {
+      const rows = [['Khach moi', 'Trang thai', 'So nguoi', 'Loi chuc']];
+      rsvps.forEach(r => rows.push([r.name, r.status, r.count, r.wish || '']));
+      const csv = rows.map(row => row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'danh-sach-rsvp-thiep-wedding.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Đã xuất tệp CSV');
+    }
+
+    /* Payment Simulation */
+    function openPaymentModal(amount, label) {
+      const memo = `THIEPWEDDING ${Math.floor(1000 + Math.random() * 9000)}`;
+      document.getElementById('pay-desc').textContent = `${label} — Số tiền: ${amount.toLocaleString('vi-VN')}đ`;
+      document.getElementById('pay-memo').textContent = `Nội dung CK: ${memo}`;
+      document.getElementById('pay-qr-img').src = getVietQrUrl('MB', '0123456789', amount, memo, 'THIEP WEDDING');
+      document.getElementById('payment-modal').classList.add('show');
+    }
+
+    function closePaymentModal() {
+      document.getElementById('payment-modal').classList.remove('show');
+    }
+
+    function simulatePaymentSuccess() {
+      state.activated = true;
+      saveAll();
+      closePaymentModal();
+      renderPreviews();
+      showToast('Đã kích hoạt thiệp chính thức thành công!');
+    }
+
+    /* Envelope & Falling Petals */
+    function openGuestEnvelope() {
+      document.getElementById('env-couple').textContent = `${state.groom} & ${state.bride}`;
+      document.getElementById('env-guest-name').textContent = state.guestName
+        ? `Trân trọng kính mời: ${state.guestName}`
+        : 'Trân trọng kính mời';
+      document.getElementById('envelope-modal').classList.add('show');
+    }
+
+    function openInvitationFromEnvelope() {
+      document.getElementById('envelope-modal').classList.remove('show');
+      switchView('guest');
+      startMusic();
+      spawnPetals();
+    }
+
+    function spawnPetals() {
+      const icons = ['🌸', '♥', '✨'];
+      for (let i = 0; i < 16; i++) {
+        setTimeout(() => {
+          const el = document.createElement('div');
+          el.className = 'petal';
+          el.textContent = icons[i % icons.length];
+          el.style.left = `${Math.random() * 100}vw`;
+          el.style.animationDuration = `${4 + Math.random() * 3}s`;
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 7500);
+        }, i * 180);
+      }
+    }
+
+    /* Gentle Web Audio Melody */
+    function toggleMusic() {
+      if (isPlayingMusic) {
+        stopMusic();
+        showToast('Đã tắt nhạc nền');
+      } else {
+        startMusic();
+        showToast('Đang phát nhạc nền');
+      }
+    }
+
+    function startMusic() {
+      if (isPlayingMusic) return;
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContext) return;
+      audioCtx = audioCtx || new AudioContext();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      isPlayingMusic = true;
+
+      const notes = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.0, 783.99];
+      let idx = 0;
+
+      const playTone = () => {
+        if (!isPlayingMusic || !audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = notes[idx % notes.length];
+        gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.035, audioCtx.currentTime + 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.75);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.8);
+        idx++;
+      };
+
+      playTone();
+      musicTimer = setInterval(playTone, 850);
+    }
+
+    function stopMusic() {
+      isPlayingMusic = false;
+      clearInterval(musicTimer);
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    setInterval(renderPreviews, 1000);
+    populateInputs();
+    renderPreviews();
+    renderRsvpTable();
+  </script>
+</body>
+</html>
