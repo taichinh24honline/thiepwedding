@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Thiệp Wedding — Làm thiệp cưới online miễn phí</title>
+  <title>Thiệp wedding — Làm thiệp cưới online miễn phí</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -43,19 +43,18 @@
     button { cursor: pointer; border: none; transition: 0.2s ease; }
     button:active { transform: scale(0.98); }
 
-    /* Clean Top Bar */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 60;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      padding: 10px 18px;
+      padding: 10px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
     .brand-link {
@@ -63,16 +62,12 @@
       align-items: center;
       gap: 8px;
       font-weight: 700;
-      font-size: 18px;
+      font-size: 17px;
       color: var(--pink);
       background: none;
     }
 
-    .top-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .top-right { display: flex; align-items: center; gap: 8px; }
 
     .pill-ghost {
       padding: 7px 12px;
@@ -85,32 +80,32 @@
     }
 
     .pill-pink {
-      padding: 8px 16px;
+      padding: 8px 15px;
       border-radius: 999px;
       background: linear-gradient(135deg, #ec407a, #d81b60);
       color: #fff;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
-      box-shadow: 0 6px 18px rgba(216, 27, 96, 0.28);
+      box-shadow: 0 6px 18px rgba(216, 27, 96, 0.25);
     }
 
     .container {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 24px 16px 88px;
+      padding: 20px 14px 88px;
     }
 
     .view { display: none; }
     .view.active { display: block; }
 
-    /* Clean Focused Landing like Reference */
+    /* Landing */
     .hero-clean {
       text-align: center;
-      padding: 28px 14px 20px;
+      padding: 26px 14px 20px;
       background:
         radial-gradient(circle at 20% 20%, rgba(233, 30, 99, 0.08), transparent 45%),
         radial-gradient(circle at 80% 30%, rgba(212, 168, 83, 0.12), transparent 45%);
-      border-radius: 28px;
+      border-radius: 26px;
     }
 
     .hero-domain {
@@ -122,39 +117,38 @@
     }
 
     .hero-title {
-      font-size: clamp(32px, 6vw, 48px);
+      font-size: clamp(30px, 6vw, 46px);
       line-height: 1.15;
       color: #1f171a;
       max-width: 620px;
-      margin: 0 auto 12px;
+      margin: 0 auto 10px;
     }
 
     .hero-sub {
       max-width: 520px;
-      margin: 0 auto 10px;
+      margin: 0 auto 8px;
       color: var(--muted);
-      font-size: 14.5px;
+      font-size: 14px;
     }
 
     .hero-note {
       font-size: 12.5px;
       color: #8b747d;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .cta-main {
       background: linear-gradient(135deg, #ec407a, #c2185b);
       color: #fff;
-      padding: 13px 30px;
+      padding: 12px 28px;
       border-radius: 999px;
       font-size: 15px;
       font-weight: 700;
-      box-shadow: 0 10px 24px rgba(194, 24, 91, 0.3);
+      box-shadow: 0 10px 24px rgba(194, 24, 91, 0.28);
     }
 
-    /* Dual Phone Showcase in Hero */
     .phone-showcase {
-      margin-top: 28px;
+      margin-top: 26px;
       display: flex;
       justify-content: center;
       align-items: flex-end;
@@ -163,8 +157,8 @@
     }
 
     .mini-phone {
-      width: 175px;
-      height: 330px;
+      width: 170px;
+      height: 320px;
       border-radius: 26px;
       border: 6px solid #2b2326;
       background: #8f1d24;
@@ -186,19 +180,18 @@
 
     .mini-phone-photo {
       width: 100%;
-      height: 185px;
+      height: 180px;
       object-fit: cover;
       border-radius: 14px;
       border: 2px solid rgba(255, 224, 163, 0.65);
     }
 
-    /* Compact Template Picker Strip */
     .section-compact {
-      margin-top: 34px;
+      margin-top: 30px;
       background: #fff;
       border: 1px solid var(--border);
       border-radius: 22px;
-      padding: 20px;
+      padding: 18px;
       box-shadow: var(--shadow);
     }
 
@@ -231,14 +224,14 @@
       margin-bottom: 6px;
     }
 
-    /* Bottom App Dock like Reference Screenshot */
+    /* Bottom Dock */
     .bottom-dock {
       position: fixed;
       bottom: 12px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 65;
-      background: rgba(34, 24, 28, 0.9);
+      background: rgba(34, 24, 28, 0.92);
       backdrop-filter: blur(12px);
       color: #fff;
       padding: 6px 10px;
@@ -251,23 +244,20 @@
 
     .dock-btn {
       background: transparent;
-      color: rgba(255, 255, 255, 0.82);
+      color: rgba(255, 255, 255, 0.84);
       padding: 6px 12px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 600;
     }
 
-    .dock-btn.active {
-      background: var(--pink);
-      color: #fff;
-    }
+    .dock-btn.active { background: var(--pink); color: #fff; }
 
-    /* Editor Grid */
+    /* Editor Split */
     .editor-layout {
       display: grid;
-      grid-template-columns: minmax(320px, 440px) 1fr;
-      gap: 24px;
+      grid-template-columns: minmax(320px, 450px) 1fr;
+      gap: 22px;
       align-items: start;
     }
 
@@ -283,7 +273,22 @@
       box-shadow: var(--shadow);
     }
 
-    .field { margin-bottom: 12px; }
+    .sub-box {
+      background: #fff9fb;
+      border: 1px solid #f4dce5;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .sub-box-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--crimson);
+      margin-bottom: 8px;
+    }
+
+    .field { margin-bottom: 10px; }
     .field label {
       display: block;
       font-size: 12px;
@@ -294,7 +299,7 @@
 
     .field input, .field select, .field textarea {
       width: 100%;
-      padding: 9px 11px;
+      padding: 8px 10px;
       border: 1px solid #e7cfd7;
       border-radius: 10px;
       background: #fff;
@@ -313,12 +318,37 @@
       margin: 14px 0;
     }
 
-    /* Album Upload & 5 Thumbnails */
+    .single-avatar-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .single-avatar-preview {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      flex-shrink: 0;
+      background: #f5ece8;
+    }
+
+    .qr-upload-preview {
+      width: 78px;
+      height: 78px;
+      object-fit: contain;
+      border-radius: 10px;
+      border: 1px solid #e5cbd4;
+      background: #fff;
+      flex-shrink: 0;
+    }
+
     .upload-drop {
       border: 2px dashed #e598b3;
       background: #fff5f8;
-      border-radius: 14px;
-      padding: 14px;
+      border-radius: 12px;
+      padding: 12px;
       text-align: center;
       display: block;
       cursor: pointer;
@@ -359,15 +389,15 @@
       line-height: 1;
     }
 
-    /* Phone Preview Frame */
+    /* Phone Frame */
     .device-wrap {
       background: #f2e6ea;
       border-radius: 28px;
-      padding: 16px;
+      padding: 14px;
       display: flex;
       justify-content: center;
       position: sticky;
-      top: 68px;
+      top: 66px;
     }
 
     .phone-screen {
@@ -382,7 +412,7 @@
       background: #fbf3ea;
     }
 
-    /* Video-Inspired Wedding Invitation Sheet */
+    /* Wedding Sheet */
     .wedding-sheet {
       background-color: #fbf3ea;
       background-image: radial-gradient(rgba(143, 29, 36, 0.06) 1px, transparent 0);
@@ -476,7 +506,6 @@
     .wedding-sheet.tpl-pastel .announce-couple { color: #ad1457; }
     .wedding-sheet.tpl-modern .announce-couple { color: #262220; }
 
-    /* Mini Calendar Card like Video */
     .cal-box {
       margin: 10px 16px 14px;
       background: #fff;
@@ -494,18 +523,9 @@
       font-size: 11.5px;
     }
 
-    .cal-day {
-      padding: 5px 0;
-      border-radius: 50%;
-    }
+    .cal-day { padding: 5px 0; border-radius: 50%; }
+    .cal-day.wedding-day { background: var(--crimson); color: #fff; font-weight: 700; }
 
-    .cal-day.wedding-day {
-      background: var(--crimson);
-      color: #fff;
-      font-weight: 700;
-    }
-
-    /* Stacked / Sliding Wedding Album like Video */
     .sec-bar {
       background: var(--crimson);
       color: #fff8e7;
@@ -546,9 +566,7 @@
       transition: transform 0.55s ease;
     }
 
-    .featured-main-card.anim-kenburns img {
-      transform: scale(1.08);
-    }
+    .featured-main-card.anim-kenburns img { transform: scale(1.08); }
 
     .side-peek {
       position: absolute;
@@ -585,7 +603,6 @@
       border: 1px solid rgba(143, 29, 36, 0.25);
     }
 
-    /* Dress Code Swatches */
     .dress-dots {
       display: flex;
       justify-content: center;
@@ -601,11 +618,7 @@
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
     }
 
-    /* Timeline like Video */
-    .timeline-list {
-      padding: 6px 24px 10px;
-      position: relative;
-    }
+    .timeline-list { padding: 6px 24px 10px; }
 
     .timeline-row {
       display: grid;
@@ -624,7 +637,6 @@
       margin: 0 auto;
     }
 
-    /* Guestbook & Gift Box */
     .wish-chips {
       display: flex;
       flex-wrap: wrap;
@@ -650,7 +662,7 @@
       text-align: center;
     }
 
-    /* Envelope Overlay with Falling Hỷ / Petals */
+    /* Modals */
     .overlay-backdrop {
       position: fixed;
       inset: 0;
@@ -667,11 +679,11 @@
 
     .red-envelope {
       width: 100%;
-      max-width: 340px;
+      max-width: 350px;
       background: linear-gradient(160deg, #a81c24, #7c1118);
       border: 2px solid #e6be6a;
       border-radius: 20px;
-      padding: 26px 20px;
+      padding: 24px 20px;
       color: #fff7e0;
       text-align: center;
       box-shadow: 0 24px 54px rgba(0, 0, 0, 0.45);
@@ -685,7 +697,7 @@
       color: #8f1d24;
       display: grid;
       place-items: center;
-      margin: 14px auto 8px;
+      margin: 14px auto 10px;
       font-size: 24px;
       font-weight: 700;
     }
@@ -704,28 +716,32 @@
       to { transform: translateY(105vh) rotate(220deg); opacity: 0.15; }
     }
 
-    .qr-grid-2 {
+    .gift-cards-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      gap: 10px;
       margin-top: 10px;
+      text-align: left;
     }
 
-    .qr-card-item {
+    .gift-person-box {
       background: #fffaf5;
-      border: 1px solid var(--border);
+      border: 1px solid #ead8cf;
       border-radius: 12px;
       padding: 10px;
-      text-align: center;
-      font-size: 12px;
+      font-size: 11.5px;
+      color: #24191d;
     }
 
-    .qr-card-item img {
-      width: 120px;
-      height: 120px;
+    .gift-person-box img.uploaded-qr-img {
+      width: 116px;
+      height: 116px;
       object-fit: contain;
-      margin: 6px auto;
       display: block;
+      margin: 6px auto;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid #eee;
     }
 
     .toast {
@@ -749,29 +765,27 @@
 </head>
 <body>
 
-  <!-- TOP BAR -->
   <header class="topbar">
     <button class="brand-link" onclick="switchTab('home')">
       <span>♥</span>
       <span>Thiệp wedding</span>
     </button>
     <div class="top-right">
-      <button class="pill-ghost" onclick="switchTab('rsvp')">Khách mời</button>
+      <button class="pill-ghost" onclick="switchTab('rsvp')">Lời chúc</button>
       <button class="pill-pink" onclick="switchTab('editor')">Tạo Thiệp Ngay</button>
     </div>
   </header>
 
   <main class="container">
-    <!-- TAB 1: CLEAN LANDING PAGE -->
+    <!-- TAB 1: LANDING -->
     <section id="tab-home" class="view active">
       <div class="hero-clean">
         <div class="hero-domain">Thiepwedding.vn</div>
         <h1 class="hero-title">Làm thiệp cưới online miễn phí</h1>
         <p class="hero-sub">Thiệp cưới online giúp bạn gửi lời mời nhanh hơn, xa hơn, đến nhiều người hơn.</p>
-        <p class="hero-note">Tạo miễn phí • Chỉnh sửa trực tiếp • Đẹp mới kích hoạt</p>
+        <p class="hero-note">Tạo miễn phí • Chỉnh sửa trực tiếp • Mở link gửi khách ngay</p>
         <button class="cta-main" onclick="switchTab('editor')">Tạo Thiệp Ngay</button>
 
-        <!-- Dual Phone Showcase like Reference -->
         <div class="phone-showcase">
           <div class="mini-phone" onclick="openEnvelopePreview()">
             <div style="font-size:10px;letter-spacing:1.5px;color:#f5d388;">LỄ THÀNH HÔN</div>
@@ -789,7 +803,6 @@
         </div>
       </div>
 
-      <!-- Compact Template & Pricing Strip -->
       <div class="section-compact">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
           <div>
@@ -804,7 +817,7 @@
             <div>
               <span class="tpl-badge">Bán chạy nhất</span>
               <h3 style="font-size:20px;">Đỏ Son Hỷ Sự</h3>
-              <p style="font-size:12.5px;color:var(--muted);">Phong bì chữ Hỷ, lịch tháng, album xếp lớp, dress code &amp; hộp quà mừng.</p>
+              <p style="font-size:12.5px;color:var(--muted);">Phong bì chữ Hỷ, chân dung hai họ, lịch tháng, album xếp lớp &amp; hộp quà mừng.</p>
             </div>
             <button class="pill-pink" style="width:100%;" onclick="pickTemplate('traditional')">Dùng mẫu này</button>
           </div>
@@ -813,7 +826,7 @@
             <div>
               <span class="tpl-badge">Ngọt ngào</span>
               <h3 style="font-size:20px;">Hồng Phấn Lãng Mạn</h3>
-              <p style="font-size:12.5px;color:var(--muted);">Tông hồng phấn dịu nhẹ, hiệu ứng chuyển ảnh mượt mà cho tiệc cưới trẻ.</p>
+              <p style="font-size:12.5px;color:var(--muted);">Tông hồng phấn dịu nhẹ, tách ảnh chú rể, cô dâu và album 5 ảnh riêng biệt.</p>
             </div>
             <button class="pill-pink" style="width:100%;" onclick="pickTemplate('pastel')">Dùng mẫu này</button>
           </div>
@@ -822,7 +835,7 @@
             <div>
               <span class="tpl-badge">Sang trọng</span>
               <h3 style="font-size:20px;">Kem Ngà Tối Giản</h3>
-              <p style="font-size:12.5px;color:var(--muted);">Bố cục tinh tế, chữ thanh lịch, nổi bật bộ ảnh cưới của hai bạn.</p>
+              <p style="font-size:12.5px;color:var(--muted);">Bố cục tinh tế, chữ thanh lịch, tối ưu trải nghiệm xem thiệp trên điện thoại.</p>
             </div>
             <button class="pill-pink" style="width:100%;" onclick="pickTemplate('modern')">Dùng mẫu này</button>
           </div>
@@ -830,12 +843,12 @@
       </div>
     </section>
 
-    <!-- TAB 2: EDITOR + LIVE PHONE PREVIEW -->
+    <!-- TAB 2: EDITOR + LIVE PHONE -->
     <section id="tab-editor" class="view">
       <div class="editor-layout">
         <div class="card-panel">
           <h2 style="font-size:24px;margin-bottom:4px;">Tùy chỉnh thiệp cưới</h2>
-          <p style="font-size:12.5px;color:var(--muted);margin-bottom:14px;">Sửa đến đâu hiện ngay bên cạnh.</p>
+          <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;">Ảnh chú rể, ảnh cô dâu, album 5 ảnh và quà mừng được tách riêng rõ ràng.</p>
 
           <div class="field">
             <label>Giao diện mẫu thiệp</label>
@@ -846,117 +859,197 @@
             </select>
           </div>
 
-          <!-- Album up to 5 photos -->
-          <div class="hr-soft"></div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-            <label style="margin:0;">Album ảnh cưới (<span id="f-photo-count">0</span>/5 ảnh)</label>
-            <button type="button" class="pill-ghost" style="padding:3px 9px;font-size:11px;" onclick="restorePhotos()">Ảnh mẫu</button>
-          </div>
+          <!-- 1. TÁCH RIÊNG ẢNH CHÚ RỂ & ẢNH CÔ DÂU -->
+          <div class="sub-box">
+            <div class="sub-box-title">1. Ảnh chân dung Chú Rể &amp; Cô Dâu (Tách riêng)</div>
 
-          <label class="upload-drop" for="f-photo-input">
-            <div style="font-weight:700;color:var(--pink-dark);font-size:13px;">+ Tải ảnh cưới lên (tối đa 5 ảnh)</div>
-            <small style="color:var(--muted);font-size:11.5px;">Tự động tối ưu dung lượng để chạy mượt trên mọi điện thoại</small>
-            <input id="f-photo-input" type="file" accept="image/*" multiple style="display:none;" onchange="onUploadPhotos(event)" />
-          </label>
-
-          <div id="f-thumb-grid" class="thumb-5"></div>
-
-          <div class="field" style="margin-top:10px;">
-            <label>Hiệu ứng chuyển ảnh Album</label>
-            <select id="f-anim" onchange="syncState()">
-              <option value="stack">Xếp lớp nổi bật + Trượt trái phải</option>
-              <option value="kenburns">Phóng nhẹ điện ảnh (Zoom)</option>
-            </select>
-          </div>
-
-          <div class="hr-soft"></div>
-          <div class="field-2">
             <div class="field">
-              <label>Chú Rể</label>
-              <input id="f-groom" type="text" oninput="syncState()" />
+              <label>Ảnh Chú Rể</label>
+              <div class="single-avatar-row">
+                <img id="prev-groom-avatar" class="single-avatar-preview" alt="Ảnh chú rể" />
+                <div style="flex:1;">
+                  <input type="file" accept="image/*" onchange="onUploadSinglePhoto(event, 'groomPhoto')" />
+                </div>
+              </div>
             </div>
-            <div class="field">
-              <label>Cô Dâu</label>
-              <input id="f-bride" type="text" oninput="syncState()" />
+
+            <div class="field" style="margin-bottom:0;">
+              <label>Ảnh Cô Dâu</label>
+              <div class="single-avatar-row">
+                <img id="prev-bride-avatar" class="single-avatar-preview" alt="Ảnh cô dâu" />
+                <div style="flex:1;">
+                  <input type="file" accept="image/*" onchange="onUploadSinglePhoto(event, 'bridePhoto')" />
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="field-2">
-            <div class="field">
-              <label>Thứ tự Chú Rể</label>
-              <input id="f-groom-role" type="text" oninput="syncState()" />
+          <!-- 2. TÁCH RIÊNG ALBUM ẢNH CƯỚI TỐI ĐA 5 ẢNH -->
+          <div class="sub-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <div class="sub-box-title" style="margin:0;">2. Album ảnh cưới (Tối đa <span id="f-photo-count">0</span>/5 ảnh)</div>
+              <button type="button" class="pill-ghost" style="padding:3px 9px;font-size:11px;" onclick="restorePhotos()">Ảnh mẫu</button>
             </div>
-            <div class="field">
-              <label>Thứ tự Cô Dâu</label>
-              <input id="f-bride-role" type="text" oninput="syncState()" />
-            </div>
-          </div>
 
-          <div class="field-2">
-            <div class="field">
-              <label>Bố &amp; Mẹ Nhà Trai</label>
-              <input id="f-p-groom" type="text" oninput="syncState()" />
-            </div>
-            <div class="field">
-              <label>Bố &amp; Mẹ Nhà Gái</label>
-              <input id="f-p-bride" type="text" oninput="syncState()" />
-            </div>
-          </div>
+            <label class="upload-drop" for="f-photo-input">
+              <div style="font-weight:700;color:var(--pink-dark);font-size:12.5px;">+ Chọn ảnh vào Album (tối đa 5 ảnh)</div>
+              <small style="color:var(--muted);font-size:11px;">Tách biệt với ảnh avatar chú rể / cô dâu</small>
+              <input id="f-photo-input" type="file" accept="image/*" multiple style="display:none;" onchange="onUploadPhotos(event)" />
+            </label>
 
-          <div class="field-2">
-            <div class="field">
-              <label>Ngày cưới</label>
-              <input id="f-date" type="date" oninput="syncState()" />
-            </div>
-            <div class="field">
-              <label>Giờ khai tiệc</label>
-              <input id="f-time" type="text" oninput="syncState()" />
+            <div id="f-thumb-grid" class="thumb-5"></div>
+
+            <div class="field" style="margin-top:10px;margin-bottom:0;">
+              <label>Hiệu ứng chuyển động Album</label>
+              <select id="f-anim" onchange="syncState()">
+                <option value="stack">Xếp lớp nổi bật + Trượt trái phải</option>
+                <option value="kenburns">Phóng nhẹ điện ảnh (Zoom)</option>
+              </select>
             </div>
           </div>
 
-          <div class="field">
-            <label>Ngày âm lịch</label>
-            <input id="f-lunar" type="text" oninput="syncState()" />
+          <!-- 3. THÔNG TIN CẶP ĐÔI & LỄ CƯỚI -->
+          <div class="sub-box">
+            <div class="sub-box-title">3. Thông tin cặp đôi &amp; lễ cưới</div>
+            <div class="field-2">
+              <div class="field">
+                <label>Tên Chú Rể</label>
+                <input id="f-groom" type="text" oninput="syncState()" />
+              </div>
+              <div class="field">
+                <label>Tên Cô Dâu</label>
+                <input id="f-bride" type="text" oninput="syncState()" />
+              </div>
+            </div>
+
+            <div class="field-2">
+              <div class="field">
+                <label>Thứ tự Chú Rể</label>
+                <input id="f-groom-role" type="text" oninput="syncState()" />
+              </div>
+              <div class="field">
+                <label>Thứ tự Cô Dâu</label>
+                <input id="f-bride-role" type="text" oninput="syncState()" />
+              </div>
+            </div>
+
+            <div class="field-2">
+              <div class="field">
+                <label>Nhà Trai</label>
+                <input id="f-p-groom" type="text" oninput="syncState()" />
+              </div>
+              <div class="field">
+                <label>Nhà Gái</label>
+                <input id="f-p-bride" type="text" oninput="syncState()" />
+              </div>
+            </div>
+
+            <div class="field-2">
+              <div class="field">
+                <label>Ngày cưới</label>
+                <input id="f-date" type="date" oninput="syncState()" />
+              </div>
+              <div class="field">
+                <label>Giờ khai tiệc</label>
+                <input id="f-time" type="text" oninput="syncState()" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Ngày âm lịch</label>
+              <input id="f-lunar" type="text" oninput="syncState()" />
+            </div>
+
+            <div class="field">
+              <label>Địa điểm tổ chức</label>
+              <input id="f-venue" type="text" oninput="syncState()" />
+            </div>
+
+            <div class="field" style="margin-bottom:0;">
+              <label>Link Google Maps</label>
+              <input id="f-map" type="url" oninput="syncState()" />
+            </div>
           </div>
 
-          <div class="field">
-            <label>Địa điểm tổ chức</label>
-            <input id="f-venue" type="text" oninput="syncState()" />
+          <!-- 4. TÁCH RIÊNG MỪNG CƯỚI CHÚ RỂ & CÔ DÂU (TẢI ẢNH QR CÓ SẴN HOẶC NHẬP STK) -->
+          <div class="sub-box">
+            <div class="sub-box-title">4. Quà mừng Chú Rể &amp; Cô Dâu (Tải ảnh QR có sẵn hoặc nhập STK)</div>
+
+            <div style="border-bottom:1px dashed #e6cbd4;padding-bottom:10px;margin-bottom:10px;">
+              <strong style="font-size:12.5px;color:var(--crimson);display:block;margin-bottom:6px;">Mừng cưới Chú Rể</strong>
+              <div class="single-avatar-row" style="margin-bottom:8px;">
+                <img id="prev-groom-qr" class="qr-upload-preview" alt="QR Chú Rể" />
+                <div style="flex:1;">
+                  <label style="font-size:11.5px;">Tải lên ảnh mã QR của Chú Rể</label>
+                  <input type="file" accept="image/*" onchange="onUploadSinglePhoto(event, 'groomQrImage')" />
+                  <button type="button" class="pill-ghost" style="margin-top:4px;padding:2px 8px;font-size:11px;" onclick="clearQrImage('groomQrImage')">Xóa ảnh QR</button>
+                </div>
+              </div>
+              <div class="field-2">
+                <div class="field" style="margin-bottom:0;">
+                  <label>Ngân hàng Chú Rể</label>
+                  <input id="f-g-bank" type="text" placeholder="VD: Vietcombank" oninput="syncState()" />
+                </div>
+                <div class="field" style="margin-bottom:0;">
+                  <label>STK Chú Rể</label>
+                  <input id="f-g-acc" type="text" placeholder="Số tài khoản" oninput="syncState()" />
+                </div>
+              </div>
+              <div class="field" style="margin-top:8px;margin-bottom:0;">
+                <label>Tên chủ TK Chú Rể</label>
+                <input id="f-g-holder" type="text" placeholder="Tên chủ tài khoản" oninput="syncState()" />
+              </div>
+            </div>
+
+            <div>
+              <strong style="font-size:12.5px;color:var(--crimson);display:block;margin-bottom:6px;">Mừng cưới Cô Dâu</strong>
+              <div class="single-avatar-row" style="margin-bottom:8px;">
+                <img id="prev-bride-qr" class="qr-upload-preview" alt="QR Cô Dâu" />
+                <div style="flex:1;">
+                  <label style="font-size:11.5px;">Tải lên ảnh mã QR của Cô Dâu</label>
+                  <input type="file" accept="image/*" onchange="onUploadSinglePhoto(event, 'brideQrImage')" />
+                  <button type="button" class="pill-ghost" style="margin-top:4px;padding:2px 8px;font-size:11px;" onclick="clearQrImage('brideQrImage')">Xóa ảnh QR</button>
+                </div>
+              </div>
+              <div class="field-2">
+                <div class="field" style="margin-bottom:0;">
+                  <label>Ngân hàng Cô Dâu</label>
+                  <input id="f-b-bank" type="text" placeholder="VD: TPBank" oninput="syncState()" />
+                </div>
+                <div class="field" style="margin-bottom:0;">
+                  <label>STK Cô Dâu</label>
+                  <input id="f-b-acc" type="text" placeholder="Số tài khoản" oninput="syncState()" />
+                </div>
+              </div>
+              <div class="field" style="margin-top:8px;margin-bottom:0;">
+                <label>Tên chủ TK Cô Dâu</label>
+                <input id="f-b-holder" type="text" placeholder="Tên chủ tài khoản" oninput="syncState()" />
+              </div>
+            </div>
           </div>
 
-          <div class="field">
-            <label>Link Google Maps</label>
-            <input id="f-map" type="url" oninput="syncState()" />
-          </div>
-
-          <div class="field">
-            <label>Tên khách mời riêng (?khach=...)</label>
-            <div style="display:flex;gap:6px;">
+          <!-- 5. TẠO THIỆP & MỞ LINK -->
+          <div class="sub-box" style="margin-bottom:0;">
+            <div class="sub-box-title">5. Tạo thiệp, tên khách mời &amp; mở link</div>
+            <div class="field">
+              <label>Tên khách mời hiển thị trên thiệp (?khach=...)</label>
               <input id="f-guest" type="text" placeholder="VD: Anh Tuấn" oninput="syncState()" />
-              <button type="button" class="pill-ghost" onclick="copyGuestLink()">Copy</button>
             </div>
-            <small id="f-link-out" style="display:block;margin-top:4px;color:var(--muted);font-size:11px;word-break:break-all;"></small>
-          </div>
 
-          <div class="hr-soft"></div>
-          <div class="field-2">
-            <div class="field">
-              <label>Ngân hàng QR (VD: VCB, MB)</label>
-              <input id="f-bank" type="text" oninput="syncState()" />
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+              <button type="button" class="pill-pink" onclick="createInvitationLink()">Tạo thiệp &amp; Lưu link</button>
+              <button type="button" class="pill-ghost" onclick="copyGuestLink()">Copy link</button>
+              <button type="button" class="pill-ghost" onclick="openEnvelopePreview()">Mở phong bì xem thử</button>
             </div>
-            <div class="field">
-              <label>Số tài khoản</label>
-              <input id="f-acc" type="text" oninput="syncState()" />
-            </div>
-          </div>
-          <div class="field">
-            <label>Chủ tài khoản (không dấu)</label>
-            <input id="f-holder" type="text" oninput="syncState()" />
-          </div>
 
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
-            <button type="button" class="pill-pink" onclick="openEnvelopePreview()">Mở thiệp như khách</button>
-            <button type="button" class="pill-ghost" onclick="openActivateModal()">Kích hoạt (199.000đ)</button>
+            <div id="created-link-box" style="margin-top:10px;padding:10px;border-radius:10px;background:#fff;border:1px solid #ead4dc;font-size:12px;">
+              <div><strong>Mã thiệp:</strong> <span id="out-card-id">—</span> • <strong>Trạng thái:</strong> <span id="out-card-status">Bản nháp</span></div>
+              <div id="f-link-out" style="margin-top:4px;color:var(--pink-dark);word-break:break-all;"></div>
+              <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="pill-ghost" style="padding:5px 10px;font-size:11.5px;" onclick="openStandaloneGuestView()">Mở trang thiệp của khách</button>
+                <button type="button" class="pill-pink" style="padding:5px 10px;font-size:11.5px;" onclick="openActivateModal()">Thanh toán mở khóa link</button>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -966,30 +1059,40 @@
       </div>
     </section>
 
-    <!-- TAB 3: RSVP & GUEST LIST -->
+    <!-- TAB 3: RSVP & GUESTBOOK -->
     <section id="tab-rsvp" class="view">
       <div class="card-panel">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
           <div>
-            <h2 style="font-size:24px;">Danh sách lời chúc &amp; xác nhận</h2>
-            <p style="font-size:12.5px;color:var(--muted);">Cập nhật trực tiếp từ sổ lưu bút trên thiệp</p>
+            <h2 style="font-size:24px;">Danh sách lời chúc</h2>
+            <p style="font-size:12.5px;color:var(--muted);">Cập nhật từ sổ lưu bút trên thiệp</p>
           </div>
           <button class="pill-pink" onclick="downloadCsv()">Xuất CSV</button>
         </div>
         <div id="rsvp-list-container"></div>
       </div>
     </section>
+
+    <!-- TAB 4: DEDICATED GUEST VIEW (OPENED FROM LINK) -->
+    <section id="tab-guest-only" class="view">
+      <div style="max-width:420px;margin:0 auto;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <span style="font-size:12px;font-weight:600;color:var(--muted);">Chế độ xem thiệp khách mời</span>
+          <button type="button" class="pill-ghost" onclick="switchTab('editor')">Về trình tạo thiệp</button>
+        </div>
+        <div id="guest-only-screen" class="phone-screen" style="max-width:100%;max-height:none;"></div>
+      </div>
+    </section>
   </main>
 
-  <!-- Bottom Dock like Reference -->
   <nav class="bottom-dock">
     <button class="dock-btn active" data-dock="home" onclick="switchTab('home')">Trang chủ</button>
-    <button class="dock-btn" data-dock="editor" onclick="switchTab('editor')">Mẫu Thiệp</button>
+    <button class="dock-btn" data-dock="editor" onclick="switchTab('editor')">Tạo Thiệp</button>
     <button class="dock-btn" data-dock="envelope" onclick="openEnvelopePreview()">Mở thiệp</button>
     <button class="dock-btn" data-dock="rsvp" onclick="switchTab('rsvp')">Lời chúc</button>
   </nav>
 
-  <!-- Red Envelope Modal like Video -->
+  <!-- Red Envelope Modal -->
   <div id="envelope-modal" class="overlay-backdrop">
     <div class="red-envelope">
       <div style="font-size:11px;letter-spacing:2px;color:#f5d388;">THIỆP MỜI CƯỚI</div>
@@ -1001,47 +1104,46 @@
     </div>
   </div>
 
-  <!-- Gift QR Modal like Video -->
+  <!-- Gift Modal: Displays Uploaded QR Image OR Bank Account Details (No Synthetic QR Generation) -->
   <div id="gift-modal" class="overlay-backdrop">
-    <div class="red-envelope" style="background:#fffaf5;color:#24191d;border-color:var(--gold);max-width:410px;">
+    <div class="red-envelope" style="background:#fffaf5;color:#24191d;border-color:var(--gold);max-width:430px;">
       <div style="display:flex;justify-content:space-between;align-items:center;">
         <h3 style="font-size:22px;color:var(--crimson);">Hộp Quà Mừng</h3>
         <button class="pill-ghost" onclick="closeGiftModal()">Đóng</button>
       </div>
-      <div class="qr-grid-2">
-        <div class="qr-card-item">
-          <strong>Chú Rể</strong>
-          <img id="qr-groom-img" alt="QR Chú Rể" />
-          <div id="qr-groom-info" style="font-size:11px;color:var(--muted);"></div>
-        </div>
-        <div class="qr-card-item">
-          <strong>Cô Dâu</strong>
-          <img id="qr-bride-img" alt="QR Cô Dâu" />
-          <div id="qr-bride-info" style="font-size:11px;color:var(--muted);"></div>
-        </div>
-      </div>
+      <div id="gift-modal-body" class="gift-cards-grid"></div>
     </div>
   </div>
 
-  <!-- Activation Modal -->
+  <!-- Payment / Order Activation Modal -->
   <div id="activate-modal" class="overlay-backdrop">
-    <div class="red-envelope" style="background:#fffaf5;color:#24191d;border-color:var(--pink);max-width:360px;">
+    <div class="red-envelope" style="background:#fffaf5;color:#24191d;border-color:var(--pink);max-width:380px;text-align:left;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-        <h3 style="font-size:22px;color:var(--pink-dark);">Kích hoạt thiệp</h3>
+        <h3 style="font-size:21px;color:var(--pink-dark);">Mở khóa &amp; kích hoạt link</h3>
         <button class="pill-ghost" onclick="closeActivateModal()">Đóng</button>
       </div>
-      <p style="font-size:13px;color:var(--muted);margin-bottom:10px;">Gỡ nhãn bản xem thử • Nội dung CK: <strong id="act-memo"></strong></p>
-      <img id="act-qr" alt="QR kích hoạt" style="width:160px;height:160px;margin:0 auto 12px;display:block;" />
-      <button class="pill-pink" style="width:100%;" onclick="confirmActivated()">Xác nhận đã chuyển khoản</button>
+      <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">
+        Khi chạy thật, Webhook (SePay/Casso/Supabase Edge Function) nhận tiền khớp mã đơn sẽ tự động đổi trạng thái sang <strong>Đã kích hoạt</strong> và mở link thiệp cho khách.
+      </p>
+      <div style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:10px;font-size:12px;margin-bottom:12px;">
+        <div><strong>Mã đơn hàng:</strong> <span id="act-order-code"></span></div>
+        <div><strong>Gói dịch vụ:</strong> 199.000đ</div>
+        <div><strong>Nội dung CK:</strong> <strong id="act-memo" style="color:var(--crimson);"></strong></div>
+      </div>
+      <button class="pill-pink" style="width:100%;" onclick="confirmActivatedAndOpenLink()">Xác nhận thanh toán &amp; mở link thiệp ngay</button>
     </div>
   </div>
 
   <div id="toast" class="toast"></div>
 
   <script>
-    const KEY_DATA = 'thiepwedding_v3_data';
-    const KEY_WISHES = 'thiepwedding_v3_wishes';
+    const KEY_DATA = 'thiepwedding_v4_data';
+    const KEY_CARDS = 'thiepwedding_v4_cards';
+    const KEY_WISHES = 'thiepwedding_v4_wishes';
     const MAX_ALBUM = 5;
+
+    const defaultGroomAvatar = 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80';
+    const defaultBrideAvatar = 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80';
 
     const defaultPhotos = [
       'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=750&q=80',
@@ -1050,8 +1152,11 @@
     ];
 
     const initialData = {
+      cardId: 'TW' + Math.floor(100000 + Math.random() * 900000),
       tpl: 'traditional',
       anim: 'stack',
+      groomPhoto: defaultGroomAvatar,
+      bridePhoto: defaultBrideAvatar,
       photos: [...defaultPhotos],
       groom: 'Hoàng Nam',
       bride: 'Thanh Tú',
@@ -1065,16 +1170,20 @@
       venue: 'Queen Plaza Kỳ Hòa, 16A Lê Hồng Phong, Q.10, TP. Hồ Chí Minh',
       map: 'https://maps.google.com/?q=Queen+Plaza+Ky+Hoa+Quan+10',
       guest: 'Anh Tuấn',
-      bank: 'VCB',
-      acc: '0000000000',
-      holder: 'THIEP CUOI DEMO',
+      groomQrImage: '',
+      groomBank: 'Vietcombank',
+      groomAcc: '',
+      groomHolder: '',
+      brideQrImage: '',
+      brideBank: 'TPBank',
+      brideAcc: '',
+      brideHolder: '',
       activated: false
     };
 
     const initialWishes = [
       { name: 'Hoàng Văn Lợi', text: 'CHÚC 2 ANH CHỊ TRĂM NĂM HẠNH PHÚC', time: 'Vừa xong' },
-      { name: 'Thanh', text: 'Chúc Hoàng Nam và Thanh Tú trọn đời bên nhau, cùng sẻ chia niềm vui và nỗi buồn.', time: 'Hôm nay' },
-      { name: 'An Thư Pháp', text: 'Mừng ngày trọng đại! Chúc hai bạn cưới nhiều hớn cãi, yêu nhiều hơn giận.', time: 'Hôm nay' }
+      { name: 'Thanh', text: 'Chúc Hoàng Nam và Thanh Tú trọn đời bên nhau, cùng sẻ chia niềm vui và nỗi buồn.', time: 'Hôm nay' }
     ];
 
     const quickWishSuggestions = [
@@ -1083,20 +1192,39 @@
       'Chúc đôi uyên ương sớm đón tin vui!'
     ];
 
-    let data = loadData();
+    let cardsStore = loadCardsStore();
+    let data = loadCurrentData();
     let wishes = loadWishes();
     let slidePos = 0;
     let swipeX = 0;
 
-    function loadData() {
+    function loadCardsStore() {
       try {
-        const raw = JSON.parse(localStorage.getItem(KEY_DATA));
+        return JSON.parse(localStorage.getItem(KEY_CARDS)) || {};
+      } catch {
+        return {};
+      }
+    }
+
+    function loadCurrentData() {
+      try {
         const params = new URLSearchParams(window.location.search);
+        const thiepParam = params.get('thiep');
         const guestParam = params.get('khach');
-        const out = { ...initialData, ...(raw || {}) };
-        if (!Array.isArray(out.photos) || !out.photos.length) out.photos = [...defaultPhotos];
-        if (guestParam) out.guest = guestParam;
-        return out;
+        let baseObj = { ...initialData };
+
+        if (thiepParam && cardsStore[thiepParam]) {
+          baseObj = { ...baseObj, ...cardsStore[thiepParam], cardId: thiepParam };
+        } else {
+          const raw = JSON.parse(localStorage.getItem(KEY_DATA));
+          if (raw) baseObj = { ...baseObj, ...raw };
+        }
+
+        if (!Array.isArray(baseObj.photos) || !baseObj.photos.length) baseObj.photos = [...defaultPhotos];
+        if (!baseObj.groomPhoto) baseObj.groomPhoto = defaultGroomAvatar;
+        if (!baseObj.bridePhoto) baseObj.bridePhoto = defaultBrideAvatar;
+        if (guestParam) baseObj.guest = guestParam;
+        return baseObj;
       } catch {
         return { ...initialData };
       }
@@ -1112,10 +1240,12 @@
 
     function persist() {
       try {
+        cardsStore[data.cardId] = { ...data };
+        localStorage.setItem(KEY_CARDS, JSON.stringify(cardsStore));
         localStorage.setItem(KEY_DATA, JSON.stringify(data));
         localStorage.setItem(KEY_WISHES, JSON.stringify(wishes));
       } catch {
-        toast('Bộ nhớ trình duyệt đầy, hãy xóa bớt ảnh cũ nhé');
+        toast('Bộ nhớ trình duyệt đầy, hãy xóa bớt ảnh để lưu mượt hơn');
       }
     }
 
@@ -1134,7 +1264,7 @@
       });
       if (name === 'editor') fillForm();
       if (name === 'rsvp') renderWishArchive();
-      renderSheet();
+      renderAllSheets();
     }
 
     function pickTemplate(tpl) {
@@ -1143,7 +1273,7 @@
       switchTab('editor');
     }
 
-    function compressPhoto(file, maxEdge = 880, q = 0.78) {
+    function compressPhoto(file, maxEdge = 820, q = 0.76) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onerror = reject;
@@ -1164,20 +1294,42 @@
       });
     }
 
+    async function onUploadSinglePhoto(e, targetKey) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        data[targetKey] = await compressPhoto(file, 700, 0.82);
+        persist();
+        fillForm();
+        renderAllSheets();
+        toast('Đã cập nhật ảnh');
+      } catch {
+        toast('Không đọc được ảnh này');
+      }
+      e.target.value = '';
+    }
+
+    function clearQrImage(targetKey) {
+      data[targetKey] = '';
+      persist();
+      fillForm();
+      renderAllSheets();
+      toast('Đã xóa ảnh mã QR');
+    }
+
     async function onUploadPhotos(e) {
       const files = Array.from(e.target.files || []);
       if (!files.length) return;
       const slots = MAX_ALBUM - data.photos.length;
       if (slots <= 0) {
-        toast('Đã đủ tối đa 5 ảnh trong album');
+        toast('Album đã đạt tối đa 5 ảnh');
         e.target.value = '';
         return;
       }
       const batch = files.slice(0, slots);
       for (const f of batch) {
         try {
-          const compressed = await compressPhoto(f);
-          data.photos.push(compressed);
+          data.photos.push(await compressPhoto(f));
         } catch {
           toast(`Không mở được ${f.name}`);
         }
@@ -1186,8 +1338,8 @@
       slidePos = Math.max(0, data.photos.length - 1);
       persist();
       renderThumbGrid();
-      renderSheet();
-      toast(`Đã thêm ảnh (${data.photos.length}/5)`);
+      renderAllSheets();
+      toast(`Album hiện có ${data.photos.length}/5 ảnh`);
     }
 
     function deletePhoto(idx) {
@@ -1196,7 +1348,7 @@
       slidePos = Math.min(slidePos, data.photos.length - 1);
       persist();
       renderThumbGrid();
-      renderSheet();
+      renderAllSheets();
     }
 
     function restorePhotos() {
@@ -1204,8 +1356,8 @@
       slidePos = 0;
       persist();
       renderThumbGrid();
-      renderSheet();
-      toast('Đã khôi phục ảnh mẫu');
+      renderAllSheets();
+      toast('Đã khôi phục ảnh album mẫu');
     }
 
     function renderThumbGrid() {
@@ -1215,7 +1367,7 @@
       if (!grid) return;
       grid.innerHTML = data.photos.map((src, i) => `
         <div class="thumb-box">
-          <img src="${src}" alt="Ảnh ${i + 1}" />
+          <img src="${src}" alt="Album ${i + 1}" />
           <button type="button" class="thumb-del" onclick="deletePhoto(${i})">×</button>
         </div>
       `).join('');
@@ -1224,6 +1376,13 @@
     function fillForm() {
       document.getElementById('f-tpl').value = data.tpl;
       document.getElementById('f-anim').value = data.anim;
+      document.getElementById('prev-groom-avatar').src = data.groomPhoto || defaultGroomAvatar;
+      document.getElementById('prev-bride-avatar').src = data.bridePhoto || defaultBrideAvatar;
+      document.getElementById('prev-groom-qr').src = data.groomQrImage || '';
+      document.getElementById('prev-bride-qr').src = data.brideQrImage || '';
+      document.getElementById('prev-groom-qr').style.opacity = data.groomQrImage ? '1' : '0.25';
+      document.getElementById('prev-bride-qr').style.opacity = data.brideQrImage ? '1' : '0.25';
+
       document.getElementById('f-groom').value = data.groom;
       document.getElementById('f-bride').value = data.bride;
       document.getElementById('f-groom-role').value = data.groomRole;
@@ -1236,11 +1395,16 @@
       document.getElementById('f-venue').value = data.venue;
       document.getElementById('f-map').value = data.map;
       document.getElementById('f-guest').value = data.guest;
-      document.getElementById('f-bank').value = data.bank;
-      document.getElementById('f-acc').value = data.acc;
-      document.getElementById('f-holder').value = data.holder;
+
+      document.getElementById('f-g-bank').value = data.groomBank;
+      document.getElementById('f-g-acc').value = data.groomAcc;
+      document.getElementById('f-g-holder').value = data.groomHolder;
+      document.getElementById('f-b-bank').value = data.brideBank;
+      document.getElementById('f-b-acc').value = data.brideAcc;
+      document.getElementById('f-b-holder').value = data.brideHolder;
+
       renderThumbGrid();
-      updateLinkHint();
+      updateLinkBox();
     }
 
     function syncState() {
@@ -1258,34 +1422,57 @@
       data.venue = document.getElementById('f-venue').value.trim();
       data.map = document.getElementById('f-map').value.trim() || 'https://maps.google.com';
       data.guest = document.getElementById('f-guest').value.trim();
-      data.bank = document.getElementById('f-bank').value.trim().toUpperCase() || 'VCB';
-      data.acc = document.getElementById('f-acc').value.trim() || '0000000000';
-      data.holder = document.getElementById('f-holder').value.trim().toUpperCase() || 'THIEP WEDDING';
+
+      data.groomBank = document.getElementById('f-g-bank').value.trim();
+      data.groomAcc = document.getElementById('f-g-acc').value.trim();
+      data.groomHolder = document.getElementById('f-g-holder').value.trim();
+      data.brideBank = document.getElementById('f-b-bank').value.trim();
+      data.brideAcc = document.getElementById('f-b-acc').value.trim();
+      data.brideHolder = document.getElementById('f-b-holder').value.trim();
+
       persist();
-      updateLinkHint();
-      renderSheet();
+      updateLinkBox();
+      renderAllSheets();
     }
 
-    function getGuestShareUrl() {
+    function getCardShareUrl() {
       const base = `${window.location.origin}${window.location.pathname}`;
-      return data.guest ? `${base}?khach=${encodeURIComponent(data.guest)}` : base;
+      const q = new URLSearchParams({ thiep: data.cardId });
+      if (data.guest) q.set('khach', data.guest);
+      return `${base}?${q.toString()}`;
     }
 
-    function updateLinkHint() {
-      const el = document.getElementById('f-link-out');
-      if (el) el.textContent = getGuestShareUrl();
+    function updateLinkBox() {
+      const idEl = document.getElementById('out-card-id');
+      const stEl = document.getElementById('out-card-status');
+      const linkEl = document.getElementById('f-link-out');
+      if (idEl) idEl.textContent = data.cardId;
+      if (stEl) stEl.textContent = data.activated ? 'Đã kích hoạt' : 'Bản nháp';
+      if (linkEl) linkEl.textContent = getCardShareUrl();
+    }
+
+    function createInvitationLink() {
+      syncState();
+      updateLinkBox();
+      toast(`Đã tạo thiệp mã ${data.cardId}!`);
     }
 
     function copyGuestLink() {
-      navigator.clipboard?.writeText(getGuestShareUrl());
-      toast('Đã sao chép link mời khách');
+      persist();
+      navigator.clipboard?.writeText(getCardShareUrl());
+      toast('Đã sao chép link thiệp');
+    }
+
+    function openStandaloneGuestView() {
+      persist();
+      switchTab('guest-only');
     }
 
     function stepSlide(delta) {
       const len = data.photos.length;
       if (len <= 1) return;
       slidePos = (slidePos + delta + len) % len;
-      renderSheet();
+      renderAllSheets();
     }
 
     function onTouchStart(e) { swipeX = e.touches[0].clientX; }
@@ -1319,23 +1506,13 @@
       `;
     }
 
-    function qrSvgUrl(bank, acc, info, holder) {
-      const q = new URLSearchParams({ addInfo: info, accountName: holder });
-      return `https://img.vietqr.io/image/${encodeURIComponent(bank)}-${encodeURIComponent(acc)}-compact2.svg?${q.toString()}`;
-    }
-
-    function renderSheet() {
-      const host = document.getElementById('live-phone-screen');
-      if (!host) return;
-
+    function buildSheetHTML() {
       const photos = data.photos.length ? data.photos : defaultPhotos;
       const cur = Math.min(slidePos, photos.length - 1);
       const prevPhoto = photos[(cur - 1 + photos.length) % photos.length];
       const nextPhoto = photos[(cur + 1) % photos.length];
-      const groomAvatar = photos[0];
-      const brideAvatar = photos[Math.min(1, photos.length - 1)];
 
-      host.innerHTML = `
+      return `
         <div class="wedding-sheet tpl-${data.tpl}">
           <div class="sheet-top-banner">
             ${data.activated ? 'LỄ THÀNH HÔN' : 'BẢN XEM THỬ • THIỆP WEDDING'}
@@ -1345,13 +1522,13 @@
 
           <div class="portrait-pair">
             <div>
-              <img class="portrait-avatar" src="${groomAvatar}" alt="${esc(data.groom)}" />
+              <img class="portrait-avatar" src="${data.groomPhoto || defaultGroomAvatar}" alt="${esc(data.groom)}" />
               <div style="font-size:10px;opacity:0.75;">${esc(data.groomRole)}</div>
               <div class="serif" style="font-size:17px;">${esc(data.groom)}</div>
             </div>
             <div style="font-size:22px;color:var(--gold);font-weight:700;">囍</div>
             <div>
-              <img class="portrait-avatar" src="${brideAvatar}" alt="${esc(data.bride)}" />
+              <img class="portrait-avatar" src="${data.bridePhoto || defaultBrideAvatar}" alt="${esc(data.bride)}" />
               <div style="font-size:10px;opacity:0.75;">${esc(data.brideRole)}</div>
               <div class="serif" style="font-size:17px;">${esc(data.bride)}</div>
             </div>
@@ -1419,7 +1596,7 @@
           <div class="sec-bar">SỔ LƯU BÚT</div>
           <div style="padding:4px 16px 8px;">
             <div class="wish-chips">
-              ${quickWishSuggestions.map(w => `<button type="button" class="wish-chip" onclick="fillWishText('${esc(w)}')">+ ${esc(w.slice(0, 24))}...</button>`).join('')}
+              ${quickWishSuggestions.map(w => `<button type="button" class="wish-chip" onclick="fillWishText('${esc(w)}')">+ ${esc(w.slice(0, 22))}...</button>`).join('')}
             </div>
             <input id="wish-sender" type="text" placeholder="Tên của bạn" value="${esc(data.guest)}" style="width:100%;padding:8px 10px;border:1px solid #dec7be;border-radius:8px;margin-bottom:6px;background:#fff;" />
             <textarea id="wish-body" rows="2" placeholder="Nhập lời chúc của bạn..." style="width:100%;padding:8px 10px;border:1px solid #dec7be;border-radius:8px;margin-bottom:6px;background:#fff;"></textarea>
@@ -1438,11 +1615,19 @@
           <div class="gift-trigger-card">
             <div style="font-size:28px;">🎁</div>
             <div style="font-weight:700;font-size:14px;color:var(--crimson);">HỘP QUÀ MỪNG</div>
-            <p style="font-size:11.5px;color:var(--muted);margin:4px 0 10px;">Sự hiện diện của quý khách là niềm vinh hạnh của gia đình</p>
-            <button type="button" onclick="openGiftModal()" style="padding:8px 16px;border-radius:999px;background:var(--crimson);color:#fff;font-size:12px;font-weight:600;">Nhấn để mở QR</button>
+            <p style="font-size:11.5px;color:var(--muted);margin:4px 0 10px;">Mừng cưới Chú Rể &amp; Cô Dâu</p>
+            <button type="button" onclick="openGiftModal()" style="padding:8px 16px;border-radius:999px;background:var(--crimson);color:#fff;font-size:12px;font-weight:600;">Xem thông tin mừng cưới</button>
           </div>
         </div>
       `;
+    }
+
+    function renderAllSheets() {
+      const html = buildSheetHTML();
+      const liveEl = document.getElementById('live-phone-screen');
+      const guestOnlyEl = document.getElementById('guest-only-screen');
+      if (liveEl) liveEl.innerHTML = html;
+      if (guestOnlyEl) guestOnlyEl.innerHTML = html;
     }
 
     function fillWishText(txt) {
@@ -1459,7 +1644,7 @@
       }
       wishes.unshift({ name, text, time: 'Vừa xong' });
       persist();
-      renderSheet();
+      renderAllSheets();
       renderWishArchive();
       toast('Đã gửi lời chúc!');
     }
@@ -1497,12 +1682,12 @@
 
     function enterInvitationSheet() {
       document.getElementById('envelope-modal').classList.remove('open');
-      switchTab('editor');
+      switchTab('guest-only');
       spawnFallingHy();
     }
 
     function spawnFallingHy() {
-      for (let i = 0; i < 18; i++) {
+      for (let i = 0; i < 16; i++) {
         setTimeout(() => {
           const el = document.createElement('div');
           el.className = 'falling-hy';
@@ -1516,13 +1701,32 @@
       }
     }
 
+    function renderPersonGiftCard(roleLabel, nameLabel, qrSrc, bank, acc, holder) {
+      const qrBlock = qrSrc
+        ? `<img class="uploaded-qr-img" src="${qrSrc}" alt="Mã QR ${esc(roleLabel)}" />`
+        : `<div style="padding:10px 6px;background:#fff;border:1px dashed #dfbfc9;border-radius:8px;margin:6px 0;color:var(--muted);font-size:11px;">Chưa tải ảnh QR</div>`;
+
+      const bankLines = [
+        bank ? `<div><strong>NH:</strong> ${esc(bank)}</div>` : '',
+        acc ? `<div><strong>STK:</strong> ${esc(acc)}</div>` : '',
+        holder ? `<div><strong>Tên:</strong> ${esc(holder)}</div>` : ''
+      ].filter(Boolean).join('');
+
+      return `
+        <div class="gift-person-box">
+          <div style="font-weight:700;color:var(--crimson);font-size:12.5px;">${esc(roleLabel)}</div>
+          <div style="font-weight:600;margin-bottom:2px;">${esc(nameLabel)}</div>
+          ${qrBlock}
+          ${bankLines || '<div style="color:var(--muted);">Chưa nhập STK</div>'}
+        </div>
+      `;
+    }
+
     function openGiftModal() {
-      const memoGroom = `Mung cuoi ${data.groom}`;
-      const memoBride = `Mung cuoi ${data.bride}`;
-      document.getElementById('qr-groom-img').src = qrSvgUrl(data.bank, data.acc, memoGroom, data.holder);
-      document.getElementById('qr-bride-img').src = qrSvgUrl(data.bank, data.acc, memoBride, data.holder);
-      document.getElementById('qr-groom-info').textContent = `${data.bank} • ${data.acc}`;
-      document.getElementById('qr-bride-info').textContent = `${data.bank} • ${data.acc}`;
+      const body = document.getElementById('gift-modal-body');
+      body.innerHTML =
+        renderPersonGiftCard('Chú Rể', data.groom, data.groomQrImage, data.groomBank, data.groomAcc, data.groomHolder) +
+        renderPersonGiftCard('Cô Dâu', data.bride, data.brideQrImage, data.brideBank, data.brideAcc, data.brideHolder);
       document.getElementById('gift-modal').classList.add('open');
     }
 
@@ -1531,9 +1735,10 @@
     }
 
     function openActivateModal() {
-      const memo = `THIEPWEDDING ${Math.floor(1000 + Math.random() * 9000)}`;
-      document.getElementById('act-memo').textContent = memo;
-      document.getElementById('act-qr').src = `https://img.vietqr.io/image/MB-0123456789-compact2.svg?amount=199000&addInfo=${encodeURIComponent(memo)}&accountName=THIEP%20WEDDING`;
+      persist();
+      const orderCode = `ORD${data.cardId}`;
+      document.getElementById('act-order-code').textContent = orderCode;
+      document.getElementById('act-memo').textContent = `${orderCode}`;
       document.getElementById('activate-modal').classList.add('open');
     }
 
@@ -1541,12 +1746,13 @@
       document.getElementById('activate-modal').classList.remove('open');
     }
 
-    function confirmActivated() {
+    function confirmActivatedAndOpenLink() {
       data.activated = true;
       persist();
+      updateLinkBox();
       closeActivateModal();
-      renderSheet();
-      toast('Đã kích hoạt thiệp!');
+      switchTab('guest-only');
+      toast('Đã kích hoạt và mở link thiệp!');
     }
 
     function esc(s) {
@@ -1559,7 +1765,8 @@
     }
 
     fillForm();
-    renderSheet();
+    renderAllSheets();
+    renderWishArchive();
   </script>
 </body>
 </html>
