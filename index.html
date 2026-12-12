@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Thiệp Wedding — Chọn Mẫu & Nhập Thông Tin</title>
+  <title>Thiệp Wedding — Chọn Mẫu & Tạo Thiệp</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -152,26 +152,26 @@
 
     .btn-primary {
       flex: 1;
-      padding: 11px 16px;
+      padding: 12px 18px;
       border-radius: 999px;
       border: none;
       background: var(--taupe);
       color: #fbf7f0;
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 700;
       letter-spacing: 0.6px;
       cursor: pointer;
     }
 
     .btn-secondary {
-      padding: 11px 14px;
+      padding: 12px 15px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: #fff;
       color: var(--ink);
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 600;
       text-decoration: none;
       display: inline-flex;
@@ -392,6 +392,13 @@
       gap: 10px;
       flex-wrap: wrap;
     }
+
+    .status-note {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: #8b3a2b;
+      min-height: 18px;
+    }
   </style>
 </head>
 <body>
@@ -405,7 +412,7 @@
       <div class="hero">
         <div class="serif" style="font-style:italic;font-size:23px;color:var(--taupe);">Thiepwedding.vercel.app</div>
         <h1 class="serif">Chọn Mẫu Thiệp Cưới</h1>
-        <p>Chọn mẫu thiệp mong muốn, nhập thông tin, tải riêng <strong>ảnh chung cô dâu chú rể</strong> và <strong>album 10 ảnh</strong> rồi chuyển sang Mẫu 1.</p>
+        <p>Chọn mẫu thiệp mong muốn, nhập thông tin, tải riêng <strong>ảnh chung cô dâu chú rể</strong> và <strong>album 10 ảnh</strong> rồi bấm <strong>Tạo thiệp</strong>.</p>
       </div>
       <div id="template-cards" class="tpl-grid"></div>
     </section>
@@ -413,7 +420,7 @@
     <section id="editor-view">
       <span id="active-badge" class="selected-tag">Mẫu 01</span>
       <h2 id="active-heading" class="serif" style="font-size:28px;color:var(--taupe-dark);margin-bottom:4px;"></h2>
-      <p style="font-size:13px;color:var(--muted);">Hai phần ảnh được tách rõ ràng: <strong>Ảnh chung cô dâu chú rể</strong> (ảnh bìa Polaroid) và <strong>Album 10 ảnh</strong> trượt xem.</p>
+      <p style="font-size:13px;color:var(--muted);">Nhập đầy đủ thông tin và ảnh rồi bấm <strong>Tạo thiệp</strong> để mở thiệp ngay lập tức.</p>
 
       <div class="form-grid">
         <div class="sec-divider">1. Thông tin cặp đôi &amp; thời gian</div>
@@ -480,7 +487,7 @@
             <p class="photo-card-desc">Chọn tối đa 10 ảnh cho phần ALBUM ẢNH xếp lớp bên dưới. Các ô 1 → 10 hiển thị tách biệt để dễ kiểm tra và xóa từng ảnh.</p>
             <input id="f-album-photos" type="file" accept="image/*" multiple onchange="onUploadAlbumPhotos(event)" />
             <div id="album-10-grid" class="album-10-grid"></div>
-            <small>Nếu có tải ảnh album riêng, Mẫu 1 sẽ hiển thị đúng bộ ảnh bạn đã tải (tối đa 10 ảnh).</small>
+            <small>Nếu có tải ảnh album riêng, thiệp sẽ hiển thị đúng bộ ảnh bạn đã tải (tối đa 10 ảnh).</small>
           </div>
         </div>
 
@@ -527,14 +534,15 @@
 
         <div class="field span-all">
           <label>Tên khách mời hiển thị trên thiệp</label>
-          <input id="f-guest" type="text" placeholder="VD: Anh Tuấn" />
+          <input id="f-guest" type="text" placeholder="VD: Anh Dũng" />
         </div>
       </div>
 
       <div class="submit-bar">
-        <button class="btn-primary" type="button" onclick="convertToTemplate1()">Chuyển đổi sang Mẫu 1</button>
+        <button id="btn-create-card" class="btn-primary" type="button" onclick="createWeddingCard()">Tạo thiệp</button>
         <button class="btn-secondary" type="button" onclick="returnToTemplates()">Đổi mẫu khác</button>
       </div>
+      <div id="status-note" class="status-note"></div>
     </section>
   </main>
 
@@ -551,9 +559,13 @@
     ];
 
     const MAX_ALBUM = 10;
-    let activeTpl = null;
+    let activeTpl = TEMPLATE_LIST[0];
     let coverPhotoData = "";
     let albumPhotoSlots = Array(MAX_ALBUM).fill("");
+
+    function setStatus(msg) {
+      document.getElementById("status-note").textContent = msg || "";
+    }
 
     function renderTemplateCards() {
       const box = document.getElementById("template-cards");
@@ -578,26 +590,27 @@
     }
 
     function openEditorFor(idx) {
-      activeTpl = TEMPLATE_LIST[idx];
+      activeTpl = TEMPLATE_LIST[idx] || TEMPLATE_LIST[0];
       document.getElementById("active-badge").textContent = activeTpl.badge;
       document.getElementById("active-heading").textContent = `Nhập thông tin & tải ảnh — ${activeTpl.title}`;
       document.getElementById("showcase-view").classList.add("hidden");
       document.getElementById("editor-view").classList.add("active");
       document.getElementById("btn-back").classList.add("show");
+      setStatus("");
       renderCoverPreview();
       renderTenSlots();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function returnToTemplates() {
-      activeTpl = null;
       document.getElementById("editor-view").classList.remove("active");
       document.getElementById("showcase-view").classList.remove("hidden");
       document.getElementById("btn-back").classList.remove("show");
+      setStatus("");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function compressPhoto(file, maxSide = 780, quality = 0.65) {
+    function compressPhoto(file, maxSide = 720, quality = 0.6) {
       return new Promise((resolve) => {
         const reader = new FileReader();
         reader.onload = (e) => {
@@ -618,8 +631,10 @@
             canvas.getContext("2d").drawImage(img, 0, 0, w, h);
             resolve(canvas.toDataURL("image/jpeg", quality));
           };
+          img.onerror = () => resolve("");
           img.src = e.target.result;
         };
+        reader.onerror = () => resolve("");
         reader.readAsDataURL(file);
       });
     }
@@ -627,8 +642,10 @@
     async function onUploadCoverPhoto(ev) {
       const file = (ev.target.files && ev.target.files[0]) || null;
       if (!file || !file.type.startsWith("image/")) return;
-      coverPhotoData = await compressPhoto(file, 860, 0.7);
+      setStatus("Đang xử lý ảnh chung...");
+      coverPhotoData = await compressPhoto(file, 820, 0.66);
       ev.target.value = "";
+      setStatus("");
       renderCoverPreview();
     }
 
@@ -655,14 +672,17 @@
     async function onUploadAlbumPhotos(ev) {
       const files = Array.from(ev.target.files || []).filter((f) => f.type.startsWith("image/"));
       if (!files.length) return;
+      setStatus("Đang nén ảnh album...");
 
       for (const file of files) {
         const emptyIdx = albumPhotoSlots.findIndex((item) => !item);
         if (emptyIdx === -1) break;
-        albumPhotoSlots[emptyIdx] = await compressPhoto(file, 740, 0.62);
+        const compressed = await compressPhoto(file, 680, 0.58);
+        if (compressed) albumPhotoSlots[emptyIdx] = compressed;
       }
 
       ev.target.value = "";
+      setStatus("");
       renderTenSlots();
     }
 
@@ -695,7 +715,34 @@
       }).join("");
     }
 
-    function convertToTemplate1() {
+    function saveDraftSafely(payload) {
+      try {
+        localStorage.setItem("wedding_draft_preview", JSON.stringify(payload));
+        return true;
+      } catch (e) {
+        try {
+          const lighter = {
+            ...payload,
+            coverPhoto: payload.coverPhoto ? payload.coverPhoto.slice(0, 120000) : "",
+            albumPhotos: (payload.albumPhotos || []).slice(0, 6)
+          };
+          lighter.photos = lighter.coverPhoto
+            ? [lighter.coverPhoto, ...lighter.albumPhotos]
+            : lighter.albumPhotos;
+          localStorage.setItem("wedding_draft_preview", JSON.stringify(lighter));
+          return true;
+        } catch (e2) {
+          try {
+            localStorage.removeItem("wedding_draft_preview");
+            const textOnly = { ...payload, coverPhoto: "", albumPhotos: [], photos: [] };
+            localStorage.setItem("wedding_draft_preview", JSON.stringify(textOnly));
+          } catch (e3) {}
+          return false;
+        }
+      }
+    }
+
+    function createWeddingCard() {
       const targetFile = (activeTpl && activeTpl.target) || "thiep-1.html";
       const filledAlbum = albumPhotoSlots.filter(Boolean).slice(0, MAX_ALBUM);
       const mergedPhotos = coverPhotoData
@@ -724,20 +771,21 @@
         photos: mergedPhotos
       };
 
-      try {
-        localStorage.setItem("wedding_draft_preview", JSON.stringify(payload));
-      } catch (e) {
-        payload.albumPhotos = filledAlbum.slice(0, 6);
-        payload.photos = coverPhotoData
-          ? [coverPhotoData, ...payload.albumPhotos]
-          : payload.albumPhotos;
-        localStorage.setItem("wedding_draft_preview", JSON.stringify(payload));
-      }
-
+      const savedAll = saveDraftSafely(payload);
       const nextUrl = new URL(targetFile, window.location.href);
       const guestName = document.getElementById("f-guest").value.trim();
       if (guestName) nextUrl.searchParams.set("khach", guestName);
-      window.location.href = nextUrl.toString();
+      if (payload.groom) nextUrl.searchParams.set("cr", payload.groom);
+      if (payload.bride) nextUrl.searchParams.set("cd", payload.bride);
+      if (payload.date) nextUrl.searchParams.set("ngay", payload.date);
+      if (payload.time) nextUrl.searchParams.set("gio", payload.time);
+      if (payload.venue) nextUrl.searchParams.set("diadiem", payload.venue);
+
+      if (!savedAll) {
+        setStatus("Ảnh nhiều vượt bộ nhớ trình duyệt, đang mở thiệp với phần thông tin...");
+      }
+
+      window.location.assign(nextUrl.toString());
     }
 
     renderTemplateCards();
