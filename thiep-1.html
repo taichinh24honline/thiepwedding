@@ -46,12 +46,12 @@
         radial-gradient(circle at 20% 18%, rgba(226, 198, 152, 0.28), transparent 45%),
         radial-gradient(circle at 82% 76%, rgba(122, 102, 88, 0.14), transparent 48%),
         linear-gradient(180deg, #eadfce 0%, #e4d5c1 100%);
-      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.34s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.26s ease-out;
     }
 
     .cover-splash.opening {
-      opacity: 0;
-      transform: translate3d(0, -28px, 0) scale(1.03);
+      transform: translate3d(0, -105vh, 0);
+      opacity: 0.96;
       pointer-events: none;
     }
 
@@ -135,12 +135,32 @@
       animation: heartPulseRing 1.8s ease-out infinite;
     }
 
+    .cover-heart-ring.blinking {
+      animation: heartBlinkFast 0.22s ease-in-out 3;
+    }
+
+    .cover-heart-ring.blinking::after {
+      animation: heartRingFlash 0.22s ease-out 3;
+    }
+
+    @keyframes heartBlinkFast {
+      0%, 100% { transform: scale(1); filter: brightness(1); }
+      50% { transform: scale(1.22); filter: brightness(1.35); }
+    }
+
+    @keyframes heartRingFlash {
+      0% { transform: scale(1); opacity: 0.95; }
+      100% { transform: scale(1.55); opacity: 0; }
+    }
+
     @keyframes heartPulseRing {
       0% { transform: scale(0.92); opacity: 0.85; }
       100% { transform: scale(1.38); opacity: 0; }
     }
 
     .cover-names-serif {
+      display: block;
+      width: 100%;
       font-family: 'Cormorant Garamond', serif;
       font-size: 38px;
       font-weight: 500;
@@ -150,6 +170,8 @@
     }
 
     .cover-amp-small {
+      display: block;
+      width: 100%;
       font-family: 'Cormorant Garamond', serif;
       font-size: 17px;
       color: #8c7b70;
@@ -1525,15 +1547,28 @@
       }
     }
 
+    let isOpeningSplash = false;
     function openWeddingCard() {
       const splash = document.getElementById("cover-splash");
-      if (!splash) return;
-      splash.classList.add("opening");
+      const heart = document.getElementById("splash-heart");
+      if (!splash || isOpeningSplash) return;
+      isOpeningSplash = true;
+
+      if (heart) {
+        heart.classList.remove("blinking");
+        void heart.offsetWidth;
+        heart.classList.add("blinking");
+      }
+
       setTimeout(() => {
-        splash.classList.add("hidden");
-        setupScrollMotion();
-        startAutoScrollIfEnabled();
-      }, 460);
+        splash.classList.add("opening");
+        setTimeout(() => {
+          splash.classList.add("hidden");
+          isOpeningSplash = false;
+          setupScrollMotion();
+          startAutoScrollIfEnabled();
+        }, 360);
+      }, 660);
     }
 
     function parseParentBlock(raw, fallbackNames, fallbackCity) {
