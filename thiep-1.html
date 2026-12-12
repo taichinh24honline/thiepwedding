@@ -934,6 +934,9 @@
       albumPhotos: [...SAMPLE_PHOTOS]
     };
 
+    const DB_NAME = "WeddingCardDB";
+    const DB_STORE = "drafts";
+
     function parseParentBlock(raw, fallbackNames, fallbackCity) {
       if (!raw) return { names: fallbackNames, city: fallbackCity };
       const clean = raw.replace(/^ông\s*bà\s*/i, "").trim();
@@ -944,98 +947,127 @@
       };
     }
 
-    function readInviteData() {
-      const item = {
-        ...BASE_INFO,
-        coverPhoto: SAMPLE_PHOTOS[0],
-        albumPhotos: [...SAMPLE_PHOTOS]
-      };
+    function readLocalStorageDraft() {
       try {
-        const draft = JSON.parse(localStorage.getItem("wedding_draft_preview") || "null");
-        if (draft) {
-          for (const k of Object.keys(BASE_INFO)) {
-            if (k === "coverPhoto") {
-              if (draft.coverPhoto) item.coverPhoto = draft.coverPhoto;
-              else if (Array.isArray(draft.photos) && draft.photos[0]) item.coverPhoto = draft.photos[0];
-            } else if (k === "albumPhotos") {
-              if (Array.isArray(draft.albumPhotos) && draft.albumPhotos.length) {
-                item.albumPhotos = draft.albumPhotos.slice(0, 10);
-              } else if (Array.isArray(draft.photos) && draft.photos.length) {
-                item.albumPhotos = draft.photos.slice(0, 10);
-              }
-            } else if (draft[k]) {
-              item[k] = draft[k];
-            }
-          }
-        }
-      } catch (e) {}
-
-      const qs = new URLSearchParams(window.location.search);
-      if (qs.get("cr")) item.groom = qs.get("cr").trim();
-      if (qs.get("cd")) item.bride = qs.get("cd").trim();
-      if (qs.get("ngay")) item.date = qs.get("ngay").trim();
-      if (qs.get("gio")) item.time = qs.get("gio").trim();
-      if (qs.get("nhatrai")) item.parentGroom = qs.get("nhatrai").trim();
-      if (qs.get("nhagai")) item.parentBride = qs.get("nhagai").trim();
-      if (qs.get("diadiem")) item.venue = qs.get("diadiem").trim();
-      if (qs.get("map")) item.map = qs.get("map").trim();
-
-      return { info: item, guest: (qs.get("khach") || "").trim() };
+        return JSON.parse(localStorage.getItem("wedding_draft_preview") || "null");
+      } catch (e) {
+        return null;
+      }
     }
 
-    const { info: CFG, guest: GUEST_NAME } = readInviteData();
-    const [yrStr, moStr, dyStr] = (CFG.date || "2026-01-03").split("-");
-    const YY = parseInt(yrStr, 10) || 2026;
-    const MM = parseInt(moStr, 10) || 1;
-    const DD = parseInt(dyStr, 10) || 3;
-    const dtObj = new Date(YY, MM - 1, DD);
-    const wdList = ["CHỦ NHẬT", "THỨ HAI", "THỨ BA", "THỨ TƯ", "THỨ NĂM", "THỨ SÁU", "THỨ BẢY"];
-    const wdLabel = wdList[dtObj.getDay()] || "THỨ BẢY";
-    const ddLabel = String(DD).padStart(2, "0");
-    const mmLabel = String(MM).padStart(2, "0");
+    function readIndexedDBDraft() {
+      return new Promise((resolve) => {
+        if (!("indexedDB" in window)) return resolve(null);
+        try {
+          const req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(DB_STORE)) {
+              db.createObjectStore(DB_STORE);
+            }
+          };
+          req.onsuccess = () => {
+            try {
+              const tx = req.result.transaction(DB_STORE, "readonly");
+              const getReq = tx.objectStore(DB_STORE).get("current");
+              getReq.onsuccess = () => resolve(getReq.result || null);
+              getReq.onerror = () => resolve(null);
+            } catch (e) {
+              resolve(null);
+            }
+          };
+          req.onerror = () => resolve(null);
+        } catch (e) {
+          resolve(null);
+        }
+      });
+    }
+
+    function applyDraftToState(state, draft) {
+      if (!draft) return;
+      for (const k of Object.keys(BASE_INFO)) {
+        if (k === "coverPhoto") {
+          if (draft.coverPhoto && draft.coverPhoto.startsWith("data:image")) {
+            state.coverPhoto = draft.coverPhoto;
+          } else if (Array.isArray(draft.photos) && draft.photos[0] && draft.photos[0].startsWith("data:image")) {
+            state.coverPhoto = draft.photos[0];
+          }
+        } else if (k === "albumPhotos") {
+          if (Array.isArray(draft.albumPhotos) && draft.albumPhotos.length) {
+            state.albumPhotos = draft.albumPhotos.slice(0, 10);
+          } else if (Array.isArray(draft.photos) && draft.photos.length) {
+            state.albumPhotos = draft.photos.slice(0, 10);
+          }
+        } else if (draft[k]) {
+          state[k] = draft[k];
+        }
+      }
+    }
 
     function shortPair(full) {
       const segs = (full || "").trim().split(/\s+/);
       return segs.length >= 2 ? segs.slice(-2).join(" ") : full;
     }
 
-    document.getElementById("top-couple-title").textContent = `${shortPair(CFG.groom)} & ${shortPair(CFG.bride)}`;
-    if (GUEST_NAME) {
-      const pill = document.getElementById("guest-pill");
-      pill.style.display = "inline-block";
-      pill.textContent = `Trân trọng kính mời: ${GUEST_NAME}`;
+    let activeSlide = 0;
+    let currentCfg = { ...BASE_INFO, coverPhoto: SAMPLE_PHOTOS[0], albumPhotos: [...SAMPLE_PHOTOS] };
+
+    function renderAll(CFG, GUEST_NAME) {
+      currentCfg = CFG;
+      const [yrStr, moStr, dyStr] = (CFG.date || "2026-01-03").split("-");
+      const YY = parseInt(yrStr, 10) || 2026;
+      const MM = parseInt(moStr, 10) || 1;
+      const DD = parseInt(dyStr, 10) || 3;
+      const dtObj = new Date(YY, MM - 1, DD);
+      const wdList = ["CHỦ NHẬT", "THỨ HAI", "THỨ BA", "THỨ TƯ", "THỨ NĂM", "THỨ SÁU", "THỨ BẢY"];
+      const wdLabel = wdList[dtObj.getDay()] || "THỨ BẢY";
+      const ddLabel = String(DD).padStart(2, "0");
+      const mmLabel = String(MM).padStart(2, "0");
+
+      document.getElementById("top-couple-title").textContent = `${shortPair(CFG.groom)} & ${shortPair(CFG.bride)}`;
+      if (GUEST_NAME) {
+        const pill = document.getElementById("guest-pill");
+        pill.style.display = "inline-block";
+        pill.textContent = `Trân trọng kính mời: ${GUEST_NAME}`;
+      }
+
+      document.getElementById("cover-polaroid-img").src = CFG.coverPhoto || SAMPLE_PHOTOS[0];
+
+      const pGroom = parseParentBlock(CFG.parentGroom, "Trần Quốc Hưng — Nguyễn Thị Hồng", "");
+      const pBride = parseParentBlock(CFG.parentBride, "Lê Văn Thành — Phạm Thị Lan", "");
+      document.getElementById("groom-parents-text").innerHTML = pGroom.names.replace(/\s*[—-]\s*/g, "<br/>");
+      document.getElementById("groom-home-text").textContent = pGroom.city;
+      document.getElementById("bride-parents-text").innerHTML = pBride.names.replace(/\s*[—-]\s*/g, "<br/>");
+      document.getElementById("bride-home-text").textContent = pBride.city;
+
+      document.getElementById("groom-full-name").textContent = CFG.groom;
+      document.getElementById("bride-full-name").textContent = CFG.bride;
+
+      document.getElementById("ceremony-wd").textContent = wdLabel;
+      document.getElementById("ceremony-d").textContent = ddLabel;
+      document.getElementById("ceremony-m").textContent = `THÁNG ${mmLabel}`;
+      document.getElementById("ceremony-y").textContent = String(YY);
+      document.getElementById("ceremony-lunar").textContent = CFG.lunar ? `(TỨC ${CFG.lunar.toUpperCase()})` : "";
+
+      document.getElementById("party-hour-big").textContent = CFG.time || "18:00";
+      document.getElementById("party-wd").textContent = wdLabel;
+      document.getElementById("party-d").textContent = ddLabel;
+      document.getElementById("party-m").textContent = `THÁNG ${mmLabel}`;
+      document.getElementById("party-y").textContent = String(YY);
+      document.getElementById("party-lunar").textContent = CFG.lunar ? `(TỨC ${CFG.lunar.toUpperCase()})` : "";
+      document.getElementById("slot-welcome").textContent = CFG.welcomeTime || "17:30";
+      document.getElementById("slot-party").textContent = CFG.time || "18:00";
+
+      activeSlide = 0;
+      renderDeck(CFG);
+      renderCalGrid(YY, MM, DD, mmLabel);
+      initMapBox(CFG);
+      initSchedule(CFG);
+      initGifts(CFG);
     }
 
-    document.getElementById("cover-polaroid-img").src = CFG.coverPhoto || SAMPLE_PHOTOS[0];
-
-    const pGroom = parseParentBlock(CFG.parentGroom, "Trần Quốc Hưng — Nguyễn Thị Hồng", "");
-    const pBride = parseParentBlock(CFG.parentBride, "Lê Văn Thành — Phạm Thị Lan", "");
-    document.getElementById("groom-parents-text").innerHTML = pGroom.names.replace(/\s*[—-]\s*/g, "<br/>");
-    document.getElementById("groom-home-text").textContent = pGroom.city;
-    document.getElementById("bride-parents-text").innerHTML = pBride.names.replace(/\s*[—-]\s*/g, "<br/>");
-    document.getElementById("bride-home-text").textContent = pBride.city;
-
-    document.getElementById("groom-full-name").textContent = CFG.groom;
-    document.getElementById("bride-full-name").textContent = CFG.bride;
-
-    document.getElementById("ceremony-wd").textContent = wdLabel;
-    document.getElementById("ceremony-d").textContent = ddLabel;
-    document.getElementById("ceremony-m").textContent = `THÁNG ${mmLabel}`;
-    document.getElementById("ceremony-y").textContent = String(YY);
-    document.getElementById("ceremony-lunar").textContent = CFG.lunar ? `(TỨC ${CFG.lunar.toUpperCase()})` : "";
-
-    document.getElementById("party-hour-big").textContent = CFG.time || "18:00";
-    document.getElementById("party-wd").textContent = wdLabel;
-    document.getElementById("party-d").textContent = ddLabel;
-    document.getElementById("party-m").textContent = `THÁNG ${mmLabel}`;
-    document.getElementById("party-y").textContent = String(YY);
-    document.getElementById("party-lunar").textContent = CFG.lunar ? `(TỨC ${CFG.lunar.toUpperCase()})` : "";
-    document.getElementById("slot-welcome").textContent = CFG.welcomeTime || "17:30";
-    document.getElementById("slot-party").textContent = CFG.time || "18:00";
-
-    let activeSlide = 0;
-    function renderDeck() {
-      const list = CFG.albumPhotos.length ? CFG.albumPhotos : SAMPLE_PHOTOS;
+    function renderDeck(CFG = currentCfg) {
+      const list = CFG.albumPhotos && CFG.albumPhotos.length ? CFG.albumPhotos : SAMPLE_PHOTOS;
       const total = list.length;
       const vp = document.getElementById("deck-viewport");
       vp.innerHTML = list.map((src, idx) => {
@@ -1049,16 +1081,16 @@
     }
 
     function setDeck(i) {
-      const total = (CFG.albumPhotos.length ? CFG.albumPhotos : SAMPLE_PHOTOS).length;
+      const total = (currentCfg.albumPhotos && currentCfg.albumPhotos.length ? currentCfg.albumPhotos : SAMPLE_PHOTOS).length;
       activeSlide = (i + total) % total;
-      renderDeck();
+      renderDeck(currentCfg);
     }
 
     function stepDeck(delta) {
       setDeck(activeSlide + delta);
     }
 
-    function renderCalGrid() {
+    function renderCalGrid(YY, MM, DD, mmLabel) {
       document.getElementById("cal-heading").textContent = `Tháng ${mmLabel} / ${YY}`;
       const wrap = document.getElementById("cal-cells");
       const headers = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"];
@@ -1078,7 +1110,7 @@
       wrap.innerHTML = out;
     }
 
-    function initMapBox() {
+    function initMapBox(CFG) {
       const enc = encodeURIComponent(CFG.venue || "TP. Hồ Chí Minh");
       document.getElementById("venue-line").textContent = CFG.venue;
       document.getElementById("gmap-frame").src = `https://www.google.com/maps?q=${enc}&output=embed`;
@@ -1086,7 +1118,7 @@
       document.getElementById("gmap-dir").href = `https://www.google.com/maps/dir/?api=1&destination=${enc}`;
     }
 
-    function initSchedule() {
+    function initSchedule(CFG) {
       const rows = [
         { t: CFG.welcomeTime || "17:00", n: "Đón khách" },
         { t: CFG.time || "18:00", n: "Khai tiệc" },
@@ -1116,7 +1148,7 @@
       showToastBar("Đã sao chép STK");
     }
 
-    function initGifts() {
+    function initGifts(CFG) {
       const items = [
         { title: `Nhà Trai — ${CFG.groom}`, bank: CFG.bankGroom, acc: CFG.accGroom, holder: CFG.holderGroom },
         { title: `Nhà Gái — ${CFG.bride}`, bank: CFG.bankBride, acc: CFG.accBride, holder: CFG.holderBride }
@@ -1133,14 +1165,15 @@
     }
 
     function saveCalendarICS() {
-      const stamp = `${YY}${mmLabel}${ddLabel}`;
+      const [yrStr, moStr, dyStr] = (currentCfg.date || "2026-01-03").split("-");
+      const stamp = `${yrStr || "2026"}${String(moStr || "1").padStart(2, "0")}${String(dyStr || "3").padStart(2, "0")}`;
       const body = [
         "BEGIN:VCALENDAR",
         "VERSION:2.0",
         "BEGIN:VEVENT",
-        `SUMMARY:Tiệc cưới ${CFG.groom} & ${CFG.bride}`,
+        `SUMMARY:Tiệc cưới ${currentCfg.groom} & ${currentCfg.bride}`,
         `DTSTART:${stamp}T110000Z`,
-        `LOCATION:${CFG.venue}`,
+        `LOCATION:${currentCfg.venue}`,
         "END:VEVENT",
         "END:VCALENDAR"
       ].join("\r\n");
@@ -1174,11 +1207,24 @@
       showToastBar(noteOn ? "Đã bật chế độ nhạc (thêm file mp3 để phát tiếng)" : "Đã tạm dừng");
     }
 
-    renderDeck();
-    renderCalGrid();
-    initMapBox();
-    initSchedule();
-    initGifts();
+    (async function boot() {
+      const state = { ...BASE_INFO, coverPhoto: SAMPLE_PHOTOS[0], albumPhotos: [...SAMPLE_PHOTOS] };
+      applyDraftToState(state, readLocalStorageDraft());
+      const idbDraft = await readIndexedDBDraft();
+      applyDraftToState(state, idbDraft);
+
+      const qs = new URLSearchParams(window.location.search);
+      if (qs.get("cr")) state.groom = qs.get("cr").trim();
+      if (qs.get("cd")) state.bride = qs.get("cd").trim();
+      if (qs.get("ngay")) state.date = qs.get("ngay").trim();
+      if (qs.get("gio")) state.time = qs.get("gio").trim();
+      if (qs.get("nhatrai")) state.parentGroom = qs.get("nhatrai").trim();
+      if (qs.get("nhagai")) state.parentBride = qs.get("nhagai").trim();
+      if (qs.get("diadiem")) state.venue = qs.get("diadiem").trim();
+      if (qs.get("map")) state.map = qs.get("map").trim();
+
+      renderAll(state, (qs.get("khach") || "").trim());
+    })();
   </script>
 </body>
 </html>
