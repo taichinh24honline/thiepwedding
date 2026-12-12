@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thiệp Wedding — Kho Mẫu Thiệp Cưới Online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fff8fa;
+      --card: #ffffff;
+      --text: #24191d;
+      --muted: #6e5962;
+      --border: #f1d8e1;
+      --pink: #d81b60;
+      --crimson: #8f1d24;
+      --gold: #d8ad58;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 48px;
+    }
+
+    .serif { font-family: 'Cormorant Garamond', serif; font-weight: 700; }
+
+    .topbar {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      text-align: center;
+      font-weight: 700;
+      color: var(--pink);
+      font-size: 17px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 14px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 24px 16px;
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(216, 27, 96, 0.08), transparent 45%),
+        radial-gradient(circle at 80% 30%, rgba(216, 173, 88, 0.14), transparent 45%),
+        #fff;
+      border: 1px solid var(--border);
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 6vw, 42px);
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 520px;
+      margin: 0 auto 16px;
+    }
+
+    .guest-bar {
+      max-width: 440px;
+      margin: 0 auto;
+      display: flex;
+      gap: 8px;
+    }
+
+    .guest-bar input {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid #e4c5d0;
+      font-family: inherit;
+      font-size: 13.5px;
+      background: #fff;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .tpl-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 26px rgba(36, 25, 29, 0.06);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tpl-cover {
+      height: 220px;
+      position: relative;
+      overflow: hidden;
+      background: #eee;
+    }
+
+    .tpl-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .tpl-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(143, 29, 36, 0.9);
+      color: #fff8e6;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .tpl-body {
+      padding: 15px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .tpl-body h2 { font-size: 22px; margin-bottom: 4px; }
+    .tpl-body p { font-size: 13px; color: var(--muted); }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #ec407a, #c2185b);
+      color: #fff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-copy {
+      padding: 10px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      background: #24191d;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      opacity: 0;
+      transition: 0.25s;
+      pointer-events: none;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <header class="topbar">♥ Thiệp Wedding — Kho Mẫu Thiệp</header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="serif" style="font-style:italic;font-size:24px;color:var(--pink);">Thiepwedding.vercel.app</div>
+      <h1 class="serif">Chọn Mẫu Thiệp Cưới Online</h1>
+      <p>Mỗi mẫu là một file riêng biệt, mở full màn hình và có hiệu ứng chuyển động. Nhập tên khách mời bên dưới rồi bấm mở thiệp hoặc copy link gửi khách.</p>
+
+      <div class="guest-bar">
+        <input id="guest-input" type="text" placeholder="Nhập tên khách mời (VD: Anh Tuấn)..." oninput="renderCards()" />
+      </div>
+    </section>
+
+    <section id="cards-grid" class="grid"></section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // Mỗi khi bạn thêm file thiep-2.html, thiep-3.html trên GitHub, chỉ cần thêm 1 mục vào đây
+    const TEMPLATES = [
+      {
+        file: "thiep-1.html",
+        tag: "Mẫu 01 • Truyền Thống",
+        name: "Đỏ Son Hỷ Sự",
+        desc: "Màn phong bì chữ Hỷ, hiệu ứng rơi chữ Hỷ & trái tim, tự hiện tên khách mời và album ảnh cưới.",
+        cover: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=700&q=80"
+      }
+    ];
+
+    function buildUrl(file) {
+      const guest = document.getElementById("guest-input").value.trim();
+      const base = new URL(file, window.location.href);
+      if (guest) base.searchParams.set("khach", guest);
+      return base.toString();
+    }
+
+    function openTemplate(file) {
+      window.location.href = buildUrl(file);
+    }
+
+    function copyTemplateLink(file) {
+      const url = buildUrl(file);
+      navigator.clipboard?.writeText(url);
+      showToast("Đã copy link thiệp!");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function renderCards() {
+      const grid = document.getElementById("cards-grid");
+      grid.innerHTML = TEMPLATES.map((t) => `
+        <article class="tpl-card">
+          <div class="tpl-cover">
+            <img src="${t.cover}" alt="${t.name}" />
+            <span class="tpl-tag">${t.tag}</span>
+          </div>
+          <div class="tpl-body">
+            <div>
+              <h2 class="serif">${t.name}</h2>
+              <p>${t.desc}</p>
+            </div>
+            <div class="btn-row">
+              <button class="btn-primary" type="button" onclick="openTemplate('${t.file}')">Mở thiệp full màn hình</button>
+              <button class="btn-copy" type="button" onclick="copyTemplateLink('${t.file}')">Copy link</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    renderCards();
+  </script>
+</body>
+</html>
