@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Thiệp Cưới Mẫu 1 — Full Màn Hình & Chuyển Động</title>
+  <title>Thiệp Cưới Mẫu 1 — Đỏ Son Hỷ Sự</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -29,7 +29,6 @@
 
     .serif { font-family: 'Cormorant Garamond', serif; font-weight: 700; }
 
-    /* Chuyển động */
     @keyframes beatSeal {
       0%, 100% { transform: scale(1); }
       50% { transform: scale(1.1); }
@@ -55,7 +54,6 @@
       transform: translateY(0);
     }
 
-    /* Màn phong bì phủ kín màn hình */
     #cover {
       position: fixed;
       inset: 0;
@@ -111,7 +109,6 @@
       cursor: pointer;
     }
 
-    /* Thiệp chính full màn hình */
     .sheet {
       width: 100%;
       max-width: 540px;
@@ -273,8 +270,7 @@
   </main>
 
   <script>
-    // Sửa thông tin cặp đôi ngay tại đây cho từng mẫu thiệp
-    const INFO = {
+    const DEFAULT_INFO = {
       groom: "Hoàng Nam",
       bride: "Thanh Tú",
       groomRole: "Trưởng Nam",
@@ -295,7 +291,34 @@
       ]
     };
 
-    const guestName = new URLSearchParams(window.location.search).get("khach") || "";
+    const params = new URLSearchParams(window.location.search);
+
+    function loadInvitationInfo() {
+      const info = { ...DEFAULT_INFO };
+      try {
+        const savedDraft = JSON.parse(localStorage.getItem("wedding_draft_preview") || "null");
+        if (savedDraft) {
+          if (savedDraft.groom) info.groom = savedDraft.groom;
+          if (savedDraft.bride) info.bride = savedDraft.bride;
+          if (savedDraft.date) info.date = savedDraft.date;
+          if (savedDraft.time) info.time = savedDraft.time;
+          if (savedDraft.venue) info.venue = savedDraft.venue;
+        }
+      } catch (e) {}
+
+      if (params.get("cr")) info.groom = params.get("cr").trim();
+      if (params.get("cd")) info.bride = params.get("cd").trim();
+      if (params.get("ngay")) info.date = params.get("ngay").trim();
+      if (params.get("gio")) info.time = params.get("gio").trim();
+      if (params.get("diadiem")) info.venue = params.get("diadiem").trim();
+      if (info.venue) {
+        info.map = "https://maps.google.com/?q=" + encodeURIComponent(info.venue);
+      }
+      return info;
+    }
+
+    const INFO = loadInvitationInfo();
+    const guestName = (params.get("khach") || "").trim();
     let photoIdx = 0;
 
     document.getElementById("cover-couple").textContent = `${INFO.groom} & ${INFO.bride}`;
@@ -349,6 +372,10 @@
 
     function watchScroll() {
       const els = document.querySelectorAll(".fade-up");
+      if (!("IntersectionObserver" in window)) {
+        els.forEach((el) => el.classList.add("visible"));
+        return;
+      }
       const io = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
