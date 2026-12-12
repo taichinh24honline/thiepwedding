@@ -3,20 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Thiệp Wedding — Chọn Mẫu Thiệp Cưới</title>
+  <title>Thiệp Wedding — Chọn Mẫu & Nhập Thông Tin</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #fff8fa;
-      --card: #ffffff;
-      --text: #24191d;
-      --muted: #6e5962;
-      --border: #f1d8e1;
-      --pink: #d81b60;
-      --crimson: #8f1d24;
-      --gold: #d8ad58;
+      --bg: #f6f0e6;
+      --card: #fbf7f0;
+      --card-alt: #f3ece0;
+      --ink: #4a3d35;
+      --muted: #8c7b70;
+      --border: rgba(122, 102, 88, 0.22);
+      --taupe: #7c685a;
+      --taupe-dark: #55463c;
+      --gold: #c9a66b;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -24,35 +25,39 @@
     body {
       font-family: 'Be Vietnam Pro', sans-serif;
       background: var(--bg);
-      color: var(--text);
+      color: var(--ink);
       line-height: 1.55;
-      padding-bottom: 48px;
+      padding-bottom: 64px;
     }
 
     .serif { font-family: 'Cormorant Garamond', serif; font-weight: 700; }
 
     .topbar {
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(246, 240, 230, 0.94);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       padding: 12px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      position: sticky;
-      top: 0;
-      z-index: 20;
     }
 
-    .brand { font-weight: 700; color: var(--pink); font-size: 17px; }
+    .brand {
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--taupe-dark);
+    }
 
     .back-btn {
-      padding: 6px 12px;
+      padding: 6px 13px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: #fff;
-      color: var(--text);
-      font-size: 12.5px;
+      color: var(--ink);
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
       display: none;
@@ -60,37 +65,36 @@
 
     .back-btn.show { display: inline-block; }
 
-    .wrap {
-      max-width: 980px;
+    .container {
+      max-width: 960px;
       margin: 0 auto;
       padding: 20px 14px;
     }
 
     .hero {
       text-align: center;
-      padding: 22px 16px;
-      border-radius: 22px;
-      background:
-        radial-gradient(circle at 20% 20%, rgba(216, 27, 96, 0.08), transparent 45%),
-        radial-gradient(circle at 80% 30%, rgba(216, 173, 88, 0.14), transparent 45%),
-        #fff;
+      padding: 26px 16px;
+      border-radius: 20px;
+      background: var(--card);
       border: 1px solid var(--border);
+      box-shadow: 0 10px 24px rgba(74, 61, 53, 0.05);
     }
 
     .hero h1 {
-      font-size: clamp(28px, 6vw, 42px);
+      font-size: clamp(28px, 6vw, 40px);
+      color: var(--taupe-dark);
       line-height: 1.15;
       margin-bottom: 8px;
     }
 
     .hero p {
+      font-size: 13.5px;
       color: var(--muted);
-      font-size: 14px;
       max-width: 540px;
       margin: 0 auto;
     }
 
-    .grid {
+    .tpl-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 16px;
@@ -102,31 +106,30 @@
       border: 1px solid var(--border);
       border-radius: 20px;
       overflow: hidden;
-      box-shadow: 0 10px 26px rgba(36, 25, 29, 0.06);
+      box-shadow: 0 10px 24px rgba(74, 61, 53, 0.06);
       display: flex;
       flex-direction: column;
     }
 
-    .tpl-cover {
-      height: 220px;
+    .tpl-thumb {
+      height: 215px;
       position: relative;
-      overflow: hidden;
-      background: #eee;
+      background: var(--card-alt);
     }
 
-    .tpl-cover img {
+    .tpl-thumb img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .tpl-tag {
+    .tpl-badge {
       position: absolute;
       top: 10px;
       left: 10px;
-      background: rgba(143, 29, 36, 0.9);
-      color: #fff8e6;
+      background: rgba(85, 70, 60, 0.92);
+      color: #fbf7f0;
       font-size: 11px;
       font-weight: 600;
       padding: 4px 10px;
@@ -142,71 +145,61 @@
       gap: 12px;
     }
 
-    .tpl-body h2 { font-size: 22px; margin-bottom: 4px; }
+    .tpl-body h2 { font-size: 22px; color: var(--taupe-dark); margin-bottom: 4px; }
     .tpl-body p { font-size: 13px; color: var(--muted); }
 
-    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
 
-    .btn-select {
+    .btn-primary {
       flex: 1;
-      padding: 11px 14px;
+      padding: 11px 16px;
       border-radius: 999px;
       border: none;
-      background: linear-gradient(135deg, #ec407a, #c2185b);
-      color: #fff;
+      background: var(--taupe);
+      color: #fbf7f0;
       font-family: inherit;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
+      letter-spacing: 0.6px;
       cursor: pointer;
     }
 
-    .btn-demo {
-      padding: 11px 13px;
+    .btn-secondary {
+      padding: 11px 14px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: #fff;
-      color: var(--text);
+      color: var(--ink);
       font-family: inherit;
       font-size: 12.5px;
       font-weight: 600;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
+      cursor: pointer;
     }
 
-    #editor-step {
+    #editor-view {
       display: none;
-      background: #fff;
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: 22px;
-      padding: 20px 16px;
-      box-shadow: 0 12px 30px rgba(36, 25, 29, 0.07);
+      padding: 22px 16px;
+      box-shadow: 0 12px 28px rgba(74, 61, 53, 0.07);
     }
 
-    #editor-step.active { display: block; }
-    #showcase-step.hidden { display: none; }
+    #editor-view.active { display: block; }
+    #showcase-view.hidden { display: none; }
 
-    .chosen-pill {
+    .selected-tag {
       display: inline-block;
-      background: #fce4ec;
-      color: #ad1457;
+      background: var(--card-alt);
+      color: var(--taupe-dark);
       padding: 4px 12px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
       margin-bottom: 8px;
-    }
-
-    .section-group-title {
-      grid-column: 1 / -1;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--crimson);
-      background: #fff3f6;
-      border-left: 3px solid var(--pink);
-      padding: 7px 11px;
-      border-radius: 8px;
-      margin-top: 6px;
     }
 
     .form-grid {
@@ -220,6 +213,142 @@
       .form-grid { grid-template-columns: 1fr; }
     }
 
+    .sec-divider {
+      grid-column: 1 / -1;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--taupe-dark);
+      background: var(--card-alt);
+      border-left: 3px solid var(--gold);
+      padding: 7px 12px;
+      border-radius: 8px;
+      margin-top: 6px;
+    }
+
+    .photo-upload-card {
+      background: #fff;
+      border: 1px solid #d8c8b6;
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .photo-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .photo-card-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--taupe-dark);
+    }
+
+    .photo-pill-count {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--card-alt);
+      color: var(--taupe-dark);
+    }
+
+    .photo-card-desc {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .cover-preview-box {
+      width: 128px;
+      aspect-ratio: 3 / 4;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #f2ebe0;
+      position: relative;
+      display: none;
+      margin-top: 10px;
+    }
+
+    .cover-preview-box.has-img { display: block; }
+
+    .cover-preview-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .album-10-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 560px) {
+      .album-10-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .album-slot {
+      aspect-ratio: 3 / 4;
+      border-radius: 10px;
+      border: 1px dashed #c8b6a0;
+      background: #faf6f0;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4px;
+    }
+
+    .album-slot.filled {
+      border: 1px solid var(--border);
+      padding: 0;
+    }
+
+    .album-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .slot-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .slot-hint {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .remove-thumb {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(0, 0, 0, 0.68);
+      color: #fff;
+      font-size: 12px;
+      line-height: 1;
+      cursor: pointer;
+      z-index: 2;
+    }
+
     .field label {
       display: block;
       font-size: 12.5px;
@@ -227,27 +356,38 @@
       margin-bottom: 4px;
     }
 
-    .field input {
+    .field input[type="text"],
+    .field input[type="date"],
+    .field input[type="url"] {
       width: 100%;
       padding: 10px 12px;
-      border: 1px solid #e4c5d0;
+      border: 1px solid #d8c8b6;
       border-radius: 10px;
       font-family: inherit;
       font-size: 13.5px;
       background: #fff;
     }
 
+    .field input[type="file"] {
+      width: 100%;
+      padding: 8px;
+      border: 1px dashed #bfa98e;
+      border-radius: 10px;
+      background: #faf6f0;
+      font-size: 12.5px;
+    }
+
     .field small {
       display: block;
       font-size: 11px;
       color: var(--muted);
-      margin-top: 3px;
+      margin-top: 6px;
     }
 
-    .full-col { grid-column: 1 / -1; }
+    .span-all { grid-column: 1 / -1; }
 
-    .action-bar {
-      margin-top: 20px;
+    .submit-bar {
+      margin-top: 22px;
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
@@ -257,191 +397,350 @@
 <body>
   <header class="topbar">
     <div class="brand">♥ Thiệp Wedding</div>
-    <button id="back-to-templates" class="back-btn" type="button" onclick="backToShowcase()">← Đổi mẫu khác</button>
+    <button id="btn-back" class="back-btn" type="button" onclick="returnToTemplates()">← Đổi mẫu khác</button>
   </header>
 
-  <main class="wrap">
-    <section id="showcase-step">
+  <main class="container">
+    <section id="showcase-view">
       <div class="hero">
-        <div class="serif" style="font-style:italic;font-size:24px;color:var(--pink);">Thiepwedding.vercel.app</div>
+        <div class="serif" style="font-style:italic;font-size:23px;color:var(--taupe);">Thiepwedding.vercel.app</div>
         <h1 class="serif">Chọn Mẫu Thiệp Cưới</h1>
-        <p>Khám phá các mẫu thiệp hiện có. Bấm <strong>Chọn mẫu này</strong> để bắt đầu nhập thông tin lễ cưới của bạn.</p>
+        <p>Chọn mẫu thiệp mong muốn, nhập thông tin, tải riêng <strong>ảnh chung cô dâu chú rể</strong> và <strong>album 10 ảnh</strong> rồi chuyển sang Mẫu 1.</p>
       </div>
-      <div id="templates-list" class="grid"></div>
+      <div id="template-cards" class="tpl-grid"></div>
     </section>
 
-    <section id="editor-step">
-      <span id="chosen-badge" class="chosen-pill">Đang chọn mẫu</span>
-      <h2 id="chosen-title" class="serif" style="font-size:28px;margin-bottom:4px;"></h2>
-      <p style="font-size:13px;color:var(--muted);">Nhập đầy đủ thông tin nhà trai, nhà gái, bản đồ chỉ đường và tài khoản mừng cưới để xem thử thiệp.</p>
+    <section id="editor-view">
+      <span id="active-badge" class="selected-tag">Mẫu 01</span>
+      <h2 id="active-heading" class="serif" style="font-size:28px;color:var(--taupe-dark);margin-bottom:4px;"></h2>
+      <p style="font-size:13px;color:var(--muted);">Hai phần ảnh được tách rõ ràng: <strong>Ảnh chung cô dâu chú rể</strong> (ảnh bìa Polaroid) và <strong>Album 10 ảnh</strong> trượt xem.</p>
 
       <div class="form-grid">
-        <div class="section-group-title">1. Thông tin cặp đôi &amp; thời gian</div>
+        <div class="sec-divider">1. Thông tin cặp đôi &amp; thời gian</div>
 
         <div class="field">
           <label>Tên Chú Rể</label>
-          <input id="in-groom" type="text" placeholder="VD: Hoàng Nam" />
+          <input id="f-groom" type="text" placeholder="VD: Nguyễn Hoàng Nam" />
         </div>
         <div class="field">
           <label>Tên Cô Dâu</label>
-          <input id="in-bride" type="text" placeholder="VD: Thanh Tú" />
+          <input id="f-bride" type="text" placeholder="VD: Trần Thảo Vy" />
         </div>
         <div class="field">
           <label>Ngày cưới</label>
-          <input id="in-date" type="date" value="2026-02-01" />
+          <input id="f-date" type="date" value="2026-01-03" />
         </div>
         <div class="field">
           <label>Giờ khai tiệc</label>
-          <input id="in-time" type="text" value="10:30" />
+          <input id="f-time" type="text" value="18:00" />
+        </div>
+        <div class="field">
+          <label>Giờ đón khách</label>
+          <input id="f-welcome" type="text" value="17:30" />
+        </div>
+        <div class="field">
+          <label>Ngày âm lịch</label>
+          <input id="f-lunar" type="text" placeholder="VD: Tức ngày 15 tháng 11 năm Ất Tỵ" />
         </div>
 
-        <div class="section-group-title">2. Thông tin Nhà Trai &amp; Nhà Gái</div>
+        <div class="sec-divider">2. Thông tin gia đình hai bên</div>
 
-        <div class="field full-col">
+        <div class="field span-all">
           <label>Thông tin Nhà Trai</label>
-          <input id="in-parent-groom" type="text" placeholder="VD: Ông bà Trần Văn Tuấn — Trần Thị Mai • Thôn Bãi Bốn, Quảng Yên" />
+          <input id="f-parent-groom" type="text" placeholder="VD: Trần Quốc Hưng — Nguyễn Thị Hồng • Quận 1, TP. Hồ Chí Minh" />
         </div>
-        <div class="field full-col">
+        <div class="field span-all">
           <label>Thông tin Nhà Gái</label>
-          <input id="in-parent-bride" type="text" placeholder="VD: Ông bà Lê Văn Hùng — Hồ Thị Lan • Hạ Long, Quảng Ninh" />
+          <input id="f-parent-bride" type="text" placeholder="VD: Lê Văn Thành — Phạm Thị Lan • Quận 3, TP. Hồ Chí Minh" />
         </div>
 
-        <div class="section-group-title">3. Địa điểm &amp; Link Map chỉ đường</div>
+        <div class="sec-divider">3. Ảnh chung cô dâu chú rể &amp; Album 10 ảnh (tách riêng rõ ràng)</div>
 
-        <div class="field full-col">
-          <label>Địa điểm tổ chức</label>
-          <input id="in-venue" type="text" placeholder="VD: Trung tâm tiệc cưới Queen Plaza Kỳ Hòa..." />
-        </div>
-        <div class="field full-col">
-          <label>Link Map chỉ đường (Google Maps)</label>
-          <input id="in-map" type="url" placeholder="Dán link Google Maps (nếu để trống sẽ tự tạo theo địa điểm)" />
-          <small>Có thể dán trực tiếp link Google Maps chỉ đường của địa điểm cưới.</small>
+        <div class="field span-all">
+          <div class="photo-upload-card">
+            <div class="photo-card-head">
+              <span class="photo-card-title">A. Ảnh chung cô dâu chú rể (Ảnh bìa Polaroid đầu trang)</span>
+              <span id="cover-status-pill" class="photo-pill-count">Chưa chọn (dùng ảnh mẫu)</span>
+            </div>
+            <p class="photo-card-desc">Chọn 1 ảnh chung đẹp nhất của hai bạn để hiển thị trên khung Polaroid nghiêng kèm băng keo &amp; dấu sáp.</p>
+            <input id="f-cover-photo" type="file" accept="image/*" onchange="onUploadCoverPhoto(event)" />
+            <div id="cover-preview-box" class="cover-preview-box">
+              <img id="cover-preview-img" alt="Ảnh chung cô dâu chú rể" />
+              <button class="remove-thumb" type="button" onclick="clearCoverPhoto()" title="Xóa ảnh chung">×</button>
+            </div>
+          </div>
         </div>
 
-        <div class="section-group-title">4. Số tài khoản nhận quà mừng</div>
+        <div class="field span-all">
+          <div class="photo-upload-card">
+            <div class="photo-card-head">
+              <span class="photo-card-title">B. Album ảnh cưới (Tối đa 10 ảnh)</span>
+              <span id="album-status-pill" class="photo-pill-count">0 / 10 ảnh</span>
+            </div>
+            <p class="photo-card-desc">Chọn tối đa 10 ảnh cho phần ALBUM ẢNH xếp lớp bên dưới. Các ô 1 → 10 hiển thị tách biệt để dễ kiểm tra và xóa từng ảnh.</p>
+            <input id="f-album-photos" type="file" accept="image/*" multiple onchange="onUploadAlbumPhotos(event)" />
+            <div id="album-10-grid" class="album-10-grid"></div>
+            <small>Nếu có tải ảnh album riêng, Mẫu 1 sẽ hiển thị đúng bộ ảnh bạn đã tải (tối đa 10 ảnh).</small>
+          </div>
+        </div>
+
+        <div class="sec-divider">4. Địa điểm &amp; Bản đồ chỉ đường</div>
+
+        <div class="field span-all">
+          <label>Địa điểm tổ chức tiệc</label>
+          <input id="f-venue" type="text" placeholder="VD: Trung Tâm Hội Nghị White Palace, 194 Hoàng Văn Thụ, Phú Nhuận" />
+        </div>
+        <div class="field span-all">
+          <label>Link Google Maps chỉ đường</label>
+          <input id="f-map" type="url" placeholder="Dán link Google Maps (nếu bỏ trống sẽ tự tạo theo địa điểm)" />
+        </div>
+
+        <div class="sec-divider">5. Số tài khoản nhận quà mừng</div>
 
         <div class="field">
-          <label>Ngân hàng nhận mừng (Chú rể / Nhà trai)</label>
-          <input id="in-bank-groom" type="text" placeholder="VD: Vietcombank" />
+          <label>Ngân hàng (Nhà Trai / Chú Rể)</label>
+          <input id="f-bank-groom" type="text" placeholder="VD: Vietcombank" />
         </div>
         <div class="field">
-          <label>Số tài khoản nhận mừng (Chú rể / Nhà trai)</label>
-          <input id="in-acc-groom" type="text" placeholder="VD: 0123456789" />
+          <label>Số tài khoản (Nhà Trai / Chú Rể)</label>
+          <input id="f-acc-groom" type="text" placeholder="VD: 0123456789" />
         </div>
-        <div class="field full-col">
-          <label>Chủ tài khoản (Chú rể / Nhà trai)</label>
-          <input id="in-holder-groom" type="text" placeholder="VD: TRAN HOANG NAM" />
+        <div class="field span-all">
+          <label>Chủ tài khoản (Nhà Trai / Chú Rể)</label>
+          <input id="f-holder-groom" type="text" placeholder="VD: NGUYEN HOANG NAM" />
         </div>
 
         <div class="field">
-          <label>Ngân hàng nhận mừng (Cô dâu / Nhà gái)</label>
-          <input id="in-bank-bride" type="text" placeholder="VD: Techcombank" />
+          <label>Ngân hàng (Nhà Gái / Cô Dâu)</label>
+          <input id="f-bank-bride" type="text" placeholder="VD: Techcombank" />
         </div>
         <div class="field">
-          <label>Số tài khoản nhận mừng (Cô dâu / Nhà gái)</label>
-          <input id="in-acc-bride" type="text" placeholder="VD: 9876543210" />
+          <label>Số tài khoản (Nhà Gái / Cô Dâu)</label>
+          <input id="f-acc-bride" type="text" placeholder="VD: 9876543210" />
         </div>
-        <div class="field full-col">
-          <label>Chủ tài khoản (Cô dâu / Nhà gái)</label>
-          <input id="in-holder-bride" type="text" placeholder="VD: LE THANH TU" />
+        <div class="field span-all">
+          <label>Chủ tài khoản (Nhà Gái / Cô Dâu)</label>
+          <input id="f-holder-bride" type="text" placeholder="VD: TRAN THAO VY" />
         </div>
 
-        <div class="section-group-title">5. Khách mời</div>
+        <div class="sec-divider">6. Tên khách mời (tùy chọn)</div>
 
-        <div class="field full-col">
-          <label>Tên khách mời muốn hiển thị (tùy chọn)</label>
-          <input id="in-guest" type="text" placeholder="VD: Anh Tuấn" />
+        <div class="field span-all">
+          <label>Tên khách mời hiển thị trên thiệp</label>
+          <input id="f-guest" type="text" placeholder="VD: Anh Tuấn" />
         </div>
       </div>
 
-      <div class="action-bar">
-        <button class="btn-select" type="button" onclick="openPreviewWithInfo()">Xem thử mẫu thiệp đã chọn</button>
-        <button class="btn-demo" type="button" onclick="backToShowcase()">Chọn mẫu khác</button>
+      <div class="submit-bar">
+        <button class="btn-primary" type="button" onclick="convertToTemplate1()">Chuyển đổi sang Mẫu 1</button>
+        <button class="btn-secondary" type="button" onclick="returnToTemplates()">Đổi mẫu khác</button>
       </div>
     </section>
   </main>
 
   <script>
-    const TEMPLATES = [
+    const TEMPLATE_LIST = [
       {
         id: "m1",
-        file: "thiep-1.html",
-        tag: "Mẫu 01 • Truyền Thống",
-        name: "Đỏ Son Hỷ Sự",
-        desc: "Màn phong bì chữ Hỷ, thông tin nhà trai nhà gái, bản đồ chỉ đường, số tài khoản mừng cưới và album ảnh.",
+        target: "thiep-1.html",
+        badge: "Mẫu 01 • Kem Ngà Editorial",
+        title: "Giấy Kem & Hoa Khô",
+        desc: "Nền giấy kem nhã nhặn, ảnh polaroid kèm dấu sáp, album 10 ảnh trượt xếp lớp, lịch ngày cưới, bản đồ chỉ đường, dress code & lịch trình.",
         cover: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=700&q=80"
       }
     ];
 
-    let selectedTemplate = null;
+    const MAX_ALBUM = 10;
+    let activeTpl = null;
+    let coverPhotoData = "";
+    let albumPhotoSlots = Array(MAX_ALBUM).fill("");
 
-    function renderShowcase() {
-      const box = document.getElementById("templates-list");
-      box.innerHTML = TEMPLATES.map((t, i) => `
+    function renderTemplateCards() {
+      const box = document.getElementById("template-cards");
+      box.innerHTML = TEMPLATE_LIST.map((tpl, idx) => `
         <article class="tpl-card">
-          <div class="tpl-cover">
-            <img src="${t.cover}" alt="${t.name}" />
-            <span class="tpl-tag">${t.tag}</span>
+          <div class="tpl-thumb">
+            <img src="${tpl.cover}" alt="${tpl.title}" />
+            <span class="tpl-badge">${tpl.badge}</span>
           </div>
           <div class="tpl-body">
             <div>
-              <h2 class="serif">${t.name}</h2>
-              <p>${t.desc}</p>
+              <h2 class="serif">${tpl.title}</h2>
+              <p>${tpl.desc}</p>
             </div>
-            <div class="btn-row">
-              <button class="btn-select" type="button" onclick="chooseTemplate(${i})">Chọn mẫu này</button>
-              <a class="btn-demo" href="${t.file}">Xem mẫu</a>
+            <div class="btn-group">
+              <button class="btn-primary" type="button" onclick="openEditorFor(${idx})">Chọn mẫu này</button>
+              <a class="btn-secondary" href="${tpl.target}">Xem mẫu</a>
             </div>
           </div>
         </article>
       `).join("");
     }
 
-    function chooseTemplate(index) {
-      selectedTemplate = TEMPLATES[index];
-      document.getElementById("chosen-badge").textContent = selectedTemplate.tag;
-      document.getElementById("chosen-title").textContent = `Nhập thông tin — ${selectedTemplate.name}`;
-      document.getElementById("showcase-step").classList.add("hidden");
-      document.getElementById("editor-step").classList.add("active");
-      document.getElementById("back-to-templates").classList.add("show");
+    function openEditorFor(idx) {
+      activeTpl = TEMPLATE_LIST[idx];
+      document.getElementById("active-badge").textContent = activeTpl.badge;
+      document.getElementById("active-heading").textContent = `Nhập thông tin & tải ảnh — ${activeTpl.title}`;
+      document.getElementById("showcase-view").classList.add("hidden");
+      document.getElementById("editor-view").classList.add("active");
+      document.getElementById("btn-back").classList.add("show");
+      renderCoverPreview();
+      renderTenSlots();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function backToShowcase() {
-      selectedTemplate = null;
-      document.getElementById("editor-step").classList.remove("active");
-      document.getElementById("showcase-step").classList.remove("hidden");
-      document.getElementById("back-to-templates").classList.remove("show");
+    function returnToTemplates() {
+      activeTpl = null;
+      document.getElementById("editor-view").classList.remove("active");
+      document.getElementById("showcase-view").classList.remove("hidden");
+      document.getElementById("btn-back").classList.remove("show");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function openPreviewWithInfo() {
-      if (!selectedTemplate) return;
-      const draft = {
-        groom: document.getElementById("in-groom").value.trim(),
-        bride: document.getElementById("in-bride").value.trim(),
-        date: document.getElementById("in-date").value,
-        time: document.getElementById("in-time").value.trim(),
-        parentGroom: document.getElementById("in-parent-groom").value.trim(),
-        parentBride: document.getElementById("in-parent-bride").value.trim(),
-        venue: document.getElementById("in-venue").value.trim(),
-        map: document.getElementById("in-map").value.trim(),
-        bankGroom: document.getElementById("in-bank-groom").value.trim(),
-        accGroom: document.getElementById("in-acc-groom").value.trim(),
-        holderGroom: document.getElementById("in-holder-groom").value.trim(),
-        bankBride: document.getElementById("in-bank-bride").value.trim(),
-        accBride: document.getElementById("in-acc-bride").value.trim(),
-        holderBride: document.getElementById("in-holder-bride").value.trim()
+    function compressPhoto(file, maxSide = 780, quality = 0.65) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width;
+            let h = img.height;
+            if (w > h && w > maxSide) {
+              h = Math.round((h * maxSide) / w);
+              w = maxSide;
+            } else if (h >= w && h > maxSide) {
+              w = Math.round((w * maxSide) / h);
+              h = maxSide;
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function onUploadCoverPhoto(ev) {
+      const file = (ev.target.files && ev.target.files[0]) || null;
+      if (!file || !file.type.startsWith("image/")) return;
+      coverPhotoData = await compressPhoto(file, 860, 0.7);
+      ev.target.value = "";
+      renderCoverPreview();
+    }
+
+    function clearCoverPhoto() {
+      coverPhotoData = "";
+      renderCoverPreview();
+    }
+
+    function renderCoverPreview() {
+      const box = document.getElementById("cover-preview-box");
+      const img = document.getElementById("cover-preview-img");
+      const pill = document.getElementById("cover-status-pill");
+      if (coverPhotoData) {
+        img.src = coverPhotoData;
+        box.classList.add("has-img");
+        pill.textContent = "Đã chọn 1 ảnh chung";
+      } else {
+        img.src = "";
+        box.classList.remove("has-img");
+        pill.textContent = "Chưa chọn (dùng ảnh mẫu)";
+      }
+    }
+
+    async function onUploadAlbumPhotos(ev) {
+      const files = Array.from(ev.target.files || []).filter((f) => f.type.startsWith("image/"));
+      if (!files.length) return;
+
+      for (const file of files) {
+        const emptyIdx = albumPhotoSlots.findIndex((item) => !item);
+        if (emptyIdx === -1) break;
+        albumPhotoSlots[emptyIdx] = await compressPhoto(file, 740, 0.62);
+      }
+
+      ev.target.value = "";
+      renderTenSlots();
+    }
+
+    function clearAlbumSlot(idx) {
+      albumPhotoSlots[idx] = "";
+      renderTenSlots();
+    }
+
+    function renderTenSlots() {
+      const grid = document.getElementById("album-10-grid");
+      const pill = document.getElementById("album-status-pill");
+      const filledCount = albumPhotoSlots.filter(Boolean).length;
+      pill.textContent = `${filledCount} / ${MAX_ALBUM} ảnh`;
+
+      grid.innerHTML = albumPhotoSlots.map((src, idx) => {
+        if (src) {
+          return `
+            <div class="album-slot filled">
+              <img src="${src}" alt="Album ảnh ${idx + 1}" />
+              <button class="remove-thumb" type="button" onclick="clearAlbumSlot(${idx})" title="Xóa ảnh ${idx + 1}">×</button>
+            </div>
+          `;
+        }
+        return `
+          <div class="album-slot">
+            <span class="slot-num">Ảnh ${idx + 1}</span>
+            <span class="slot-hint">Trống</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function convertToTemplate1() {
+      const targetFile = (activeTpl && activeTpl.target) || "thiep-1.html";
+      const filledAlbum = albumPhotoSlots.filter(Boolean).slice(0, MAX_ALBUM);
+      const mergedPhotos = coverPhotoData
+        ? [coverPhotoData, ...filledAlbum]
+        : filledAlbum;
+
+      const payload = {
+        groom: document.getElementById("f-groom").value.trim(),
+        bride: document.getElementById("f-bride").value.trim(),
+        date: document.getElementById("f-date").value,
+        time: document.getElementById("f-time").value.trim(),
+        welcomeTime: document.getElementById("f-welcome").value.trim(),
+        lunar: document.getElementById("f-lunar").value.trim(),
+        parentGroom: document.getElementById("f-parent-groom").value.trim(),
+        parentBride: document.getElementById("f-parent-bride").value.trim(),
+        venue: document.getElementById("f-venue").value.trim(),
+        map: document.getElementById("f-map").value.trim(),
+        bankGroom: document.getElementById("f-bank-groom").value.trim(),
+        accGroom: document.getElementById("f-acc-groom").value.trim(),
+        holderGroom: document.getElementById("f-holder-groom").value.trim(),
+        bankBride: document.getElementById("f-bank-bride").value.trim(),
+        accBride: document.getElementById("f-acc-bride").value.trim(),
+        holderBride: document.getElementById("f-holder-bride").value.trim(),
+        coverPhoto: coverPhotoData,
+        albumPhotos: filledAlbum,
+        photos: mergedPhotos
       };
-      localStorage.setItem("wedding_draft_preview", JSON.stringify(draft));
 
-      const url = new URL(selectedTemplate.file, window.location.href);
-      const guest = document.getElementById("in-guest").value.trim();
-      if (guest) url.searchParams.set("khach", guest);
-      window.location.href = url.toString();
+      try {
+        localStorage.setItem("wedding_draft_preview", JSON.stringify(payload));
+      } catch (e) {
+        payload.albumPhotos = filledAlbum.slice(0, 6);
+        payload.photos = coverPhotoData
+          ? [coverPhotoData, ...payload.albumPhotos]
+          : payload.albumPhotos;
+        localStorage.setItem("wedding_draft_preview", JSON.stringify(payload));
+      }
+
+      const nextUrl = new URL(targetFile, window.location.href);
+      const guestName = document.getElementById("f-guest").value.trim();
+      if (guestName) nextUrl.searchParams.set("khach", guestName);
+      window.location.href = nextUrl.toString();
     }
 
-    renderShowcase();
+    renderTemplateCards();
   </script>
 </body>
 </html>
