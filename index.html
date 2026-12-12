@@ -49,7 +49,7 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       padding: 12px 20px;
@@ -178,7 +178,7 @@
     /* Editor Split */
     .editor-grid {
       display: grid;
-      grid-template-columns: minmax(320px, 440px) 1fr;
+      grid-template-columns: minmax(320px, 460px) 1fr;
       gap: 24px;
       align-items: start;
     }
@@ -207,8 +207,74 @@
     }
 
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-
     .divider { height: 1px; background: var(--border); margin: 18px 0; }
+
+    /* Album Upload Zone */
+    .upload-box {
+      border: 2px dashed #d8b4b8;
+      background: #fff9fa;
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.2s;
+      display: block;
+    }
+
+    .upload-box:hover {
+      border-color: var(--accent);
+      background: #fdf0f2;
+    }
+
+    .album-manage-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .album-thumb-item {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #f3ece7;
+    }
+
+    .album-thumb-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .album-thumb-del {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.72);
+      color: #fff;
+      font-size: 12px;
+      display: grid;
+      place-items: center;
+      line-height: 1;
+    }
+
+    .album-thumb-badge {
+      position: absolute;
+      bottom: 4px;
+      left: 4px;
+      background: rgba(159, 43, 54, 0.88);
+      color: #fff;
+      font-size: 10px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
 
     /* Phone Frame Preview */
     .phone-stage {
@@ -217,6 +283,8 @@
       padding: 18px;
       display: flex;
       justify-content: center;
+      position: sticky;
+      top: 76px;
     }
 
     .phone-frame {
@@ -233,7 +301,7 @@
 
     /* Wedding Invitation Themes */
     .invite-shell {
-      padding: 28px 20px 44px;
+      padding: 26px 18px 44px;
       text-align: center;
       position: relative;
       min-height: 100%;
@@ -274,7 +342,7 @@
       font-weight: 600;
       padding: 4px 10px;
       border-radius: 999px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .guest-badge {
@@ -285,26 +353,147 @@
       border-radius: 12px;
       font-size: 13px;
       font-weight: 600;
-      margin: 10px auto 16px;
-      max-width: 92%;
+      margin: 10px auto 14px;
+      max-width: 94%;
     }
 
     .couple-names {
       font-size: 32px;
       line-height: 1.2;
       color: var(--inv-accent);
-      margin: 8px 0;
+      margin: 6px 0;
     }
 
-    .couple-photo {
-      width: 170px;
-      height: 170px;
+    /* Animated Wedding Album Carousel */
+    .album-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 3px solid var(--inv-gold);
+      margin: 14px auto 10px;
+      background: #efe7e1;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+      touch-action: pan-y;
+    }
+
+    .album-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.65s cubic-bezier(0.25, 0.85, 0.35, 1);
+    }
+
+    .album-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .album-slide img {
+      width: 100%;
+      height: 100%;
       object-fit: cover;
-      border-radius: 999px;
-      border: 4px solid var(--inv-gold);
-      margin: 14px auto;
       display: block;
-      background: #f3ece7;
+    }
+
+    /* Effect: Ken Burns Zoom & Pan */
+    .effect-kenburns .album-slide.active img {
+      animation: kenBurnsPan 6.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes kenBurnsPan {
+      0% { transform: scale(1) translate(0, 0); }
+      100% { transform: scale(1.14) translate(-2.5%, -1.5%); }
+    }
+
+    /* Effect: Fade */
+    .effect-fade .album-track {
+      display: block;
+      position: relative;
+      transform: none !important;
+    }
+
+    .effect-fade .album-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.85s ease;
+    }
+
+    .effect-fade .album-slide.active {
+      opacity: 1;
+      z-index: 2;
+    }
+
+    .album-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 10;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--inv-accent);
+      font-weight: 700;
+      font-size: 16px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    }
+
+    .album-nav-prev { left: 10px; }
+    .album-nav-next { right: 10px; }
+
+    .album-caption-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 9;
+      padding: 22px 12px 10px;
+      background: linear-gradient(to top, rgba(0,0,0,0.62), transparent);
+      color: #fff;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .album-dots {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .album-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      overflow: hidden;
+      opacity: 0.5;
+      border: 2px solid transparent;
+      transition: 0.2s;
+      padding: 0;
+      background: none;
+    }
+
+    .album-dot.active {
+      opacity: 1;
+      border-color: var(--inv-accent);
+      transform: scale(1.08);
+    }
+
+    .album-dot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .countdown-box {
@@ -466,7 +655,7 @@
     <section id="view-landing" class="view active">
       <div class="hero">
         <h1>Thiệp Mời Cưới Online Chuẩn 4.0</h1>
-        <p>Tự tay thiết kế thiệp cưới trên điện thoại chỉ trong 5 phút, cá nhân hóa lời mời cho từng khách, xác nhận tham dự tự động và gửi link qua Zalo siêu nhanh cùng <strong>Thiệp wedding</strong>.</p>
+        <p>Tự tay thiết kế thiệp cưới trên điện thoại chỉ trong 5 phút, tải lên album 5 ảnh cưới chuyển động nghệ thuật, cá nhân hóa lời mời từng khách và gửi qua Zalo siêu nhanh cùng <strong>Thiệp wedding</strong>.</p>
         <div class="hero-actions">
           <button class="btn-primary" onclick="switchView('editor')">Bắt đầu thiết kế miễn phí</button>
           <button class="btn-outline" onclick="openGuestEnvelope()">Xem bản demo khách mời</button>
@@ -494,7 +683,7 @@
             <div class="theme-preview-box" style="background:#f7f5f2;border:1px solid #e3ded8;color:#3d352e;">
               <span style="font-size:11px;letter-spacing:2px;">MINIMALIST</span>
               <div class="serif" style="font-size:26px;">Tối Giản Hàn Quốc</div>
-              <small style="color:#6b5d56;">Tinh tế, hiện đại, tôn vinh ảnh cưới</small>
+              <small style="color:#6b5d56;">Tinh tế, hiện đại, tôn vinh album ảnh cưới</small>
             </div>
             <h3>Mẫu Tối Giản Hàn Quốc</h3>
             <p style="font-size:13.5px;color:var(--muted);margin-top:6px;">Bố cục thoáng đãng, chữ thanh mảnh, tối ưu trải nghiệm đọc trên iPhone.</p>
@@ -524,8 +713,8 @@
             <h3>Gói Dùng Thử</h3>
             <div class="price-tag">0đ</div>
             <ul class="feature-list">
-              <li>Chỉnh sửa đầy đủ nội dung & ảnh cưới</li>
-              <li>Xem trước trực tiếp trên điện thoại</li>
+              <li>Chỉnh sửa đầy đủ nội dung & album 5 ảnh</li>
+              <li>Hiệu ứng chuyển động trái phải & Ken Burns</li>
               <li>Có nhãn dùng thử trên thiệp</li>
             </ul>
           </div>
@@ -576,6 +765,32 @@
             </select>
           </div>
 
+          <!-- ALBUM 5 ẢNH CƯỚI -->
+          <div class="divider"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <h3 style="font-size:20px;">Album ảnh cưới (<span id="album-count">0</span>/5 ảnh)</h3>
+            <button type="button" class="btn-outline" style="padding:4px 10px;font-size:12px;" onclick="resetSampleAlbum()">Khôi phục ảnh mẫu</button>
+          </div>
+
+          <label class="upload-box" for="inp-photos">
+            <div style="font-size:24px;margin-bottom:4px;">📸</div>
+            <div style="font-weight:600;color:var(--accent);">Chạm để chọn ảnh cưới từ điện thoại</div>
+            <small style="color:var(--muted);">Chọn tối đa 5 ảnh • Tự động nén siêu nét không lo đầy bộ nhớ</small>
+            <input id="inp-photos" type="file" accept="image/*" multiple style="display:none;" onchange="handleAlbumUpload(event)" />
+          </label>
+
+          <div id="album-manage-grid" class="album-manage-grid"></div>
+
+          <div class="form-group" style="margin-top:12px;">
+            <label>Hiệu ứng chuyển động Album</label>
+            <select id="inp-slide-effect" onchange="syncFromInputs()">
+              <option value="slide">Trượt ngang Trái ↔ Phải mượt mà</option>
+              <option value="kenburns">Điện ảnh (Phóng nhẹ & Lia góc nhìn)</option>
+              <option value="fade">Chuyển cảnh Mờ ảo Lãng mạn</option>
+            </select>
+          </div>
+
+          <div class="divider"></div>
           <div class="form-row">
             <div class="form-group">
               <label>Tên Chú Rể</label>
@@ -613,17 +828,11 @@
             <textarea id="inp-message" rows="3" oninput="syncFromInputs()"></textarea>
           </div>
 
-          <div class="form-group">
-            <label>Ảnh cưới (tải từ máy hoặc dán link ảnh)</label>
-            <input type="file" accept="image/*" onchange="handlePhotoUpload(event)" style="margin-bottom:8px;" />
-            <input id="inp-photo" type="url" placeholder="https://..." oninput="syncFromInputs()" />
-          </div>
-
           <div class="divider"></div>
           <h3 style="font-size:20px;margin-bottom:10px;">Hộp mừng cưới VietQR</h3>
           <div class="form-row">
             <div class="form-group">
-              <label>Mã / Tên ngân hàng (VD: MB, VCB, ICB)</label>
+              <label>Mã ngân hàng (VD: MB, VCB, ICB)</label>
               <input id="inp-bank" type="text" oninput="syncFromInputs()" />
             </div>
             <div class="form-group">
@@ -705,9 +914,9 @@
     <div class="envelope-card">
       <div style="font-size:12px;letter-spacing:2px;color:#8c6239;font-weight:600;">THIỆP MỜI CƯỚI TRỰC TUYẾN</div>
       <div id="env-guest-name" style="margin-top:10px;font-weight:600;color:#9f2b36;">Trân trọng kính mời</div>
-      <h2 id="env-couple" style="font-size:30px;color:#221b18;margin-top:4px;">Minh Anh & Thu Hà</h2>
+      <h2 id="env-couple" style="font-size:30px;color:#221b18;margin-top:4px;">Hoàng Minh & Lan Anh</h2>
       <div class="wax-seal">♥</div>
-      <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">Chạm để mở phong bì và phát nhạc nền</p>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">Chạm để mở phong bì, xem album cưới và phát nhạc nền</p>
       <button class="btn-primary" style="width:100%;" onclick="openInvitationFromEnvelope()">Mở thiệp ngay</button>
     </div>
   </div>
@@ -731,11 +940,20 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    const STORAGE_KEY = 'thiep_wedding_state_v1';
-    const RSVP_KEY = 'thiep_wedding_rsvp_v1';
+    const STORAGE_KEY = 'thiep_wedding_state_v2';
+    const RSVP_KEY = 'thiep_wedding_rsvp_v2';
+    const MAX_PHOTOS = 5;
+
+    const samplePhotos = [
+      'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=800&q=80'
+    ];
 
     const defaultState = {
       theme: 'traditional',
+      slideEffect: 'slide',
+      photos: [...samplePhotos],
       groom: 'Hoàng Minh',
       bride: 'Lan Anh',
       date: '2026-11-22',
@@ -743,7 +961,6 @@
       venue: 'Trung tâm Tiệc cưới Hoàng Gia, Quảng Ninh',
       map: 'https://maps.google.com/?q=Quang+Ninh',
       message: 'Trân trọng kính mời gia đình và bạn bè đến chung vui cùng chúng tôi trong ngày trọng đại.',
-      photo: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80',
       bank: 'MB',
       acc: '0123456789',
       accname: 'HOANG MINH',
@@ -758,6 +975,9 @@
 
     let state = loadState();
     let rsvps = loadRsvps();
+    let currentSlideIdx = 0;
+    let slideAutoTimer = null;
+    let touchStartX = 0;
     let audioCtx = null;
     let musicTimer = null;
     let isPlayingMusic = false;
@@ -768,6 +988,9 @@
         const params = new URLSearchParams(window.location.search);
         const urlGuest = params.get('khach');
         const merged = { ...defaultState, ...(saved || {}) };
+        if (!Array.isArray(merged.photos) || merged.photos.length === 0) {
+          merged.photos = [...samplePhotos];
+        }
         if (urlGuest) merged.guestName = urlGuest;
         return merged;
       } catch {
@@ -784,15 +1007,19 @@
     }
 
     function saveAll() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      localStorage.setItem(RSVP_KEY, JSON.stringify(rsvps));
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        localStorage.setItem(RSVP_KEY, JSON.stringify(rsvps));
+      } catch (e) {
+        showToast('Bộ nhớ trình duyệt đầy, hãy xóa bớt ảnh cũ nhé!');
+      }
     }
 
     function showToast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.add('show');
-      setTimeout(() => el.classList.remove('show'), 2600);
+      setTimeout(() => el.classList.remove('show'), 2800);
     }
 
     function switchView(viewName) {
@@ -812,8 +1039,101 @@
       switchView('editor');
     }
 
+    /* Compress image client-side so 5 phone photos fit smoothly in storage */
+    function compressImageFile(file, maxWidth = 900, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = reject;
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / Math.max(img.width, img.height));
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleAlbumUpload(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+
+      const remaining = MAX_PHOTOS - state.photos.length;
+      if (remaining <= 0) {
+        showToast('Album đã đạt tối đa 5 ảnh. Hãy xóa bớt ảnh cũ để thêm mới!');
+        event.target.value = '';
+        return;
+      }
+
+      const selected = files.slice(0, remaining);
+      showToast(`Đang xử lý ${selected.length} ảnh cưới...`);
+
+      for (const file of selected) {
+        try {
+          const compressedDataUrl = await compressImageFile(file);
+          state.photos.push(compressedDataUrl);
+        } catch {
+          showToast(`Không đọc được tệp ${file.name}`);
+        }
+      }
+
+      event.target.value = '';
+      currentSlideIdx = Math.max(0, state.photos.length - 1);
+      saveAll();
+      renderAlbumManager();
+      renderPreviews();
+      showToast(`Đã thêm ${selected.length} ảnh vào album (${state.photos.length}/5)`);
+    }
+
+    function removeAlbumPhoto(index) {
+      state.photos.splice(index, 1);
+      if (state.photos.length === 0) {
+        state.photos = [samplePhotos[0]];
+        showToast('Cần giữ ít nhất 1 ảnh trên thiệp');
+      } else {
+        showToast('Đã xóa ảnh khỏi album');
+      }
+      currentSlideIdx = Math.min(currentSlideIdx, state.photos.length - 1);
+      saveAll();
+      renderAlbumManager();
+      renderPreviews();
+    }
+
+    function resetSampleAlbum() {
+      state.photos = [...samplePhotos];
+      currentSlideIdx = 0;
+      saveAll();
+      renderAlbumManager();
+      renderPreviews();
+      showToast('Đã khôi phục 3 ảnh cưới mẫu');
+    }
+
+    function renderAlbumManager() {
+      const grid = document.getElementById('album-manage-grid');
+      const countEl = document.getElementById('album-count');
+      if (countEl) countEl.textContent = state.photos.length;
+      if (!grid) return;
+
+      grid.innerHTML = state.photos.map((src, idx) => `
+        <div class="album-thumb-item">
+          <img src="${src}" alt="Ảnh ${idx + 1}" />
+          <span class="album-thumb-badge">#${idx + 1}</span>
+          <button type="button" class="album-thumb-del" title="Xóa ảnh" onclick="removeAlbumPhoto(${idx})">×</button>
+        </div>
+      `).join('');
+    }
+
     function populateInputs() {
       document.getElementById('inp-theme').value = state.theme;
+      document.getElementById('inp-slide-effect').value = state.slideEffect || 'slide';
       document.getElementById('inp-groom').value = state.groom;
       document.getElementById('inp-bride').value = state.bride;
       document.getElementById('inp-date').value = state.date;
@@ -821,16 +1141,17 @@
       document.getElementById('inp-venue').value = state.venue;
       document.getElementById('inp-map').value = state.map;
       document.getElementById('inp-message').value = state.message;
-      document.getElementById('inp-photo').value = state.photo;
       document.getElementById('inp-bank').value = state.bank;
       document.getElementById('inp-acc').value = state.acc;
       document.getElementById('inp-accname').value = state.accname;
       document.getElementById('inp-guest').value = state.guestName;
+      renderAlbumManager();
       updateGuestLinkPreview();
     }
 
     function syncFromInputs() {
       state.theme = document.getElementById('inp-theme').value;
+      state.slideEffect = document.getElementById('inp-slide-effect').value;
       state.groom = document.getElementById('inp-groom').value.trim() || 'Chú Rể';
       state.bride = document.getElementById('inp-bride').value.trim() || 'Cô Dâu';
       state.date = document.getElementById('inp-date').value || '2026-11-22';
@@ -838,7 +1159,6 @@
       state.venue = document.getElementById('inp-venue').value.trim() || 'Tư gia & Trung tâm tiệc cưới';
       state.map = document.getElementById('inp-map').value.trim() || 'https://maps.google.com';
       state.message = document.getElementById('inp-message').value.trim();
-      state.photo = document.getElementById('inp-photo').value.trim() || defaultState.photo;
       state.bank = document.getElementById('inp-bank').value.trim().toUpperCase() || 'MB';
       state.acc = document.getElementById('inp-acc').value.trim() || '0123456789';
       state.accname = document.getElementById('inp-accname').value.trim().toUpperCase() || 'THIEP WEDDING';
@@ -848,18 +1168,57 @@
       renderPreviews();
     }
 
-    function handlePhotoUpload(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        state.photo = reader.result;
-        document.getElementById('inp-photo').value = state.photo;
-        saveAll();
-        renderPreviews();
-        showToast('Đã tải ảnh cưới lên thiệp');
-      };
-      reader.readAsDataURL(file);
+    function moveSlide(step) {
+      const total = state.photos.length;
+      if (total <= 1) return;
+      currentSlideIdx = (currentSlideIdx + step + total) % total;
+      updateCarouselVisuals();
+      restartSlideAutoplay();
+    }
+
+    function goToSlide(idx) {
+      currentSlideIdx = idx;
+      updateCarouselVisuals();
+      restartSlideAutoplay();
+    }
+
+    function updateCarouselVisuals() {
+      document.querySelectorAll('.album-track').forEach(track => {
+        track.style.transform = `translateX(-${currentSlideIdx * 100}%)`;
+      });
+      document.querySelectorAll('.album-stage').forEach(stage => {
+        stage.querySelectorAll('.album-slide').forEach((s, i) => {
+          s.classList.toggle('active', i === currentSlideIdx);
+        });
+        const counter = stage.querySelector('.album-counter-text');
+        if (counter) counter.textContent = `${currentSlideIdx + 1} / ${state.photos.length}`;
+      });
+      document.querySelectorAll('.album-dots').forEach(dotsWrap => {
+        dotsWrap.querySelectorAll('.album-dot').forEach((d, i) => {
+          d.classList.toggle('active', i === currentSlideIdx);
+        });
+      });
+    }
+
+    function handleTouchStart(e) {
+      touchStartX = e.touches[0].clientX;
+    }
+
+    function handleTouchEnd(e) {
+      const diff = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(diff) > 35) {
+        moveSlide(diff < 0 ? 1 : -1);
+      }
+    }
+
+    function restartSlideAutoplay() {
+      clearInterval(slideAutoTimer);
+      if (state.photos.length > 1) {
+        slideAutoTimer = setInterval(() => {
+          currentSlideIdx = (currentSlideIdx + 1) % state.photos.length;
+          updateCarouselVisuals();
+        }, 3800);
+      }
     }
 
     function getShareUrl(guestName) {
@@ -901,6 +1260,10 @@
 
     function buildInvitationHTML(isInteractive) {
       const cd = getCountdownParts(state.date);
+      const photos = state.photos.length ? state.photos : samplePhotos;
+      const safeIdx = Math.min(currentSlideIdx, photos.length - 1);
+      const effectClass = `effect-${state.slideEffect || 'slide'}`;
+
       const qrGift = getVietQrUrl(
         state.bank,
         state.acc,
@@ -915,6 +1278,21 @@
         ? ''
         : `<div class="demo-watermark">Bản xem thử — Thiệp wedding</div>`;
 
+      const navButtons = photos.length > 1 ? `
+        <button type="button" class="album-nav-btn album-nav-prev" onclick="moveSlide(-1)" aria-label="Ảnh trước">‹</button>
+        <button type="button" class="album-nav-btn album-nav-next" onclick="moveSlide(1)" aria-label="Ảnh sau">›</button>
+      ` : '';
+
+      const thumbDots = photos.length > 1 ? `
+        <div class="album-dots">
+          ${photos.map((src, i) => `
+            <button type="button" class="album-dot ${i === safeIdx ? 'active' : ''}" onclick="goToSlide(${i})">
+              <img src="${src}" alt="Thumb ${i + 1}" />
+            </button>
+          `).join('')}
+        </div>
+      ` : '';
+
       return `
         <div class="invite-shell theme-${state.theme}">
           ${watermark}
@@ -922,14 +1300,31 @@
           <h2 class="couple-names">${escapeHTML(state.groom)} &amp; ${escapeHTML(state.bride)}</h2>
           <div style="font-size:13px;opacity:0.85;">Ngày ${escapeHTML(state.date)} • ${escapeHTML(state.time)}</div>
           ${guestGreeting}
-          <img class="couple-photo" src="${escapeHTML(state.photo)}" alt="Ảnh cưới ${escapeHTML(state.groom)} và ${escapeHTML(state.bride)}" onerror="this.src='${defaultState.photo}'" />
+
+          <!-- ALBUM ẢNH CƯỚI CHUYỂN ĐỘNG -->
+          <div class="album-stage ${effectClass}" ontouchstart="handleTouchStart(event)" ontouchend="handleTouchEnd(event)">
+            ${navButtons}
+            <div class="album-track" style="transform:translateX(-${safeIdx * 100}%);">
+              ${photos.map((src, i) => `
+                <div class="album-slide ${i === safeIdx ? 'active' : ''}">
+                  <img src="${src}" alt="Album cưới ${i + 1}" />
+                </div>
+              `).join('')}
+            </div>
+            <div class="album-caption-bar">
+              <span>Khoảnh khắc hạnh phúc</span>
+              <span class="album-counter-text">${safeIdx + 1} / ${photos.length}</span>
+            </div>
+          </div>
+          ${thumbDots}
+
           <p style="font-size:13.5px;margin:10px 0 14px;">${escapeHTML(state.message)}</p>
 
           <div class="countdown-box">
-            <div class="cd-item"><div class="cd-num">${cd.days}</div><div class="cd-lbl">Ngày</div></div>
-            <div class="cd-item"><div class="cd-num">${cd.hours}</div><div class="cd-lbl">Giờ</div></div>
-            <div class="cd-item"><div class="cd-num">${cd.mins}</div><div class="cd-lbl">Phút</div></div>
-            <div class="cd-item"><div class="cd-num">${cd.secs}</div><div class="cd-lbl">Giây</div></div>
+            <div class="cd-item"><div class="cd-num" data-cd="days">${cd.days}</div><div class="cd-lbl">Ngày</div></div>
+            <div class="cd-item"><div class="cd-num" data-cd="hours">${cd.hours}</div><div class="cd-lbl">Giờ</div></div>
+            <div class="cd-item"><div class="cd-num" data-cd="mins">${cd.mins}</div><div class="cd-lbl">Phút</div></div>
+            <div class="cd-item"><div class="cd-num" data-cd="secs">${cd.secs}</div><div class="cd-lbl">Giây</div></div>
           </div>
 
           <div class="inv-card">
@@ -986,6 +1381,14 @@
       const gFrame = document.getElementById('guest-frame');
       if (pFrame) pFrame.innerHTML = buildInvitationHTML(false);
       if (gFrame) gFrame.innerHTML = buildInvitationHTML(true);
+    }
+
+    function tickCountdownOnly() {
+      const cd = getCountdownParts(state.date);
+      document.querySelectorAll('[data-cd="days"]').forEach(el => el.textContent = cd.days);
+      document.querySelectorAll('[data-cd="hours"]').forEach(el => el.textContent = cd.hours);
+      document.querySelectorAll('[data-cd="mins"]').forEach(el => el.textContent = cd.mins);
+      document.querySelectorAll('[data-cd="secs"]').forEach(el => el.textContent = cd.secs);
     }
 
     function submitRsvp(suffix) {
@@ -1072,6 +1475,7 @@
       switchView('guest');
       startMusic();
       spawnPetals();
+      restartSlideAutoplay();
     }
 
     function spawnPetals() {
@@ -1145,10 +1549,11 @@
         .replace(/'/g, '&#39;');
     }
 
-    setInterval(renderPreviews, 1000);
+    setInterval(tickCountdownOnly, 1000);
     populateInputs();
     renderPreviews();
     renderRsvpTable();
+    restartSlideAutoplay();
   </script>
 </body>
 </html>
