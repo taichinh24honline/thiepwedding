@@ -127,10 +127,11 @@
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
       font-weight: 500;
-      font-size: clamp(36px, 9.5vw, 46px);
-      color: #5d4d42;
+      font-size: clamp(34px, 8.8vw, 44px);
+      color: #5b4b40;
       line-height: 1.15;
       margin-top: 6px;
+      letter-spacing: 0.3px;
     }
 
     .guest-tag {
@@ -146,33 +147,35 @@
 
     .polaroid-box {
       position: relative;
-      width: 282px;
-      margin: 22px auto 12px;
+      width: 312px;
+      max-width: 92vw;
+      margin: 22px auto 14px;
     }
 
     .washi-tape {
       position: absolute;
       top: -11px;
       left: 50%;
-      transform: translateX(-50%) rotate(-3deg);
-      width: 82px;
-      height: 24px;
-      background: linear-gradient(135deg, rgba(218, 188, 138, 0.82), rgba(196, 160, 106, 0.72));
+      transform: translateX(-50%) rotate(-1.5deg);
+      width: 84px;
+      height: 23px;
+      background: linear-gradient(135deg, rgba(224, 198, 152, 0.88), rgba(202, 170, 118, 0.78));
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
       z-index: 5;
     }
 
     .polaroid-card {
-      background: #fcfaf6;
-      padding: 10px 10px 30px;
+      background: #ffffff;
+      padding: 10px 10px 26px;
       box-shadow: 0 14px 28px rgba(74, 61, 53, 0.14);
-      transform: rotate(-2deg);
+      transform: rotate(-1.2deg);
     }
 
     .polaroid-card img {
       width: 100%;
-      aspect-ratio: 3 / 4.15;
+      aspect-ratio: 4 / 4.4;
       object-fit: cover;
+      object-position: 50% 20%;
       display: block;
     }
 
@@ -371,6 +374,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: 50% 20%;
       display: block;
     }
 
