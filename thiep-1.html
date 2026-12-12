@@ -146,6 +146,7 @@
       font-weight: 500;
       line-height: 1.08;
       color: #4f4138;
+      opacity: 1;
     }
 
     .cover-amp-small {
@@ -153,6 +154,7 @@
       font-size: 17px;
       color: #8c7b70;
       margin: 4px 0 2px;
+      opacity: 1;
     }
 
     .cover-ornament-line {
@@ -249,6 +251,16 @@
       background:
         radial-gradient(circle at 85% 12%, rgba(218, 168, 162, 0.22), transparent 40%),
         linear-gradient(180deg, #fbf5f3 0%, #f7eeeb 55%, #f3e8e4 100%);
+    }
+
+    /* Chế độ xem thiệp sau khi lưu & tạo link: ẩn toàn bộ nút chỉnh sửa */
+    .view-only-mode .edit-only,
+    .view-only-mode .bottom-checkout-bar {
+      display: none !important;
+    }
+
+    .view-only-mode .page-frame {
+      padding-bottom: 64px;
     }
 
     .wax-seal-btn {
@@ -981,23 +993,28 @@
       background: #fff;
     }
 
+    /* Khung căn chỉnh hiển thị trọn vẹn ảnh để không bị mất góc */
     .crop-preview-stage {
-      width: 210px;
+      width: 240px;
       height: 290px;
       margin: 12px auto;
       border-radius: 12px;
       overflow: hidden;
       border: 2px solid #7a6658;
-      background: #e9e0d2;
+      background: #efe8de;
       position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .crop-preview-stage img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       display: block;
       transform-origin: center center;
+      transition: transform 0.12s ease-out;
     }
 
     .slider-row {
@@ -1128,16 +1145,9 @@
 
     .special-text-pop {
       display: inline-block;
-      opacity: 0;
-      transform: translate3d(0, 14px, 0) scale(0.96);
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s ease-out;
-    }
-
-    .cover-splash .special-text-pop,
-    .is-visible .special-text-pop,
-    .is-converged .special-text-pop {
       opacity: 1;
       transform: translate3d(0, 0, 0) scale(1);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s ease-out;
     }
 
     /* Right-to-left album slide transition */
@@ -1238,7 +1248,7 @@
         </div>
         <button class="wax-seal-btn" type="button" onclick="scrollToRsvp()" title="Gửi lời chúc">♥</button>
       </div>
-      <button class="edit-photo-chip" type="button" onclick="openCropModal('cover')">✎ Căn chỉnh khung ảnh</button>
+      <button class="edit-photo-chip edit-only" type="button" onclick="openCropModal('cover')">✎ Căn chỉnh khung ảnh</button>
     </header>
 
     <section class="cream-card" data-anim="up">
@@ -1289,7 +1299,7 @@
           <button class="deck-arrow" type="button" onclick="stepDeck(-1)">‹</button>
           <span id="deck-counter" class="deck-count">1/4</span>
           <button class="deck-arrow" type="button" onclick="stepDeck(1)">›</button>
-          <button class="edit-photo-chip" style="margin-top:0;" type="button" onclick="openCropModal('album')">✎ Chỉnh ảnh này</button>
+          <button class="edit-photo-chip edit-only" style="margin-top:0;" type="button" onclick="openCropModal('album')">✎ Chỉnh ảnh này</button>
         </div>
       </div>
     </section>
@@ -1382,7 +1392,7 @@
   </div>
 
   <!-- Thanh Lưu lại & Thanh toán tạo link bên dưới thiệp -->
-  <div class="bottom-checkout-bar">
+  <div class="bottom-checkout-bar edit-only">
     <button class="save-draft-btn" type="button" onclick="saveCurrentDraft()">💾 Lưu lại</button>
     <button class="pay-link-btn" type="button" onclick="openCheckoutModal()">💳 Thanh toán &amp; Tạo link</button>
   </div>
@@ -1397,15 +1407,15 @@
 
       <div class="slider-row">
         <label><span>Phóng to / thu nhỏ</span><span id="crop-zoom-val">1.00x</span></label>
-        <input id="crop-zoom-inp" type="range" min="1" max="2.4" step="0.02" value="1" oninput="updateCropStage()" />
+        <input id="crop-zoom-inp" type="range" min="1" max="2.0" step="0.02" value="1" oninput="updateCropStage()" />
       </div>
       <div class="slider-row">
         <label><span>Dịch ngang (trái / phải)</span><span id="crop-x-val">0%</span></label>
-        <input id="crop-x-inp" type="range" min="-35" max="35" step="1" value="0" oninput="updateCropStage()" />
+        <input id="crop-x-inp" type="range" min="-18" max="18" step="1" value="0" oninput="updateCropStage()" />
       </div>
       <div class="slider-row">
         <label><span>Dịch dọc (lên / xuống)</span><span id="crop-y-val">0%</span></label>
-        <input id="crop-y-inp" type="range" min="-35" max="35" step="1" value="0" oninput="updateCropStage()" />
+        <input id="crop-y-inp" type="range" min="-18" max="18" step="1" value="0" oninput="updateCropStage()" />
       </div>
 
       <div style="display:flex;gap:8px;margin-top:14px;">
@@ -1489,13 +1499,13 @@
       accBride: "",
       holderBride: "TRẦN THẢO VY",
       coverPhoto: SAMPLE_PHOTOS[0],
-      coverCrop: { scale: 1, x: 0, y: -12 },
+      coverCrop: { scale: 1, x: 0, y: 0 },
       albumPhotos: [...SAMPLE_PHOTOS],
       albumCrops: [
-        { scale: 1, x: 0, y: -10 },
-        { scale: 1, x: 0, y: -10 },
-        { scale: 1, x: 0, y: -10 },
-        { scale: 1, x: 0, y: -10 }
+        { scale: 1, x: 0, y: 0 },
+        { scale: 1, x: 0, y: 0 },
+        { scale: 1, x: 0, y: 0 },
+        { scale: 1, x: 0, y: 0 }
       ]
     };
 
@@ -1637,12 +1647,22 @@
 
     let activeSlide = 0;
     let albumDir = 1;
+    let isViewOnlyCard = false;
     let currentCfg = {
       ...BASE_INFO,
       coverPhoto: SAMPLE_PHOTOS[0],
       albumPhotos: [...SAMPLE_PHOTOS],
       albumCrops: [...BASE_INFO.albumCrops]
     };
+
+    function applyViewModeState(viewOnly) {
+      isViewOnlyCard = !!viewOnly;
+      document.body.classList.toggle("view-only-mode", isViewOnlyCard);
+      if (isViewOnlyCard) {
+        closeCropModal();
+        closeCheckoutModal();
+      }
+    }
 
     function renderAll(CFG, GUEST_NAME) {
       currentCfg = CFG;
@@ -1834,6 +1854,7 @@
     let cropTargetType = "cover";
 
     function openCropModal(type) {
+      if (isViewOnlyCard) return;
       cropTargetType = type;
       const isCover = type === "cover";
       const list = currentCfg.albumPhotos && currentCfg.albumPhotos.length ? currentCfg.albumPhotos : SAMPLE_PHOTOS;
@@ -1897,12 +1918,14 @@
 
     /* Save & Payment Link Flow */
     function saveCurrentDraft() {
+      if (isViewOnlyCard) return;
       writeLocalStorageDraft(currentCfg);
       writeIndexedDBDraft(currentCfg);
       showToastBar("Đã lưu toàn bộ chỉnh sửa thiệp");
     }
 
     function openCheckoutModal() {
+      if (isViewOnlyCard) return;
       saveCurrentDraft();
       const summary = document.getElementById("checkout-summary");
       summary.innerHTML = `
@@ -1924,6 +1947,7 @@
       saveCurrentDraft();
       const baseUrl = `${window.location.origin}${window.location.pathname}`;
       const params = new URLSearchParams({
+        view: "1",
         mau: currentCfg.templateId || "mau-1",
         cr: currentCfg.groom || "",
         cd: currentCfg.bride || "",
@@ -2098,6 +2122,9 @@
       applyDraftToState(state, idbDraft);
 
       const qs = new URLSearchParams(window.location.search);
+      const viewOnly = qs.get("view") === "1" || qs.get("readonly") === "1";
+      applyViewModeState(viewOnly);
+
       if (qs.get("mau")) state.templateId = qs.get("mau").trim();
       if (qs.get("theme")) state.theme = qs.get("theme").trim();
       if (qs.get("cr")) state.groom = qs.get("cr").trim();
