@@ -396,7 +396,7 @@
     .status-note {
       margin-top: 10px;
       font-size: 12.5px;
-      color: #8b3a2b;
+      color: #6e5e53;
       min-height: 18px;
     }
   </style>
@@ -420,7 +420,7 @@
     <section id="editor-view">
       <span id="active-badge" class="selected-tag">Mẫu 01</span>
       <h2 id="active-heading" class="serif" style="font-size:28px;color:var(--taupe-dark);margin-bottom:4px;"></h2>
-      <p style="font-size:13px;color:var(--muted);">Nhập đầy đủ thông tin và ảnh rồi bấm <strong>Tạo thiệp</strong> để mở thiệp ngay lập tức.</p>
+      <p style="font-size:13px;color:var(--muted);">Nhập thông tin và ảnh rồi bấm <strong>Tạo thiệp</strong> để mở thiệp.</p>
 
       <div class="form-grid">
         <div class="sec-divider">1. Thông tin cặp đôi &amp; thời gian</div>
@@ -559,12 +559,49 @@
     ];
 
     const MAX_ALBUM = 10;
+    const DB_NAME = "WeddingCardDB";
+    const DB_STORE = "drafts";
+
     let activeTpl = TEMPLATE_LIST[0];
     let coverPhotoData = "";
     let albumPhotoSlots = Array(MAX_ALBUM).fill("");
 
     function setStatus(msg) {
       document.getElementById("status-note").textContent = msg || "";
+    }
+
+    function openDraftDB() {
+      return new Promise((resolve) => {
+        if (!("indexedDB" in window)) return resolve(null);
+        try {
+          const req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(DB_STORE)) {
+              db.createObjectStore(DB_STORE);
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => resolve(null);
+        } catch (e) {
+          resolve(null);
+        }
+      });
+    }
+
+    async function saveToIndexedDB(payload) {
+      const db = await openDraftDB();
+      if (!db) return false;
+      return new Promise((resolve) => {
+        try {
+          const tx = db.transaction(DB_STORE, "readwrite");
+          tx.objectStore(DB_STORE).put(payload, "current");
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        } catch (e) {
+          resolve(false);
+        }
+      });
     }
 
     function renderTemplateCards() {
@@ -610,7 +647,7 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function compressPhoto(file, maxSide = 720, quality = 0.6) {
+    function compressPhoto(file, maxSide = 780, quality = 0.65) {
       return new Promise((resolve) => {
         const reader = new FileReader();
         reader.onload = (e) => {
@@ -643,7 +680,7 @@
       const file = (ev.target.files && ev.target.files[0]) || null;
       if (!file || !file.type.startsWith("image/")) return;
       setStatus("Đang xử lý ảnh chung...");
-      coverPhotoData = await compressPhoto(file, 820, 0.66);
+      coverPhotoData = await compressPhoto(file, 860, 0.7);
       ev.target.value = "";
       setStatus("");
       renderCoverPreview();
@@ -672,12 +709,12 @@
     async function onUploadAlbumPhotos(ev) {
       const files = Array.from(ev.target.files || []).filter((f) => f.type.startsWith("image/"));
       if (!files.length) return;
-      setStatus("Đang nén ảnh album...");
+      setStatus("Đang xử lý ảnh album...");
 
       for (const file of files) {
         const emptyIdx = albumPhotoSlots.findIndex((item) => !item);
         if (emptyIdx === -1) break;
-        const compressed = await compressPhoto(file, 680, 0.58);
+        const compressed = await compressPhoto(file, 740, 0.62);
         if (compressed) albumPhotoSlots[emptyIdx] = compressed;
       }
 
@@ -715,34 +752,23 @@
       }).join("");
     }
 
-    function saveDraftSafely(payload) {
-      try {
-        localStorage.setItem("wedding_draft_preview", JSON.stringify(payload));
-        return true;
-      } catch (e) {
-        try {
-          const lighter = {
-            ...payload,
-            coverPhoto: payload.coverPhoto ? payload.coverPhoto.slice(0, 120000) : "",
-            albumPhotos: (payload.albumPhotos || []).slice(0, 6)
-          };
-          lighter.photos = lighter.coverPhoto
-            ? [lighter.coverPhoto, ...lighter.albumPhotos]
-            : lighter.albumPhotos;
-          localStorage.setItem("wedding_draft_preview", JSON.stringify(lighter));
-          return true;
-        } catch (e2) {
-          try {
-            localStorage.removeItem("wedding_draft_preview");
-            const textOnly = { ...payload, coverPhoto: "", albumPhotos: [], photos: [] };
-            localStorage.setItem("wedding_draft_preview", JSON.stringify(textOnly));
-          } catch (e3) {}
-          return false;
-        }
-      }
+    function buildTargetUrl(targetFile, payload, guestName) {
+      const baseHref = window.location.href.split("#")[0];
+      const nextUrl = new URL(targetFile, baseHref);
+      if (guestName) nextUrl.searchParams.set("khach", guestName);
+      if (payload.groom) nextUrl.searchParams.set("cr", payload.groom);
+      if (payload.bride) nextUrl.searchParams.set("cd", payload.bride);
+      if (payload.date) nextUrl.searchParams.set("ngay", payload.date);
+      if (payload.time) nextUrl.searchParams.set("gio", payload.time);
+      if (payload.venue) nextUrl.searchParams.set("diadiem", payload.venue);
+      return nextUrl.toString();
     }
 
-    function createWeddingCard() {
+    async function createWeddingCard() {
+      const btn = document.getElementById("btn-create-card");
+      if (btn) btn.disabled = true;
+      setStatus("Đang tạo thiệp...");
+
       const targetFile = (activeTpl && activeTpl.target) || "thiep-1.html";
       const filledAlbum = albumPhotoSlots.filter(Boolean).slice(0, MAX_ALBUM);
       const mergedPhotos = coverPhotoData
@@ -771,21 +797,21 @@
         photos: mergedPhotos
       };
 
-      const savedAll = saveDraftSafely(payload);
-      const nextUrl = new URL(targetFile, window.location.href);
       const guestName = document.getElementById("f-guest").value.trim();
-      if (guestName) nextUrl.searchParams.set("khach", guestName);
-      if (payload.groom) nextUrl.searchParams.set("cr", payload.groom);
-      if (payload.bride) nextUrl.searchParams.set("cd", payload.bride);
-      if (payload.date) nextUrl.searchParams.set("ngay", payload.date);
-      if (payload.time) nextUrl.searchParams.set("gio", payload.time);
-      if (payload.venue) nextUrl.searchParams.set("diadiem", payload.venue);
+      const urlToOpen = buildTargetUrl(targetFile, payload, guestName);
 
-      if (!savedAll) {
-        setStatus("Ảnh nhiều vượt bộ nhớ trình duyệt, đang mở thiệp với phần thông tin...");
+      await saveToIndexedDB(payload);
+
+      try {
+        localStorage.setItem("wedding_draft_preview", JSON.stringify(payload));
+      } catch (e) {
+        try {
+          const textOnly = { ...payload, coverPhoto: "", albumPhotos: [], photos: [] };
+          localStorage.setItem("wedding_draft_preview", JSON.stringify(textOnly));
+        } catch (e2) {}
       }
 
-      window.location.assign(nextUrl.toString());
+      window.location.href = urlToOpen;
     }
 
     renderTemplateCards();
