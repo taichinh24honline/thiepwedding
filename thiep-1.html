@@ -113,7 +113,7 @@
       width: 100%;
       max-width: 540px;
       margin: 0 auto;
-      padding-bottom: 60px;
+      padding-bottom: 64px;
     }
 
     .banner {
@@ -167,7 +167,35 @@
       font-size: 12.5px;
       letter-spacing: 1.5px;
       font-weight: 700;
-      margin: 22px 0 14px;
+      margin: 24px 0 14px;
+    }
+
+    .family-box {
+      margin: 0 16px;
+      background: #fff;
+      border: 1px solid rgba(143, 29, 36, 0.16);
+      border-radius: 16px;
+      padding: 14px;
+      font-size: 13.5px;
+      line-height: 1.7;
+    }
+
+    .family-row + .family-row {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(143, 29, 36, 0.18);
+    }
+
+    .map-btn {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: var(--red);
+      color: #fff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
     }
 
     .photo-box {
@@ -206,6 +234,40 @@
       cursor: pointer;
     }
 
+    .gift-list {
+      margin: 0 16px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .gift-card {
+      background: #fff;
+      border: 1px solid rgba(223, 169, 75, 0.6);
+      border-radius: 16px;
+      padding: 14px;
+      font-size: 13.5px;
+    }
+
+    .gift-head {
+      font-weight: 700;
+      color: var(--red);
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    .copy-acc-btn {
+      margin-top: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--red);
+      background: #fff8f5;
+      color: var(--red);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     .falling {
       position: fixed;
       top: -24px;
@@ -213,6 +275,27 @@
       pointer-events: none;
       color: var(--gold);
       animation: fallIcon linear forwards;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      background: #3e1215;
+      color: #fff8e6;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      opacity: 0;
+      transition: 0.25s;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
   </style>
 </head>
@@ -246,14 +329,23 @@
       </div>
     </section>
 
-    <div class="sec-head fade-up">THÔNG TIN LỄ CƯỚI</div>
+    <div class="sec-head fade-up">THÔNG TIN NHÀ TRAI &amp; NHÀ GÁI</div>
+    <section class="family-box fade-up">
+      <div class="family-row">
+        <strong>Nhà Trai:</strong> <span id="parent-groom-text"></span>
+      </div>
+      <div class="family-row">
+        <strong>Nhà Gái:</strong> <span id="parent-bride-text"></span>
+      </div>
+    </section>
+
+    <div class="sec-head fade-up">THỜI GIAN &amp; ĐỊA ĐIỂM</div>
     <section class="fade-up" style="padding:0 18px;text-align:center;">
-      <p id="parents" style="font-size:13px;line-height:1.7;margin-bottom:10px;"></p>
       <div id="big-couple" class="serif" style="font-size:34px;color:var(--red);"></div>
       <p id="when" style="font-size:14px;margin-top:6px;"></p>
       <p id="lunar" style="font-size:12.5px;opacity:0.8;margin-top:2px;"></p>
       <p id="where" style="font-size:13.5px;margin-top:12px;font-weight:500;"></p>
-      <a id="map-btn" target="_blank" rel="noopener" style="display:inline-block;margin-top:10px;padding:9px 18px;border-radius:999px;background:var(--red);color:#fff;text-decoration:none;font-size:13px;font-weight:600;">Xem bản đồ</a>
+      <a id="map-btn" class="map-btn" target="_blank" rel="noopener">Mở bản đồ chỉ đường</a>
     </section>
 
     <div class="sec-head fade-up">ALBUM ẢNH CƯỚI</div>
@@ -267,7 +359,12 @@
         <button class="arrow-btn" type="button" onclick="stepPhoto(1)">›</button>
       </div>
     </section>
+
+    <div class="sec-head fade-up">HỘP QUÀ MỪNG CƯỚI</div>
+    <section id="gift-section" class="gift-list fade-up"></section>
   </main>
+
+  <div id="toast" class="toast"></div>
 
   <script>
     const DEFAULT_INFO = {
@@ -281,7 +378,13 @@
       time: "10:30",
       lunar: "Tức ngày 14 tháng 12 năm Ất Tỵ",
       venue: "Queen Plaza Kỳ Hòa, 16A Lê Hồng Phong, Q.10, TP. Hồ Chí Minh",
-      map: "https://maps.google.com/?q=Queen+Plaza+Ky+Hoa+Quan+10",
+      map: "",
+      bankGroom: "Vietcombank",
+      accGroom: "",
+      holderGroom: "TRẦN HOÀNG NAM",
+      bankBride: "Techcombank",
+      accBride: "",
+      holderBride: "LÊ THANH TÚ",
       groomPhoto: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80",
       bridePhoto: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=500&q=80",
       photos: [
@@ -302,7 +405,16 @@
           if (savedDraft.bride) info.bride = savedDraft.bride;
           if (savedDraft.date) info.date = savedDraft.date;
           if (savedDraft.time) info.time = savedDraft.time;
+          if (savedDraft.parentGroom) info.parentGroom = savedDraft.parentGroom;
+          if (savedDraft.parentBride) info.parentBride = savedDraft.parentBride;
           if (savedDraft.venue) info.venue = savedDraft.venue;
+          if (savedDraft.map) info.map = savedDraft.map;
+          if (savedDraft.bankGroom) info.bankGroom = savedDraft.bankGroom;
+          if (savedDraft.accGroom) info.accGroom = savedDraft.accGroom;
+          if (savedDraft.holderGroom) info.holderGroom = savedDraft.holderGroom;
+          if (savedDraft.bankBride) info.bankBride = savedDraft.bankBride;
+          if (savedDraft.accBride) info.accBride = savedDraft.accBride;
+          if (savedDraft.holderBride) info.holderBride = savedDraft.holderBride;
         }
       } catch (e) {}
 
@@ -310,9 +422,13 @@
       if (params.get("cd")) info.bride = params.get("cd").trim();
       if (params.get("ngay")) info.date = params.get("ngay").trim();
       if (params.get("gio")) info.time = params.get("gio").trim();
+      if (params.get("nhatrai")) info.parentGroom = params.get("nhatrai").trim();
+      if (params.get("nhagai")) info.parentBride = params.get("nhagai").trim();
       if (params.get("diadiem")) info.venue = params.get("diadiem").trim();
-      if (info.venue) {
-        info.map = "https://maps.google.com/?q=" + encodeURIComponent(info.venue);
+      if (params.get("map")) info.map = params.get("map").trim();
+
+      if (!info.map) {
+        info.map = "https://maps.google.com/?q=" + encodeURIComponent(info.venue || "Viet Nam");
       }
       return info;
     }
@@ -336,12 +452,56 @@
     document.getElementById("role-bride").textContent = INFO.brideRole;
     document.getElementById("name-groom").textContent = INFO.groom;
     document.getElementById("name-bride").textContent = INFO.bride;
-    document.getElementById("parents").innerHTML = `<strong>Nhà Trai:</strong> ${INFO.parentGroom}<br/><strong>Nhà Gái:</strong> ${INFO.parentBride}`;
+    document.getElementById("parent-groom-text").textContent = INFO.parentGroom;
+    document.getElementById("parent-bride-text").textContent = INFO.parentBride;
     document.getElementById("big-couple").textContent = `${INFO.groom} & ${INFO.bride}`;
     document.getElementById("when").textContent = `Khai tiệc lúc ${INFO.time} • Ngày ${INFO.date}`;
     document.getElementById("lunar").textContent = INFO.lunar ? `(${INFO.lunar})` : "";
     document.getElementById("where").textContent = INFO.venue;
     document.getElementById("map-btn").href = INFO.map;
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function copyText(val, label) {
+      if (!val) {
+        showToast("Chưa nhập số tài khoản");
+        return;
+      }
+      navigator.clipboard?.writeText(val);
+      showToast(`Đã sao chép ${label}`);
+    }
+
+    function renderGifts() {
+      const cards = [
+        {
+          title: `Mừng cưới Chú Rể / Nhà Trai (${INFO.groom})`,
+          bank: INFO.bankGroom,
+          acc: INFO.accGroom,
+          holder: INFO.holderGroom
+        },
+        {
+          title: `Mừng cưới Cô Dâu / Nhà Gái (${INFO.bride})`,
+          bank: INFO.bankBride,
+          acc: INFO.accBride,
+          holder: INFO.holderBride
+        }
+      ];
+
+      document.getElementById("gift-section").innerHTML = cards.map((c) => `
+        <div class="gift-card">
+          <div class="gift-head">${c.title}</div>
+          <div><strong>Ngân hàng:</strong> ${c.bank || "Chưa cập nhật"}</div>
+          <div><strong>Số tài khoản:</strong> ${c.acc || "Chưa nhập"}</div>
+          <div><strong>Chủ tài khoản:</strong> ${c.holder || ""}</div>
+          ${c.acc ? `<button class="copy-acc-btn" type="button" onclick="copyText('${c.acc.replace(/'/g, "")}', 'STK ${c.bank}')">Sao chép số tài khoản</button>` : ""}
+        </div>
+      `).join("");
+    }
 
     function showPhoto() {
       document.getElementById("slide-img").src = INFO.photos[photoIdx];
@@ -387,6 +547,7 @@
       els.forEach((el) => io.observe(el));
     }
 
+    renderGifts();
     showPhoto();
     watchScroll();
   </script>
