@@ -33,6 +33,197 @@
 
     .serif { font-family: 'Cormorant Garamond', serif; }
 
+    /* Cover Splash Screen (matching IMG_5505.png + video_1.mp4 transition) */
+    .cover-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 20% 18%, rgba(226, 198, 152, 0.28), transparent 45%),
+        radial-gradient(circle at 82% 76%, rgba(122, 102, 88, 0.14), transparent 48%),
+        linear-gradient(180deg, #eadfce 0%, #e4d5c1 100%);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cover-splash.opening {
+      opacity: 0;
+      transform: translate3d(0, -28px, 0) scale(1.03);
+      pointer-events: none;
+    }
+
+    .cover-splash.hidden {
+      display: none;
+    }
+
+    .floating-petals {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .petal-leaf {
+      position: absolute;
+      width: 12px;
+      height: 7px;
+      border-radius: 100% 0 100% 0;
+      background: rgba(138, 111, 82, 0.36);
+      animation: petalFloat 6.5s linear infinite;
+    }
+
+    @keyframes petalFloat {
+      0% { transform: translate3d(0, -30px, 0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.72; }
+      85% { opacity: 0.55; }
+      100% { transform: translate3d(-26px, 105vh, 0) rotate(240deg); opacity: 0; }
+    }
+
+    .cover-card-shell {
+      position: relative;
+      width: 100%;
+      max-width: 348px;
+      background: #f9f5ee;
+      border-radius: 18px;
+      padding: 36px 24px 34px;
+      text-align: center;
+      box-shadow: 0 22px 44px rgba(66, 51, 41, 0.18);
+      border: 1px solid rgba(122, 102, 88, 0.14);
+      animation: splashCardPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes splashCardPop {
+      0% { opacity: 0; transform: translate3d(0, 20px, 0) scale(0.96); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    .cover-corner-tl,
+    .cover-corner-br {
+      position: absolute;
+      width: 82px;
+      height: 112px;
+      pointer-events: none;
+      opacity: 0.92;
+    }
+
+    .cover-corner-tl { top: 0; left: 0; border-top-left-radius: 18px; }
+    .cover-corner-br { bottom: 0; right: 0; border-bottom-right-radius: 18px; }
+
+    .cover-heart-ring {
+      position: relative;
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: #6f5d51;
+      color: #fbf7f0;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      box-shadow: 0 8px 18px rgba(111, 93, 81, 0.25);
+    }
+
+    .cover-heart-ring::after {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(111, 93, 81, 0.45);
+      animation: heartPulseRing 1.8s ease-out infinite;
+    }
+
+    @keyframes heartPulseRing {
+      0% { transform: scale(0.92); opacity: 0.85; }
+      100% { transform: scale(1.38); opacity: 0; }
+    }
+
+    .cover-names-serif {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 38px;
+      font-weight: 500;
+      line-height: 1.08;
+      color: #4f4138;
+    }
+
+    .cover-amp-small {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px;
+      color: #8c7b70;
+      margin: 4px 0 2px;
+    }
+
+    .cover-ornament-line {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 18px auto 14px;
+      width: 170px;
+      color: #9e8c7e;
+      font-size: 11px;
+    }
+
+    .cover-ornament-line::before,
+    .cover-ornament-line::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: rgba(122, 102, 88, 0.28);
+    }
+
+    .cover-date-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      color: #6b5b50;
+      letter-spacing: 0.4px;
+    }
+
+    .cover-invite-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15px;
+      color: #8c7b70;
+      margin-top: 12px;
+    }
+
+    .open-card-cta {
+      position: relative;
+      overflow: hidden;
+      margin-top: 22px;
+      background: #6f5d51;
+      color: #fbf7f0;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 30px;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 10px 20px rgba(111, 93, 81, 0.26);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .open-card-cta:active { transform: scale(0.96); }
+
+    .open-card-cta::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -85%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 250, 238, 0.48), transparent);
+      transform: skewX(-22deg);
+      animation: btnSheenSweep 2.6s ease-in-out infinite;
+    }
+
+    @keyframes btnSheenSweep {
+      0% { left: -85%; }
+      55%, 100% { left: 135%; }
+    }
+
     .page-frame {
       width: 100%;
       max-width: 480px;
@@ -42,9 +233,22 @@
         radial-gradient(circle at 88% 42%, rgba(122, 102, 88, 0.08), transparent 44%),
         linear-gradient(180deg, #f8f2e8 0%, #f5eee2 55%, #f3ece0 100%);
       min-height: 100dvh;
-      padding: 26px 18px 86px;
+      padding: 26px 18px 132px;
       position: relative;
       box-shadow: 0 0 40px rgba(74, 61, 53, 0.08);
+    }
+
+    /* Theme variants ready for multi-template expansion */
+    .page-frame[data-theme="sage"] {
+      background:
+        radial-gradient(circle at 15% 12%, rgba(154, 178, 152, 0.22), transparent 40%),
+        linear-gradient(180deg, #f5f7f3 0%, #eef2ec 55%, #e8ede5 100%);
+    }
+
+    .page-frame[data-theme="rose"] {
+      background:
+        radial-gradient(circle at 85% 12%, rgba(218, 168, 162, 0.22), transparent 40%),
+        linear-gradient(180deg, #fbf5f3 0%, #f7eeeb 55%, #f3e8e4 100%);
     }
 
     .wax-seal-btn {
@@ -90,30 +294,42 @@
     .dried-flower-bottom-left {
       position: fixed;
       left: 6px;
-      bottom: 12px;
-      width: 84px;
-      height: 145px;
+      bottom: 66px;
+      width: 76px;
+      height: 132px;
       opacity: 0.85;
       pointer-events: none;
       z-index: 8;
     }
 
-    .music-fab {
+    .floating-controls {
       position: fixed;
-      right: 16px;
-      bottom: 24px;
-      width: 46px;
-      height: 46px;
+      right: 14px;
+      bottom: 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      z-index: 25;
+    }
+
+    .fab-btn {
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      background: rgba(122, 102, 88, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      background: rgba(122, 102, 88, 0.9);
       color: #fbf7f0;
-      font-size: 18px;
+      font-size: 16px;
       display: grid;
       place-items: center;
       cursor: pointer;
-      z-index: 25;
       box-shadow: 0 8px 18px rgba(58, 46, 38, 0.22);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .fab-btn.active-mode {
+      background: #55463c;
+      box-shadow: 0 0 0 3px rgba(201, 166, 107, 0.55), 0 8px 18px rgba(58, 46, 38, 0.25);
     }
 
     .hero-section {
@@ -156,7 +372,7 @@
       position: relative;
       width: 256px;
       max-width: 82vw;
-      margin: 24px auto 18px;
+      margin: 24px auto 14px;
     }
 
     .washi-tape {
@@ -178,12 +394,37 @@
       transform: rotate(-3.2deg);
     }
 
-    .polaroid-card img {
+    .polaroid-frame-crop {
       width: 100%;
       aspect-ratio: 3 / 4.25;
+      overflow: hidden;
+      position: relative;
+      background: #efe8de;
+    }
+
+    .polaroid-frame-crop img {
+      width: 100%;
+      height: 100%;
       object-fit: cover;
-      object-position: 50% 18%;
       display: block;
+      transform-origin: center center;
+      transition: transform 0.22s ease-out;
+    }
+
+    .edit-photo-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(122, 102, 88, 0.35);
+      background: #fbf8f3;
+      color: #55463c;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
     }
 
     .cream-card {
@@ -356,31 +597,31 @@
       overflow: hidden;
       box-shadow: 0 12px 24px rgba(74, 61, 53, 0.16);
       border: 2px solid #fff;
-      transition: all 0.35s ease;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
     }
 
     .deck-card img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: 50% 20%;
       display: block;
+      transform-origin: center center;
     }
 
     .deck-card.prev {
-      transform: translateX(-82px) scale(0.84);
+      transform: translate3d(-82px, 0, 0) scale(0.84);
       opacity: 0.72;
       z-index: 1;
     }
 
     .deck-card.active {
-      transform: translateX(0) scale(1);
+      transform: translate3d(0, 0, 0) scale(1);
       opacity: 1;
       z-index: 3;
     }
 
     .deck-card.next {
-      transform: translateX(82px) scale(0.84);
+      transform: translate3d(82px, 0, 0) scale(0.84);
       opacity: 0.72;
       z-index: 1;
     }
@@ -396,8 +637,9 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 16px;
-      margin-top: 8px;
+      gap: 14px;
+      margin-top: 10px;
+      flex-wrap: wrap;
     }
 
     .deck-arrow {
@@ -659,28 +901,75 @@
       font-family: inherit;
     }
 
+    /* Bottom Save & Payment Bar */
+    .bottom-checkout-bar {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: rgba(248, 242, 232, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(122, 102, 88, 0.22);
+      padding: 10px 14px;
+      display: grid;
+      grid-template-columns: 1fr 1.45fr;
+      gap: 10px;
+      z-index: 30;
+      box-shadow: 0 -8px 24px rgba(74, 61, 53, 0.08);
+    }
+
+    .save-draft-btn {
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid #7a6658;
+      background: #fbf8f3;
+      color: #4f4036;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .pay-link-btn {
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, #7c685a, #5c493d);
+      color: #fbf7f0;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 6px 16px rgba(92, 73, 61, 0.24);
+    }
+
     .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(45, 34, 28, 0.55);
+      background: rgba(45, 34, 28, 0.58);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 50;
+      z-index: 60;
     }
 
     .modal-bg.open { display: flex; }
 
     .modal-box {
       width: 100%;
-      max-width: 350px;
+      max-width: 380px;
+      max-height: 88dvh;
+      overflow-y: auto;
       background: var(--paper);
       border-radius: 18px;
       padding: 20px 16px;
+      box-shadow: 0 20px 40px rgba(38, 28, 22, 0.28);
     }
 
-    .modal-box input,
+    .modal-box input[type="text"],
     .modal-box select {
       width: 100%;
       padding: 9px 11px;
@@ -692,9 +981,67 @@
       background: #fff;
     }
 
+    .crop-preview-stage {
+      width: 210px;
+      height: 290px;
+      margin: 12px auto;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid #7a6658;
+      background: #e9e0d2;
+      position: relative;
+    }
+
+    .crop-preview-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform-origin: center center;
+    }
+
+    .slider-row {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #55463c;
+    }
+
+    .slider-row label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .slider-row input[type="range"] {
+      width: 100%;
+      accent-color: #7c685a;
+    }
+
+    .summary-box {
+      background: #fbf8f3;
+      border: 1px solid rgba(122, 102, 88, 0.2);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 12px;
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+
+    .generated-link-box {
+      margin-top: 12px;
+      padding: 10px;
+      border-radius: 10px;
+      background: #efe7da;
+      border: 1px dashed #7a6658;
+      font-size: 11.5px;
+      word-break: break-all;
+      color: #4a3d35;
+    }
+
     .toast-msg {
       position: fixed;
-      bottom: 20px;
+      bottom: 66px;
       left: 50%;
       transform: translateX(-50%);
       background: #4a3d35;
@@ -705,20 +1052,21 @@
       opacity: 0;
       pointer-events: none;
       transition: 0.25s;
-      z-index: 80;
+      z-index: 90;
+      white-space: nowrap;
     }
 
     .toast-msg.show { opacity: 1; }
 
-    /* Scroll & Entrance Motion System */
+    /* Faster, snappier motion system for Mẫu 1 */
     [data-anim] {
       opacity: 0;
       will-change: transform, opacity;
-      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease-out;
+      transition: transform 0.44s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s ease-out;
     }
 
     [data-anim="up"] {
-      transform: translate3d(0, 26px, 0);
+      transform: translate3d(0, 22px, 0);
     }
 
     [data-anim].is-visible {
@@ -728,12 +1076,12 @@
 
     .hero-eyebrow-anim {
       opacity: 1 !important;
-      animation: heroDropIn 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+      animation: heroDropIn 0.44s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both;
     }
 
     .hero-polaroid-anim {
       opacity: 1 !important;
-      animation: polaroidDropIn 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+      animation: polaroidDropIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
     }
 
     @keyframes heroDropIn {
@@ -742,11 +1090,11 @@
     }
 
     @keyframes polaroidDropIn {
-      0% { opacity: 0; transform: translate3d(0, 22px, 0) scale(0.96); }
+      0% { opacity: 0; transform: translate3d(0, 20px, 0) scale(0.95); }
       100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
     }
 
-    /* Dual-side converging text animation */
+    /* Special dual-side converging & glow text effect */
     .split-converge {
       display: flex;
       align-items: center;
@@ -761,28 +1109,41 @@
       display: inline-block;
       opacity: 0;
       will-change: transform, opacity;
-      transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease-out;
+      transition: transform 0.52s cubic-bezier(0.2, 1.15, 0.32, 1), opacity 0.42s ease-out;
     }
 
     .side-from-left {
-      transform: translate3d(-44px, 0, 0);
+      transform: translate3d(-56px, 0, 0) rotate(-2deg);
     }
 
     .side-from-right {
-      transform: translate3d(44px, 0, 0);
+      transform: translate3d(56px, 0, 0) rotate(2deg);
     }
 
     .is-converged .side-from-left,
     .is-converged .side-from-right {
       opacity: 1;
-      transform: translate3d(0, 0, 0);
+      transform: translate3d(0, 0, 0) rotate(0deg);
+    }
+
+    .special-text-pop {
+      display: inline-block;
+      opacity: 0;
+      transform: translate3d(0, 14px, 0) scale(0.96);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s ease-out;
+    }
+
+    .is-visible .special-text-pop,
+    .is-converged .special-text-pop {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
     }
 
     /* Right-to-left album slide transition */
     @keyframes albumSlideRightToLeft {
       0% {
         opacity: 0.15;
-        transform: translate3d(68px, 0, 0) scale(0.94);
+        transform: translate3d(72px, 0, 0) scale(0.94);
       }
       100% {
         opacity: 1;
@@ -791,11 +1152,11 @@
     }
 
     .deck-card.slide-rtl-enter {
-      animation: albumSlideRightToLeft 0.44s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: albumSlideRightToLeft 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     @media (prefers-reduced-motion: reduce) {
-      [data-anim], .side-from-left, .side-from-right, .deck-card {
+      [data-anim], .side-from-left, .side-from-right, .special-text-pop, .deck-card, .petal-leaf, .open-card-cta::before, .cover-heart-ring::after {
         opacity: 1 !important;
         transform: none !important;
         animation: none !important;
@@ -805,7 +1166,45 @@
   </style>
 </head>
 <body>
-  <div class="page-frame">
+  <!-- Trang bìa mở đầu giống ảnh mẫu + hiệu ứng video -->
+  <div id="cover-splash" class="cover-splash" role="dialog" aria-label="Bìa thiệp cưới">
+    <div id="floating-petals" class="floating-petals"></div>
+
+    <div class="cover-card-shell">
+      <svg class="cover-corner-tl" viewBox="0 0 90 120" fill="none">
+        <path d="M18 0 C22 36, 36 66, 58 94" stroke="#9e8767" stroke-width="1.3"/>
+        <circle cx="58" cy="94" r="3.5" fill="#d5b378"/>
+        <circle cx="52" cy="98" r="3" fill="#d5b378"/>
+        <circle cx="64" cy="97" r="3" fill="#d5b378"/>
+        <circle cx="38" cy="56" r="3.2" fill="#d5b378"/>
+        <circle cx="26" cy="28" r="3" fill="#d5b378"/>
+      </svg>
+
+      <div id="splash-heart" class="cover-heart-ring">♥</div>
+
+      <div id="splash-groom" class="cover-names-serif special-text-pop" style="transition-delay:0.06s;">Hoàng Nam</div>
+      <div class="cover-amp-small special-text-pop" style="transition-delay:0.12s;">&amp;</div>
+      <div id="splash-bride" class="cover-names-serif special-text-pop" style="transition-delay:0.18s;">Thảo Vy</div>
+
+      <div class="cover-ornament-line"><span>✦</span></div>
+
+      <div id="splash-date" class="cover-date-label">03 tháng 01, 2026</div>
+      <div id="splash-guest" class="cover-invite-label">Thân Mời</div>
+
+      <button class="open-card-cta" type="button" onclick="openWeddingCard()">Mở thiệp</button>
+
+      <svg class="cover-corner-br" viewBox="0 0 90 120" fill="none">
+        <path d="M72 120 C68 84, 54 54, 32 26" stroke="#9e8767" stroke-width="1.3"/>
+        <circle cx="32" cy="26" r="3.5" fill="#d5b378"/>
+        <circle cx="26" cy="22" r="3" fill="#d5b378"/>
+        <circle cx="38" cy="23" r="3" fill="#d5b378"/>
+        <circle cx="52" cy="64" r="3.2" fill="#d5b378"/>
+        <circle cx="64" cy="92" r="3" fill="#d5b378"/>
+      </svg>
+    </div>
+  </div>
+
+  <div id="main-page-frame" class="page-frame" data-theme="warm">
     <svg class="leaf-svg-left" viewBox="0 0 100 240" fill="none">
       <path d="M22 230 C28 150, 46 85, 76 16" stroke="#7a6658" stroke-width="2"/>
       <ellipse cx="32" cy="180" rx="14" ry="7" transform="rotate(-35 32 180)" fill="#9c8878"/>
@@ -832,10 +1231,13 @@
       <div class="polaroid-box hero-polaroid-anim">
         <div class="washi-tape"></div>
         <div class="polaroid-card">
-          <img id="cover-polaroid-img" alt="Ảnh chung cô dâu chú rể" />
+          <div class="polaroid-frame-crop">
+            <img id="cover-polaroid-img" alt="Ảnh chung cô dâu chú rể" />
+          </div>
         </div>
         <button class="wax-seal-btn" type="button" onclick="scrollToRsvp()" title="Gửi lời chúc">♥</button>
       </div>
+      <button class="edit-photo-chip" type="button" onclick="openCropModal('cover')">✎ Căn chỉnh khung ảnh</button>
     </header>
 
     <section class="cream-card" data-anim="up">
@@ -859,7 +1261,7 @@
         <div class="ceremony-lead">TRÂN TRỌNG BÁO TIN<br/>LỄ THÀNH HÔN CỦA CON CHÚNG TÔI</div>
         <div id="ceremony-names-converge" class="split-converge" data-anim="up" style="margin-top:10px;">
           <span id="groom-full-name" class="big-couple-name side-from-left" style="margin-top:0;"></span>
-          <span class="amp-symbol side-from-left" style="transition-delay:0.08s;">&amp;</span>
+          <span class="amp-symbol side-from-left" style="transition-delay:0.06s;">&amp;</span>
           <span id="bride-full-name" class="big-couple-name side-from-right" style="margin-top:0;"></span>
         </div>
 
@@ -886,6 +1288,7 @@
           <button class="deck-arrow" type="button" onclick="stepDeck(-1)">‹</button>
           <span id="deck-counter" class="deck-count">1/4</span>
           <button class="deck-arrow" type="button" onclick="stepDeck(1)">›</button>
+          <button class="edit-photo-chip" style="margin-top:0;" type="button" onclick="openCropModal('album')">✎ Chỉnh ảnh này</button>
         </div>
       </div>
     </section>
@@ -969,15 +1372,75 @@
       <circle cx="18" cy="46" r="4.5"/><circle cx="12" cy="53" r="4"/><circle cx="24" cy="52" r="4"/>
       <circle cx="42" cy="74" r="4.5"/><circle cx="36" cy="81" r="4"/><circle cx="48" cy="80" r="4"/>
       <circle cx="78" cy="88" r="4.5"/><circle cx="72" cy="95" r="4"/><circle cx="84" cy="94" r="4"/>
-      <circle cx="28" cy="106" r="4"/><circle cx="56" cy="112" r="4"/><circle cx="68" cy="126" r="3.8"/>
-    </g>
-    <g fill="#f2e3c2">
-      <circle cx="18" cy="46" r="1.8"/><circle cx="42" cy="74" r="1.8"/><circle cx="78" cy="88" r="1.8"/>
     </g>
   </svg>
 
-  <button id="music-toggle" class="music-fab" type="button" onclick="toggleMusicNote()" title="Nhạc nền">♪</button>
+  <div class="floating-controls">
+    <button id="autoscroll-toggle" class="fab-btn active-mode" type="button" onclick="toggleAutoScroll()" title="Tự động trượt thiệp">⇅</button>
+    <button id="music-toggle" class="fab-btn" type="button" onclick="toggleMusicNote()" title="Nhạc nền">♪</button>
+  </div>
 
+  <!-- Thanh Lưu lại & Thanh toán tạo link bên dưới thiệp -->
+  <div class="bottom-checkout-bar">
+    <button class="save-draft-btn" type="button" onclick="saveCurrentDraft()">💾 Lưu lại</button>
+    <button class="pay-link-btn" type="button" onclick="openCheckoutModal()">💳 Thanh toán &amp; Tạo link</button>
+  </div>
+
+  <!-- Modal căn chỉnh khung ảnh cô dâu chú rể -->
+  <div id="crop-modal" class="modal-bg" onclick="closeCropModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div id="crop-modal-title" class="serif" style="font-size:23px;font-weight:700;text-align:center;color:#55463c;">Căn Chỉnh Khung Ảnh</div>
+      <div class="crop-preview-stage">
+        <img id="crop-stage-img" alt="Xem trước căn chỉnh ảnh" />
+      </div>
+
+      <div class="slider-row">
+        <label><span>Phóng to / thu nhỏ</span><span id="crop-zoom-val">1.00x</span></label>
+        <input id="crop-zoom-inp" type="range" min="1" max="2.4" step="0.02" value="1" oninput="updateCropStage()" />
+      </div>
+      <div class="slider-row">
+        <label><span>Dịch ngang (trái / phải)</span><span id="crop-x-val">0%</span></label>
+        <input id="crop-x-inp" type="range" min="-35" max="35" step="1" value="0" oninput="updateCropStage()" />
+      </div>
+      <div class="slider-row">
+        <label><span>Dịch dọc (lên / xuống)</span><span id="crop-y-val">0%</span></label>
+        <input id="crop-y-inp" type="range" min="-35" max="35" step="1" value="0" oninput="updateCropStage()" />
+      </div>
+
+      <div style="display:flex;gap:8px;margin-top:14px;">
+        <button class="rsvp-pill-btn" style="flex:1;" type="button" onclick="applyCropAdjustment()">Áp dụng khung</button>
+        <button class="copy-btn" style="margin-top:0;border-radius:999px;padding:0 12px;" type="button" onclick="resetCropSliders()">Đặt lại</button>
+        <button class="copy-btn" style="margin-top:0;border-radius:999px;padding:0 12px;" type="button" onclick="closeCropModal()">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal xác nhận thông tin, thanh toán & tạo link thiệp -->
+  <div id="checkout-modal" class="modal-bg" onclick="closeCheckoutModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="serif" style="font-size:24px;font-weight:700;text-align:center;color:#55463c;">Kiểm Tra &amp; Tạo Link Thiệp</div>
+      <div id="checkout-summary" class="summary-box"></div>
+
+      <div style="margin-top:10px;font-size:12px;font-weight:600;color:#55463c;">Phương thức thanh toán xuất link</div>
+      <select id="pay-method-select">
+        <option value="Chuyển khoản ngân hàng (VietQR)">Chuyển khoản ngân hàng (VietQR)</option>
+        <option value="Ví MoMo">Ví MoMo</option>
+        <option value="Kích hoạt bản nháp thử nghiệm (Miễn phí)">Kích hoạt bản nháp thử nghiệm</option>
+      </select>
+
+      <button class="rsvp-pill-btn" style="width:100%;margin-top:14px;" type="button" onclick="confirmPaymentAndCreateLink()">Xác nhận thanh toán &amp; Tạo link</button>
+
+      <div id="generated-link-wrap" style="display:none;" class="generated-link-box">
+        <div style="font-weight:700;margin-bottom:4px;">Link thiệp đã sẵn sàng:</div>
+        <div id="generated-link-text"></div>
+        <button class="copy-btn" type="button" onclick="copyGeneratedLink()">Sao chép link</button>
+      </div>
+
+      <button class="copy-btn" style="width:100%;margin-top:10px;border-radius:999px;padding:8px;" type="button" onclick="closeCheckoutModal()">Đóng</button>
+    </div>
+  </div>
+
+  <!-- Modal RSVP -->
   <div id="rsvp-backdrop" class="modal-bg" onclick="toggleRsvp(false)">
     <div class="modal-box" onclick="event.stopPropagation()">
       <div class="serif" style="font-size:24px;font-weight:700;text-align:center;color:#55463c;">Xác Nhận Tham Dự</div>
@@ -1006,6 +1469,8 @@
     ];
 
     const BASE_INFO = {
+      templateId: "mau-1",
+      theme: "warm",
       groom: "Nguyễn Hoàng Nam",
       bride: "Trần Thảo Vy",
       date: "2026-01-03",
@@ -1023,11 +1488,42 @@
       accBride: "",
       holderBride: "TRẦN THẢO VY",
       coverPhoto: SAMPLE_PHOTOS[0],
-      albumPhotos: [...SAMPLE_PHOTOS]
+      coverCrop: { scale: 1, x: 0, y: -12 },
+      albumPhotos: [...SAMPLE_PHOTOS],
+      albumCrops: [
+        { scale: 1, x: 0, y: -10 },
+        { scale: 1, x: 0, y: -10 },
+        { scale: 1, x: 0, y: -10 },
+        { scale: 1, x: 0, y: -10 }
+      ]
     };
 
     const DB_NAME = "WeddingCardDB";
     const DB_STORE = "drafts";
+
+    function initFloatingPetals() {
+      const wrap = document.getElementById("floating-petals");
+      if (!wrap || wrap.children.length) return;
+      for (let i = 0; i < 12; i++) {
+        const el = document.createElement("span");
+        el.className = "petal-leaf";
+        el.style.left = `${(i * 8.5 + 4) % 96}%`;
+        el.style.animationDelay = `${(i * 0.55) % 6}s`;
+        el.style.animationDuration = `${5.5 + (i % 3) * 1.2}s`;
+        wrap.appendChild(el);
+      }
+    }
+
+    function openWeddingCard() {
+      const splash = document.getElementById("cover-splash");
+      if (!splash) return;
+      splash.classList.add("opening");
+      setTimeout(() => {
+        splash.classList.add("hidden");
+        setupScrollMotion();
+        startAutoScrollIfEnabled();
+      }, 460);
+    }
 
     function parseParentBlock(raw, fallbackNames, fallbackCity) {
       if (!raw) return { names: fallbackNames, city: fallbackCity };
@@ -1045,6 +1541,12 @@
       } catch (e) {
         return null;
       }
+    }
+
+    function writeLocalStorageDraft(state) {
+      try {
+        localStorage.setItem("wedding_draft_preview", JSON.stringify(state));
+      } catch (e) {}
     }
 
     function readIndexedDBDraft() {
@@ -1075,13 +1577,32 @@
       });
     }
 
+    function writeIndexedDBDraft(state) {
+      if (!("indexedDB" in window)) return;
+      try {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(DB_STORE)) {
+            db.createObjectStore(DB_STORE);
+          }
+        };
+        req.onsuccess = () => {
+          try {
+            const tx = req.result.transaction(DB_STORE, "readwrite");
+            tx.objectStore(DB_STORE).put(state, "current");
+          } catch (e) {}
+        };
+      } catch (e) {}
+    }
+
     function applyDraftToState(state, draft) {
       if (!draft) return;
       for (const k of Object.keys(BASE_INFO)) {
         if (k === "coverPhoto") {
-          if (draft.coverPhoto && draft.coverPhoto.startsWith("data:image")) {
+          if (draft.coverPhoto && (draft.coverPhoto.startsWith("data:image") || draft.coverPhoto.startsWith("http"))) {
             state.coverPhoto = draft.coverPhoto;
-          } else if (Array.isArray(draft.photos) && draft.photos[0] && draft.photos[0].startsWith("data:image")) {
+          } else if (Array.isArray(draft.photos) && draft.photos[0]) {
             state.coverPhoto = draft.photos[0];
           }
         } else if (k === "albumPhotos") {
@@ -1090,7 +1611,11 @@
           } else if (Array.isArray(draft.photos) && draft.photos.length) {
             state.albumPhotos = draft.photos.slice(0, 10);
           }
-        } else if (draft[k]) {
+        } else if (k === "coverCrop" && draft.coverCrop) {
+          state.coverCrop = { ...BASE_INFO.coverCrop, ...draft.coverCrop };
+        } else if (k === "albumCrops" && Array.isArray(draft.albumCrops)) {
+          state.albumCrops = draft.albumCrops.slice(0, 10);
+        } else if (draft[k] !== undefined && draft[k] !== "") {
           state[k] = draft[k];
         }
       }
@@ -1101,12 +1626,27 @@
       return segs.length >= 2 ? segs.slice(-2).join(" ") : full;
     }
 
+    function formatCropTransform(crop) {
+      const c = crop || { scale: 1, x: 0, y: 0 };
+      const tx = Number(c.x || 0);
+      const ty = Number(c.y || 0);
+      const sc = Number(c.scale || 1);
+      return `translate3d(${tx}%, ${ty}%, 0) scale(${sc})`;
+    }
+
     let activeSlide = 0;
     let albumDir = 1;
-    let currentCfg = { ...BASE_INFO, coverPhoto: SAMPLE_PHOTOS[0], albumPhotos: [...SAMPLE_PHOTOS] };
+    let currentCfg = {
+      ...BASE_INFO,
+      coverPhoto: SAMPLE_PHOTOS[0],
+      albumPhotos: [...SAMPLE_PHOTOS],
+      albumCrops: [...BASE_INFO.albumCrops]
+    };
 
     function renderAll(CFG, GUEST_NAME) {
       currentCfg = CFG;
+      document.getElementById("main-page-frame").dataset.theme = CFG.theme || "warm";
+
       const [yrStr, moStr, dyStr] = (CFG.date || "2026-01-03").split("-");
       const YY = parseInt(yrStr, 10) || 2026;
       const MM = parseInt(moStr, 10) || 1;
@@ -1116,6 +1656,11 @@
       const wdLabel = wdList[dtObj.getDay()] || "THỨ BẢY";
       const ddLabel = String(DD).padStart(2, "0");
       const mmLabel = String(MM).padStart(2, "0");
+
+      document.getElementById("splash-groom").textContent = shortPair(CFG.groom);
+      document.getElementById("splash-bride").textContent = shortPair(CFG.bride);
+      document.getElementById("splash-date").textContent = `${ddLabel} tháng ${mmLabel}, ${YY}`;
+      document.getElementById("splash-guest").textContent = GUEST_NAME ? `Trân trọng kính mời: ${GUEST_NAME}` : "Thân Mời";
 
       const topTitleEl = document.getElementById("top-couple-title");
       topTitleEl.innerHTML = `<span class="side-from-left">${shortPair(CFG.groom)}</span><span class="side-from-right"> &amp; ${shortPair(CFG.bride)}</span>`;
@@ -1128,7 +1673,9 @@
         pill.textContent = `Trân trọng kính mời: ${GUEST_NAME}`;
       }
 
-      document.getElementById("cover-polaroid-img").src = CFG.coverPhoto || SAMPLE_PHOTOS[0];
+      const coverImg = document.getElementById("cover-polaroid-img");
+      coverImg.src = CFG.coverPhoto || SAMPLE_PHOTOS[0];
+      coverImg.style.transform = formatCropTransform(CFG.coverCrop);
 
       const pGroom = parseParentBlock(CFG.parentGroom, "Trần Quốc Hưng — Nguyễn Thị Hồng", "");
       const pBride = parseParentBlock(CFG.parentBride, "Lê Văn Thành — Phạm Thị Lan", "");
@@ -1158,21 +1705,6 @@
       activeSlide = 0;
       renderDeck(CFG);
       startAlbumAutoSlide();
-      const deckWrap = document.querySelector(".deck-wrap");
-      if (deckWrap && !deckWrap.dataset.autoBound) {
-        deckWrap.dataset.autoBound = "1";
-        deckWrap.addEventListener("mouseenter", stopAlbumAutoSlide);
-        deckWrap.addEventListener("mouseleave", startAlbumAutoSlide);
-        deckWrap.addEventListener("touchstart", stopAlbumAutoSlide, { passive: true });
-        deckWrap.addEventListener("touchend", () => setTimeout(startAlbumAutoSlide, 1400), { passive: true });
-      }
-      if (!window.__albumVisBound) {
-        window.__albumVisBound = true;
-        document.addEventListener("visibilitychange", () => {
-          if (document.hidden) stopAlbumAutoSlide();
-          else startAlbumAutoSlide();
-        });
-      }
       renderCalGrid(YY, MM, DD, mmLabel);
       initMapBox(CFG);
       initSchedule(CFG);
@@ -1181,6 +1713,7 @@
 
     function renderDeck(CFG = currentCfg) {
       const list = CFG.albumPhotos && CFG.albumPhotos.length ? CFG.albumPhotos : SAMPLE_PHOTOS;
+      const crops = Array.isArray(CFG.albumCrops) ? CFG.albumCrops : [];
       const total = list.length;
       const vp = document.getElementById("deck-viewport");
       vp.innerHTML = list.map((src, idx) => {
@@ -1192,7 +1725,8 @@
         } else if (idx === (activeSlide + 1) % total) {
           cls = "deck-card next";
         }
-        return `<div class="${cls}" onclick="setDeck(${idx}, 1)"><img src="${src}" alt="Album ảnh ${idx + 1}" /></div>`;
+        const tr = formatCropTransform(crops[idx]);
+        return `<div class="${cls}" onclick="setDeck(${idx}, 1)"><img src="${src}" alt="Album ảnh ${idx + 1}" style="transform:${tr}" /></div>`;
       }).join("");
       document.getElementById("deck-counter").textContent = `${activeSlide + 1}/${total}`;
     }
@@ -1209,7 +1743,7 @@
     }
 
     let albumTimer = null;
-    const ALBUM_AUTO_MS = 2800;
+    const ALBUM_AUTO_MS = 2400;
 
     function startAlbumAutoSlide() {
       stopAlbumAutoSlide();
@@ -1225,6 +1759,184 @@
         clearInterval(albumTimer);
         albumTimer = null;
       }
+    }
+
+    /* Auto-scroll card vertically without manual swiping */
+    let autoScrollEnabled = true;
+    let autoScrollRaf = null;
+    let manualUserHoldUntil = 0;
+
+    function isModalOpen() {
+      return !!document.querySelector(".modal-bg.open");
+    }
+
+    function startAutoScrollIfEnabled() {
+      stopAutoScrollLoop();
+      if (!autoScrollEnabled) return;
+      const splash = document.getElementById("cover-splash");
+      if (splash && !splash.classList.contains("hidden")) return;
+
+      let lastTs = performance.now();
+      function tick(now) {
+        if (!autoScrollEnabled || document.hidden || isModalOpen()) {
+          lastTs = now;
+          autoScrollRaf = requestAnimationFrame(tick);
+          return;
+        }
+        const dt = Math.min(50, now - lastTs);
+        lastTs = now;
+        if (now > manualUserHoldUntil) {
+          const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+          if (maxScroll > 0 && window.scrollY < maxScroll - 2) {
+            window.scrollBy(0, (dt * 26) / 1000);
+          }
+        }
+        autoScrollRaf = requestAnimationFrame(tick);
+      }
+      autoScrollRaf = requestAnimationFrame(tick);
+    }
+
+    function stopAutoScrollLoop() {
+      if (autoScrollRaf) {
+        cancelAnimationFrame(autoScrollRaf);
+        autoScrollRaf = null;
+      }
+    }
+
+    function toggleAutoScroll() {
+      autoScrollEnabled = !autoScrollEnabled;
+      const btn = document.getElementById("autoscroll-toggle");
+      btn.classList.toggle("active-mode", autoScrollEnabled);
+      if (autoScrollEnabled) {
+        manualUserHoldUntil = 0;
+        startAutoScrollIfEnabled();
+        showToastBar("Đã bật tự động trượt thiệp");
+      } else {
+        stopAutoScrollLoop();
+        showToastBar("Đã tắt tự động trượt thiệp");
+      }
+    }
+
+    window.addEventListener("touchstart", () => {
+      manualUserHoldUntil = performance.now() + 2600;
+    }, { passive: true });
+
+    window.addEventListener("wheel", () => {
+      manualUserHoldUntil = performance.now() + 2600;
+    }, { passive: true });
+
+    /* Photo Framing / Crop Adjustment Modal */
+    let cropTargetType = "cover";
+
+    function openCropModal(type) {
+      cropTargetType = type;
+      const isCover = type === "cover";
+      const list = currentCfg.albumPhotos && currentCfg.albumPhotos.length ? currentCfg.albumPhotos : SAMPLE_PHOTOS;
+      const imgSrc = isCover ? (currentCfg.coverPhoto || SAMPLE_PHOTOS[0]) : (list[activeSlide] || SAMPLE_PHOTOS[0]);
+      const crop = isCover
+        ? (currentCfg.coverCrop || { scale: 1, x: 0, y: 0 })
+        : ((currentCfg.albumCrops && currentCfg.albumCrops[activeSlide]) || { scale: 1, x: 0, y: 0 });
+
+      document.getElementById("crop-modal-title").textContent = isCover
+        ? "Căn Chỉnh Ảnh Bìa Chính"
+        : `Căn Chỉnh Album Ảnh #${activeSlide + 1}`;
+      document.getElementById("crop-stage-img").src = imgSrc;
+      document.getElementById("crop-zoom-inp").value = crop.scale || 1;
+      document.getElementById("crop-x-inp").value = crop.x || 0;
+      document.getElementById("crop-y-inp").value = crop.y || 0;
+      updateCropStage();
+      document.getElementById("crop-modal").classList.add("open");
+    }
+
+    function closeCropModal() {
+      document.getElementById("crop-modal").classList.remove("open");
+    }
+
+    function resetCropSliders() {
+      document.getElementById("crop-zoom-inp").value = 1;
+      document.getElementById("crop-x-inp").value = 0;
+      document.getElementById("crop-y-inp").value = 0;
+      updateCropStage();
+    }
+
+    function updateCropStage() {
+      const scale = parseFloat(document.getElementById("crop-zoom-inp").value || "1");
+      const x = parseInt(document.getElementById("crop-x-inp").value || "0", 10);
+      const y = parseInt(document.getElementById("crop-y-inp").value || "0", 10);
+      document.getElementById("crop-zoom-val").textContent = `${scale.toFixed(2)}x`;
+      document.getElementById("crop-x-val").textContent = `${x}%`;
+      document.getElementById("crop-y-val").textContent = `${y}%`;
+      document.getElementById("crop-stage-img").style.transform = formatCropTransform({ scale, x, y });
+    }
+
+    function applyCropAdjustment() {
+      const scale = parseFloat(document.getElementById("crop-zoom-inp").value || "1");
+      const x = parseInt(document.getElementById("crop-x-inp").value || "0", 10);
+      const y = parseInt(document.getElementById("crop-y-inp").value || "0", 10);
+      const nextCrop = { scale, x, y };
+
+      if (cropTargetType === "cover") {
+        currentCfg.coverCrop = nextCrop;
+        document.getElementById("cover-polaroid-img").style.transform = formatCropTransform(nextCrop);
+      } else {
+        if (!Array.isArray(currentCfg.albumCrops)) currentCfg.albumCrops = [];
+        currentCfg.albumCrops[activeSlide] = nextCrop;
+        renderDeck(currentCfg);
+      }
+
+      writeLocalStorageDraft(currentCfg);
+      writeIndexedDBDraft(currentCfg);
+      closeCropModal();
+      showToastBar("Đã cập nhật khung ảnh");
+    }
+
+    /* Save & Payment Link Flow */
+    function saveCurrentDraft() {
+      writeLocalStorageDraft(currentCfg);
+      writeIndexedDBDraft(currentCfg);
+      showToastBar("Đã lưu toàn bộ chỉnh sửa thiệp");
+    }
+
+    function openCheckoutModal() {
+      saveCurrentDraft();
+      const summary = document.getElementById("checkout-summary");
+      summary.innerHTML = `
+        <div><strong>Mẫu thiệp:</strong> ${currentCfg.templateId || "mau-1"}</div>
+        <div><strong>Cô dâu &amp; Chú rể:</strong> ${currentCfg.groom} &amp; ${currentCfg.bride}</div>
+        <div><strong>Ngày cưới:</strong> ${currentCfg.date} — <strong>Giờ:</strong> ${currentCfg.time}</div>
+        <div><strong>Địa điểm:</strong> ${currentCfg.venue}</div>
+      `;
+      document.getElementById("generated-link-wrap").style.display = "none";
+      document.getElementById("checkout-modal").classList.add("open");
+    }
+
+    function closeCheckoutModal() {
+      document.getElementById("checkout-modal").classList.remove("open");
+    }
+
+    function confirmPaymentAndCreateLink() {
+      const method = document.getElementById("pay-method-select").value;
+      saveCurrentDraft();
+      const baseUrl = `${window.location.origin}${window.location.pathname}`;
+      const params = new URLSearchParams({
+        mau: currentCfg.templateId || "mau-1",
+        cr: currentCfg.groom || "",
+        cd: currentCfg.bride || "",
+        ngay: currentCfg.date || "",
+        gio: currentCfg.time || "",
+        diadiem: currentCfg.venue || ""
+      });
+      const finalLink = `${baseUrl}?${params.toString()}`;
+      document.getElementById("generated-link-text").textContent = finalLink;
+      document.getElementById("generated-link-wrap").style.display = "block";
+      showToastBar(`Đã ghi nhận (${method}) & tạo link`);
+    }
+
+    function copyGeneratedLink() {
+      const txt = document.getElementById("generated-link-text").textContent.trim();
+      if (!txt) return;
+      navigator.clipboard?.writeText(txt);
+      showToastBar("Đã sao chép link thiệp");
     }
 
     function renderCalGrid(YY, MM, DD, mmLabel) {
@@ -1363,18 +2075,26 @@
             io.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.14, rootMargin: "0px 0px -36px 0px" });
+      }, { threshold: 0.1, rootMargin: "0px 0px -24px 0px" });
 
       targets.forEach((el) => io.observe(el));
     }
 
     (async function boot() {
-      const state = { ...BASE_INFO, coverPhoto: SAMPLE_PHOTOS[0], albumPhotos: [...SAMPLE_PHOTOS] };
+      initFloatingPetals();
+      const state = {
+        ...BASE_INFO,
+        coverPhoto: SAMPLE_PHOTOS[0],
+        albumPhotos: [...SAMPLE_PHOTOS],
+        albumCrops: [...BASE_INFO.albumCrops]
+      };
       applyDraftToState(state, readLocalStorageDraft());
       const idbDraft = await readIndexedDBDraft();
       applyDraftToState(state, idbDraft);
 
       const qs = new URLSearchParams(window.location.search);
+      if (qs.get("mau")) state.templateId = qs.get("mau").trim();
+      if (qs.get("theme")) state.theme = qs.get("theme").trim();
       if (qs.get("cr")) state.groom = qs.get("cr").trim();
       if (qs.get("cd")) state.bride = qs.get("cd").trim();
       if (qs.get("ngay")) state.date = qs.get("ngay").trim();
@@ -1385,7 +2105,6 @@
       if (qs.get("map")) state.map = qs.get("map").trim();
 
       renderAll(state, (qs.get("khach") || "").trim());
-      setupScrollMotion();
     })();
   </script>
 </body>
