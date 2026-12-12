@@ -40,8 +40,47 @@
       font-size: 14px;
     }
 
-    button { cursor: pointer; border: none; transition: 0.2s ease; }
-    button:active { transform: scale(0.98); }
+    button { cursor: pointer; border: none; transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease; }
+    button:active { transform: scale(0.96); }
+
+    /* Hiệu ứng chuyển động chung */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes pulseHy {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(212, 168, 83, 0.45); }
+      50% { transform: scale(1.08); box-shadow: 0 0 0 10px rgba(212, 168, 83, 0); }
+    }
+
+    @keyframes shimmerBtn {
+      0% { transform: translateX(-120%) skewX(-20deg); }
+      60%, 100% { transform: translateX(240%) skewX(-20deg); }
+    }
+
+    @keyframes kenBurnsSlow {
+      0% { transform: scale(1) translate3d(0, 0, 0); }
+      50% { transform: scale(1.09) translate3d(-1.5%, -1%, 0); }
+      100% { transform: scale(1.04) translate3d(1%, 0.5%, 0); }
+    }
+
+    @keyframes popInModal {
+      0% { opacity: 0; transform: scale(0.88) translateY(14px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .reveal-item {
+      opacity: 0;
+      transform: translate3d(0, 22px, 0);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
 
     .topbar {
       position: sticky;
@@ -80,6 +119,8 @@
     }
 
     .pill-pink {
+      position: relative;
+      overflow: hidden;
       padding: 8px 15px;
       border-radius: 999px;
       background: linear-gradient(135deg, #ec407a, #d81b60);
@@ -87,6 +128,18 @@
       font-size: 12.5px;
       font-weight: 600;
       box-shadow: 0 6px 18px rgba(216, 27, 96, 0.25);
+    }
+
+    .pill-pink::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.28);
+      animation: shimmerBtn 3.4s infinite;
+      pointer-events: none;
     }
 
     .container {
@@ -138,6 +191,8 @@
     }
 
     .cta-main {
+      position: relative;
+      overflow: hidden;
       background: linear-gradient(135deg, #ec407a, #c2185b);
       color: #fff;
       padding: 12px 28px;
@@ -145,6 +200,18 @@
       font-size: 15px;
       font-weight: 700;
       box-shadow: 0 10px 24px rgba(194, 24, 91, 0.28);
+    }
+
+    .cta-main::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 40%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.3);
+      animation: shimmerBtn 3s infinite;
+      pointer-events: none;
     }
 
     .phone-showcase {
@@ -171,11 +238,13 @@
       padding: 12px 10px;
       text-align: center;
       cursor: pointer;
+      animation: floatSlow 3.8s ease-in-out infinite;
     }
 
     .mini-phone.right-tilt {
       background: #4e1017;
       transform: translateY(-10px);
+      animation: floatSlow 4.4s ease-in-out 0.8s infinite;
     }
 
     .mini-phone-photo {
@@ -421,6 +490,7 @@
 
     .fullscreen-guest-overlay.active {
       display: block;
+      animation: popInModal 0.35s ease;
     }
 
     .fullscreen-guest-inner {
@@ -436,7 +506,7 @@
       top: 12px;
       right: 12px;
       z-index: 160;
-      background: rgba(34, 24, 28, 0.78);
+      background: rgba(34, 24, 28, 0.82);
       color: #fff;
       backdrop-filter: blur(8px);
       padding: 7px 13px;
@@ -452,9 +522,10 @@
       background-image: radial-gradient(rgba(143, 29, 36, 0.06) 1px, transparent 0);
       background-size: 18px 18px;
       color: #4a1619;
-      padding-bottom: 48px;
+      padding-bottom: 54px;
       position: relative;
       min-height: 100%;
+      overflow: hidden;
     }
 
     .wedding-sheet.tpl-pastel {
@@ -494,6 +565,7 @@
       text-align: center;
       font-size: 13px;
       font-weight: 600;
+      animation: floatSlow 3.5s ease-in-out infinite;
     }
 
     .portrait-pair {
@@ -514,6 +586,25 @@
       margin: 0 auto 6px;
       display: block;
       box-shadow: 0 6px 14px rgba(0, 0, 0, 0.14);
+      transition: transform 0.35s ease;
+    }
+
+    .portrait-avatar:hover {
+      transform: scale(1.05);
+    }
+
+    .center-hy-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      color: var(--crimson);
+      background: #fff7e0;
+      border: 1.5px solid var(--gold);
+      font-weight: 700;
+      animation: pulseHy 2.4s infinite;
     }
 
     .parents-row {
@@ -559,7 +650,12 @@
     }
 
     .cal-day { padding: 5px 0; border-radius: 50%; }
-    .cal-day.wedding-day { background: var(--crimson); color: #fff; font-weight: 700; }
+    .cal-day.wedding-day {
+      background: var(--crimson);
+      color: #fff;
+      font-weight: 700;
+      animation: pulseHy 2.6s infinite;
+    }
 
     .sec-bar {
       background: var(--crimson);
@@ -598,10 +694,12 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.55s ease;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
     }
 
-    .featured-main-card.anim-kenburns img { transform: scale(1.08); }
+    .featured-main-card.anim-kenburns img {
+      animation: kenBurnsSlow 9s ease-in-out infinite alternate;
+    }
 
     .side-peek {
       position: absolute;
@@ -614,8 +712,10 @@
       opacity: 0.58;
       border: 1px solid rgba(255, 255, 255, 0.6);
       cursor: pointer;
+      transition: transform 0.25s ease, opacity 0.25s ease;
     }
 
+    .side-peek:hover { opacity: 0.85; transform: translateY(-50%) scale(1.03); }
     .side-peek.left { left: 2px; }
     .side-peek.right { right: 2px; }
     .side-peek img { width: 100%; height: 100%; object-fit: cover; }
@@ -651,6 +751,7 @@
       border-radius: 50%;
       border: 2px solid #fff;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
+      animation: floatSlow 3.2s ease-in-out infinite;
     }
 
     .timeline-list { padding: 6px 24px 10px; }
@@ -670,6 +771,7 @@
       border-radius: 50%;
       background: var(--crimson);
       margin: 0 auto;
+      animation: pulseHy 2.5s infinite;
     }
 
     .wish-chips {
@@ -722,19 +824,21 @@
       color: #fff7e0;
       text-align: center;
       box-shadow: 0 24px 54px rgba(0, 0, 0, 0.45);
+      animation: popInModal 0.32s ease;
     }
 
     .hy-emblem {
-      width: 56px;
-      height: 56px;
+      width: 58px;
+      height: 58px;
       border-radius: 50%;
       background: #f5d388;
       color: #8f1d24;
       display: grid;
       place-items: center;
-      margin: 14px auto 12px;
+      margin: 14px auto 14px;
       font-size: 24px;
       font-weight: 700;
+      animation: pulseHy 2s infinite;
     }
 
     .falling-hy {
@@ -745,10 +849,11 @@
       color: #e6be6a;
       font-weight: 700;
       animation: hyDrop linear forwards;
+      will-change: transform, opacity;
     }
 
     @keyframes hyDrop {
-      to { transform: translateY(105vh) rotate(220deg); opacity: 0.15; }
+      to { transform: translateY(105vh) rotate(240deg); opacity: 0.15; }
     }
 
     .gift-cards-grid {
@@ -796,6 +901,18 @@
     }
 
     .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal-item {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -894,7 +1011,6 @@
             </select>
           </div>
 
-          <!-- 1. TÁCH RIÊNG ẢNH CHÚ RỂ & ẢNH CÔ DÂU -->
           <div class="sub-box">
             <div class="sub-box-title">1. Ảnh chân dung Chú Rể &amp; Cô Dâu (Tách riêng)</div>
 
@@ -919,7 +1035,6 @@
             </div>
           </div>
 
-          <!-- 2. TÁCH RIÊNG ALBUM ẢNH CƯỚI TỐI ĐA 5 ẢNH -->
           <div class="sub-box">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
               <div class="sub-box-title" style="margin:0;">2. Album ảnh cưới (Tối đa <span id="f-photo-count">0</span>/5 ảnh)</div>
@@ -943,7 +1058,6 @@
             </div>
           </div>
 
-          <!-- 3. THÔNG TIN CẶP ĐÔI & LỄ CƯỚI -->
           <div class="sub-box">
             <div class="sub-box-title">3. Thông tin cặp đôi &amp; lễ cưới</div>
             <div class="field-2">
@@ -1006,7 +1120,6 @@
             </div>
           </div>
 
-          <!-- 4. TÁCH RIÊNG MỪNG CƯỚI CHÚ RỂ & CÔ DÂU -->
           <div class="sub-box">
             <div class="sub-box-title">4. Quà mừng Chú Rể &amp; Cô Dâu (Tải ảnh QR có sẵn hoặc nhập STK)</div>
 
@@ -1063,7 +1176,6 @@
             </div>
           </div>
 
-          <!-- 5. TẠO THIỆP & MỞ FULL MÀN HÌNH -->
           <div class="sub-box" style="margin-bottom:0;">
             <div class="sub-box-title">5. Tạo thiệp &amp; mở full màn hình</div>
             <div class="field">
@@ -1167,9 +1279,9 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    const KEY_DATA = 'thiepwedding_v5_data';
-    const KEY_CARDS = 'thiepwedding_v5_cards';
-    const KEY_WISHES = 'thiepwedding_v5_wishes';
+    const KEY_DATA = 'thiepwedding_v6_data';
+    const KEY_CARDS = 'thiepwedding_v6_cards';
+    const KEY_WISHES = 'thiepwedding_v6_wishes';
     const MAX_ALBUM = 5;
 
     const defaultGroomAvatar = 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80';
@@ -1305,12 +1417,35 @@
       overlay.scrollTop = 0;
       overlay.classList.add('active');
       document.body.style.overflow = 'hidden';
+      observeReveals(overlay);
     }
 
     function closeFullscreenGuest() {
       const overlay = document.getElementById('fullscreen-guest-overlay');
       overlay.classList.remove('active');
       document.body.style.overflow = '';
+    }
+
+    function observeReveals(rootEl) {
+      if (!rootEl) return;
+      const items = rootEl.querySelectorAll('.reveal-item');
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReduced || !('IntersectionObserver' in window)) {
+        items.forEach(el => el.classList.add('is-visible'));
+        return;
+      }
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, {
+        root: rootEl,
+        threshold: 0.12
+      });
+      items.forEach(el => io.observe(el));
     }
 
     function pickTemplate(tpl) {
@@ -1537,7 +1672,7 @@
       }
 
       return `
-        <div class="cal-box">
+        <div class="cal-box reveal-item">
           <div style="font-weight:700;font-size:13px;">Tháng ${String(month + 1).padStart(2, '0')} / ${year}</div>
           <div class="cal-grid" style="font-weight:600;opacity:0.7;">
             <div>T2</div><div>T3</div><div>T4</div><div>T5</div><div>T6</div><div>T7</div><div>CN</div>
@@ -1561,13 +1696,13 @@
 
           ${data.guest ? `<div class="guest-pill-banner">Trân trọng kính mời: <strong>${esc(data.guest)}</strong></div>` : ''}
 
-          <div class="portrait-pair">
+          <div class="portrait-pair reveal-item">
             <div>
               <img class="portrait-avatar" src="${data.groomPhoto || defaultGroomAvatar}" alt="${esc(data.groom)}" />
               <div style="font-size:10.5px;opacity:0.75;">${esc(data.groomRole)}</div>
               <div class="serif" style="font-size:18px;">${esc(data.groom)}</div>
             </div>
-            <div style="font-size:24px;color:var(--gold);font-weight:700;">囍</div>
+            <div class="center-hy-badge">囍</div>
             <div>
               <img class="portrait-avatar" src="${data.bridePhoto || defaultBrideAvatar}" alt="${esc(data.bride)}" />
               <div style="font-size:10.5px;opacity:0.75;">${esc(data.brideRole)}</div>
@@ -1575,9 +1710,9 @@
             </div>
           </div>
 
-          <div class="sec-bar">THÔNG TIN LỄ CƯỚI</div>
+          <div class="sec-bar reveal-item">THÔNG TIN LỄ CƯỚI</div>
 
-          <div class="parents-row">
+          <div class="parents-row reveal-item">
             <div>
               <strong style="display:block;margin-bottom:2px;">Nhà Trai</strong>
               <span>${esc(data.parentGroom)}</span>
@@ -1588,7 +1723,7 @@
             </div>
           </div>
 
-          <div class="announce-block">
+          <div class="announce-block reveal-item">
             <div style="font-size:11px;letter-spacing:1.2px;opacity:0.8;">TRÂN TRỌNG BÁO TIN LỄ THÀNH HÔN</div>
             <div class="announce-couple">${esc(data.groom)} &amp; ${esc(data.bride)}</div>
             <div style="font-size:13px;margin-top:4px;">Khai tiệc lúc <strong>${esc(data.time)}</strong> • Ngày <strong>${esc(data.date)}</strong></div>
@@ -1597,8 +1732,8 @@
 
           ${buildMiniCalendar(data.date)}
 
-          <div class="sec-bar">ALBUM ẢNH (${cur + 1}/${photos.length})</div>
-          <div class="featured-album-stage" ontouchstart="onTouchStart(event)" ontouchend="onTouchEnd(event)">
+          <div class="sec-bar reveal-item">ALBUM ẢNH (${cur + 1}/${photos.length})</div>
+          <div class="featured-album-stage reveal-item" ontouchstart="onTouchStart(event)" ontouchend="onTouchEnd(event)">
             ${photos.length > 1 ? `
               <div class="side-peek left" onclick="stepSlide(-1)"><img src="${prevPhoto}" alt="Ảnh trước" /></div>
               <div class="side-peek right" onclick="stepSlide(1)"><img src="${nextPhoto}" alt="Ảnh sau" /></div>
@@ -1613,29 +1748,29 @@
             </div>
           </div>
 
-          <div class="sec-bar">ĐỊA ĐIỂM TỔ CHỨC</div>
-          <div style="padding:4px 16px 12px;text-align:center;font-size:13px;">
+          <div class="sec-bar reveal-item">ĐỊA ĐIỂM TỔ CHỨC</div>
+          <div class="reveal-item" style="padding:4px 16px 12px;text-align:center;font-size:13px;">
             <p style="margin-bottom:8px;">${esc(data.venue)}</p>
             <a href="${esc(data.map)}" target="_blank" rel="noopener" style="display:inline-block;padding:8px 16px;border-radius:8px;background:var(--crimson);color:#fff;text-decoration:none;font-size:12.5px;font-weight:600;">Chỉ đường Google Maps</a>
           </div>
 
-          <div class="sec-bar">DRESS CODE</div>
-          <div style="text-align:center;font-size:12.5px;">Trang phục dự tiệc gợi ý</div>
-          <div class="dress-dots">
-            <span class="dress-circle" style="background:#7d151c;"></span>
-            <span class="dress-circle" style="background:#c97b84;"></span>
-            <span class="dress-circle" style="background:#f5e6d3;"></span>
+          <div class="sec-bar reveal-item">DRESS CODE</div>
+          <div class="reveal-item" style="text-align:center;font-size:12.5px;">Trang phục dự tiệc gợi ý</div>
+          <div class="dress-dots reveal-item">
+            <span class="dress-circle" style="background:#7d151c;animation-delay:0s;"></span>
+            <span class="dress-circle" style="background:#c97b84;animation-delay:0.3s;"></span>
+            <span class="dress-circle" style="background:#f5e6d3;animation-delay:0.6s;"></span>
           </div>
 
-          <div class="sec-bar">LỊCH TRÌNH NGÀY CƯỚI</div>
-          <div class="timeline-list">
+          <div class="sec-bar reveal-item">LỊCH TRÌNH NGÀY CƯỚI</div>
+          <div class="timeline-list reveal-item">
             <div class="timeline-row"><strong>09:00</strong><span class="tl-dot"></span><span>Lễ gia tiên &amp; đón dâu</span></div>
             <div class="timeline-row"><strong>${esc(data.time)}</strong><span class="tl-dot"></span><span>Đón khách &amp; chụp ảnh lưu niệm</span></div>
             <div class="timeline-row"><strong>11:00</strong><span class="tl-dot"></span><span>Khai tiệc &amp; nâng ly chúc mừng</span></div>
           </div>
 
-          <div class="sec-bar">SỔ LƯU BÚT</div>
-          <div style="padding:4px 16px 8px;">
+          <div class="sec-bar reveal-item">SỔ LƯU BÚT</div>
+          <div class="reveal-item" style="padding:4px 16px 8px;">
             <div class="wish-chips">
               ${quickWishSuggestions.map(w => `<button type="button" class="wish-chip" onclick="fillWishText('${esc(w)}')">+ ${esc(w.slice(0, 22))}...</button>`).join('')}
             </div>
@@ -1653,8 +1788,8 @@
             </div>
           </div>
 
-          <div class="gift-trigger-card">
-            <div style="font-size:28px;">🎁</div>
+          <div class="gift-trigger-card reveal-item">
+            <div style="font-size:28px;animation:floatSlow 2.8s ease-in-out infinite;">🎁</div>
             <div style="font-weight:700;font-size:14.5px;color:var(--crimson);">HỘP QUÀ MỪNG</div>
             <p style="font-size:12px;color:var(--muted);margin:4px 0 10px;">Mừng cưới Chú Rể &amp; Cô Dâu</p>
             <button type="button" onclick="openGiftModal()" style="padding:9px 18px;border-radius:999px;background:var(--crimson);color:#fff;font-size:12.5px;font-weight:600;">Xem thông tin mừng cưới</button>
@@ -1667,8 +1802,14 @@
       const html = buildSheetHTML();
       const liveEl = document.getElementById('live-phone-screen');
       const fullEl = document.getElementById('fullscreen-guest-inner');
-      if (liveEl) liveEl.innerHTML = html;
-      if (fullEl) fullEl.innerHTML = html;
+      if (liveEl) {
+        liveEl.innerHTML = html;
+        observeReveals(liveEl);
+      }
+      if (fullEl) {
+        fullEl.innerHTML = html;
+        observeReveals(fullEl);
+      }
     }
 
     function fillWishText(txt) {
@@ -1728,17 +1869,18 @@
     }
 
     function spawnFallingHy() {
-      for (let i = 0; i < 16; i++) {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      for (let i = 0; i < 20; i++) {
         setTimeout(() => {
           const el = document.createElement('div');
           el.className = 'falling-hy';
           el.textContent = i % 3 === 0 ? '♥' : '囍';
           el.style.left = `${Math.random() * 96}vw`;
-          el.style.fontSize = `${14 + Math.random() * 10}px`;
-          el.style.animationDuration = `${3.2 + Math.random() * 2.5}s`;
+          el.style.fontSize = `${14 + Math.random() * 11}px`;
+          el.style.animationDuration = `${3.2 + Math.random() * 2.4}s`;
           document.body.appendChild(el);
           setTimeout(() => el.remove(), 6000);
-        }, i * 140);
+        }, i * 120);
       }
     }
 
