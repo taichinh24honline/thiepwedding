@@ -700,7 +700,44 @@
 
   <div id="toast-bar" class="toast-msg"></div>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
+    const SUPABASE_URL = "https://YOUR_PROJECT_REF.supabase.co";
+    const SUPABASE_ANON_KEY = "YOUR_PUBLISHABLE_OR_ANON_KEY";
+    const weddingCloud = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    async function fetchWeddingCardFromServer(cardId) {
+      if (!cardId) return null;
+      if (SUPABASE_URL.includes("YOUR_PROJECT_REF") || SUPABASE_ANON_KEY.includes("YOUR_PUBLISHABLE_OR_ANON_KEY")) {
+        return null;
+      }
+      const { data, error } = await weddingCloud
+        .from("wedding_cards")
+        .select("payload")
+        .eq("id", cardId)
+        .single();
+      if (error || !data) return null;
+      return data.payload;
+    }
+
+    async function syncCardToServer(stateObj) {
+      if (!stateObj || !stateObj.cardId) return;
+      if (SUPABASE_URL.includes("YOUR_PROJECT_REF") || SUPABASE_ANON_KEY.includes("YOUR_PUBLISHABLE_OR_ANON_KEY")) {
+        return;
+      }
+      const { error } = await weddingCloud
+        .from("wedding_cards")
+        .upsert({
+          id: stateObj.cardId,
+          payload: stateObj,
+          updated_at: new Date().toISOString()
+        });
+      if (error) {
+        console.error(error);
+        showToastBar("Lỗi đẩy dữ liệu lên máy chủ");
+      }
+    }
+
     const SAMPLE_PHOTOS = [
       "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80",
       "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80",
@@ -916,6 +953,7 @@
       syncMusicSource(track, !!track.file);
       renderMusicModalList();
       persistStateNow(currentCfg);
+      syncCardToServer(currentCfg);
       showToastBar(track.file ? `Đã chọn nhạc: ${track.title}` : "Đã tắt nhạc nền");
     }
 
@@ -1319,17 +1357,19 @@
         renderDeck(currentCfg);
       }
       persistStateNow(currentCfg);
+      syncCardToServer(currentCfg);
       closeCropModal();
       showToastBar("Đã cập nhật khung ảnh");
     }
 
-    function saveCurrentDraft() {
+    async function saveCurrentDraft() {
       if (isViewOnlyCard) return;
       if (!currentCfg.cardId) {
         currentCfg.cardId = mintFreshCardId();
       }
       persistStateNow(currentCfg);
-      showToastBar("Đã lưu toàn bộ chỉnh sửa thiệp");
+      await syncCardToServer(currentCfg);
+      showToastBar("Đã lưu lên máy chủ");
     }
 
     function buildFreshCardLink(newCardId) {
@@ -1361,12 +1401,13 @@
       document.getElementById("checkout-modal").classList.remove("open");
     }
 
-    function confirmPaymentAndCreateLink() {
+    async function confirmPaymentAndCreateLink() {
       const method = document.getElementById("pay-method-select").value;
       const freshId = mintFreshCardId();
       currentCfg.cardId = freshId;
       currentCfg.publishedAt = Date.now();
       persistStateNow(currentCfg);
+      await syncCardToServer(currentCfg);
 
       const newLink = buildFreshCardLink(freshId);
       lastCreatedLink = newLink;
@@ -1534,6 +1575,14 @@
       applyDraftToState(state, readLocalStorageDraft(cardIdFromUrl));
       const idbDraft = await readIndexedDBDraft(cardIdFromUrl);
       applyDraftToState(state, idbDraft);
+
+      if (cardIdFromUrl) {
+        const cloudDraft = await fetchWeddingCardFromServer(cardIdFromUrl);
+        if (cloudDraft) {
+          applyDraftToState(state, cloudDraft);
+          persistStateNow(state);
+        }
+      }
 
       if (!state.cardId) {
         state.cardId = cardIdFromUrl || mintFreshCardId();
