@@ -262,7 +262,6 @@
       margin-bottom: 10px;
     }
 
-    /* Giao diện chọn nhạc nền */
     .music-picker-list {
       display: grid;
       gap: 8px;
@@ -525,7 +524,7 @@
           <div class="photo-upload-card">
             <div class="photo-card-head">
               <span class="photo-card-title">♪ Nhạc nền khi khách mở thiệp</span>
-              <span id="music-selected-pill" class="photo-pill-count">50 năm về sau</span>
+              <span id="music-selected-pill" class="photo-pill-count">50 Năm Về Sau</span>
             </div>
             <p class="photo-card-desc">Chọn 1 ca khúc bên dưới (bấm <strong>Nghe thử</strong> để kiểm tra giai điệu trước khi tạo thiệp).</p>
             <div id="music-picker-list" class="music-picker-list"></div>
@@ -630,11 +629,10 @@
       }
     ];
 
-    /* Danh sách nhạc khớp chính xác tên file mp3 trên GitHub repository */
     const MUSIC_LIBRARY = [
-      { id: "50-nam", title: "50 năm về sau", file: "50 năm về sau.mp3" },
-      { id: "em-dong-y", title: "Em Đồng Ý", file: "Em Đồng Ý.MP3" },
-      { id: "mot-doi", title: "Một đời", file: "Một đời.MP3" },
+      { id: "50-nam", title: "50 Năm Về Sau", file: "50Namvesau.MP3" },
+      { id: "em-dong-y", title: "Em Đồng Ý", file: "Emdongy.MP3" },
+      { id: "mot-doi", title: "Một Đời", file: "Motdoi.MP3" },
       { id: "none", title: "Không bật nhạc nền", file: "" }
     ];
 
@@ -752,19 +750,36 @@
 
       if (previewingMusicId === id && !player.paused) {
         stopPreviewAudio();
+        setStatus("");
         return;
       }
 
       selectedMusicId = id;
       previewingMusicId = id;
-      player.src = encodeURI(track.file);
-      player.play().catch(() => {
-        setStatus("Không thể phát thử bài hát này trên trình duyệt.");
-        previewingMusicId = "";
-        renderMusicPicker();
-      });
+      const fileUrl = new URL(track.file, window.location.href).href;
+      player.src = fileUrl;
+      player.load();
+      setStatus(`Đang tải: ${track.file}...`);
+
+      const playPromise = player.play();
+      if (playPromise && typeof playPromise.then === "function") {
+        playPromise.then(() => {
+          setStatus(`Đang nghe thử: ${track.title} (${track.file})`);
+        }).catch((err) => {
+          const errCode = player.error?.code;
+          previewingMusicId = "";
+          renderMusicPicker();
+          if (errCode === 4) {
+            setStatus(`Không tìm thấy hoặc không hỗ trợ tệp ${track.file} trên máy chủ.`);
+          } else {
+            setStatus(`Chưa phát được: kiểm tra âm lượng, chế độ im lặng hoặc bấm lại Nghe thử (${err?.name || "Audio"}).`);
+          }
+        });
+      }
+
       player.onended = () => {
         previewingMusicId = "";
+        setStatus("");
         renderMusicPicker();
       };
       renderMusicPicker();
