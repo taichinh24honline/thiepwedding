@@ -1554,6 +1554,13 @@
       { id: "none", title: "Tắt nhạc nền", file: "" }
     ];
 
+    const OPEN_SFX_LIBRARY = [
+      { id: "crystal", title: "Chuông pha lê" },
+      { id: "piano", title: "Piano & lật giấy" },
+      { id: "harp", title: "Đàn Harp rải âm" },
+      { id: "none", title: "Tắt hiệu ứng mở thiệp" }
+    ];
+
     const BASE_INFO = {
       templateId: "mau-1",
       theme: "warm",
@@ -1576,6 +1583,8 @@
       musicId: "50-nam",
       musicFile: "50Namvesau.MP3",
       musicTitle: "50 Năm Về Sau",
+      openSfxId: "crystal",
+      openSfxTitle: "Chuông pha lê",
       coverPhoto: SAMPLE_PHOTOS[0],
       coverCrop: { scale: 1, x: 0, y: 0 },
       albumPhotos: [...SAMPLE_PHOTOS],
@@ -1604,40 +1613,72 @@
       return chimeAudioCtx;
     }
 
-    function triggerSingleCrystalBell(ctx, startAt, freqHz, peakGain, decaySec) {
-      const ratios = [1, 2, 2.756, 4.07];
-      const weights = [1, 0.38, 0.22, 0.12];
-      ratios.forEach((ratio, idx) => {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = idx === 0 ? "sine" : "triangle";
-        osc.frequency.setValueAtTime(freqHz * ratio, startAt);
+    function triggerToneNode(ctx, startAt, freqHz, peakGain, decaySec, type = "sine") {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freqHz, startAt);
 
-        const amp = Math.max(0.0001, peakGain * weights[idx]);
-        const dur = Math.max(0.15, decaySec / (1 + idx * 0.45));
-        gain.gain.setValueAtTime(0.0001, startAt);
-        gain.gain.exponentialRampToValueAtTime(amp, startAt + 0.012);
-        gain.gain.exponentialRampToValueAtTime(0.0001, startAt + dur);
+      const safePeak = Math.max(0.0001, peakGain);
+      const safeDecay = Math.max(0.12, decaySec);
+      gain.gain.setValueAtTime(0.0001, startAt);
+      gain.gain.exponentialRampToValueAtTime(safePeak, startAt + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, startAt + safeDecay);
 
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(startAt);
-        osc.stop(startAt + dur + 0.03);
-      });
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(startAt);
+      osc.stop(startAt + safeDecay + 0.03);
     }
 
-    function playCrystalChime() {
+    function playOpenSfxById(sfxId) {
+      const chosenId = sfxId || currentCfg.openSfxId || "crystal";
+      if (chosenId === "none") return;
       const ctx = unlockAndGetChimeContext();
       if (!ctx) return;
       const now = ctx.currentTime + 0.02;
-      const notes = [
+
+      if (chosenId === "piano") {
+        const notes = [
+          { freq: 523.25, offset: 0, gain: 0.16, decay: 0.95 },
+          { freq: 659.25, offset: 0.12, gain: 0.15, decay: 1.0 },
+          { freq: 783.99, offset: 0.24, gain: 0.15, decay: 1.05 },
+          { freq: 1046.5, offset: 0.36, gain: 0.14, decay: 1.25 }
+        ];
+        notes.forEach((n) => triggerToneNode(ctx, now + n.offset, n.freq, n.gain, n.decay, "triangle"));
+        return;
+      }
+
+      if (chosenId === "harp") {
+        const notes = [
+          { freq: 587.33, offset: 0, gain: 0.14, decay: 1.1 },
+          { freq: 880.0, offset: 0.09, gain: 0.14, decay: 1.15 },
+          { freq: 1174.66, offset: 0.18, gain: 0.13, decay: 1.25 },
+          { freq: 1318.51, offset: 0.27, gain: 0.13, decay: 1.35 },
+          { freq: 1760.0, offset: 0.36, gain: 0.12, decay: 1.5 }
+        ];
+        notes.forEach((n) => triggerToneNode(ctx, now + n.offset, n.freq, n.gain, n.decay, "sine"));
+        return;
+      }
+
+      const crystalNotes = [
         { freq: 1046.5, offset: 0, gain: 0.16, decay: 1.15 },
         { freq: 1318.51, offset: 0.11, gain: 0.15, decay: 1.25 },
         { freq: 1567.98, offset: 0.22, gain: 0.15, decay: 1.35 },
         { freq: 2093.0, offset: 0.34, gain: 0.13, decay: 1.65 }
       ];
-      notes.forEach((n) => {
-        triggerSingleCrystalBell(ctx, now + n.offset, n.freq, n.gain, n.decay);
+      crystalNotes.forEach((n) => {
+        [1, 2, 2.756, 4.07].forEach((ratio, idx) => {
+          const weights = [1, 0.38, 0.22, 0.12];
+          triggerToneNode(
+            ctx,
+            now + n.offset,
+            n.freq * ratio,
+            n.gain * weights[idx],
+            n.decay / (1 + idx * 0.45),
+            idx === 0 ? "sine" : "triangle"
+          );
+        });
       });
     }
 
@@ -1788,7 +1829,7 @@
       if (!splash || isOpeningSplash) return;
       isOpeningSplash = true;
 
-      playCrystalChime();
+      playOpenSfxById(currentCfg.openSfxId);
 
       const track = resolveTrackByIdOrFile(currentCfg.musicId, currentCfg.musicFile);
       if (track.file) {
@@ -1946,6 +1987,10 @@
     function renderAll(CFG, GUEST_NAME) {
       currentCfg = CFG;
       document.getElementById("main-page-frame").dataset.theme = CFG.theme || "warm";
+
+      const sfxObj = OPEN_SFX_LIBRARY.find((s) => s.id === CFG.openSfxId) || OPEN_SFX_LIBRARY[0];
+      currentCfg.openSfxId = sfxObj.id;
+      currentCfg.openSfxTitle = sfxObj.title;
 
       const track = resolveTrackByIdOrFile(CFG.musicId, CFG.musicFile);
       currentCfg.musicId = track.id;
@@ -2216,6 +2261,7 @@
         <div><strong>Cô dâu &amp; Chú rể:</strong> ${currentCfg.groom} &amp; ${currentCfg.bride}</div>
         <div><strong>Ngày cưới:</strong> ${currentCfg.date} — <strong>Giờ:</strong> ${currentCfg.time}</div>
         <div><strong>Nhạc nền:</strong> ${track.title}</div>
+        <div><strong>Âm thanh mở thiệp:</strong> ${currentCfg.openSfxTitle || "Chuông pha lê"}</div>
         <div><strong>Địa điểm:</strong> ${currentCfg.venue}</div>
       `;
       document.getElementById("generated-link-wrap").style.display = "none";
@@ -2238,7 +2284,8 @@
         ngay: currentCfg.date || "",
         gio: currentCfg.time || "",
         diadiem: currentCfg.venue || "",
-        nhac: currentCfg.musicId || "50-nam"
+        nhac: currentCfg.musicId || "50-nam",
+        amthanh: currentCfg.openSfxId || "crystal"
       });
       const finalLink = `${baseUrl}?${params.toString()}`;
       document.getElementById("generated-link-text").textContent = finalLink;
@@ -2418,6 +2465,13 @@
         state.musicId = trackFromUrl.id;
         state.musicFile = trackFromUrl.file;
         state.musicTitle = trackFromUrl.title;
+      }
+      if (qs.get("amthanh")) {
+        const sfxFromUrl = OPEN_SFX_LIBRARY.find((s) => s.id === qs.get("amthanh").trim());
+        if (sfxFromUrl) {
+          state.openSfxId = sfxFromUrl.id;
+          state.openSfxTitle = sfxFromUrl.title;
+        }
       }
 
       renderAll(state, (qs.get("khach") || "").trim());
