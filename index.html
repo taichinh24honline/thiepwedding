@@ -262,6 +262,64 @@
       margin-bottom: 10px;
     }
 
+    /* Giao diện chọn nhạc nền */
+    .music-picker-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .music-option-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid #dfd1c0;
+      background: #faf6f0;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .music-option-row.selected {
+      border-color: var(--taupe);
+      background: #f3eadc;
+      box-shadow: 0 3px 10px rgba(124, 104, 90, 0.1);
+    }
+
+    .music-radio-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--taupe-dark);
+    }
+
+    .music-radio-left input[type="radio"] {
+      accent-color: var(--taupe);
+      width: 16px;
+      height: 16px;
+    }
+
+    .music-preview-btn {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--taupe);
+      background: #fff;
+      color: var(--taupe-dark);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .music-preview-btn.playing {
+      background: var(--taupe);
+      color: #fbf7f0;
+    }
+
     .cover-preview-box {
       width: 128px;
       aspect-ratio: 3 / 4;
@@ -412,7 +470,7 @@
       <div class="hero">
         <div class="serif" style="font-style:italic;font-size:23px;color:var(--taupe);">Thiepwedding.vercel.app</div>
         <h1 class="serif">Chọn Mẫu Thiệp Cưới</h1>
-        <p>Chọn mẫu thiệp mong muốn, nhập thông tin, tải riêng <strong>ảnh chung cô dâu chú rể</strong> và <strong>album 10 ảnh</strong> rồi bấm <strong>Tạo thiệp</strong>.</p>
+        <p>Chọn mẫu thiệp mong muốn, nhập thông tin, chọn nhạc nền, tải riêng <strong>ảnh chung cô dâu chú rể</strong> và <strong>album 10 ảnh</strong> rồi bấm <strong>Tạo thiệp</strong>.</p>
       </div>
       <div id="template-cards" class="tpl-grid"></div>
     </section>
@@ -420,7 +478,7 @@
     <section id="editor-view">
       <span id="active-badge" class="selected-tag">Mẫu 01</span>
       <h2 id="active-heading" class="serif" style="font-size:28px;color:var(--taupe-dark);margin-bottom:4px;"></h2>
-      <p style="font-size:13px;color:var(--muted);">Nhập thông tin và ảnh rồi bấm <strong>Tạo thiệp</strong> để mở thiệp.</p>
+      <p style="font-size:13px;color:var(--muted);">Nhập thông tin, chọn nhạc và ảnh rồi bấm <strong>Tạo thiệp</strong> để mở thiệp.</p>
 
       <div class="form-grid">
         <div class="sec-divider">1. Thông tin cặp đôi &amp; thời gian</div>
@@ -461,7 +519,21 @@
           <input id="f-parent-bride" type="text" placeholder="VD: Lê Văn Thành — Phạm Thị Lan • Quận 3, TP. Hồ Chí Minh" />
         </div>
 
-        <div class="sec-divider">3. Ảnh chung cô dâu chú rể &amp; Album 10 ảnh (tách riêng rõ ràng)</div>
+        <div class="sec-divider">3. Chọn nhạc nền cho thiệp</div>
+
+        <div class="field span-all">
+          <div class="photo-upload-card">
+            <div class="photo-card-head">
+              <span class="photo-card-title">♪ Nhạc nền khi khách mở thiệp</span>
+              <span id="music-selected-pill" class="photo-pill-count">50 năm về sau</span>
+            </div>
+            <p class="photo-card-desc">Chọn 1 ca khúc bên dưới (bấm <strong>Nghe thử</strong> để kiểm tra giai điệu trước khi tạo thiệp).</p>
+            <div id="music-picker-list" class="music-picker-list"></div>
+            <audio id="preview-audio-player" preload="none"></audio>
+          </div>
+        </div>
+
+        <div class="sec-divider">4. Ảnh chung cô dâu chú rể &amp; Album 10 ảnh (tách riêng rõ ràng)</div>
 
         <div class="field span-all">
           <div class="photo-upload-card">
@@ -491,7 +563,7 @@
           </div>
         </div>
 
-        <div class="sec-divider">4. Địa điểm &amp; Bản đồ chỉ đường</div>
+        <div class="sec-divider">5. Địa điểm &amp; Bản đồ chỉ đường</div>
 
         <div class="field span-all">
           <label>Địa điểm tổ chức tiệc</label>
@@ -502,7 +574,7 @@
           <input id="f-map" type="url" placeholder="Dán link Google Maps (nếu bỏ trống sẽ tự tạo theo địa điểm)" />
         </div>
 
-        <div class="sec-divider">5. Số tài khoản nhận quà mừng</div>
+        <div class="sec-divider">6. Số tài khoản nhận quà mừng</div>
 
         <div class="field">
           <label>Ngân hàng (Nhà Trai / Chú Rể)</label>
@@ -530,7 +602,7 @@
           <input id="f-holder-bride" type="text" placeholder="VD: TRAN THAO VY" />
         </div>
 
-        <div class="sec-divider">6. Tên khách mời (tùy chọn)</div>
+        <div class="sec-divider">7. Tên khách mời (tùy chọn)</div>
 
         <div class="field span-all">
           <label>Tên khách mời hiển thị trên thiệp</label>
@@ -558,11 +630,21 @@
       }
     ];
 
+    /* Danh sách nhạc khớp chính xác tên file mp3 trên GitHub repository */
+    const MUSIC_LIBRARY = [
+      { id: "50-nam", title: "50 năm về sau", file: "50 năm về sau.mp3" },
+      { id: "em-dong-y", title: "Em Đồng Ý", file: "Em Đồng Ý.MP3" },
+      { id: "mot-doi", title: "Một đời", file: "Một đời.MP3" },
+      { id: "none", title: "Không bật nhạc nền", file: "" }
+    ];
+
     const MAX_ALBUM = 10;
     const DB_NAME = "WeddingCardDB";
     const DB_STORE = "drafts";
 
     let activeTpl = TEMPLATE_LIST[0];
+    let selectedMusicId = "50-nam";
+    let previewingMusicId = "";
     let coverPhotoData = "";
     let albumPhotoSlots = Array(MAX_ALBUM).fill("");
 
@@ -626,6 +708,68 @@
       `).join("");
     }
 
+    function renderMusicPicker() {
+      const listEl = document.getElementById("music-picker-list");
+      const pillEl = document.getElementById("music-selected-pill");
+      const chosen = MUSIC_LIBRARY.find((m) => m.id === selectedMusicId) || MUSIC_LIBRARY[0];
+      pillEl.textContent = chosen.title;
+
+      listEl.innerHTML = MUSIC_LIBRARY.map((m) => {
+        const isSel = m.id === selectedMusicId;
+        const isPlay = m.id === previewingMusicId;
+        return `
+          <div class="music-option-row ${isSel ? "selected" : ""}" onclick="selectMusicTrack('${m.id}')">
+            <label class="music-radio-left" onclick="event.stopPropagation(); selectMusicTrack('${m.id}')">
+              <input type="radio" name="wedding-music" value="${m.id}" ${isSel ? "checked" : ""} onchange="selectMusicTrack('${m.id}')" />
+              <span>${m.file ? "♪ " : ""}${m.title}</span>
+            </label>
+            ${m.file ? `<button type="button" class="music-preview-btn ${isPlay ? "playing" : ""}" onclick="togglePreviewTrack(event, '${m.id}')">${isPlay ? "❚❚ Dừng" : "▶ Nghe thử"}</button>` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function selectMusicTrack(id) {
+      selectedMusicId = id;
+      renderMusicPicker();
+    }
+
+    function stopPreviewAudio() {
+      const player = document.getElementById("preview-audio-player");
+      if (player) {
+        player.pause();
+        player.currentTime = 0;
+      }
+      previewingMusicId = "";
+      renderMusicPicker();
+    }
+
+    function togglePreviewTrack(ev, id) {
+      ev.stopPropagation();
+      const player = document.getElementById("preview-audio-player");
+      const track = MUSIC_LIBRARY.find((m) => m.id === id);
+      if (!player || !track || !track.file) return;
+
+      if (previewingMusicId === id && !player.paused) {
+        stopPreviewAudio();
+        return;
+      }
+
+      selectedMusicId = id;
+      previewingMusicId = id;
+      player.src = encodeURI(track.file);
+      player.play().catch(() => {
+        setStatus("Không thể phát thử bài hát này trên trình duyệt.");
+        previewingMusicId = "";
+        renderMusicPicker();
+      });
+      player.onended = () => {
+        previewingMusicId = "";
+        renderMusicPicker();
+      };
+      renderMusicPicker();
+    }
+
     function openEditorFor(idx) {
       activeTpl = TEMPLATE_LIST[idx] || TEMPLATE_LIST[0];
       document.getElementById("active-badge").textContent = activeTpl.badge;
@@ -634,12 +778,14 @@
       document.getElementById("editor-view").classList.add("active");
       document.getElementById("btn-back").classList.add("show");
       setStatus("");
+      renderMusicPicker();
       renderCoverPreview();
       renderTenSlots();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function returnToTemplates() {
+      stopPreviewAudio();
       document.getElementById("editor-view").classList.remove("active");
       document.getElementById("showcase-view").classList.remove("hidden");
       document.getElementById("btn-back").classList.remove("show");
@@ -761,10 +907,12 @@
       if (payload.date) nextUrl.searchParams.set("ngay", payload.date);
       if (payload.time) nextUrl.searchParams.set("gio", payload.time);
       if (payload.venue) nextUrl.searchParams.set("diadiem", payload.venue);
+      if (payload.musicId) nextUrl.searchParams.set("nhac", payload.musicId);
       return nextUrl.toString();
     }
 
     async function createWeddingCard() {
+      stopPreviewAudio();
       const btn = document.getElementById("btn-create-card");
       if (btn) btn.disabled = true;
       setStatus("Đang tạo thiệp...");
@@ -774,6 +922,8 @@
       const mergedPhotos = coverPhotoData
         ? [coverPhotoData, ...filledAlbum]
         : filledAlbum;
+
+      const chosenMusic = MUSIC_LIBRARY.find((m) => m.id === selectedMusicId) || MUSIC_LIBRARY[0];
 
       const payload = {
         groom: document.getElementById("f-groom").value.trim(),
@@ -792,6 +942,9 @@
         bankBride: document.getElementById("f-bank-bride").value.trim(),
         accBride: document.getElementById("f-acc-bride").value.trim(),
         holderBride: document.getElementById("f-holder-bride").value.trim(),
+        musicId: chosenMusic.id,
+        musicFile: chosenMusic.file,
+        musicTitle: chosenMusic.title,
         coverPhoto: coverPhotoData,
         albumPhotos: filledAlbum,
         photos: mergedPhotos
