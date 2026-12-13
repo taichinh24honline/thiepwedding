@@ -464,21 +464,19 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
-    const SUPABASE_URL = "https://YOUR_PROJECT_REF.supabase.co";
-    const SUPABASE_ANON_KEY = "YOUR_PUBLISHABLE_OR_ANON_KEY";
+    const SUPABASE_URL = "https://tqeezlymdpbsxhfgvhih.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_xMQQTctDJjpMao0TPs9zNA_w6RfkJgt";
     const weddingCloud = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     async function pushWeddingCardToServer(payload) {
-      if (!SUPABASE_URL.includes("YOUR_PROJECT_REF") && !SUPABASE_ANON_KEY.includes("YOUR_PUBLISHABLE_OR_ANON_KEY")) {
-        const { error } = await weddingCloud
-          .from("wedding_cards")
-          .upsert({
-            id: payload.cardId,
-            payload,
-            updated_at: new Date().toISOString()
-          });
-        if (error) throw error;
-      }
+      const { error } = await weddingCloud
+        .from("wedding_cards")
+        .upsert({
+          id: payload.cardId,
+          payload,
+          updated_at: new Date().toISOString()
+        });
+      if (error) throw error;
     }
 
     const TEMPLATE_LIST = [
