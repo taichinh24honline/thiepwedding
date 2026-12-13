@@ -936,9 +936,15 @@
       font-size: 12.5px;
     }
 
+    .gift-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
     .copy-btn {
-      margin-top: 6px;
-      padding: 5px 12px;
+      padding: 6px 13px;
       border-radius: 999px;
       border: 1px solid #7a6658;
       background: #f3ece0;
@@ -947,6 +953,38 @@
       font-weight: 600;
       cursor: pointer;
       font-family: inherit;
+    }
+
+    .qr-view-btn {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: none;
+      background: #7c685a;
+      color: #fbf7f0;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .qr-modal-frame {
+      width: 230px;
+      aspect-ratio: 1 / 1;
+      margin: 12px auto;
+      padding: 10px;
+      border-radius: 14px;
+      background: #fff;
+      border: 1px solid rgba(122, 102, 88, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qr-modal-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
     }
 
     .bottom-checkout-bar {
@@ -1460,6 +1498,18 @@
     <button class="pay-link-btn" type="button" onclick="openCheckoutModal()">💳 Thanh toán &amp; Tạo link</button>
   </div>
 
+  <div id="qr-modal" class="modal-bg" onclick="closeQrModal()">
+    <div class="modal-box" onclick="event.stopPropagation()" style="text-align:center;">
+      <div id="qr-modal-title" class="serif" style="font-size:24px;font-weight:700;color:#55463c;">Mã QR Mừng Cưới</div>
+      <p id="qr-modal-sub" style="font-size:12px;color:#8c7b70;margin-top:4px;"></p>
+      <div class="qr-modal-frame">
+        <img id="qr-modal-img" alt="Mã QR chuyển khoản" />
+      </div>
+      <div id="qr-modal-info" class="summary-box" style="text-align:left;"></div>
+      <button class="rsvp-pill-btn" style="width:100%;margin-top:14px;" type="button" onclick="closeQrModal()">Đóng</button>
+    </div>
+  </div>
+
   <div id="music-modal" class="modal-bg" onclick="closeMusicModal()">
     <div class="modal-box" onclick="event.stopPropagation()">
       <div class="serif" style="font-size:24px;font-weight:700;text-align:center;color:#55463c;">Chọn Nhạc Nền Thiệp</div>
@@ -1570,6 +1620,7 @@
     ];
 
     const BASE_INFO = {
+      cardId: "default",
       templateId: "mau-1",
       theme: "warm",
       groom: "Nguyễn Hoàng Nam",
@@ -1587,9 +1638,11 @@
       bankGroom: "Vietcombank",
       accGroom: "",
       holderGroom: "NGUYỄN HOÀNG NAM",
+      qrGroom: "",
       bankBride: "Techcombank",
       accBride: "",
       holderBride: "TRẦN THẢO VY",
+      qrBride: "",
       musicId: "50-nam",
       musicFile: "50Namvesau.MP3",
       musicTitle: "50 Năm Về Sau",
@@ -1608,6 +1661,7 @@
 
     const DB_NAME = "WeddingCardDB";
     const DB_STORE = "drafts";
+    const DRAFT_KEY = "wedding_draft_preview";
 
     let chimeAudioCtx = null;
 
@@ -1873,9 +1927,13 @@
       };
     }
 
-    function readLocalStorageDraft() {
+    function readLocalStorageDraft(cardId = "") {
       try {
-        return JSON.parse(localStorage.getItem("wedding_draft_preview") || "null");
+        if (cardId) {
+          const keyed = localStorage.getItem(`${DRAFT_KEY}_${cardId}`);
+          if (keyed) return JSON.parse(keyed);
+        }
+        return JSON.parse(localStorage.getItem(DRAFT_KEY) || "null");
       } catch (e) {
         return null;
       }
@@ -1883,11 +1941,14 @@
 
     function writeLocalStorageDraft(state) {
       try {
-        localStorage.setItem("wedding_draft_preview", JSON.stringify(state));
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(state));
+        if (state.cardId) {
+          localStorage.setItem(`${DRAFT_KEY}_${state.cardId}`, JSON.stringify(state));
+        }
       } catch (e) {}
     }
 
-    function readIndexedDBDraft() {
+    function readIndexedDBDraft(cardId = "") {
       return new Promise((resolve) => {
         if (!("indexedDB" in window)) return resolve(null);
         try {
@@ -1901,8 +1962,19 @@
           req.onsuccess = () => {
             try {
               const tx = req.result.transaction(DB_STORE, "readonly");
-              const getReq = tx.objectStore(DB_STORE).get("current");
-              getReq.onsuccess = () => resolve(getReq.result || null);
+              const store = tx.objectStore(DB_STORE);
+              const lookupKey = cardId || "current";
+              const getReq = store.get(lookupKey);
+              getReq.onsuccess = () => {
+                if (getReq.result) return resolve(getReq.result);
+                if (lookupKey !== "current") {
+                  const fallbackReq = store.get("current");
+                  fallbackReq.onsuccess = () => resolve(fallbackReq.result || null);
+                  fallbackReq.onerror = () => resolve(null);
+                } else {
+                  resolve(null);
+                }
+              };
               getReq.onerror = () => resolve(null);
             } catch (e) {
               resolve(null);
@@ -1928,7 +2000,11 @@
         req.onsuccess = () => {
           try {
             const tx = req.result.transaction(DB_STORE, "readwrite");
-            tx.objectStore(DB_STORE).put(state, "current");
+            const store = tx.objectStore(DB_STORE);
+            store.put(state, "current");
+            if (state.cardId) {
+              store.put(state, state.cardId);
+            }
           } catch (e) {}
         };
       } catch (e) {}
@@ -1988,6 +2064,7 @@
     let activeSlide = 0;
     let albumDir = 1;
     let isViewOnlyCard = false;
+    let giftEntries = [];
     let currentCfg = {
       ...BASE_INFO,
       schedule: DEFAULT_SCHEDULE.map((item) => ({ ...item })),
@@ -2269,6 +2346,9 @@
 
     function saveCurrentDraft() {
       if (isViewOnlyCard) return;
+      if (!currentCfg.cardId || currentCfg.cardId === "default") {
+        currentCfg.cardId = `thiep-${Date.now().toString(36)}`;
+      }
       writeLocalStorageDraft(currentCfg);
       writeIndexedDBDraft(currentCfg);
       showToastBar("Đã lưu toàn bộ chỉnh sửa thiệp");
@@ -2278,6 +2358,7 @@
       const baseUrl = `${window.location.origin}${window.location.pathname}`;
       const params = new URLSearchParams({
         view: "1",
+        id: currentCfg.cardId || `thiep-${Date.now().toString(36)}`,
         mau: currentCfg.templateId || "mau-1",
         nhac: currentCfg.musicId || "50-nam",
         amthanh: currentCfg.openSfxId || "crystal"
@@ -2292,6 +2373,7 @@
       const summary = document.getElementById("checkout-summary");
       summary.innerHTML = `
         <div><strong>Tiêu đề thiệp:</strong> ${formatCoupleHeading(currentCfg.groom, currentCfg.bride)}</div>
+        <div><strong>Mã thiệp của bạn:</strong> ${currentCfg.cardId}</div>
         <div><strong>Ngày cưới:</strong> ${currentCfg.date} — <strong>Giờ:</strong> ${currentCfg.time}</div>
         <div><strong>Nhạc nền:</strong> ${track.title}</div>
         <div><strong>Âm thanh mở thiệp:</strong> ${currentCfg.openSfxTitle || "Chuông pha lê"}</div>
@@ -2315,7 +2397,7 @@
 
       document.getElementById("generated-zalo-text").textContent = shareMessage;
       document.getElementById("generated-link-wrap").style.display = "block";
-      showToastBar(`Đã ghi nhận (${method}) & tạo link gọn`);
+      showToastBar(`Đã ghi nhận (${method}) & tạo đúng link thiệp của bạn`);
     }
 
     function copyGeneratedLink() {
@@ -2379,20 +2461,80 @@
       showToastBar("Đã sao chép STK");
     }
 
+    function buildFallbackVietQrUrl(bankName, accNum, holderName) {
+      const cleanBank = encodeURIComponent((bankName || "").trim());
+      const cleanAcc = encodeURIComponent((accNum || "").trim());
+      if (!cleanBank || !cleanAcc) return "";
+      const addInfo = encodeURIComponent(`MUNG CUOI ${holderName || ""}`.trim());
+      return `https://img.vietqr.io/image/${cleanBank}-${cleanAcc}-compact.png?addInfo=${addInfo}`;
+    }
+
     function initGifts(CFG) {
-      const items = [
-        { title: `Nhà Trai — ${CFG.groom}`, bank: CFG.bankGroom, acc: CFG.accGroom, holder: CFG.holderGroom },
-        { title: `Nhà Gái — ${CFG.bride}`, bank: CFG.bankBride, acc: CFG.accBride, holder: CFG.holderBride }
+      giftEntries = [
+        {
+          key: "groom",
+          title: `Nhà Trai — ${CFG.groom}`,
+          bank: CFG.bankGroom,
+          acc: CFG.accGroom,
+          holder: CFG.holderGroom,
+          qrImage: CFG.qrGroom || ""
+        },
+        {
+          key: "bride",
+          title: `Nhà Gái — ${CFG.bride}`,
+          bank: CFG.bankBride,
+          acc: CFG.accBride,
+          holder: CFG.holderBride,
+          qrImage: CFG.qrBride || ""
+        }
       ];
-      document.getElementById("gift-cards").innerHTML = items.map((g) => `
+
+      document.getElementById("gift-cards").innerHTML = giftEntries.map((g, idx) => `
         <div class="gift-card-item">
           <div style="font-weight:700;color:#55463c;">${g.title}</div>
           <div>Ngân hàng: <strong>${g.bank || "Chưa nhập"}</strong></div>
           <div>Số tài khoản: <strong>${g.acc || "Chưa nhập"}</strong></div>
           <div>Chủ tài khoản: <strong>${g.holder || ""}</strong></div>
-          ${g.acc ? `<button class="copy-btn" type="button" onclick="copyText('${g.acc.replace(/'/g, "")}')">Sao chép STK</button>` : ""}
+          <div class="gift-actions">
+            ${g.acc ? `<button class="copy-btn" type="button" onclick="copyText('${g.acc.replace(/'/g, "")}')">Sao chép STK</button>` : ""}
+            <button class="qr-view-btn" type="button" onclick="openQrModalByIndex(${idx})">Xem Mã QR</button>
+          </div>
         </div>
       `).join("");
+    }
+
+    function openQrModalByIndex(idx) {
+      const entry = giftEntries[idx];
+      if (!entry) return;
+      const qrSrc = entry.qrImage || buildFallbackVietQrUrl(entry.bank, entry.acc, entry.holder);
+      const modalImg = document.getElementById("qr-modal-img");
+      const modalTitle = document.getElementById("qr-modal-title");
+      const modalSub = document.getElementById("qr-modal-sub");
+      const modalInfo = document.getElementById("qr-modal-info");
+
+      modalTitle.textContent = `Mã QR — ${entry.title}`;
+      modalSub.textContent = entry.qrImage ? "Ảnh mã QR nhận tiền đã cài đặt" : "Quét mã QR để gửi quà mừng cưới";
+
+      if (qrSrc) {
+        modalImg.src = qrSrc;
+        modalImg.style.display = "block";
+      } else {
+        modalImg.removeAttribute("src");
+        modalImg.style.display = "none";
+      }
+
+      modalInfo.innerHTML = `
+        <div><strong>Ngân hàng:</strong> ${entry.bank || "Chưa nhập"}</div>
+        <div><strong>Số tài khoản:</strong> ${entry.acc || "Chưa nhập"}</div>
+        <div><strong>Chủ tài khoản:</strong> ${entry.holder || ""}</div>
+        ${!qrSrc ? `<div style="margin-top:6px;color:#8c7b70;">Chưa tải ảnh QR hoặc nhập số tài khoản cho bên này.</div>` : ""}
+      `;
+
+      document.getElementById("qr-modal").classList.add("open");
+    }
+
+    function closeQrModal() {
+      document.getElementById("qr-modal").classList.remove("open");
     }
 
     function saveCalendarICS() {
@@ -2457,6 +2599,9 @@
 
     (async function boot() {
       initFloatingPetals();
+      const qs = new URLSearchParams(window.location.search);
+      const cardIdFromUrl = (qs.get("id") || "").trim();
+
       const state = {
         ...BASE_INFO,
         schedule: DEFAULT_SCHEDULE.map((item) => ({ ...item })),
@@ -2464,14 +2609,14 @@
         albumPhotos: [...SAMPLE_PHOTOS],
         albumCrops: [...BASE_INFO.albumCrops]
       };
-      applyDraftToState(state, readLocalStorageDraft());
-      const idbDraft = await readIndexedDBDraft();
+      applyDraftToState(state, readLocalStorageDraft(cardIdFromUrl));
+      const idbDraft = await readIndexedDBDraft(cardIdFromUrl);
       applyDraftToState(state, idbDraft);
 
-      const qs = new URLSearchParams(window.location.search);
       const viewOnly = qs.get("view") === "1" || qs.get("readonly") === "1";
       applyViewModeState(viewOnly);
 
+      if (cardIdFromUrl) state.cardId = cardIdFromUrl;
       if (qs.get("mau")) state.templateId = qs.get("mau").trim();
       if (qs.get("theme")) state.theme = qs.get("theme").trim();
       if (qs.get("cr")) state.groom = qs.get("cr").trim();
