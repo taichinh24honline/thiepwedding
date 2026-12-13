@@ -33,7 +33,7 @@
 
     .serif { font-family: 'Cormorant Garamond', serif; }
 
-    /* Cover Splash Screen (matching IMG_5505.png + video_1.mp4 transition) */
+    /* Cover Splash Screen */
     .cover-splash {
       position: fixed;
       inset: 0;
@@ -262,7 +262,6 @@
       box-shadow: 0 0 40px rgba(74, 61, 53, 0.08);
     }
 
-    /* Theme variants ready for multi-template expansion */
     .page-frame[data-theme="sage"] {
       background:
         radial-gradient(circle at 15% 12%, rgba(154, 178, 152, 0.22), transparent 40%),
@@ -366,6 +365,15 @@
       box-shadow: 0 0 0 3px rgba(201, 166, 107, 0.55), 0 8px 18px rgba(58, 46, 38, 0.25);
     }
 
+    @keyframes musicDiscSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .fab-btn.music-spinning {
+      animation: musicDiscSpin 5s linear infinite;
+    }
+
     .hero-section {
       text-align: center;
       position: relative;
@@ -445,11 +453,18 @@
       transition: transform 0.22s ease-out;
     }
 
+    .hero-edit-chips {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
     .edit-photo-chip {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      margin-top: 6px;
       padding: 6px 13px;
       border-radius: 999px;
       border: 1px solid rgba(122, 102, 88, 0.35);
@@ -1015,7 +1030,32 @@
       background: #fff;
     }
 
-    /* Khung căn chỉnh hiển thị trọn vẹn ảnh để không bị mất góc */
+    .music-modal-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .music-modal-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid #d8c8b6;
+      background: #fbf8f3;
+      font-size: 13px;
+      font-weight: 600;
+      color: #4f4036;
+      cursor: pointer;
+    }
+
+    .music-modal-item.active {
+      border-color: #7c685a;
+      background: #efe5d5;
+    }
+
+    /* Khung căn chỉnh hiển thị trọn vẹn ảnh */
     .crop-preview-stage {
       width: 240px;
       height: 290px;
@@ -1097,7 +1137,6 @@
 
     .toast-msg.show { opacity: 1; }
 
-    /* Faster, snappier motion system for Mẫu 1 */
     [data-anim] {
       opacity: 0;
       will-change: transform, opacity;
@@ -1133,7 +1172,6 @@
       100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
     }
 
-    /* Special dual-side converging & glow text effect */
     .split-converge {
       display: flex;
       align-items: center;
@@ -1172,7 +1210,6 @@
       transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s ease-out;
     }
 
-    /* Right-to-left album slide transition */
     @keyframes albumSlideRightToLeft {
       0% {
         opacity: 0.15;
@@ -1189,7 +1226,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      [data-anim], .side-from-left, .side-from-right, .special-text-pop, .deck-card, .petal-leaf, .open-card-cta::before, .cover-heart-ring::after {
+      [data-anim], .side-from-left, .side-from-right, .special-text-pop, .deck-card, .petal-leaf, .open-card-cta::before, .cover-heart-ring::after, .fab-btn.music-spinning {
         opacity: 1 !important;
         transform: none !important;
         animation: none !important;
@@ -1199,7 +1236,10 @@
   </style>
 </head>
 <body>
-  <!-- Trang bìa mở đầu giống ảnh mẫu + hiệu ứng video -->
+  <!-- Trình phát nhạc nền -->
+  <audio id="bg-music-player" loop preload="metadata"></audio>
+
+  <!-- Trang bìa mở đầu -->
   <div id="cover-splash" class="cover-splash" role="dialog" aria-label="Bìa thiệp cưới">
     <div id="floating-petals" class="floating-petals"></div>
 
@@ -1270,7 +1310,10 @@
         </div>
         <button class="wax-seal-btn" type="button" onclick="scrollToRsvp()" title="Gửi lời chúc">♥</button>
       </div>
-      <button class="edit-photo-chip edit-only" type="button" onclick="openCropModal('cover')">✎ Căn chỉnh khung ảnh</button>
+      <div class="hero-edit-chips edit-only">
+        <button class="edit-photo-chip" type="button" onclick="openCropModal('cover')">✎ Căn chỉnh khung ảnh</button>
+        <button id="edit-music-chip" class="edit-photo-chip" type="button" onclick="openMusicModal()">♪ Nhạc: 50 năm về sau</button>
+      </div>
     </header>
 
     <section class="cream-card" data-anim="up">
@@ -1410,13 +1453,23 @@
 
   <div class="floating-controls">
     <button id="autoscroll-toggle" class="fab-btn active-mode" type="button" onclick="toggleAutoScroll()" title="Tự động trượt thiệp">⇅</button>
-    <button id="music-toggle" class="fab-btn" type="button" onclick="toggleMusicNote()" title="Nhạc nền">♪</button>
+    <button id="music-toggle" class="fab-btn" type="button" onclick="toggleMusicNote()" title="Bật / tắt nhạc nền">♪</button>
   </div>
 
   <!-- Thanh Lưu lại & Thanh toán tạo link bên dưới thiệp -->
   <div class="bottom-checkout-bar edit-only">
     <button class="save-draft-btn" type="button" onclick="saveCurrentDraft()">💾 Lưu lại</button>
     <button class="pay-link-btn" type="button" onclick="openCheckoutModal()">💳 Thanh toán &amp; Tạo link</button>
+  </div>
+
+  <!-- Modal chọn nhạc nền trực tiếp trên mẫu thiệp 1 -->
+  <div id="music-modal" class="modal-bg" onclick="closeMusicModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="serif" style="font-size:24px;font-weight:700;text-align:center;color:#55463c;">Chọn Nhạc Nền Thiệp</div>
+      <p style="font-size:12px;color:#8c7b70;text-align:center;margin-top:4px;">Bấm chọn bài hát để nghe thử và áp dụng cho thiệp</p>
+      <div id="music-modal-list" class="music-modal-list"></div>
+      <button class="rsvp-pill-btn" style="width:100%;margin-top:14px;" type="button" onclick="closeMusicModal()">Xong</button>
+    </div>
   </div>
 
   <!-- Modal căn chỉnh khung ảnh cô dâu chú rể -->
@@ -1501,6 +1554,14 @@
       "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80"
     ];
 
+    /* Danh sách file MP3 khớp với thư mục gốc trên GitHub */
+    const MUSIC_LIBRARY = [
+      { id: "50-nam", title: "50 năm về sau", file: "50 năm về sau.mp3" },
+      { id: "em-dong-y", title: "Em Đồng Ý", file: "Em Đồng Ý.MP3" },
+      { id: "mot-doi", title: "Một đời", file: "Một đời.MP3" },
+      { id: "none", title: "Tắt nhạc nền", file: "" }
+    ];
+
     const BASE_INFO = {
       templateId: "mau-1",
       theme: "warm",
@@ -1520,6 +1581,9 @@
       bankBride: "Techcombank",
       accBride: "",
       holderBride: "TRẦN THẢO VY",
+      musicId: "50-nam",
+      musicFile: "50 năm về sau.mp3",
+      musicTitle: "50 năm về sau",
       coverPhoto: SAMPLE_PHOTOS[0],
       coverCrop: { scale: 1, x: 0, y: 0 },
       albumPhotos: [...SAMPLE_PHOTOS],
@@ -1533,6 +1597,114 @@
 
     const DB_NAME = "WeddingCardDB";
     const DB_STORE = "drafts";
+
+    function resolveTrackByIdOrFile(musicId, musicFile) {
+      if (musicId) {
+        const byId = MUSIC_LIBRARY.find((m) => m.id === musicId);
+        if (byId) return byId;
+      }
+      if (musicFile) {
+        const byFile = MUSIC_LIBRARY.find((m) => m.file === musicFile);
+        if (byFile) return byFile;
+      }
+      return MUSIC_LIBRARY[0];
+    }
+
+    function syncMusicSource(track, autoPlay = false) {
+      const audio = document.getElementById("bg-music-player");
+      const chip = document.getElementById("edit-music-chip");
+      if (chip) {
+        chip.textContent = track.file ? `♪ Nhạc: ${track.title}` : "♪ Nhạc: Tắt nhạc nền";
+      }
+      if (!audio) return;
+
+      if (!track.file) {
+        audio.pause();
+        audio.removeAttribute("src");
+        updateMusicButtonUI(false);
+        return;
+      }
+
+      const encodedSrc = encodeURI(track.file);
+      if (!audio.getAttribute("src") || audio.getAttribute("src") !== encodedSrc) {
+        audio.src = encodedSrc;
+      }
+
+      if (autoPlay) {
+        audio.play().then(() => {
+          updateMusicButtonUI(true);
+        }).catch(() => {
+          updateMusicButtonUI(false);
+        });
+      }
+    }
+
+    function updateMusicButtonUI(isPlaying) {
+      const btn = document.getElementById("music-toggle");
+      if (!btn) return;
+      btn.textContent = isPlaying ? "❚❚" : "♪";
+      btn.classList.toggle("active-mode", isPlaying);
+      btn.classList.toggle("music-spinning", isPlaying);
+    }
+
+    function toggleMusicNote() {
+      const audio = document.getElementById("bg-music-player");
+      const track = resolveTrackByIdOrFile(currentCfg.musicId, currentCfg.musicFile);
+      if (!track.file) {
+        if (!isViewOnlyCard) openMusicModal();
+        else showToastBar("Thiệp này đang tắt nhạc nền");
+        return;
+      }
+      if (!audio) return;
+
+      if (audio.paused) {
+        if (!audio.getAttribute("src")) audio.src = encodeURI(track.file);
+        audio.play().then(() => {
+          updateMusicButtonUI(true);
+          showToastBar(`Đang phát: ${track.title}`);
+        }).catch(() => {
+          showToastBar("Chạm lại vào nút nhạc để phát");
+        });
+      } else {
+        audio.pause();
+        updateMusicButtonUI(false);
+        showToastBar("Đã tạm dừng nhạc");
+      }
+    }
+
+    function openMusicModal() {
+      if (isViewOnlyCard) return;
+      renderMusicModalList();
+      document.getElementById("music-modal").classList.add("open");
+    }
+
+    function closeMusicModal() {
+      document.getElementById("music-modal").classList.remove("open");
+    }
+
+    function renderMusicModalList() {
+      const box = document.getElementById("music-modal-list");
+      if (!box) return;
+      const activeId = currentCfg.musicId || "50-nam";
+      box.innerHTML = MUSIC_LIBRARY.map((m) => `
+        <div class="music-modal-item ${m.id === activeId ? "active" : ""}" onclick="chooseMusicInCard('${m.id}')">
+          <span>${m.file ? "♪ " : ""}${m.title}</span>
+          <span>${m.id === activeId ? "✓ Đang chọn" : "Chọn"}</span>
+        </div>
+      `).join("");
+    }
+
+    function chooseMusicInCard(id) {
+      const track = resolveTrackByIdOrFile(id, "");
+      currentCfg.musicId = track.id;
+      currentCfg.musicFile = track.file;
+      currentCfg.musicTitle = track.title;
+      syncMusicSource(track, !!track.file);
+      renderMusicModalList();
+      writeLocalStorageDraft(currentCfg);
+      writeIndexedDBDraft(currentCfg);
+      showToastBar(track.file ? `Đã chọn nhạc: ${track.title}` : "Đã tắt nhạc nền");
+    }
 
     function initFloatingPetals() {
       const wrap = document.getElementById("floating-petals");
@@ -1553,6 +1725,12 @@
       const heart = document.getElementById("splash-heart");
       if (!splash || isOpeningSplash) return;
       isOpeningSplash = true;
+
+      /* Kích hoạt phát nhạc ngay trong thao tác chạm mở thiệp để iOS/Android cho phép phát tiếng */
+      const track = resolveTrackByIdOrFile(currentCfg.musicId, currentCfg.musicFile);
+      if (track.file) {
+        syncMusicSource(track, true);
+      }
 
       if (heart) {
         heart.classList.remove("blinking");
@@ -1661,6 +1839,8 @@
           state.coverCrop = { ...BASE_INFO.coverCrop, ...draft.coverCrop };
         } else if (k === "albumCrops" && Array.isArray(draft.albumCrops)) {
           state.albumCrops = draft.albumCrops.slice(0, 10);
+        } else if (k === "musicFile") {
+          if (draft.musicFile !== undefined) state.musicFile = draft.musicFile;
         } else if (draft[k] !== undefined && draft[k] !== "") {
           state[k] = draft[k];
         }
@@ -1696,12 +1876,19 @@
       if (isViewOnlyCard) {
         closeCropModal();
         closeCheckoutModal();
+        closeMusicModal();
       }
     }
 
     function renderAll(CFG, GUEST_NAME) {
       currentCfg = CFG;
       document.getElementById("main-page-frame").dataset.theme = CFG.theme || "warm";
+
+      const track = resolveTrackByIdOrFile(CFG.musicId, CFG.musicFile);
+      currentCfg.musicId = track.id;
+      currentCfg.musicFile = track.file;
+      currentCfg.musicTitle = track.title;
+      syncMusicSource(track, false);
 
       const [yrStr, moStr, dyStr] = (CFG.date || "2026-01-03").split("-");
       const YY = parseInt(yrStr, 10) || 2026;
@@ -1821,7 +2008,7 @@
       }
     }
 
-    /* Auto-scroll card vertically without manual swiping */
+    /* Auto-scroll card vertically */
     let autoScrollEnabled = true;
     let autoScrollRaf = null;
     let manualUserHoldUntil = 0;
@@ -1962,11 +2149,13 @@
     function openCheckoutModal() {
       if (isViewOnlyCard) return;
       saveCurrentDraft();
+      const track = resolveTrackByIdOrFile(currentCfg.musicId, currentCfg.musicFile);
       const summary = document.getElementById("checkout-summary");
       summary.innerHTML = `
         <div><strong>Mẫu thiệp:</strong> ${currentCfg.templateId || "mau-1"}</div>
         <div><strong>Cô dâu &amp; Chú rể:</strong> ${currentCfg.groom} &amp; ${currentCfg.bride}</div>
         <div><strong>Ngày cưới:</strong> ${currentCfg.date} — <strong>Giờ:</strong> ${currentCfg.time}</div>
+        <div><strong>Nhạc nền:</strong> ${track.title}</div>
         <div><strong>Địa điểm:</strong> ${currentCfg.venue}</div>
       `;
       document.getElementById("generated-link-wrap").style.display = "none";
@@ -1988,7 +2177,8 @@
         cd: currentCfg.bride || "",
         ngay: currentCfg.date || "",
         gio: currentCfg.time || "",
-        diadiem: currentCfg.venue || ""
+        diadiem: currentCfg.venue || "",
+        nhac: currentCfg.musicId || "50-nam"
       });
       const finalLink = `${baseUrl}?${params.toString()}`;
       document.getElementById("generated-link-text").textContent = finalLink;
@@ -2113,13 +2303,6 @@
       showToastBar(`Đã gửi xác nhận của ${name}`);
     }
 
-    let noteOn = false;
-    function toggleMusicNote() {
-      noteOn = !noteOn;
-      document.getElementById("music-toggle").textContent = noteOn ? "❚❚" : "♪";
-      showToastBar(noteOn ? "Đã bật chế độ nhạc (thêm file mp3 để phát tiếng)" : "Đã tạm dừng");
-    }
-
     function setupScrollMotion() {
       const targets = document.querySelectorAll("[data-anim], .split-converge");
       if (!("IntersectionObserver" in window)) {
@@ -2170,6 +2353,12 @@
       if (qs.get("nhagai")) state.parentBride = qs.get("nhagai").trim();
       if (qs.get("diadiem")) state.venue = qs.get("diadiem").trim();
       if (qs.get("map")) state.map = qs.get("map").trim();
+      if (qs.get("nhac")) {
+        const trackFromUrl = resolveTrackByIdOrFile(qs.get("nhac").trim(), "");
+        state.musicId = trackFromUrl.id;
+        state.musicFile = trackFromUrl.file;
+        state.musicTitle = trackFromUrl.title;
+      }
 
       renderAll(state, (qs.get("khach") || "").trim());
     })();
