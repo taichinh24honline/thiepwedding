@@ -1590,6 +1590,57 @@
     const DB_NAME = "WeddingCardDB";
     const DB_STORE = "drafts";
 
+    let chimeAudioCtx = null;
+
+    function unlockAndGetChimeContext() {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return null;
+      if (!chimeAudioCtx) {
+        chimeAudioCtx = new AudioCtx();
+      }
+      if (chimeAudioCtx.state === "suspended" && typeof chimeAudioCtx.resume === "function") {
+        chimeAudioCtx.resume().catch(() => {});
+      }
+      return chimeAudioCtx;
+    }
+
+    function triggerSingleCrystalBell(ctx, startAt, freqHz, peakGain, decaySec) {
+      const ratios = [1, 2, 2.756, 4.07];
+      const weights = [1, 0.38, 0.22, 0.12];
+      ratios.forEach((ratio, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = idx === 0 ? "sine" : "triangle";
+        osc.frequency.setValueAtTime(freqHz * ratio, startAt);
+
+        const amp = Math.max(0.0001, peakGain * weights[idx]);
+        const dur = Math.max(0.15, decaySec / (1 + idx * 0.45));
+        gain.gain.setValueAtTime(0.0001, startAt);
+        gain.gain.exponentialRampToValueAtTime(amp, startAt + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, startAt + dur);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(startAt);
+        osc.stop(startAt + dur + 0.03);
+      });
+    }
+
+    function playCrystalChime() {
+      const ctx = unlockAndGetChimeContext();
+      if (!ctx) return;
+      const now = ctx.currentTime + 0.02;
+      const notes = [
+        { freq: 1046.5, offset: 0, gain: 0.16, decay: 1.15 },
+        { freq: 1318.51, offset: 0.11, gain: 0.15, decay: 1.25 },
+        { freq: 1567.98, offset: 0.22, gain: 0.15, decay: 1.35 },
+        { freq: 2093.0, offset: 0.34, gain: 0.13, decay: 1.65 }
+      ];
+      notes.forEach((n) => {
+        triggerSingleCrystalBell(ctx, now + n.offset, n.freq, n.gain, n.decay);
+      });
+    }
+
     function resolveTrackByIdOrFile(musicId, musicFile) {
       if (musicId) {
         const byId = MUSIC_LIBRARY.find((m) => m.id === musicId);
@@ -1645,6 +1696,7 @@
     }
 
     function toggleMusicNote() {
+      unlockAndGetChimeContext();
       const audio = document.getElementById("bg-music-player");
       const track = resolveTrackByIdOrFile(currentCfg.musicId, currentCfg.musicFile);
       if (!track.file) {
@@ -1735,6 +1787,8 @@
       const heart = document.getElementById("splash-heart");
       if (!splash || isOpeningSplash) return;
       isOpeningSplash = true;
+
+      playCrystalChime();
 
       const track = resolveTrackByIdOrFile(currentCfg.musicId, currentCfg.musicFile);
       if (track.file) {
