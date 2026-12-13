@@ -1,0 +1,200 @@
+/* =====================================================================
+   cloud.js — phần dùng chung cho index.html và thiep-1.html
+   (cấu hình, kết nối Supabase, upload ảnh, lưu/đọc thiệp, RSVP)
+   ===================================================================== */
+(function () {
+  "use strict";
+
+  /* ---------- CẤU HÌNH — SỬA Ở ĐÂY ---------- */
+  const CONFIG = {
+    SUPABASE_URL: "https://tqeezlymdpbsxhfgvhih.supabase.co",
+    SUPABASE_ANON_KEY: "sb_publishable_xMQQTctDJjpMao0TPs9zNA_w6RfkJgt",
+    BUCKET: "wedding-photos",
+
+    SITE_DOMAIN: "Thiepwedding.vercel.app",   // đổi thành tên miền riêng khi có
+    PRICE_TEXT: "199.000đ",                   // giá hiển thị cho khách
+    VALID_TEXT: "Thiệp hoạt động 12 tháng",   // thời hạn hiển thị cho khách
+
+    // Tài khoản NHẬN TIỀN của bạn (khách chuyển khoản vào đây)
+    PAY_BANK_ID: "VCB",                       // mã ngân hàng theo VietQR (VCB, MB, TCB, ACB...)
+    PAY_BANK_NAME: "Vietcombank",
+    PAY_ACC: "CHƯA_CẤU_HÌNH",                 // số tài khoản
+    PAY_HOLDER: "CHƯA CẤU HÌNH",              // tên chủ tài khoản (IN HOA, không dấu)
+
+    ZALO_PHONE: "CHƯA_CẤU_HÌNH"               // số Zalo hỗ trợ (VD: 0901234567)
+  };
+  /* ------------------------------------------- */
+
+  const sb = window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY);
+
+  /* ---------- tiện ích ---------- */
+  function esc(v) {
+    return String(v == null ? "" : v)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function safeSrc(v) {
+    const s = String(v || "");
+    return /^(https?:\/\/|data:image\/(png|jpe?g|webp|gif);base64,)/i.test(s) ? s : "";
+  }
+  function hex(n) {
+    const a = new Uint8Array(n);
+    crypto.getRandomValues(a);
+    return Array.from(a, (b) => b.toString(16).padStart(2, "0")).join("");
+  }
+  const newId = () => "thiep-" + hex(10);          // 20 ký tự ngẫu nhiên, khó đoán
+  const newKey = () => hex(16);                    // khóa chỉnh sửa 32 ký tự
+  const orderCode = (id) => String(id || "").slice(-6).toUpperCase();
+
+  function keyStore(id) { return "tw_editkey_" + id; }
+  function getKey(id) { try { return localStorage.getItem(keyStore(id)) || ""; } catch (_) { return ""; } }
+  function setKey(id, key) { try { localStorage.setItem(keyStore(id), key); } catch (_) {} }
+
+  function withTimeout(promise, ms, label) {
+    return Promise.race([
+      promise,
+      new Promise((_, rej) => setTimeout(() => rej(new Error((label || "Thao tác") + " quá thời gian chờ")), ms))
+    ]);
+  }
+
+  /* ---------- nén & upload ảnh ---------- */
+  function compress(dataUrl, maxSide, quality) {
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => {
+        let w = img.naturalWidth || 1, h = img.naturalHeight || 1;
+        const k = Math.min(1, maxSide / Math.max(w, h));
+        w = Math.max(1, Math.round(w * k)); h = Math.max(1, Math.round(h * k));
+        const c = document.createElement("canvas");
+        c.width = w; c.height = h;
+        const ctx = c.getContext("2d");
+        ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, w, h);   // PNG trong suốt → nền trắng
+        ctx.drawImage(img, 0, 0, w, h);
+        try { resolve(c.toDataURL("image/jpeg", quality)); } catch (_) { resolve(dataUrl); }
+      };
+      img.onerror = () => resolve(dataUrl);
+      img.src = dataUrl;
+    });
+  }
+  async function sha256Hex(str) {
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+    return Array.from(new Uint8Array(buf), (b) => b.toString(16).padStart(2, "0")).join("");
+  }
+  function dataUrlToBlob(d) {
+    const i = d.indexOf(",");
+    const mime = (d.slice(5, i).split(";")[0]) || "image/jpeg";
+    const bin = atob(d.slice(i + 1));
+    const u = new Uint8Array(bin.length);
+    for (let k = 0; k < bin.length; k++) u[k] = bin.charCodeAt(k);
+    return new Blob([u], { type: mime });
+  }
+
+  const uploadCache = new Map();   // dataURL gốc -> URL công khai
+
+  async function uploadOne(cardId, dataUrl, isQr) {
+    const cacheKey = (isQr ? "q|" : "p|") + dataUrl;
+    if (uploadCache.has(cacheKey)) return uploadCache.get(cacheKey);
+    const jpeg = await compress(dataUrl, isQr ? 900 : 1280, isQr ? 0.92 : 0.78);
+    const hash = (await sha256Hex(jpeg)).slice(0, 24);
+    const path = cardId + "/" + hash + ".jpg";
+    const { error } = await sb.storage.from(CONFIG.BUCKET).upload(path, dataUrlToBlob(jpeg), {
+      contentType: "image/jpeg", cacheControl: "31536000", upsert: false
+    });
+    if (error && !/exist|duplicate|409/i.test(String(error.message || "") + String(error.statusCode || ""))) {
+      throw new Error("Không tải được ảnh lên máy chủ: " + (error.message || "lỗi không rõ"));
+    }
+    const url = sb.storage.from(CONFIG.BUCKET).getPublicUrl(path).data.publicUrl;
+    uploadCache.set(cacheKey, url);
+    return url;
+  }
+
+  // Duyệt toàn bộ payload, đổi mọi ảnh base64 thành URL trong Storage.
+  async function externalizeImages(node, cardId, parentKey, progress, counter) {
+    if (typeof node === "string") {
+      if (!node.startsWith("data:image/")) return node;
+      const isQr = /^qr/i.test(parentKey || "");
+      const url = await uploadOne(cardId, node, isQr);
+      counter.done++;
+      if (progress) progress(counter.done, counter.total);
+      return url;
+    }
+    if (Array.isArray(node)) {
+      const out = [];
+      for (const it of node) out.push(await externalizeImages(it, cardId, parentKey, progress, counter));
+      return out;
+    }
+    if (node && typeof node === "object") {
+      const out = {};
+      for (const k of Object.keys(node)) out[k] = await externalizeImages(node[k], cardId, k, progress, counter);
+      return out;
+    }
+    return node;
+  }
+  function countImages(node) {
+    if (typeof node === "string") return node.startsWith("data:image/") ? 1 : 0;
+    if (Array.isArray(node)) return node.reduce((s, x) => s + countImages(x), 0);
+    if (node && typeof node === "object") return Object.keys(node).reduce((s, k) => s + countImages(node[k]), 0);
+    return 0;
+  }
+
+  /* ---------- lưu / đọc thiệp ---------- */
+  // Ném lỗi nếu thất bại — người gọi PHẢI xử lý để không cấp link hỏng.
+  async function saveCard(payload, editKey, progress) {
+    if (!payload || !payload.cardId) throw new Error("Thiếu mã thiệp");
+    if (!editKey) throw new Error("Thiếu khóa chỉnh sửa");
+    const clean = JSON.parse(JSON.stringify(payload));
+    delete clean.editKey;
+    const counter = { done: 0, total: countImages(clean) };
+    const lean = await externalizeImages(clean, clean.cardId, "", progress, counter);
+    const { error } = await sb.rpc("save_card", { p_id: lean.cardId, p_payload: lean, p_edit_key: editKey });
+    if (error) {
+      if (/forbidden/i.test(error.message)) throw new Error("Không có quyền sửa thiệp này (sai khóa chỉnh sửa).");
+      throw new Error("Lưu thiệp thất bại: " + error.message);
+    }
+    return lean;
+  }
+
+  async function loadPublic(cardId) {
+    if (!cardId) return null;
+    const { data, error } = await sb.from("wedding_cards").select("payload").eq("id", cardId).maybeSingle();
+    if (error || !data) return null;
+    return data.payload;
+  }
+
+  async function loadForEditor(cardId, editKey) {
+    if (!cardId || !editKey) return null;
+    const { data, error } = await sb.rpc("get_card_editor", { p_id: cardId, p_edit_key: editKey });
+    if (error || !data) return null;
+    return data;   // { payload, status }
+  }
+
+  /* ---------- RSVP ---------- */
+  async function submitRsvp(cardId, name, attend, wish) {
+    const { error } = await sb.rpc("submit_rsvp", {
+      p_card_id: cardId, p_name: name, p_attend: attend, p_wish: wish
+    });
+    if (error) throw new Error(error.message);
+  }
+  async function listRsvps(cardId, editKey) {
+    const { data, error } = await sb.rpc("list_rsvps", { p_card_id: cardId, p_edit_key: editKey });
+    if (error) throw new Error(error.message);
+    return data || [];
+  }
+
+  /* ---------- thanh toán thủ công (VietQR) ---------- */
+  function paymentQrUrl(id) {
+    const amount = String(CONFIG.PRICE_TEXT).replace(/[^\d]/g, "");
+    const info = "THIEP " + orderCode(id);
+    return "https://img.vietqr.io/image/" + encodeURIComponent(CONFIG.PAY_BANK_ID) + "-" +
+      encodeURIComponent(CONFIG.PAY_ACC) + "-compact.png?amount=" + amount +
+      "&addInfo=" + encodeURIComponent(info) + "&accountName=" + encodeURIComponent(CONFIG.PAY_HOLDER);
+  }
+  function paymentConfigured() {
+    return !/CHƯA/i.test(CONFIG.PAY_ACC + CONFIG.ZALO_PHONE);
+  }
+
+  window.TW = {
+    CONFIG, sb, esc, safeSrc, newId, newKey, orderCode, getKey, setKey, withTimeout,
+    saveCard, loadPublic, loadForEditor, submitRsvp, listRsvps, paymentQrUrl, paymentConfigured
+  };
+})();

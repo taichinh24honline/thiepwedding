@@ -634,7 +634,7 @@
       </div>
       <div class="hero-edit-chips edit-only">
         <button class="edit-photo-chip" type="button" onclick="triggerPhotoUpload('cover')">Thay ảnh mới</button>
-        <button id="edit-music-chip" class="edit-photo-chip" type="button" onclick="openMusicModal()">♪ Nhạc: 50 Năm Về Sau</button>
+        <button id="edit-music-chip" class="edit-photo-chip" type="button" onclick="openMusicModal()">♪ Nhạc: Giai điệu 1 — Piano nhẹ nhàng</button>
       </div>
       <div class="photo-guide-banner edit-only">
         <strong>Hướng dẫn sửa ảnh:</strong> Bấm <strong>Thay ảnh mới</strong> để đổi ảnh • <strong>Kéo 1 ngón</strong> để dịch ảnh • <strong>Chụm 2 ngón</strong> để phóng to/thu nhỏ.
@@ -784,7 +784,8 @@
 
   <div class="bottom-checkout-bar edit-only">
     <button class="save-draft-btn" type="button" onclick="saveCurrentDraft()">💾 Lưu lại</button>
-    <button class="pay-link-btn" type="button" onclick="openCheckoutModal()">💳 Thanh toán &amp; Tạo link</button>
+    <button class="save-draft-btn" type="button" onclick="openGuestList()">👥 Khách</button>
+    <button class="pay-link-btn" type="button" onclick="openCheckoutModal()">💳 Kích hoạt &amp; lấy link</button>
   </div>
 
   <div id="qr-modal" class="modal-bg" onclick="closeQrModal()">
@@ -848,26 +849,60 @@
 
   <div id="checkout-modal" class="modal-bg" onclick="closeCheckoutModal()">
     <div class="modal-box" onclick="event.stopPropagation()">
-      <div class="serif" style="font-size:24px;font-weight:700;text-align:center;color:#55463c;">Thanh Toán &amp; Tạo Link Mới</div>
+      <div class="serif" style="font-size:24px;font-weight:700;text-align:center;color:#55463c;">Kích hoạt thiệp</div>
       <div id="checkout-summary" class="summary-box"></div>
 
-      <div style="margin-top:10px;font-size:12px;font-weight:600;color:#55463c;">Phương thức thanh toán xuất link</div>
-      <select id="pay-method-select">
-        <option value="Chuyển khoản ngân hàng (VietQR)">Chuyển khoản ngân hàng (VietQR)</option>
-        <option value="Ví MoMo">Ví MoMo</option>
-        <option value="Kích hoạt bản nháp thử nghiệm (Miễn phí)">Kích hoạt bản nháp thử nghiệm</option>
-      </select>
+      <div id="order-step-1">
+        <p style="font-size:12.5px;color:#6e5e53;margin-top:10px;line-height:1.55;">
+          Bấm nút bên dưới để lưu thiệp và nhận <strong>mã đơn</strong>. Sau khi chuyển khoản, thiệp sẽ được kích hoạt để gửi cho khách.
+        </p>
+        <button id="btn-submit-order" class="rsvp-pill-btn" style="width:100%;margin-top:14px;" type="button" onclick="submitOrder()">Lưu thiệp &amp; nhận hướng dẫn thanh toán</button>
+      </div>
 
-      <button class="rsvp-pill-btn" style="width:100%;margin-top:14px;" type="button" onclick="confirmPaymentAndCreateLink()">Xác nhận thanh toán &amp; Tạo link</button>
-
-      <div id="generated-link-wrap" style="display:none;" class="zalo-share-box">
-        <div><strong>Link mới của thiệp vừa tạo:</strong></div>
-        <span id="generated-link-url" class="new-link-highlight"></span>
-        <div id="generated-zalo-text"></div>
-        <button class="copy-btn" type="button" onclick="copyGeneratedLink()">Sao chép link &amp; gửi Zalo</button>
+      <div id="order-step-2" style="display:none;">
+        <div class="summary-box" style="margin-top:12px;text-align:center;">
+          <div style="font-size:12px;color:#8c7b70;">Mã đơn của bạn</div>
+          <div id="order-code" class="serif" style="font-size:30px;letter-spacing:3px;color:#55463c;"></div>
+          <div id="order-price" style="font-size:13px;font-weight:700;margin-top:2px;"></div>
+        </div>
+        <div id="order-pay-box" class="summary-box" style="margin-top:10px;text-align:center;">
+          <img id="order-pay-qr" alt="Mã QR thanh toán" style="width:200px;max-width:100%;display:none;margin:0 auto 6px;border-radius:10px;background:#fff;" />
+          <div id="order-pay-text" style="font-size:12.5px;line-height:1.6;text-align:left;"></div>
+        </div>
+        <div class="zalo-share-box" style="margin-top:10px;">
+          <div><strong>Link gửi cho khách mời:</strong></div>
+          <span id="generated-link-url" class="new-link-highlight"></span>
+          <div id="order-status-line" style="font-size:12px;margin-top:6px;color:#8c7b70;">Link sẽ mở được sau khi thanh toán được xác nhận.</div>
+          <button class="copy-btn" type="button" onclick="copyGeneratedLink()">Sao chép link gửi khách</button>
+        </div>
+        <div class="summary-box" style="margin-top:10px;font-size:12px;line-height:1.55;">
+          <strong>Link chỉnh sửa của riêng bạn</strong> — giữ kín, dùng để sửa thiệp hoặc xem danh sách khách trên máy khác. Không gửi cho khách mời.
+          <button class="copy-btn" type="button" style="margin-top:6px;" onclick="copyEditLink()">Sao chép link chỉnh sửa</button>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:10px;">
+          <button class="rsvp-pill-btn" style="flex:1;" type="button" onclick="checkActivation()">Kiểm tra đã kích hoạt</button>
+          <a id="order-zalo-btn" class="rsvp-pill-btn" style="flex:1;text-align:center;text-decoration:none;display:none;" target="_blank" rel="noopener">Nhắn Zalo</a>
+        </div>
       </div>
 
       <button class="copy-btn" style="width:100%;margin-top:10px;border-radius:999px;padding:8px;" type="button" onclick="closeCheckoutModal()">Đóng</button>
+    </div>
+  </div>
+
+  <div id="guestlist-modal" class="modal-bg" onclick="closeGuestList()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="serif" style="font-size:24px;font-weight:700;text-align:center;color:#55463c;">Khách xác nhận &amp; lời chúc</div>
+      <div id="guestlist-body" style="margin-top:10px;font-size:13px;"></div>
+      <button class="copy-btn" style="width:100%;margin-top:12px;border-radius:999px;padding:8px;" type="button" onclick="closeGuestList()">Đóng</button>
+    </div>
+  </div>
+
+  <div id="inactive-overlay" style="display:none;position:fixed;inset:0;z-index:200;background:#efe8de;align-items:center;justify-content:center;padding:24px;text-align:center;">
+    <div style="max-width:340px;">
+      <div class="serif" style="font-size:30px;color:#55463c;">Thiệp chưa mở được</div>
+      <p style="font-size:14px;color:#6e5e53;margin-top:10px;line-height:1.6;">
+        Thiệp này chưa được kích hoạt hoặc không còn tồn tại. Vui lòng liên hệ cô dâu chú rể để nhận lại đường dẫn.
+      </p>
     </div>
   </div>
 
@@ -890,23 +925,12 @@
 
   <div id="toast-bar" class="toast-msg"></div>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+  <script src="cloud.js"></script>
   <script>
-    const SUPABASE_URL = "https://tqeezlymdpbsxhfgvhih.supabase.co";
-    const SUPABASE_ANON_KEY = "sb_publishable_xMQQTctDJjpMao0TPs9zNA_w6RfkJgt";
-    const weddingCloud = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-    async function fetchWeddingCardFromServer(cardId) {
-      if (!cardId) return null;
-      const { data, error } = await weddingCloud
-        .from("wedding_cards")
-        .select("payload")
-        .eq("id", cardId)
-        .single();
-      if (error || !data) return null;
-      return data.payload;
-    }
-
+    const esc = TW.esc;
+    let currentEditKey = "";     // khóa chỉnh sửa (chỉ chủ thiệp mới có)
+    let cardStatus = "draft";    // draft | paid
 
     function compressImageDataUrl(rawDataUrl, maxSide = 1280, quality = 0.78) {
       return new Promise((resolve) => {
@@ -947,44 +971,23 @@
     let isSyncingToServer = false;
     let queuedSyncState = null;
 
+    // Trả về true nếu lưu thành công. Khách xem (view-only) không bao giờ ghi.
     async function syncCardToServer(stateObj, { silent = false } = {}) {
-      if (!stateObj || !stateObj.cardId) return;
+      if (isViewOnlyCard || !currentEditKey) return false;
+      if (!stateObj || !stateObj.cardId) return false;
       if (isSyncingToServer) {
         queuedSyncState = stateObj;
-        return;
+        return false;
       }
       isSyncingToServer = true;
+      let ok = false;
       try {
         const snapshot = JSON.parse(JSON.stringify(stateObj));
-        const { error } = await weddingCloud
-          .from("wedding_cards")
-          .upsert({
-            id: snapshot.cardId,
-            payload: snapshot,
-            updated_at: new Date().toISOString()
-          });
-        if (error) {
-          console.warn("Primary sync error, retrying compact payload:", error);
-          const compactSnap = {
-            ...snapshot,
-            coverPhoto: await compressImageDataUrl(snapshot.coverPhoto, 720, 0.58),
-            albumPhotos: await Promise.all((snapshot.albumPhotos || []).map((p) => compressImageDataUrl(p, 640, 0.52)))
-          };
-          const { error: retryErr } = await weddingCloud
-            .from("wedding_cards")
-            .upsert({
-              id: compactSnap.cardId,
-              payload: compactSnap,
-              updated_at: new Date().toISOString()
-            });
-          if (retryErr) {
-            console.error(retryErr);
-            if (!silent) showToastBar("Lỗi đẩy dữ liệu lên máy chủ");
-          }
-        }
+        await TW.withTimeout(TW.saveCard(snapshot, currentEditKey), 60000, "Lưu thiệp");
+        ok = true;
       } catch (err) {
         console.error(err);
-        if (!silent) showToastBar("Lỗi kết nối máy chủ");
+        if (!silent) showToastBar(err.message || "Lỗi kết nối máy chủ");
       } finally {
         isSyncingToServer = false;
         if (queuedSyncState) {
@@ -993,6 +996,7 @@
           syncCardToServer(nextObj, { silent: true });
         }
       }
+      return ok;
     }
 
     const SAMPLE_PHOTOS = [
@@ -1003,9 +1007,9 @@
     ];
 
     const MUSIC_LIBRARY = [
-      { id: "50-nam", title: "50 Năm Về Sau", file: "50Namvesau.MP3" },
-      { id: "em-dong-y", title: "Em Đồng Ý", file: "Emdongy.MP3" },
-      { id: "mot-doi", title: "Một Đời", file: "Motdoi.MP3" },
+      { id: "nhac-1", title: "Giai điệu 1 — Piano nhẹ nhàng", file: "music/nhac-1.mp3" },
+      { id: "nhac-2", title: "Giai điệu 2 — Hộp nhạc lãng mạn", file: "music/nhac-2.mp3" },
+      { id: "nhac-3", title: "Giai điệu 3 — Trầm lắng sâu lắng", file: "music/nhac-3.mp3" },
       { id: "none", title: "Tắt nhạc nền", file: "" }
     ];
 
@@ -1049,9 +1053,9 @@
       accBride: "",
       holderBride: "TRẦN THẢO VY",
       qrBride: "",
-      musicId: "50-nam",
-      musicFile: "50Namvesau.MP3",
-      musicTitle: "50 Năm Về Sau",
+      musicId: "nhac-1",
+      musicFile: "music/nhac-1.mp3",
+      musicTitle: "Giai điệu 1 — Piano nhẹ nhàng",
       openSfxId: "crystal",
       openSfxTitle: "Chuông pha lê",
       coverPhoto: SAMPLE_PHOTOS[0],
@@ -1075,8 +1079,7 @@
     let chimeAudioCtx = null;
 
     function mintFreshCardId() {
-      const rand = Math.random().toString(36).slice(2, 7);
-      return `thiep-${Date.now().toString(36)}-${rand}`;
+      return TW.newId();
     }
 
     function unlockAndGetChimeContext() {
@@ -1195,7 +1198,7 @@
     function renderMusicModalList() {
       const box = document.getElementById("music-modal-list");
       if (!box) return;
-      const activeId = currentCfg.musicId || "50-nam";
+      const activeId = currentCfg.musicId || "nhac-1";
       box.innerHTML = MUSIC_LIBRARY.map((m) => `
         <div class="music-modal-item ${m.id === activeId ? "active" : ""}" onclick="chooseMusicInCard('${m.id}')">
           <span>${m.file ? "♪ " : ""}${m.title}</span>
@@ -1510,9 +1513,9 @@
 
       const pGroom = parseParentBlock(CFG.parentGroom, "Trần Quốc Hưng — Nguyễn Thị Hồng", "");
       const pBride = parseParentBlock(CFG.parentBride, "Lê Văn Thành — Phạm Thị Lan", "");
-      document.getElementById("groom-parents-text").innerHTML = pGroom.names.replace(/\s*[—-]\s*/g, "<br/>");
+      document.getElementById("groom-parents-text").innerHTML = esc(pGroom.names).replace(/\s*[—-]\s*/g, "<br/>");
       document.getElementById("groom-home-text").textContent = pGroom.city;
-      document.getElementById("bride-parents-text").innerHTML = pBride.names.replace(/\s*[—-]\s*/g, "<br/>");
+      document.getElementById("bride-parents-text").innerHTML = esc(pBride.names).replace(/\s*[—-]\s*/g, "<br/>");
       document.getElementById("bride-home-text").textContent = pBride.city;
 
       document.getElementById("groom-full-name").textContent = CFG.groom;
@@ -1805,7 +1808,7 @@
         else if (idx === (activeSlide - 1 + total) % total) cls = "deck-card prev";
         else if (idx === (activeSlide + 1) % total) cls = "deck-card next";
         const tr = formatCropTransform(crops[idx]);
-        return `<div class="${cls}" onclick="setDeck(${idx})"><img src="${src}" alt="Album ảnh ${idx + 1}" style="transform:${tr}" /></div>`;
+        return `<div class="${cls}" onclick="setDeck(${idx})"><img src="${esc(TW.safeSrc(src))}" alt="Album ảnh ${idx + 1}" style="transform:${tr}" /></div>`;
       }).join("");
       document.getElementById("deck-counter").textContent = `${activeSlide + 1}/${total}`;
       bindDirectPhotoDragging();
@@ -1941,75 +1944,140 @@
         currentCfg.cardId = mintFreshCardId();
       }
       persistStateNow(currentCfg);
-      showToastBar("Đang đẩy thông tin lên máy chủ...");
-      await syncCardToServer(currentCfg);
-      showToastBar("Đã lưu lên máy chủ");
-    }
-
-    function buildFreshCardLink(newCardId) {
-      const cleanPath = window.location.pathname.replace(/thiep-1(?:-v\d+)?\.html$/i, "thiep-1.html");
-      const baseUrl = `${window.location.origin}${cleanPath}`;
-      const params = new URLSearchParams({
-        view: "1",
-        id: newCardId,
-        mau: currentCfg.templateId || "mau-1",
-        nhac: currentCfg.musicId || "50-nam",
-        amthanh: currentCfg.openSfxId || "crystal"
-      });
-      return `${baseUrl}?${params.toString()}`;
+      showToastBar("Đang lưu lên máy chủ...");
+      const ok = await syncCardToServer(currentCfg);
+      if (ok) showToastBar("Đã lưu lên máy chủ");
     }
 
     function openCheckoutModal() {
       if (isViewOnlyCard) return;
       const track = resolveTrackByIdOrFile(currentCfg.musicId, currentCfg.musicFile);
       document.getElementById("checkout-summary").innerHTML = `
-        <div><strong>Tiêu đề thiệp:</strong> ${formatCoupleHeading(currentCfg.groom, currentCfg.bride)}</div>
-        <div><strong>Ngày cưới:</strong> ${currentCfg.date} — <strong>Giờ:</strong> ${currentCfg.time}</div>
-        <div><strong>Nhạc nền:</strong> ${track.title}</div>
-        <div><strong>Địa điểm:</strong> ${currentCfg.venue}</div>
+        <div><strong>Tiêu đề thiệp:</strong> ${esc(formatCoupleHeading(currentCfg.groom, currentCfg.bride))}</div>
+        <div><strong>Ngày cưới:</strong> ${esc(currentCfg.date)} — <strong>Giờ:</strong> ${esc(currentCfg.time)}</div>
+        <div><strong>Nhạc nền:</strong> ${esc(track.title)}</div>
+        <div><strong>Địa điểm:</strong> ${esc(currentCfg.venue)}</div>
       `;
-      document.getElementById("generated-link-wrap").style.display = "none";
+      const done = !!lastCreatedLink;
+      document.getElementById("order-step-1").style.display = done ? "none" : "block";
+      document.getElementById("order-step-2").style.display = done ? "block" : "none";
       document.getElementById("checkout-modal").classList.add("open");
     }
-
     function closeCheckoutModal() {
       document.getElementById("checkout-modal").classList.remove("open");
     }
 
-    async function confirmPaymentAndCreateLink() {
-      const method = document.getElementById("pay-method-select").value;
-      const freshId = mintFreshCardId();
-      currentCfg.cardId = freshId;
-      currentCfg.publishedAt = Date.now();
-      initGifts(currentCfg);
+    function buildFreshCardLink(cardId) {
+      const cleanPath = window.location.pathname.replace(/thiep-1(?:-v\d+)?\.html$/i, "thiep-1.html");
+      const params = new URLSearchParams({
+        view: "1",
+        id: cardId,
+        mau: currentCfg.templateId || "mau-1",
+        nhac: currentCfg.musicId || "nhac-1",
+        amthanh: currentCfg.openSfxId || "crystal"
+      });
+      return `${window.location.origin}${cleanPath}?${params.toString()}`;
+    }
+    function buildEditLink() {
+      const u = new URL(window.location.href);
+      u.search = "";
+      u.hash = "";
+      u.searchParams.set("id", currentCfg.cardId);
+      u.searchParams.set("key", currentEditKey);
+      return u.toString();
+    }
+
+    async function submitOrder() {
+      const btn = document.getElementById("btn-submit-order");
+      if (!currentEditKey || !currentCfg.cardId) return showToastBar("Thiếu khóa chỉnh sửa, hãy tạo thiệp từ trang chọn mẫu");
+      btn.disabled = true;
+      btn.textContent = "Đang lưu thiệp...";
       persistStateNow(currentCfg);
-      showToastBar("Đang đẩy thông tin lên máy chủ & tạo link...");
-      await syncCardToServer(currentCfg);
-
-      const newLink = buildFreshCardLink(freshId);
-      lastCreatedLink = newLink;
-
       try {
-        const currentUrl = new URL(window.location.href);
-        currentUrl.searchParams.set("id", freshId);
-        window.history.replaceState(null, "", currentUrl.toString());
-      } catch (e) {}
+        await TW.withTimeout(TW.saveCard(JSON.parse(JSON.stringify(currentCfg)), currentEditKey, (d, t) => {
+          btn.textContent = `Đang tải ảnh ${d}/${t}...`;
+        }), 90000, "Lưu thiệp");
+      } catch (err) {
+        console.error(err);
+        btn.disabled = false;
+        btn.textContent = "Thử lại";
+        return showToastBar(err.message || "Không lưu được thiệp, hãy thử lại");
+      }
+      btn.disabled = false;
+      btn.textContent = "Lưu thiệp & nhận hướng dẫn thanh toán";
 
-      const titleLine = formatCoupleHeading(currentCfg.groom, currentCfg.bride);
-      const shareText = `${titleLine}\nNgày cưới: ${currentCfg.date || "03/01/2026"} • ${currentCfg.time || "18:00"}\nMở thiệp: ${newLink}`;
+      lastCreatedLink = buildFreshCardLink(currentCfg.cardId);
+      const C = TW.CONFIG;
+      document.getElementById("order-code").textContent = TW.orderCode(currentCfg.cardId);
+      document.getElementById("order-price").textContent = `${C.PRICE_TEXT} • ${C.VALID_TEXT}`;
+      document.getElementById("generated-link-url").textContent = lastCreatedLink;
 
-      document.getElementById("generated-link-url").textContent = newLink;
-      document.getElementById("generated-zalo-text").textContent = shareText;
-      document.getElementById("generated-link-wrap").style.display = "block";
-      showToastBar(`Đã tạo link mới (${method})`);
+      const qr = document.getElementById("order-pay-qr");
+      const txt = document.getElementById("order-pay-text");
+      if (TW.paymentConfigured()) {
+        qr.src = TW.paymentQrUrl(currentCfg.cardId);
+        qr.style.display = "block";
+        txt.innerHTML = `Ngân hàng: <strong>${esc(C.PAY_BANK_NAME)}</strong><br/>Số tài khoản: <strong>${esc(C.PAY_ACC)}</strong><br/>Chủ tài khoản: <strong>${esc(C.PAY_HOLDER)}</strong><br/>Số tiền: <strong>${esc(C.PRICE_TEXT)}</strong><br/>Nội dung CK: <strong>THIEP ${esc(TW.orderCode(currentCfg.cardId))}</strong>`;
+        const z = document.getElementById("order-zalo-btn");
+        z.href = `https://zalo.me/${encodeURIComponent(C.ZALO_PHONE)}`;
+        z.style.display = "block";
+      } else {
+        qr.style.display = "none";
+        txt.textContent = "Chủ website chưa cấu hình tài khoản nhận tiền (xem cloud.js).";
+      }
+      document.getElementById("order-step-1").style.display = "none";
+      document.getElementById("order-step-2").style.display = "block";
+      showToastBar("Đã lưu thiệp. Hãy chuyển khoản để kích hoạt");
+    }
+
+    async function checkActivation() {
+      const line = document.getElementById("order-status-line");
+      line.textContent = "Đang kiểm tra...";
+      const data = await TW.loadForEditor(currentCfg.cardId, currentEditKey);
+      if (data && data.status === "paid") {
+        cardStatus = "paid";
+        line.style.color = "#2f7a46";
+        line.textContent = "✓ Thiệp đã được kích hoạt. Bạn có thể gửi link cho khách.";
+      } else {
+        line.style.color = "#8c7b70";
+        line.textContent = "Chưa nhận được thanh toán. Thường được kích hoạt trong vài phút sau khi chuyển khoản.";
+      }
     }
 
     function copyGeneratedLink() {
       const target = lastCreatedLink || document.getElementById("generated-link-url").textContent.trim();
       if (!target) return;
       navigator.clipboard?.writeText(target);
-      showToastBar("Đã sao chép link mới của thiệp");
+      showToastBar("Đã sao chép link gửi khách");
     }
+    function copyEditLink() {
+      navigator.clipboard?.writeText(buildEditLink());
+      showToastBar("Đã sao chép link chỉnh sửa — hãy giữ kín");
+    }
+
+    async function openGuestList() {
+      if (isViewOnlyCard) return;
+      const body = document.getElementById("guestlist-body");
+      body.textContent = "Đang tải...";
+      document.getElementById("guestlist-modal").classList.add("open");
+      try {
+        const rows = await TW.listRsvps(currentCfg.cardId, currentEditKey);
+        if (!rows.length) {
+          body.textContent = "Chưa có khách nào xác nhận. Danh sách sẽ xuất hiện sau khi thiệp được kích hoạt và khách bấm Xác nhận tham dự.";
+          return;
+        }
+        const going = rows.filter((r) => r.attend === "Sẽ tham dự").length;
+        body.innerHTML = `<div style="margin-bottom:8px;color:#6e5e53;">${rows.length} phản hồi • ${going} khách sẽ tham dự</div>` +
+          rows.map((r) => `
+            <div style="border-top:1px solid rgba(122,102,88,.22);padding:8px 0;">
+              <strong>${esc(r.name)}</strong> <span style="color:#8c7b70;">— ${esc(r.attend)}</span>
+              ${r.wish ? `<div style="margin-top:2px;">“${esc(r.wish)}”</div>` : ""}
+            </div>`).join("");
+      } catch (err) {
+        body.textContent = "Không tải được danh sách. Hãy lưu thiệp trước rồi thử lại.";
+      }
+    }
+    function closeGuestList() { document.getElementById("guestlist-modal").classList.remove("open"); }
 
     function renderCalGrid(YY, MM, DD, mmLabel) {
       document.getElementById("cal-heading").textContent = `Tháng ${mmLabel} / ${YY}`;
@@ -2039,9 +2107,9 @@
       const rows = Array.isArray(CFG.schedule) && CFG.schedule.length ? CFG.schedule : DEFAULT_SCHEDULE;
       document.getElementById("schedule-rows").innerHTML = rows.map((r) => `
         <div class="schedule-row">
-          <div class="schedule-time">${r.t}</div>
+          <div class="schedule-time">${esc(r.t)}</div>
           <div class="schedule-node"><span class="node-dot"></span></div>
-          <div class="schedule-title">${r.n}</div>
+          <div class="schedule-title">${esc(r.n)}</div>
         </div>
       `).join("");
     }
@@ -2072,15 +2140,15 @@
         { key: "bride", title: `Nhà Gái — ${CFG.bride}`, bank: CFG.bankBride, acc: CFG.accBride, holder: CFG.holderBride, qrImage: CFG.qrBride || "" }
       ];
       document.getElementById("gift-cards").innerHTML = giftEntries.map((g, idx) => {
-        const safeAcc = String(g.acc || "").replace(/'/g, "");
+        const acc = String(g.acc || "");
         return `
         <div class="gift-card-item">
-          <div style="font-weight:700;color:#55463c;">${g.title}</div>
-          <div>Ngân hàng: <strong>${g.bank || "Chưa nhập"}</strong></div>
-          <div>Số tài khoản: <strong>${g.acc || "Chưa nhập"}</strong></div>
-          <div>Chủ tài khoản: <strong>${g.holder || ""}</strong></div>
+          <div style="font-weight:700;color:#55463c;">${esc(g.title)}</div>
+          <div>Ngân hàng: <strong>${esc(g.bank) || "Chưa nhập"}</strong></div>
+          <div>Số tài khoản: <strong>${esc(acc) || "Chưa nhập"}</strong></div>
+          <div>Chủ tài khoản: <strong>${esc(g.holder)}</strong></div>
           <div class="gift-actions">
-            ${safeAcc ? `<button class="copy-btn" type="button" onclick="copyText('${safeAcc}')">Sao chép STK</button>` : ""}
+            ${acc ? `<button class="copy-btn" type="button" data-acc="${esc(acc)}" onclick="copyText(this.dataset.acc)">Sao chép STK</button>` : ""}
             <button class="qr-view-btn" type="button" onclick="openQrModalByIndex(${idx})">Xem Mã QR</button>
           </div>
         </div>
@@ -2107,9 +2175,9 @@
         modalImg.style.display = "none";
       }
       document.getElementById("qr-modal-info").innerHTML = `
-        <div><strong>Ngân hàng:</strong> ${entry.bank || "Chưa nhập"}</div>
-        <div><strong>Số tài khoản:</strong> ${entry.acc || "Chưa nhập"}</div>
-        <div><strong>Chủ tài khoản:</strong> ${entry.holder || ""}</div>
+        <div><strong>Ngân hàng:</strong> ${esc(entry.bank) || "Chưa nhập"}</div>
+        <div><strong>Số tài khoản:</strong> ${esc(entry.acc) || "Chưa nhập"}</div>
+        <div><strong>Chủ tài khoản:</strong> ${esc(entry.holder)}</div>
         ${!qrSrc ? `<div style="margin-top:6px;color:#8c7b70;">Chưa tải ảnh QR hoặc nhập số tài khoản cho bên này.</div>` : ""}
       `;
     }
@@ -2210,11 +2278,25 @@
 
     function scrollToRsvp() { document.getElementById("rsvp-anchor")?.scrollIntoView({ behavior: "smooth" }); }
     function toggleRsvp(open) { document.getElementById("rsvp-backdrop").classList.toggle("open", open); }
-    function sendRsvp() {
+    async function sendRsvp() {
       const name = document.getElementById("guest-name-inp").value.trim();
       if (!name) return showToastBar("Vui lòng nhập tên của bạn");
-      toggleRsvp(false);
-      showToastBar(`Đã gửi xác nhận của ${name}`);
+      if (!isViewOnlyCard) {
+        toggleRsvp(false);
+        return showToastBar("Đây là bản xem thử. Khách sẽ gửi được sau khi thiệp được kích hoạt");
+      }
+      const attend = document.getElementById("guest-attend-inp").value;
+      const wish = document.getElementById("guest-wish-inp").value.trim();
+      try {
+        await TW.submitRsvp(currentCfg.cardId, name, attend, wish);
+        toggleRsvp(false);
+        document.getElementById("guest-name-inp").value = "";
+        document.getElementById("guest-wish-inp").value = "";
+        showToastBar(`Đã gửi xác nhận của ${name}`);
+      } catch (err) {
+        console.error(err);
+        showToastBar("Chưa gửi được, vui lòng thử lại");
+      }
     }
 
     (async function boot() {
@@ -2230,34 +2312,53 @@
         albumCrops: [...BASE_INFO.albumCrops]
       };
 
-      applyDraftToState(state, readLocalStorageDraft(cardIdFromUrl));
-      const idbDraft = await readIndexedDBDraft(cardIdFromUrl);
-      applyDraftToState(state, idbDraft);
-
-      if (cardIdFromUrl) {
+      // Khóa chỉnh sửa: từ link ?key=... (rồi cất vào máy và ẩn khỏi thanh địa chỉ)
+      let editKey = (qs.get("key") || "").trim();
+      if (editKey && cardIdFromUrl) {
+        TW.setKey(cardIdFromUrl, editKey);
         try {
-          const cloudDraft = await Promise.race([
-            fetchWeddingCardFromServer(cardIdFromUrl),
-            new Promise((resolve) => setTimeout(() => resolve(null), 6500))
-          ]);
-          if (cloudDraft) {
-            applyDraftToState(state, cloudDraft);
-            persistStateNow(state);
-          }
+          const clean = new URL(window.location.href);
+          clean.searchParams.delete("key");
+          window.history.replaceState(null, "", clean.toString());
         } catch (_) {}
       }
+      if (!editKey && cardIdFromUrl) editKey = TW.getKey(cardIdFromUrl);
 
-      if (!state.cardId) {
-        state.cardId = cardIdFromUrl || mintFreshCardId();
-      }
-
-      const rawSearch = window.location.search || "";
-      const viewOnly = (
-        qs.get("view") === "1" ||
-        qs.get("readonly") === "1" ||
-        /(?:^|[?&])view=1(?:&|$)/.test(rawSearch)
-      );
+      const wantsView = qs.get("view") === "1" || qs.get("readonly") === "1";
+      // Có id mà không có khóa => chỉ được xem, không được sửa
+      const viewOnly = wantsView || (!!cardIdFromUrl && !editKey);
       applyViewModeState(viewOnly);
+
+      if (viewOnly) {
+        // KHÁCH XEM: chỉ lấy dữ liệu từ máy chủ, và chỉ thiệp đã kích hoạt mới mở được
+        if (cardIdFromUrl) {
+          let pub = null;
+          try { pub = await TW.withTimeout(TW.loadPublic(cardIdFromUrl), 12000, "Tải thiệp"); } catch (_) {}
+          if (!pub) {
+            document.getElementById("inactive-overlay").style.display = "flex";
+            return;
+          }
+          applyDraftToState(state, pub);
+          state.cardId = cardIdFromUrl;
+        }
+      } else {
+        // CHỦ THIỆP: bản nháp trên máy, rồi đối chiếu với máy chủ
+        currentEditKey = editKey;   // rỗng nếu mở trang trống: chỉ dùng thử trên máy, không ghi lên máy chủ
+        applyDraftToState(state, readLocalStorageDraft(cardIdFromUrl));
+        applyDraftToState(state, await readIndexedDBDraft(cardIdFromUrl));
+        if (cardIdFromUrl) {
+          try {
+            const cloud = await TW.withTimeout(TW.loadForEditor(cardIdFromUrl, currentEditKey), 8000, "Tải thiệp");
+            if (cloud && cloud.payload) {
+              applyDraftToState(state, cloud.payload);
+              cardStatus = cloud.status || "draft";
+              persistStateNow(state);
+            }
+          } catch (_) {}
+        }
+        if (!state.cardId) state.cardId = cardIdFromUrl || mintFreshCardId();
+      }
+      if (!state.cardId) state.cardId = cardIdFromUrl || mintFreshCardId();
 
       if (qs.get("mau")) state.templateId = qs.get("mau").trim();
       if (qs.get("theme")) state.theme = qs.get("theme").trim();

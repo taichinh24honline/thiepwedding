@@ -257,9 +257,14 @@
   <main class="container">
     <section id="showcase-view">
       <div class="hero">
-        <div class="serif" style="font-style:italic;font-size:23px;color:var(--taupe);">Thiepwedding.vercel.app</div>
+        <div id="brand-domain" class="serif" style="font-style:italic;font-size:23px;color:var(--taupe);">Thiepwedding.vercel.app</div>
         <h1 class="serif">Chọn Mẫu Thiệp Cưới</h1>
         <p>Chọn mẫu thiệp mong muốn, nhập thông tin, chọn nhạc nền, tải riêng <strong>ảnh chung cô dâu chú rể</strong>, <strong>mã QR nhận tiền hai bên</strong> và <strong>album 10 ảnh</strong> rồi bấm <strong>Tạo thiệp</strong>.</p>
+      </div>
+      <div id="price-box" class="hero" style="margin-top:16px;padding:16px;">
+        <div style="font-size:13px;color:var(--muted);">Làm thiệp miễn phí, xem thử thoải mái. Chỉ trả phí khi muốn gửi cho khách.</div>
+        <div class="serif" style="font-size:30px;color:var(--taupe-dark);margin-top:4px;" id="price-line"></div>
+        <div style="font-size:12.5px;color:var(--muted);margin-top:2px;" id="valid-line"></div>
       </div>
       <div id="template-cards" class="tpl-grid"></div>
     </section>
@@ -318,7 +323,7 @@
           <div class="photo-upload-card">
             <div class="photo-card-head">
               <span class="photo-card-title">♪ Nhạc nền khi khách mở thiệp</span>
-              <span id="music-selected-pill" class="photo-pill-count">50 Năm Về Sau</span>
+              <span id="music-selected-pill" class="photo-pill-count">Giai điệu 1 — Piano nhẹ nhàng</span>
             </div>
             <p class="photo-card-desc">Chọn 1 ca khúc bên dưới (bấm <strong>Nghe thử</strong> để kiểm tra giai điệu trước khi tạo thiệp).</p>
             <div id="music-picker-list" class="music-picker-list"></div>
@@ -454,6 +459,10 @@
         </div>
       </div>
 
+      <label style="display:flex;gap:8px;align-items:flex-start;margin-top:18px;font-size:12.5px;color:#6e5e53;line-height:1.5;">
+        <input id="f-agree" type="checkbox" style="margin-top:3px;" />
+        <span>Tôi đồng ý với <a href="dieu-khoan.html" target="_blank" rel="noopener" style="color:var(--taupe-dark);font-weight:600;">Điều khoản &amp; Chính sách dữ liệu</a>, và xác nhận đã được những người có trong thiệp đồng ý đăng thông tin/hình ảnh.</span>
+      </label>
       <div class="submit-bar">
         <button id="btn-create-card" class="btn-primary" type="button" onclick="createWeddingCard()">Tạo thiệp</button>
         <button class="btn-secondary" type="button" onclick="returnToTemplates()">Đổi mẫu khác</button>
@@ -461,77 +470,14 @@
       <div id="status-note" class="status-note"></div>
     </section>
   </main>
+  <footer style="text-align:center;font-size:12px;color:var(--muted);padding:10px 14px 0;">
+    <a href="dieu-khoan.html" style="color:var(--taupe-dark);">Điều khoản &amp; Chính sách dữ liệu</a>
+    <span id="footer-contact"></span>
+  </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+  <script src="cloud.js"></script>
   <script>
-    const SUPABASE_URL = "https://tqeezlymdpbsxhfgvhih.supabase.co";
-    const SUPABASE_ANON_KEY = "sb_publishable_xMQQTctDJjpMao0TPs9zNA_w6RfkJgt";
-    const weddingCloud = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-    function recompressDataUrlIfNeeded(dataUrl, maxSide = 720, quality = 0.58) {
-      return new Promise((resolve) => {
-        if (!dataUrl || !dataUrl.startsWith("data:image/")) return resolve(dataUrl || "");
-        const img = new Image();
-        img.onload = () => {
-          let w = img.naturalWidth || img.width || 1;
-          let h = img.naturalHeight || img.height || 1;
-          if (w > maxSide || h > maxSide) {
-            if (w >= h) {
-              h = Math.max(1, Math.round((h * maxSide) / w));
-              w = maxSide;
-            } else {
-              w = Math.max(1, Math.round((w * maxSide) / h));
-              h = maxSide;
-            }
-          }
-          const c = document.createElement("canvas");
-          c.width = w;
-          c.height = h;
-          const ctx = c.getContext("2d");
-          if (!ctx) return resolve(dataUrl);
-          ctx.drawImage(img, 0, 0, w, h);
-          try {
-            resolve(c.toDataURL("image/jpeg", quality));
-          } catch (_) {
-            resolve(dataUrl);
-          }
-        };
-        img.onerror = () => resolve(dataUrl);
-        img.src = dataUrl;
-      });
-    }
-
-    async function pushWeddingCardToServer(payload) {
-      const { error } = await weddingCloud
-        .from("wedding_cards")
-        .upsert({
-          id: payload.cardId,
-          payload,
-          updated_at: new Date().toISOString()
-        });
-      if (error) {
-        console.warn("Primary upsert error, retrying with lighter payload:", error);
-        const lighterPayload = {
-          ...payload,
-          coverPhoto: await recompressDataUrlIfNeeded(payload.coverPhoto, 720, 0.58),
-          albumPhotos: await Promise.all((payload.albumPhotos || []).map((p) => recompressDataUrlIfNeeded(p, 640, 0.52))),
-          photos: []
-        };
-        lighterPayload.photos = lighterPayload.coverPhoto
-          ? [lighterPayload.coverPhoto, ...lighterPayload.albumPhotos]
-          : lighterPayload.albumPhotos;
-
-        const { error: retryErr } = await weddingCloud
-          .from("wedding_cards")
-          .upsert({
-            id: lighterPayload.cardId,
-            payload: lighterPayload,
-            updated_at: new Date().toISOString()
-          });
-        if (retryErr) throw retryErr;
-      }
-    }
-
     const TEMPLATE_LIST = [
       {
         id: "m1",
@@ -544,9 +490,9 @@
     ];
 
     const MUSIC_LIBRARY = [
-      { id: "50-nam", title: "50 Năm Về Sau", file: "50Namvesau.MP3" },
-      { id: "em-dong-y", title: "Em Đồng Ý", file: "Emdongy.MP3" },
-      { id: "mot-doi", title: "Một Đời", file: "Motdoi.MP3" },
+      { id: "nhac-1", title: "Giai điệu 1 — Piano nhẹ nhàng", file: "music/nhac-1.mp3" },
+      { id: "nhac-2", title: "Giai điệu 2 — Hộp nhạc lãng mạn", file: "music/nhac-2.mp3" },
+      { id: "nhac-3", title: "Giai điệu 3 — Trầm lắng sâu lắng", file: "music/nhac-3.mp3" },
       { id: "none", title: "Không bật nhạc nền", file: "" }
     ];
 
@@ -571,7 +517,7 @@
     const DRAFT_KEY = "wedding_draft_preview";
 
     let activeTpl = TEMPLATE_LIST[0];
-    let selectedMusicId = "50-nam";
+    let selectedMusicId = "nhac-1";
     let selectedSfxId = "crystal";
     let previewingMusicId = "";
     let coverPhotoData = "";
@@ -582,8 +528,7 @@
     let editorAudioCtx = null;
 
     function generateUniqueCardId() {
-      const rand = Math.random().toString(36).slice(2, 7);
-      return `thiep-${Date.now().toString(36)}-${rand}`;
+      return TW.newId();
     }
 
     function unlockEditorAudioContext() {
@@ -697,6 +642,16 @@
       playOpenSfxPreview(id);
       if (chosen) setStatus(`Đã phát thử hiệu ứng mở thiệp: ${chosen.title}`);
     }
+
+    (function applyBrandConfig() {
+      const C = TW.CONFIG;
+      document.getElementById("brand-domain").textContent = C.SITE_DOMAIN;
+      document.getElementById("price-line").textContent = C.PRICE_TEXT;
+      document.getElementById("valid-line").textContent = C.VALID_TEXT;
+      if (!/CHƯA/i.test(C.ZALO_PHONE)) {
+        document.getElementById("footer-contact").innerHTML = ' • Hỗ trợ Zalo: <a href="https://zalo.me/' + encodeURIComponent(C.ZALO_PHONE) + '" style="color:var(--taupe-dark);">' + TW.esc(C.ZALO_PHONE) + '</a>';
+      }
+    })();
 
     function setStatus(msg) {
       document.getElementById("status-note").textContent = msg || "";
@@ -1027,6 +982,12 @@
     async function createWeddingCard() {
       stopPreviewAudio();
       const btn = document.getElementById("btn-create-card");
+      if (!document.getElementById("f-agree").checked) {
+        return setStatus("Vui lòng tích đồng ý Điều khoản & Chính sách dữ liệu trước khi tạo thiệp.");
+      }
+      if (!document.getElementById("f-groom").value.trim() || !document.getElementById("f-bride").value.trim()) {
+        return setStatus("Vui lòng nhập tên chú rể và cô dâu.");
+      }
       if (btn) btn.disabled = true;
       setStatus("Đang lưu thiệp lên máy chủ...");
 
@@ -1080,9 +1041,8 @@
         photos: mergedPhotos
       };
 
-      const urlToOpen = buildCompactTargetUrl(targetFile, payload);
+      const editKey = TW.newKey();
       await saveToIndexedDB(payload);
-
       try {
         localStorage.setItem(DRAFT_KEY, JSON.stringify(payload));
         localStorage.setItem(`${DRAFT_KEY}_${cardId}`, JSON.stringify(payload));
@@ -1094,18 +1054,20 @@
         } catch (e2) {}
       }
 
-      setStatus("Đang đẩy thông tin lên máy chủ...");
+      // Lưu lên máy chủ — PHẢI thành công mới chuyển trang (tránh cấp link hỏng)
       try {
-        await Promise.race([
-          pushWeddingCardToServer(payload),
-          new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), 8000))
-        ]);
+        await TW.withTimeout(TW.saveCard(payload, editKey, (d, t) => setStatus(`Đang tải ảnh lên ${d}/${t}...`)), 120000, "Lưu thiệp");
       } catch (err) {
         console.error(err);
-        setStatus("Đã lưu trên máy; đang chuyển sang thiệp (dữ liệu máy chủ sẽ tiếp tục đồng bộ).");
+        setStatus("Chưa lưu được thiệp: " + (err.message || "lỗi kết nối") + ". Bản nháp vẫn còn trên máy, bấm Tạo thiệp để thử lại.");
+        if (btn) btn.disabled = false;
+        return;
       }
+      TW.setKey(cardId, editKey);
 
-      window.location.href = urlToOpen;
+      const nextUrl = new URL(buildCompactTargetUrl(targetFile, payload));
+      nextUrl.searchParams.set("key", editKey);
+      window.location.href = nextUrl.toString();
     }
 
     renderTemplateCards();
