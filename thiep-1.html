@@ -274,7 +274,6 @@
         linear-gradient(180deg, #fbf5f3 0%, #f7eeeb 55%, #f3e8e4 100%);
     }
 
-    /* Chế độ xem thiệp sau khi lưu & tạo link: ẩn toàn bộ nút chỉnh sửa */
     .view-only-mode .edit-only,
     .view-only-mode .bottom-checkout-bar {
       display: none !important;
@@ -950,7 +949,6 @@
       font-family: inherit;
     }
 
-    /* Bottom Save & Payment Bar */
     .bottom-checkout-bar {
       position: fixed;
       left: 50%;
@@ -1055,7 +1053,6 @@
       background: #efe5d5;
     }
 
-    /* Khung căn chỉnh hiển thị trọn vẹn ảnh */
     .crop-preview-stage {
       width: 240px;
       height: 290px;
@@ -1133,6 +1130,9 @@
       transition: 0.25s;
       z-index: 90;
       white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .toast-msg.show { opacity: 1; }
@@ -1236,10 +1236,8 @@
   </style>
 </head>
 <body>
-  <!-- Trình phát nhạc nền -->
   <audio id="bg-music-player" loop preload="metadata"></audio>
 
-  <!-- Trang bìa mở đầu -->
   <div id="cover-splash" class="cover-splash" role="dialog" aria-label="Bìa thiệp cưới">
     <div id="floating-petals" class="floating-petals"></div>
 
@@ -1312,7 +1310,7 @@
       </div>
       <div class="hero-edit-chips edit-only">
         <button class="edit-photo-chip" type="button" onclick="openCropModal('cover')">✎ Căn chỉnh khung ảnh</button>
-        <button id="edit-music-chip" class="edit-photo-chip" type="button" onclick="openMusicModal()">♪ Nhạc: 50 năm về sau</button>
+        <button id="edit-music-chip" class="edit-photo-chip" type="button" onclick="openMusicModal()">♪ Nhạc: 50 Năm Về Sau</button>
       </div>
     </header>
 
@@ -1456,13 +1454,11 @@
     <button id="music-toggle" class="fab-btn" type="button" onclick="toggleMusicNote()" title="Bật / tắt nhạc nền">♪</button>
   </div>
 
-  <!-- Thanh Lưu lại & Thanh toán tạo link bên dưới thiệp -->
   <div class="bottom-checkout-bar edit-only">
     <button class="save-draft-btn" type="button" onclick="saveCurrentDraft()">💾 Lưu lại</button>
     <button class="pay-link-btn" type="button" onclick="openCheckoutModal()">💳 Thanh toán &amp; Tạo link</button>
   </div>
 
-  <!-- Modal chọn nhạc nền trực tiếp trên mẫu thiệp 1 -->
   <div id="music-modal" class="modal-bg" onclick="closeMusicModal()">
     <div class="modal-box" onclick="event.stopPropagation()">
       <div class="serif" style="font-size:24px;font-weight:700;text-align:center;color:#55463c;">Chọn Nhạc Nền Thiệp</div>
@@ -1472,7 +1468,6 @@
     </div>
   </div>
 
-  <!-- Modal căn chỉnh khung ảnh cô dâu chú rể -->
   <div id="crop-modal" class="modal-bg" onclick="closeCropModal()">
     <div class="modal-box" onclick="event.stopPropagation()">
       <div id="crop-modal-title" class="serif" style="font-size:23px;font-weight:700;text-align:center;color:#55463c;">Căn Chỉnh Khung Ảnh</div>
@@ -1501,7 +1496,6 @@
     </div>
   </div>
 
-  <!-- Modal xác nhận thông tin, thanh toán & tạo link thiệp -->
   <div id="checkout-modal" class="modal-bg" onclick="closeCheckoutModal()">
     <div class="modal-box" onclick="event.stopPropagation()">
       <div class="serif" style="font-size:24px;font-weight:700;text-align:center;color:#55463c;">Kiểm Tra &amp; Tạo Link Thiệp</div>
@@ -1526,7 +1520,6 @@
     </div>
   </div>
 
-  <!-- Modal RSVP -->
   <div id="rsvp-backdrop" class="modal-bg" onclick="toggleRsvp(false)">
     <div class="modal-box" onclick="event.stopPropagation()">
       <div class="serif" style="font-size:24px;font-weight:700;text-align:center;color:#55463c;">Xác Nhận Tham Dự</div>
@@ -1554,11 +1547,10 @@
       "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80"
     ];
 
-    /* Danh sách file MP3 khớp với thư mục gốc trên GitHub */
     const MUSIC_LIBRARY = [
-      { id: "50-nam", title: "50 năm về sau", file: "50 năm về sau.mp3" },
-      { id: "em-dong-y", title: "Em Đồng Ý", file: "Em Đồng Ý.MP3" },
-      { id: "mot-doi", title: "Một đời", file: "Một đời.MP3" },
+      { id: "50-nam", title: "50 Năm Về Sau", file: "50Namvesau.MP3" },
+      { id: "em-dong-y", title: "Em Đồng Ý", file: "Emdongy.MP3" },
+      { id: "mot-doi", title: "Một Đời", file: "Motdoi.MP3" },
       { id: "none", title: "Tắt nhạc nền", file: "" }
     ];
 
@@ -1582,8 +1574,8 @@
       accBride: "",
       holderBride: "TRẦN THẢO VY",
       musicId: "50-nam",
-      musicFile: "50 năm về sau.mp3",
-      musicTitle: "50 năm về sau",
+      musicFile: "50Namvesau.MP3",
+      musicTitle: "50 Năm Về Sau",
       coverPhoto: SAMPLE_PHOTOS[0],
       coverCrop: { scale: 1, x: 0, y: 0 },
       albumPhotos: [...SAMPLE_PHOTOS],
@@ -1625,17 +1617,22 @@
         return;
       }
 
-      const encodedSrc = encodeURI(track.file);
-      if (!audio.getAttribute("src") || audio.getAttribute("src") !== encodedSrc) {
-        audio.src = encodedSrc;
+      const targetSrc = new URL(track.file, window.location.href).href;
+      if (audio.src !== targetSrc) {
+        audio.src = targetSrc;
+        audio.load();
       }
 
       if (autoPlay) {
-        audio.play().then(() => {
-          updateMusicButtonUI(true);
-        }).catch(() => {
-          updateMusicButtonUI(false);
-        });
+        const playPromise = audio.play();
+        if (playPromise && typeof playPromise.then === "function") {
+          playPromise.then(() => {
+            updateMusicButtonUI(true);
+          }).catch(() => {
+            updateMusicButtonUI(false);
+            showToastBar("Chạm nút ♪ ở góc dưới để phát nhạc");
+          });
+        }
       }
     }
 
@@ -1658,13 +1655,26 @@
       if (!audio) return;
 
       if (audio.paused) {
-        if (!audio.getAttribute("src")) audio.src = encodeURI(track.file);
-        audio.play().then(() => {
-          updateMusicButtonUI(true);
-          showToastBar(`Đang phát: ${track.title}`);
-        }).catch(() => {
-          showToastBar("Chạm lại vào nút nhạc để phát");
-        });
+        const targetSrc = new URL(track.file, window.location.href).href;
+        if (audio.src !== targetSrc) {
+          audio.src = targetSrc;
+          audio.load();
+        }
+        const playPromise = audio.play();
+        if (playPromise && typeof playPromise.then === "function") {
+          playPromise.then(() => {
+            updateMusicButtonUI(true);
+            showToastBar(`Đang phát: ${track.title}`);
+          }).catch(() => {
+            updateMusicButtonUI(false);
+            const code = audio.error?.code;
+            if (code === 4) {
+              showToastBar(`Không tìm thấy tệp ${track.file} trên máy chủ`);
+            } else {
+              showToastBar("Kiểm tra âm lượng / chế độ im lặng rồi bấm lại ♪");
+            }
+          });
+        }
       } else {
         audio.pause();
         updateMusicButtonUI(false);
@@ -1726,7 +1736,6 @@
       if (!splash || isOpeningSplash) return;
       isOpeningSplash = true;
 
-      /* Kích hoạt phát nhạc ngay trong thao tác chạm mở thiệp để iOS/Android cho phép phát tiếng */
       const track = resolveTrackByIdOrFile(currentCfg.musicId, currentCfg.musicFile);
       if (track.file) {
         syncMusicSource(track, true);
@@ -2008,7 +2017,6 @@
       }
     }
 
-    /* Auto-scroll card vertically */
     let autoScrollEnabled = true;
     let autoScrollRaf = null;
     let manualUserHoldUntil = 0;
@@ -2072,7 +2080,6 @@
       manualUserHoldUntil = performance.now() + 2600;
     }, { passive: true });
 
-    /* Photo Framing / Crop Adjustment Modal */
     let cropTargetType = "cover";
 
     function openCropModal(type) {
@@ -2138,7 +2145,6 @@
       showToastBar("Đã cập nhật khung ảnh");
     }
 
-    /* Save & Payment Link Flow */
     function saveCurrentDraft() {
       if (isViewOnlyCard) return;
       writeLocalStorageDraft(currentCfg);
@@ -2242,7 +2248,7 @@
       const b = document.getElementById("toast-bar");
       b.textContent = msg;
       b.classList.add("show");
-      setTimeout(() => b.classList.remove("show"), 2200);
+      setTimeout(() => b.classList.remove("show"), 2600);
     }
 
     function copyText(v) {
