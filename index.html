@@ -362,6 +362,28 @@
       display: block;
     }
 
+    .qr-preview-box {
+      width: 144px;
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #fff;
+      position: relative;
+      display: none;
+      margin-top: 10px;
+      padding: 6px;
+    }
+
+    .qr-preview-box.has-img { display: block; }
+
+    .qr-preview-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
     .album-10-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -491,7 +513,7 @@
       <div class="hero">
         <div class="serif" style="font-style:italic;font-size:23px;color:var(--taupe);">Thiepwedding.vercel.app</div>
         <h1 class="serif">Chọn Mẫu Thiệp Cưới</h1>
-        <p>Chọn mẫu thiệp mong muốn, nhập thông tin, chọn nhạc nền, tải riêng <strong>ảnh chung cô dâu chú rể</strong> và <strong>album 10 ảnh</strong> rồi bấm <strong>Tạo thiệp</strong>.</p>
+        <p>Chọn mẫu thiệp mong muốn, nhập thông tin, chọn nhạc nền, tải riêng <strong>ảnh chung cô dâu chú rể</strong>, <strong>mã QR nhận tiền hai bên</strong> và <strong>album 10 ảnh</strong> rồi bấm <strong>Tạo thiệp</strong>.</p>
       </div>
       <div id="template-cards" class="tpl-grid"></div>
     </section>
@@ -499,7 +521,7 @@
     <section id="editor-view">
       <span id="active-badge" class="selected-tag">Mẫu 01</span>
       <h2 id="active-heading" class="serif" style="font-size:28px;color:var(--taupe-dark);margin-bottom:4px;"></h2>
-      <p style="font-size:13px;color:var(--muted);">Nhập thông tin, chọn nhạc và ảnh rồi bấm <strong>Tạo thiệp</strong> để mở thiệp.</p>
+      <p style="font-size:13px;color:var(--muted);">Nhập thông tin, chọn nhạc, mã QR và ảnh rồi bấm <strong>Tạo thiệp</strong> để mở thiệp.</p>
 
       <div class="form-grid">
         <div class="sec-divider">1. Thông tin cặp đôi &amp; thời gian</div>
@@ -619,7 +641,7 @@
           <input id="f-map" type="url" placeholder="Dán link Google Maps (nếu bỏ trống sẽ tự tạo theo địa điểm)" />
         </div>
 
-        <div class="sec-divider">7. Số tài khoản nhận quà mừng</div>
+        <div class="sec-divider">7. Số tài khoản &amp; Mã QR nhận quà mừng cưới</div>
 
         <div class="field">
           <label>Ngân hàng (Nhà Trai / Chú Rể)</label>
@@ -633,6 +655,20 @@
           <label>Chủ tài khoản (Nhà Trai / Chú Rể)</label>
           <input id="f-holder-groom" type="text" placeholder="VD: NGUYEN HOANG NAM" />
         </div>
+        <div class="field span-all">
+          <div class="photo-upload-card">
+            <div class="photo-card-head">
+              <span class="photo-card-title">Mã QR Nhận Tiền — Nhà Trai / Chú Rể</span>
+              <span id="qr-groom-pill" class="photo-pill-count">Chưa tải ảnh QR</span>
+            </div>
+            <p class="photo-card-desc">Tải ảnh Mã QR Nhận Tiền của Nhà Trai / Chú Rể để hiện khi khách bấm <strong>Xem Mã QR</strong>.</p>
+            <input id="f-qr-groom" type="file" accept="image/*" onchange="onUploadQrPhoto('groom', event)" />
+            <div id="qr-groom-preview" class="qr-preview-box">
+              <img id="qr-groom-img" alt="Mã QR Nhà Trai / Chú Rể" />
+              <button class="remove-thumb" type="button" onclick="clearQrPhoto('groom')" title="Xóa mã QR Nhà Trai">×</button>
+            </div>
+          </div>
+        </div>
 
         <div class="field">
           <label>Ngân hàng (Nhà Gái / Cô Dâu)</label>
@@ -645,6 +681,20 @@
         <div class="field span-all">
           <label>Chủ tài khoản (Nhà Gái / Cô Dâu)</label>
           <input id="f-holder-bride" type="text" placeholder="VD: TRAN THAO VY" />
+        </div>
+        <div class="field span-all">
+          <div class="photo-upload-card">
+            <div class="photo-card-head">
+              <span class="photo-card-title">Mã QR Nhận Tiền — Nhà Gái / Cô Dâu</span>
+              <span id="qr-bride-pill" class="photo-pill-count">Chưa tải ảnh QR</span>
+            </div>
+            <p class="photo-card-desc">Tải ảnh Mã QR Nhận Tiền của Nhà Gái / Cô Dâu để hiện khi khách bấm <strong>Xem Mã QR</strong>.</p>
+            <input id="f-qr-bride" type="file" accept="image/*" onchange="onUploadQrPhoto('bride', event)" />
+            <div id="qr-bride-preview" class="qr-preview-box">
+              <img id="qr-bride-img" alt="Mã QR Nhà Gái / Cô Dâu" />
+              <button class="remove-thumb" type="button" onclick="clearQrPhoto('bride')" title="Xóa mã QR Nhà Gái">×</button>
+            </div>
+          </div>
         </div>
 
         <div class="sec-divider">8. Tên khách mời (tùy chọn)</div>
@@ -700,12 +750,15 @@
     const MAX_ALBUM = 10;
     const DB_NAME = "WeddingCardDB";
     const DB_STORE = "drafts";
+    const DRAFT_KEY = "wedding_draft_preview";
 
     let activeTpl = TEMPLATE_LIST[0];
     let selectedMusicId = "50-nam";
     let selectedSfxId = "crystal";
     let previewingMusicId = "";
     let coverPhotoData = "";
+    let qrGroomData = "";
+    let qrBrideData = "";
     let albumPhotoSlots = Array(MAX_ALBUM).fill("");
     let scheduleItems = DEFAULT_SCHEDULE.map((item) => ({ ...item }));
     let editorAudioCtx = null;
@@ -880,7 +933,11 @@
       return new Promise((resolve) => {
         try {
           const tx = db.transaction(DB_STORE, "readwrite");
-          tx.objectStore(DB_STORE).put(payload, "current");
+          const store = tx.objectStore(DB_STORE);
+          store.put(payload, "current");
+          if (payload.cardId) {
+            store.put(payload, payload.cardId);
+          }
           tx.oncomplete = () => resolve(true);
           tx.onerror = () => resolve(false);
         } catch (e) {
@@ -1002,6 +1059,8 @@
       renderSfxPicker();
       renderScheduleEditor();
       renderCoverPreview();
+      renderQrPreview("groom");
+      renderQrPreview("bride");
       renderTenSlots();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -1074,6 +1133,53 @@
       }
     }
 
+    async function onUploadQrPhoto(side, ev) {
+      const file = (ev.target.files && ev.target.files[0]) || null;
+      if (!file || !file.type.startsWith("image/")) return;
+      setStatus("Đang xử lý ảnh Mã QR...");
+      const compressed = await compressPhoto(file, 680, 0.8);
+      if (side === "groom") {
+        qrGroomData = compressed;
+      } else {
+        qrBrideData = compressed;
+      }
+      ev.target.value = "";
+      setStatus("");
+      renderQrPreview(side);
+    }
+
+    function clearQrPhoto(side) {
+      if (side === "groom") {
+        qrGroomData = "";
+        const inp = document.getElementById("f-qr-groom");
+        if (inp) inp.value = "";
+      } else {
+        qrBrideData = "";
+        const inp = document.getElementById("f-qr-bride");
+        if (inp) inp.value = "";
+      }
+      renderQrPreview(side);
+    }
+
+    function renderQrPreview(side) {
+      const isGroom = side === "groom";
+      const dataUrl = isGroom ? qrGroomData : qrBrideData;
+      const box = document.getElementById(isGroom ? "qr-groom-preview" : "qr-bride-preview");
+      const img = document.getElementById(isGroom ? "qr-groom-img" : "qr-bride-img");
+      const pill = document.getElementById(isGroom ? "qr-groom-pill" : "qr-bride-pill");
+      if (!box || !img || !pill) return;
+
+      if (dataUrl) {
+        img.src = dataUrl;
+        box.classList.add("has-img");
+        pill.textContent = "Đã tải 1 ảnh QR";
+      } else {
+        img.src = "";
+        box.classList.remove("has-img");
+        pill.textContent = "Chưa tải ảnh QR";
+      }
+    }
+
     async function onUploadAlbumPhotos(ev) {
       const files = Array.from(ev.target.files || []).filter((f) => f.type.startsWith("image/"));
       if (!files.length) return;
@@ -1123,6 +1229,7 @@
     function buildCompactTargetUrl(targetFile, payload) {
       const baseHref = window.location.href.split("#")[0];
       const nextUrl = new URL(targetFile, baseHref);
+      if (payload.cardId) nextUrl.searchParams.set("id", payload.cardId);
       if (payload.musicId) nextUrl.searchParams.set("nhac", payload.musicId);
       if (payload.openSfxId) nextUrl.searchParams.set("amthanh", payload.openSfxId);
       return nextUrl.toString();
@@ -1149,7 +1256,10 @@
         }))
         .filter((row) => row.n);
 
+      const cardId = `thiep-${Date.now().toString(36)}`;
+
       const payload = {
+        cardId,
         groom: document.getElementById("f-groom").value.trim(),
         bride: document.getElementById("f-bride").value.trim(),
         guest: document.getElementById("f-guest").value.trim(),
@@ -1165,9 +1275,11 @@
         bankGroom: document.getElementById("f-bank-groom").value.trim(),
         accGroom: document.getElementById("f-acc-groom").value.trim(),
         holderGroom: document.getElementById("f-holder-groom").value.trim(),
+        qrGroom: qrGroomData,
         bankBride: document.getElementById("f-bank-bride").value.trim(),
         accBride: document.getElementById("f-acc-bride").value.trim(),
         holderBride: document.getElementById("f-holder-bride").value.trim(),
+        qrBride: qrBrideData,
         musicId: chosenMusic.id,
         musicFile: chosenMusic.file,
         musicTitle: chosenMusic.title,
@@ -1183,11 +1295,18 @@
       await saveToIndexedDB(payload);
 
       try {
-        localStorage.setItem("wedding_draft_preview", JSON.stringify(payload));
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(payload));
+        localStorage.setItem(`${DRAFT_KEY}_${cardId}`, JSON.stringify(payload));
       } catch (e) {
         try {
-          const textOnly = { ...payload, coverPhoto: "", albumPhotos: [], photos: [] };
-          localStorage.setItem("wedding_draft_preview", JSON.stringify(textOnly));
+          const textAndQrOnly = {
+            ...payload,
+            coverPhoto: "",
+            albumPhotos: [],
+            photos: []
+          };
+          localStorage.setItem(DRAFT_KEY, JSON.stringify(textAndQrOnly));
+          localStorage.setItem(`${DRAFT_KEY}_${cardId}`, JSON.stringify(textAndQrOnly));
         } catch (e2) {}
       }
 
