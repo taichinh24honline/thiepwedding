@@ -33,7 +33,7 @@
 
     .serif { font-family: 'Cormorant Garamond', serif; }
 
-    /* Cover Splash Screen */
+    /* Cover Splash Screen — trượt lên chậm rãi, rõ nét */
     .cover-splash {
       position: fixed;
       inset: 0;
@@ -46,12 +46,12 @@
         radial-gradient(circle at 20% 18%, rgba(226, 198, 152, 0.28), transparent 45%),
         radial-gradient(circle at 82% 76%, rgba(122, 102, 88, 0.14), transparent 48%),
         linear-gradient(180deg, #eadfce 0%, #e4d5c1 100%);
-      transition: transform 0.34s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.26s ease-out;
+      transition: transform 0.78s cubic-bezier(0.22, 0.88, 0.28, 1), opacity 0.68s ease-out;
     }
 
     .cover-splash.opening {
-      transform: translate3d(0, -105vh, 0);
-      opacity: 0.96;
+      transform: translate3d(0, -104vh, 0);
+      opacity: 0.94;
       pointer-events: none;
     }
 
@@ -92,7 +92,7 @@
       text-align: center;
       box-shadow: 0 22px 44px rgba(66, 51, 41, 0.18);
       border: 1px solid rgba(122, 102, 88, 0.14);
-      animation: splashCardPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: splashCardPop 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     @keyframes splashCardPop {
@@ -136,19 +136,19 @@
     }
 
     .cover-heart-ring.blinking {
-      animation: heartBlinkFast 0.22s ease-in-out 3;
+      animation: heartBlinkSlow 0.38s ease-in-out 3;
     }
 
     .cover-heart-ring.blinking::after {
-      animation: heartRingFlash 0.22s ease-out 3;
+      animation: heartRingFlashSlow 0.38s ease-out 3;
     }
 
-    @keyframes heartBlinkFast {
+    @keyframes heartBlinkSlow {
       0%, 100% { transform: scale(1); filter: brightness(1); }
       50% { transform: scale(1.22); filter: brightness(1.35); }
     }
 
-    @keyframes heartRingFlash {
+    @keyframes heartRingFlashSlow {
       0% { transform: scale(1); opacity: 0.95; }
       100% { transform: scale(1.55); opacity: 0; }
     }
@@ -1104,15 +1104,16 @@
       line-height: 1.55;
     }
 
-    .generated-link-box {
+    .zalo-share-box {
       margin-top: 12px;
-      padding: 10px;
-      border-radius: 10px;
-      background: #efe7da;
+      padding: 11px;
+      border-radius: 12px;
+      background: #fbf8f3;
       border: 1px dashed #7a6658;
-      font-size: 11.5px;
-      word-break: break-all;
-      color: #4a3d35;
+      font-size: 12px;
+      line-height: 1.55;
+      color: #1f1b18;
+      white-space: pre-line;
     }
 
     .toast-msg {
@@ -1510,10 +1511,9 @@
 
       <button class="rsvp-pill-btn" style="width:100%;margin-top:14px;" type="button" onclick="confirmPaymentAndCreateLink()">Xác nhận thanh toán &amp; Tạo link</button>
 
-      <div id="generated-link-wrap" style="display:none;" class="generated-link-box">
-        <div style="font-weight:700;margin-bottom:4px;">Link thiệp đã sẵn sàng:</div>
-        <div id="generated-link-text"></div>
-        <button class="copy-btn" type="button" onclick="copyGeneratedLink()">Sao chép link</button>
+      <div id="generated-link-wrap" style="display:none;" class="zalo-share-box">
+        <div id="generated-zalo-text"></div>
+        <button class="copy-btn" type="button" onclick="copyGeneratedLink()">Sao chép gửi Zalo</button>
       </div>
 
       <button class="copy-btn" style="width:100%;margin-top:10px;border-radius:999px;padding:8px;" type="button" onclick="closeCheckoutModal()">Đóng</button>
@@ -1561,17 +1561,27 @@
       { id: "none", title: "Tắt hiệu ứng mở thiệp" }
     ];
 
+    const DEFAULT_SCHEDULE = [
+      { t: "17:30", n: "Đón khách" },
+      { t: "18:00", n: "Khai tiệc" },
+      { t: "18:30", n: "Nghi thức cưới" },
+      { t: "19:00", n: "Cắt bánh & nâng ly" },
+      { t: "20:30", n: "Kết thúc tiệc" }
+    ];
+
     const BASE_INFO = {
       templateId: "mau-1",
       theme: "warm",
       groom: "Nguyễn Hoàng Nam",
       bride: "Trần Thảo Vy",
+      guest: "",
       date: "2026-01-03",
       time: "18:00",
       welcomeTime: "17:30",
       lunar: "Tức ngày 15 tháng 11 năm Ất Tỵ",
       parentGroom: "Trần Quốc Hưng — Nguyễn Thị Hồng",
       parentBride: "Lê Văn Thành — Phạm Thị Lan",
+      schedule: DEFAULT_SCHEDULE.map((item) => ({ ...item })),
       venue: "Trung Tâm Hội Nghị White Palace, 194 Hoàng Văn Thụ, Phường 9, Quận Phú Nhuận, TP. Hồ Chí Minh",
       map: "",
       bankGroom: "Vietcombank",
@@ -1640,10 +1650,10 @@
 
       if (chosenId === "piano") {
         const notes = [
-          { freq: 523.25, offset: 0, gain: 0.16, decay: 0.95 },
-          { freq: 659.25, offset: 0.12, gain: 0.15, decay: 1.0 },
-          { freq: 783.99, offset: 0.24, gain: 0.15, decay: 1.05 },
-          { freq: 1046.5, offset: 0.36, gain: 0.14, decay: 1.25 }
+          { freq: 523.25, offset: 0, gain: 0.16, decay: 1.05 },
+          { freq: 659.25, offset: 0.14, gain: 0.15, decay: 1.1 },
+          { freq: 783.99, offset: 0.28, gain: 0.15, decay: 1.15 },
+          { freq: 1046.5, offset: 0.42, gain: 0.14, decay: 1.35 }
         ];
         notes.forEach((n) => triggerToneNode(ctx, now + n.offset, n.freq, n.gain, n.decay, "triangle"));
         return;
@@ -1651,21 +1661,21 @@
 
       if (chosenId === "harp") {
         const notes = [
-          { freq: 587.33, offset: 0, gain: 0.14, decay: 1.1 },
-          { freq: 880.0, offset: 0.09, gain: 0.14, decay: 1.15 },
-          { freq: 1174.66, offset: 0.18, gain: 0.13, decay: 1.25 },
-          { freq: 1318.51, offset: 0.27, gain: 0.13, decay: 1.35 },
-          { freq: 1760.0, offset: 0.36, gain: 0.12, decay: 1.5 }
+          { freq: 587.33, offset: 0, gain: 0.14, decay: 1.2 },
+          { freq: 880.0, offset: 0.11, gain: 0.14, decay: 1.25 },
+          { freq: 1174.66, offset: 0.22, gain: 0.13, decay: 1.35 },
+          { freq: 1318.51, offset: 0.33, gain: 0.13, decay: 1.45 },
+          { freq: 1760.0, offset: 0.44, gain: 0.12, decay: 1.6 }
         ];
         notes.forEach((n) => triggerToneNode(ctx, now + n.offset, n.freq, n.gain, n.decay, "sine"));
         return;
       }
 
       const crystalNotes = [
-        { freq: 1046.5, offset: 0, gain: 0.16, decay: 1.15 },
-        { freq: 1318.51, offset: 0.11, gain: 0.15, decay: 1.25 },
-        { freq: 1567.98, offset: 0.22, gain: 0.15, decay: 1.35 },
-        { freq: 2093.0, offset: 0.34, gain: 0.13, decay: 1.65 }
+        { freq: 1046.5, offset: 0, gain: 0.16, decay: 1.25 },
+        { freq: 1318.51, offset: 0.14, gain: 0.15, decay: 1.35 },
+        { freq: 1567.98, offset: 0.28, gain: 0.15, decay: 1.45 },
+        { freq: 2093.0, offset: 0.42, gain: 0.13, decay: 1.75 }
       ];
       crystalNotes.forEach((n) => {
         [1, 2, 2.756, 4.07].forEach((ratio, idx) => {
@@ -1849,8 +1859,8 @@
           isOpeningSplash = false;
           setupScrollMotion();
           startAutoScrollIfEnabled();
-        }, 360);
-      }, 660);
+        }, 800);
+      }, 1150);
     }
 
     function parseParentBlock(raw, fallbackNames, fallbackCity) {
@@ -1943,6 +1953,11 @@
           state.coverCrop = { ...BASE_INFO.coverCrop, ...draft.coverCrop };
         } else if (k === "albumCrops" && Array.isArray(draft.albumCrops)) {
           state.albumCrops = draft.albumCrops.slice(0, 10);
+        } else if (k === "schedule" && Array.isArray(draft.schedule) && draft.schedule.length) {
+          state.schedule = draft.schedule.map((item) => ({
+            t: (item.t || "").trim() || "18:00",
+            n: (item.n || "").trim() || "Chương trình tiệc cưới"
+          }));
         } else if (k === "musicFile") {
           if (draft.musicFile !== undefined) state.musicFile = draft.musicFile;
         } else if (draft[k] !== undefined && draft[k] !== "") {
@@ -1954,6 +1969,12 @@
     function shortPair(full) {
       const segs = (full || "").trim().split(/\s+/);
       return segs.length >= 2 ? segs.slice(-2).join(" ") : full;
+    }
+
+    function formatCoupleHeading(groom, bride) {
+      const g = (groom || "Nguyễn Hoàng Nam").trim();
+      const b = (bride || "Trần Thảo Vy").trim();
+      return `The Wedding Of — ${g} & ${b}`;
     }
 
     function formatCropTransform(crop) {
@@ -1969,6 +1990,7 @@
     let isViewOnlyCard = false;
     let currentCfg = {
       ...BASE_INFO,
+      schedule: DEFAULT_SCHEDULE.map((item) => ({ ...item })),
       coverPhoto: SAMPLE_PHOTOS[0],
       albumPhotos: [...SAMPLE_PHOTOS],
       albumCrops: [...BASE_INFO.albumCrops]
@@ -1987,6 +2009,7 @@
     function renderAll(CFG, GUEST_NAME) {
       currentCfg = CFG;
       document.getElementById("main-page-frame").dataset.theme = CFG.theme || "warm";
+      document.title = formatCoupleHeading(CFG.groom, CFG.bride);
 
       const sfxObj = OPEN_SFX_LIBRARY.find((s) => s.id === CFG.openSfxId) || OPEN_SFX_LIBRARY[0];
       currentCfg.openSfxId = sfxObj.id;
@@ -2251,14 +2274,24 @@
       showToastBar("Đã lưu toàn bộ chỉnh sửa thiệp");
     }
 
+    function buildCleanShareUrl() {
+      const baseUrl = `${window.location.origin}${window.location.pathname}`;
+      const params = new URLSearchParams({
+        view: "1",
+        mau: currentCfg.templateId || "mau-1",
+        nhac: currentCfg.musicId || "50-nam",
+        amthanh: currentCfg.openSfxId || "crystal"
+      });
+      return `${baseUrl}?${params.toString()}`;
+    }
+
     function openCheckoutModal() {
       if (isViewOnlyCard) return;
       saveCurrentDraft();
       const track = resolveTrackByIdOrFile(currentCfg.musicId, currentCfg.musicFile);
       const summary = document.getElementById("checkout-summary");
       summary.innerHTML = `
-        <div><strong>Mẫu thiệp:</strong> ${currentCfg.templateId || "mau-1"}</div>
-        <div><strong>Cô dâu &amp; Chú rể:</strong> ${currentCfg.groom} &amp; ${currentCfg.bride}</div>
+        <div><strong>Tiêu đề thiệp:</strong> ${formatCoupleHeading(currentCfg.groom, currentCfg.bride)}</div>
         <div><strong>Ngày cưới:</strong> ${currentCfg.date} — <strong>Giờ:</strong> ${currentCfg.time}</div>
         <div><strong>Nhạc nền:</strong> ${track.title}</div>
         <div><strong>Âm thanh mở thiệp:</strong> ${currentCfg.openSfxTitle || "Chuông pha lê"}</div>
@@ -2275,29 +2308,21 @@
     function confirmPaymentAndCreateLink() {
       const method = document.getElementById("pay-method-select").value;
       saveCurrentDraft();
-      const baseUrl = `${window.location.origin}${window.location.pathname}`;
-      const params = new URLSearchParams({
-        view: "1",
-        mau: currentCfg.templateId || "mau-1",
-        cr: currentCfg.groom || "",
-        cd: currentCfg.bride || "",
-        ngay: currentCfg.date || "",
-        gio: currentCfg.time || "",
-        diadiem: currentCfg.venue || "",
-        nhac: currentCfg.musicId || "50-nam",
-        amthanh: currentCfg.openSfxId || "crystal"
-      });
-      const finalLink = `${baseUrl}?${params.toString()}`;
-      document.getElementById("generated-link-text").textContent = finalLink;
+      const cleanLink = buildCleanShareUrl();
+      const titleLine = formatCoupleHeading(currentCfg.groom, currentCfg.bride);
+      const dateText = currentCfg.date || "03/01/2026";
+      const shareMessage = `${titleLine}\nNgày cưới: ${dateText} • ${currentCfg.time || "18:00"}\nMở thiệp: ${cleanLink}`;
+
+      document.getElementById("generated-zalo-text").textContent = shareMessage;
       document.getElementById("generated-link-wrap").style.display = "block";
-      showToastBar(`Đã ghi nhận (${method}) & tạo link`);
+      showToastBar(`Đã ghi nhận (${method}) & tạo link gọn`);
     }
 
     function copyGeneratedLink() {
-      const txt = document.getElementById("generated-link-text").textContent.trim();
+      const txt = document.getElementById("generated-zalo-text").textContent.trim();
       if (!txt) return;
       navigator.clipboard?.writeText(txt);
-      showToastBar("Đã sao chép link thiệp");
+      showToastBar("Đã sao chép nội dung gửi Zalo");
     }
 
     function renderCalGrid(YY, MM, DD, mmLabel) {
@@ -2329,13 +2354,9 @@
     }
 
     function initSchedule(CFG) {
-      const rows = [
-        { t: CFG.welcomeTime || "17:00", n: "Đón khách" },
-        { t: CFG.time || "18:00", n: "Khai tiệc" },
-        { t: "18:30", n: "Nghi thức cưới" },
-        { t: "19:00", n: "Cắt bánh & nâng ly" },
-        { t: "20:30", n: "Kết thúc tiệc" }
-      ];
+      const rows = Array.isArray(CFG.schedule) && CFG.schedule.length
+        ? CFG.schedule
+        : DEFAULT_SCHEDULE;
       document.getElementById("schedule-rows").innerHTML = rows.map((r) => `
         <div class="schedule-row">
           <div class="schedule-time">${r.t}</div>
@@ -2381,7 +2402,7 @@
         "BEGIN:VCALENDAR",
         "VERSION:2.0",
         "BEGIN:VEVENT",
-        `SUMMARY:Tiệc cưới ${currentCfg.groom} & ${currentCfg.bride}`,
+        `SUMMARY:${formatCoupleHeading(currentCfg.groom, currentCfg.bride)}`,
         `DTSTART:${stamp}T110000Z`,
         `LOCATION:${currentCfg.venue}`,
         "END:VEVENT",
@@ -2438,6 +2459,7 @@
       initFloatingPetals();
       const state = {
         ...BASE_INFO,
+        schedule: DEFAULT_SCHEDULE.map((item) => ({ ...item })),
         coverPhoto: SAMPLE_PHOTOS[0],
         albumPhotos: [...SAMPLE_PHOTOS],
         albumCrops: [...BASE_INFO.albumCrops]
@@ -2474,7 +2496,8 @@
         }
       }
 
-      renderAll(state, (qs.get("khach") || "").trim());
+      const guestFromUrl = (qs.get("khach") || "").trim() || (state.guest || "").trim();
+      renderAll(state, guestFromUrl);
     })();
   </script>
 </body>
