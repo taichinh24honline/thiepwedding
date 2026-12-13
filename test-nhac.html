@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kiểm tra nhạc</title>
+<style>body{font-family:system-ui;padding:18px;line-height:1.6}button{padding:10px 14px;margin:4px 0;font-size:15px}.ok{color:#1a7f37}.bad{color:#c62828}</style></head><body>
+<h2>Kiểm tra file nhạc</h2><p>Bấm từng nút. Kết quả hiện ngay bên dưới.</p>
+<div id="out"></div>
+<script>
+const files=["50Namvesau.MP3","Emdongy.MP3","Motdoi.MP3"];
+const out=document.getElementById("out");
+files.forEach(f=>{
+  const row=document.createElement("div");
+  const b=document.createElement("button");b.textContent="Phát "+f;
+  const r=document.createElement("div");
+  fetch(f,{method:"HEAD"}).then(x=>{r.textContent=x.ok?"File có trên máy chủ ("+x.status+")":"KHÔNG tìm thấy file ("+x.status+")";r.className=x.ok?"ok":"bad"}).catch(()=>{r.textContent="Không kiểm tra được";r.className="bad"});
+  b.onclick=()=>{const a=new Audio(f);a.play().then(()=>{r.textContent="Đang phát được";r.className="ok"}).catch(e=>{r.textContent="Lỗi phát: "+e.name;r.className="bad"})};
+  row.append(b,r);out.append(row);
+});
+</script></body></html>

@@ -323,7 +323,7 @@
           <div class="photo-upload-card">
             <div class="photo-card-head">
               <span class="photo-card-title">♪ Nhạc nền khi khách mở thiệp</span>
-              <span id="music-selected-pill" class="photo-pill-count">Giai điệu 1 — Piano nhẹ nhàng</span>
+              <span id="music-selected-pill" class="photo-pill-count">50 Năm Về Sau</span>
             </div>
             <p class="photo-card-desc">Chọn 1 ca khúc bên dưới (bấm <strong>Nghe thử</strong> để kiểm tra giai điệu trước khi tạo thiệp).</p>
             <div id="music-picker-list" class="music-picker-list"></div>
@@ -475,7 +475,7 @@
     <span id="footer-contact"></span>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="cloud.js"></script>
   <script>
     const TEMPLATE_LIST = [
@@ -490,9 +490,9 @@
     ];
 
     const MUSIC_LIBRARY = [
-      { id: "nhac-1", title: "Giai điệu 1 — Piano nhẹ nhàng", file: "music/nhac-1.mp3" },
-      { id: "nhac-2", title: "Giai điệu 2 — Hộp nhạc lãng mạn", file: "music/nhac-2.mp3" },
-      { id: "nhac-3", title: "Giai điệu 3 — Trầm lắng sâu lắng", file: "music/nhac-3.mp3" },
+      { id: "50-nam", title: "50 Năm Về Sau", file: "50Namvesau.MP3" },
+      { id: "em-dong-y", title: "Em Đồng Ý", file: "Emdongy.MP3" },
+      { id: "mot-doi", title: "Một Đời", file: "Motdoi.MP3" },
       { id: "none", title: "Không bật nhạc nền", file: "" }
     ];
 
@@ -517,7 +517,7 @@
     const DRAFT_KEY = "wedding_draft_preview";
 
     let activeTpl = TEMPLATE_LIST[0];
-    let selectedMusicId = "nhac-1";
+    let selectedMusicId = "50-nam";
     let selectedSfxId = "crystal";
     let previewingMusicId = "";
     let coverPhotoData = "";

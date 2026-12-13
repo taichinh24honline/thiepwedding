@@ -634,7 +634,7 @@
       </div>
       <div class="hero-edit-chips edit-only">
         <button class="edit-photo-chip" type="button" onclick="triggerPhotoUpload('cover')">Thay ảnh mới</button>
-        <button id="edit-music-chip" class="edit-photo-chip" type="button" onclick="openMusicModal()">♪ Nhạc: Giai điệu 1 — Piano nhẹ nhàng</button>
+        <button id="edit-music-chip" class="edit-photo-chip" type="button" onclick="openMusicModal()">♪ Nhạc: 50 Năm Về Sau</button>
       </div>
       <div class="photo-guide-banner edit-only">
         <strong>Hướng dẫn sửa ảnh:</strong> Bấm <strong>Thay ảnh mới</strong> để đổi ảnh • <strong>Kéo 1 ngón</strong> để dịch ảnh • <strong>Chụm 2 ngón</strong> để phóng to/thu nhỏ.
@@ -925,7 +925,7 @@
 
   <div id="toast-bar" class="toast-msg"></div>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="cloud.js"></script>
   <script>
     const esc = TW.esc;
@@ -1007,9 +1007,9 @@
     ];
 
     const MUSIC_LIBRARY = [
-      { id: "nhac-1", title: "Giai điệu 1 — Piano nhẹ nhàng", file: "music/nhac-1.mp3" },
-      { id: "nhac-2", title: "Giai điệu 2 — Hộp nhạc lãng mạn", file: "music/nhac-2.mp3" },
-      { id: "nhac-3", title: "Giai điệu 3 — Trầm lắng sâu lắng", file: "music/nhac-3.mp3" },
+      { id: "50-nam", title: "50 Năm Về Sau", file: "50Namvesau.MP3" },
+      { id: "em-dong-y", title: "Em Đồng Ý", file: "Emdongy.MP3" },
+      { id: "mot-doi", title: "Một Đời", file: "Motdoi.MP3" },
       { id: "none", title: "Tắt nhạc nền", file: "" }
     ];
 
@@ -1053,9 +1053,9 @@
       accBride: "",
       holderBride: "TRẦN THẢO VY",
       qrBride: "",
-      musicId: "nhac-1",
-      musicFile: "music/nhac-1.mp3",
-      musicTitle: "Giai điệu 1 — Piano nhẹ nhàng",
+      musicId: "50-nam",
+      musicFile: "50Namvesau.MP3",
+      musicTitle: "50 Năm Về Sau",
       openSfxId: "crystal",
       openSfxTitle: "Chuông pha lê",
       coverPhoto: SAMPLE_PHOTOS[0],
@@ -1198,7 +1198,7 @@
     function renderMusicModalList() {
       const box = document.getElementById("music-modal-list");
       if (!box) return;
-      const activeId = currentCfg.musicId || "nhac-1";
+      const activeId = currentCfg.musicId || "50-nam";
       box.innerHTML = MUSIC_LIBRARY.map((m) => `
         <div class="music-modal-item ${m.id === activeId ? "active" : ""}" onclick="chooseMusicInCard('${m.id}')">
           <span>${m.file ? "♪ " : ""}${m.title}</span>
@@ -1973,7 +1973,7 @@
         view: "1",
         id: cardId,
         mau: currentCfg.templateId || "mau-1",
-        nhac: currentCfg.musicId || "nhac-1",
+        nhac: currentCfg.musicId || "50-nam",
         amthanh: currentCfg.openSfxId || "crystal"
       });
       return `${window.location.origin}${cleanPath}?${params.toString()}`;

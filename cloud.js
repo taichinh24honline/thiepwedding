@@ -25,7 +25,17 @@
   };
   /* ------------------------------------------- */
 
-  const sb = window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY);
+  let sbClient = null;
+  try {
+    sbClient = window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY);
+  } catch (e) {
+    console.error("Không khởi tạo được Supabase:", e);
+  }
+  // Nếu thư viện không tải được, trang vẫn chạy (nhạc, giao diện...) chỉ các chức năng lưu/đọc báo lỗi.
+  function need() {
+    if (!sbClient) throw new Error("Không kết nối được máy chủ. Hãy tải lại trang.");
+    return sbClient;
+  }
 
   /* ---------- tiện ích ---------- */
   function esc(v) {
@@ -97,13 +107,13 @@
     const jpeg = await compress(dataUrl, isQr ? 900 : 1280, isQr ? 0.92 : 0.78);
     const hash = (await sha256Hex(jpeg)).slice(0, 24);
     const path = cardId + "/" + hash + ".jpg";
-    const { error } = await sb.storage.from(CONFIG.BUCKET).upload(path, dataUrlToBlob(jpeg), {
+    const { error } = await need().storage.from(CONFIG.BUCKET).upload(path, dataUrlToBlob(jpeg), {
       contentType: "image/jpeg", cacheControl: "31536000", upsert: false
     });
     if (error && !/exist|duplicate|409/i.test(String(error.message || "") + String(error.statusCode || ""))) {
       throw new Error("Không tải được ảnh lên máy chủ: " + (error.message || "lỗi không rõ"));
     }
-    const url = sb.storage.from(CONFIG.BUCKET).getPublicUrl(path).data.publicUrl;
+    const url = need().storage.from(CONFIG.BUCKET).getPublicUrl(path).data.publicUrl;
     uploadCache.set(cacheKey, url);
     return url;
   }
@@ -146,7 +156,7 @@
     delete clean.editKey;
     const counter = { done: 0, total: countImages(clean) };
     const lean = await externalizeImages(clean, clean.cardId, "", progress, counter);
-    const { error } = await sb.rpc("save_card", { p_id: lean.cardId, p_payload: lean, p_edit_key: editKey });
+    const { error } = await need().rpc("save_card", { p_id: lean.cardId, p_payload: lean, p_edit_key: editKey });
     if (error) {
       if (/forbidden/i.test(error.message)) throw new Error("Không có quyền sửa thiệp này (sai khóa chỉnh sửa).");
       throw new Error("Lưu thiệp thất bại: " + error.message);
@@ -156,27 +166,27 @@
 
   async function loadPublic(cardId) {
     if (!cardId) return null;
-    const { data, error } = await sb.from("wedding_cards").select("payload").eq("id", cardId).maybeSingle();
+    const { data, error } = await need().from("wedding_cards").select("payload").eq("id", cardId).maybeSingle();
     if (error || !data) return null;
     return data.payload;
   }
 
   async function loadForEditor(cardId, editKey) {
     if (!cardId || !editKey) return null;
-    const { data, error } = await sb.rpc("get_card_editor", { p_id: cardId, p_edit_key: editKey });
+    const { data, error } = await need().rpc("get_card_editor", { p_id: cardId, p_edit_key: editKey });
     if (error || !data) return null;
     return data;   // { payload, status }
   }
 
   /* ---------- RSVP ---------- */
   async function submitRsvp(cardId, name, attend, wish) {
-    const { error } = await sb.rpc("submit_rsvp", {
+    const { error } = await need().rpc("submit_rsvp", {
       p_card_id: cardId, p_name: name, p_attend: attend, p_wish: wish
     });
     if (error) throw new Error(error.message);
   }
   async function listRsvps(cardId, editKey) {
-    const { data, error } = await sb.rpc("list_rsvps", { p_card_id: cardId, p_edit_key: editKey });
+    const { data, error } = await need().rpc("list_rsvps", { p_card_id: cardId, p_edit_key: editKey });
     if (error) throw new Error(error.message);
     return data || [];
   }
@@ -194,7 +204,7 @@
   }
 
   window.TW = {
-    CONFIG, sb, esc, safeSrc, newId, newKey, orderCode, getKey, setKey, withTimeout,
+    CONFIG, esc, safeSrc, newId, newKey, orderCode, getKey, setKey, withTimeout,
     saveCard, loadPublic, loadForEditor, submitRsvp, listRsvps, paymentQrUrl, paymentConfigured
   };
 })();
