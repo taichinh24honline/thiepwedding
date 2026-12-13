@@ -518,7 +518,7 @@
           <input id="f-parent-bride" type="text" placeholder="VD: Lê Văn Thành — Phạm Thị Lan • Quận 3, TP. Hồ Chí Minh" />
         </div>
 
-        <div class="sec-divider">3. Chọn nhạc nền cho thiệp</div>
+        <div class="sec-divider">3. Chọn nhạc nền &amp; hiệu ứng âm thanh mở thiệp</div>
 
         <div class="field span-all">
           <div class="photo-upload-card">
@@ -529,6 +529,17 @@
             <p class="photo-card-desc">Chọn 1 ca khúc bên dưới (bấm <strong>Nghe thử</strong> để kiểm tra giai điệu trước khi tạo thiệp).</p>
             <div id="music-picker-list" class="music-picker-list"></div>
             <audio id="preview-audio-player" preload="none"></audio>
+          </div>
+        </div>
+
+        <div class="field span-all">
+          <div class="photo-upload-card">
+            <div class="photo-card-head">
+              <span class="photo-card-title">✦ Hiệu ứng âm thanh lúc bấm Mở thiệp</span>
+              <span id="sfx-selected-pill" class="photo-pill-count">Chuông pha lê</span>
+            </div>
+            <p class="photo-card-desc">Chọn hiệu ứng âm thanh vang lên ngay khi khách chạm <strong>Mở thiệp</strong> (bấm <strong>Nghe thử</strong> để nghe trước).</p>
+            <div id="sfx-picker-list" class="music-picker-list"></div>
           </div>
         </div>
 
@@ -636,15 +647,141 @@
       { id: "none", title: "Không bật nhạc nền", file: "" }
     ];
 
+    const OPEN_SFX_LIBRARY = [
+      { id: "crystal", title: "Chuông pha lê", hasSound: true },
+      { id: "piano", title: "Piano & lật giấy", hasSound: true },
+      { id: "harp", title: "Đàn Harp rải âm", hasSound: true },
+      { id: "none", title: "Tắt hiệu ứng mở thiệp", hasSound: false }
+    ];
+
     const MAX_ALBUM = 10;
     const DB_NAME = "WeddingCardDB";
     const DB_STORE = "drafts";
 
     let activeTpl = TEMPLATE_LIST[0];
     let selectedMusicId = "50-nam";
+    let selectedSfxId = "crystal";
     let previewingMusicId = "";
     let coverPhotoData = "";
     let albumPhotoSlots = Array(MAX_ALBUM).fill("");
+    let editorAudioCtx = null;
+
+    function unlockEditorAudioContext() {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return null;
+      if (!editorAudioCtx) {
+        editorAudioCtx = new AudioCtx();
+      }
+      if (editorAudioCtx.state === "suspended" && typeof editorAudioCtx.resume === "function") {
+        editorAudioCtx.resume().catch(() => {});
+      }
+      return editorAudioCtx;
+    }
+
+    function playToneNode(ctx, startAt, freqHz, peakGain, decaySec, type = "sine") {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freqHz, startAt);
+
+      const safePeak = Math.max(0.0001, peakGain);
+      const safeDecay = Math.max(0.12, decaySec);
+      gain.gain.setValueAtTime(0.0001, startAt);
+      gain.gain.exponentialRampToValueAtTime(safePeak, startAt + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, startAt + safeDecay);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(startAt);
+      osc.stop(startAt + safeDecay + 0.03);
+    }
+
+    function playOpenSfxPreview(sfxId) {
+      if (!sfxId || sfxId === "none") return;
+      const ctx = unlockEditorAudioContext();
+      if (!ctx) return;
+      const now = ctx.currentTime + 0.02;
+
+      if (sfxId === "piano") {
+        const notes = [
+          { freq: 523.25, offset: 0, gain: 0.16, decay: 0.95 },
+          { freq: 659.25, offset: 0.12, gain: 0.15, decay: 1.0 },
+          { freq: 783.99, offset: 0.24, gain: 0.15, decay: 1.05 },
+          { freq: 1046.5, offset: 0.36, gain: 0.14, decay: 1.25 }
+        ];
+        notes.forEach((n) => playToneNode(ctx, now + n.offset, n.freq, n.gain, n.decay, "triangle"));
+        return;
+      }
+
+      if (sfxId === "harp") {
+        const notes = [
+          { freq: 587.33, offset: 0, gain: 0.14, decay: 1.1 },
+          { freq: 880.0, offset: 0.09, gain: 0.14, decay: 1.15 },
+          { freq: 1174.66, offset: 0.18, gain: 0.13, decay: 1.25 },
+          { freq: 1318.51, offset: 0.27, gain: 0.13, decay: 1.35 },
+          { freq: 1760.0, offset: 0.36, gain: 0.12, decay: 1.5 }
+        ];
+        notes.forEach((n) => playToneNode(ctx, now + n.offset, n.freq, n.gain, n.decay, "sine"));
+        return;
+      }
+
+      const crystalNotes = [
+        { freq: 1046.5, offset: 0, gain: 0.16, decay: 1.15 },
+        { freq: 1318.51, offset: 0.11, gain: 0.15, decay: 1.25 },
+        { freq: 1567.98, offset: 0.22, gain: 0.15, decay: 1.35 },
+        { freq: 2093.0, offset: 0.34, gain: 0.13, decay: 1.65 }
+      ];
+      crystalNotes.forEach((n) => {
+        [1, 2, 2.756, 4.07].forEach((ratio, idx) => {
+          const weights = [1, 0.38, 0.22, 0.12];
+          playToneNode(
+            ctx,
+            now + n.offset,
+            n.freq * ratio,
+            n.gain * weights[idx],
+            n.decay / (1 + idx * 0.45),
+            idx === 0 ? "sine" : "triangle"
+          );
+        });
+      });
+    }
+
+    function renderSfxPicker() {
+      const listEl = document.getElementById("sfx-picker-list");
+      const pillEl = document.getElementById("sfx-selected-pill");
+      const chosen = OPEN_SFX_LIBRARY.find((s) => s.id === selectedSfxId) || OPEN_SFX_LIBRARY[0];
+      if (pillEl) pillEl.textContent = chosen.title;
+      if (!listEl) return;
+
+      listEl.innerHTML = OPEN_SFX_LIBRARY.map((s) => {
+        const isSel = s.id === selectedSfxId;
+        return `
+          <div class="music-option-row ${isSel ? "selected" : ""}" onclick="selectOpenSfx('${s.id}')">
+            <label class="music-radio-left" onclick="event.stopPropagation(); selectOpenSfx('${s.id}')">
+              <input type="radio" name="wedding-open-sfx" value="${s.id}" ${isSel ? "checked" : ""} onchange="selectOpenSfx('${s.id}')" />
+              <span>${s.hasSound ? "✦ " : ""}${s.title}</span>
+            </label>
+            ${s.hasSound ? `<button type="button" class="music-preview-btn" onclick="previewOpenSfx(event, '${s.id}')">▶ Nghe thử</button>` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function selectOpenSfx(id) {
+      selectedSfxId = id;
+      renderSfxPicker();
+    }
+
+    function previewOpenSfx(ev, id) {
+      ev.stopPropagation();
+      selectedSfxId = id;
+      renderSfxPicker();
+      const chosen = OPEN_SFX_LIBRARY.find((s) => s.id === id);
+      playOpenSfxPreview(id);
+      if (chosen) {
+        setStatus(`Đã phát thử hiệu ứng mở thiệp: ${chosen.title}`);
+      }
+    }
 
     function setStatus(msg) {
       document.getElementById("status-note").textContent = msg || "";
@@ -794,6 +931,7 @@
       document.getElementById("btn-back").classList.add("show");
       setStatus("");
       renderMusicPicker();
+      renderSfxPicker();
       renderCoverPreview();
       renderTenSlots();
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -923,6 +1061,7 @@
       if (payload.time) nextUrl.searchParams.set("gio", payload.time);
       if (payload.venue) nextUrl.searchParams.set("diadiem", payload.venue);
       if (payload.musicId) nextUrl.searchParams.set("nhac", payload.musicId);
+      if (payload.openSfxId) nextUrl.searchParams.set("amthanh", payload.openSfxId);
       return nextUrl.toString();
     }
 
@@ -939,6 +1078,7 @@
         : filledAlbum;
 
       const chosenMusic = MUSIC_LIBRARY.find((m) => m.id === selectedMusicId) || MUSIC_LIBRARY[0];
+      const chosenSfx = OPEN_SFX_LIBRARY.find((s) => s.id === selectedSfxId) || OPEN_SFX_LIBRARY[0];
 
       const payload = {
         groom: document.getElementById("f-groom").value.trim(),
@@ -960,6 +1100,8 @@
         musicId: chosenMusic.id,
         musicFile: chosenMusic.file,
         musicTitle: chosenMusic.title,
+        openSfxId: chosenSfx.id,
+        openSfxTitle: chosenSfx.title,
         coverPhoto: coverPhotoData,
         albumPhotos: filledAlbum,
         photos: mergedPhotos
