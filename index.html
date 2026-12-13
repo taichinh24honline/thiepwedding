@@ -262,6 +262,28 @@
       margin-bottom: 10px;
     }
 
+    .schedule-edit-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .schedule-edit-row {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .schedule-edit-row input {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #d8c8b6;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13px;
+      background: #faf6f0;
+    }
+
     .music-picker-list {
       display: grid;
       gap: 8px;
@@ -543,7 +565,20 @@
           </div>
         </div>
 
-        <div class="sec-divider">4. Ảnh chung cô dâu chú rể &amp; Album 10 ảnh (tách riêng rõ ràng)</div>
+        <div class="sec-divider">4. Lịch trình ngày cưới (Nghi thức cưới, Cắt bánh &amp; nâng ly, Kết thúc tiệc)</div>
+
+        <div class="field span-all">
+          <div class="photo-upload-card">
+            <div class="photo-card-head">
+              <span class="photo-card-title">◷ Chỉnh sửa các mốc giờ &amp; nội dung lịch trình</span>
+              <span class="photo-pill-count">5 mốc</span>
+            </div>
+            <p class="photo-card-desc">Sửa trực tiếp giờ và tên từng mục để hiển thị đúng theo chương trình ngày cưới của bạn.</p>
+            <div id="schedule-editor-list" class="schedule-edit-list"></div>
+          </div>
+        </div>
+
+        <div class="sec-divider">5. Ảnh chung cô dâu chú rể &amp; Album 10 ảnh (tách riêng rõ ràng)</div>
 
         <div class="field span-all">
           <div class="photo-upload-card">
@@ -573,7 +608,7 @@
           </div>
         </div>
 
-        <div class="sec-divider">5. Địa điểm &amp; Bản đồ chỉ đường</div>
+        <div class="sec-divider">6. Địa điểm &amp; Bản đồ chỉ đường</div>
 
         <div class="field span-all">
           <label>Địa điểm tổ chức tiệc</label>
@@ -584,7 +619,7 @@
           <input id="f-map" type="url" placeholder="Dán link Google Maps (nếu bỏ trống sẽ tự tạo theo địa điểm)" />
         </div>
 
-        <div class="sec-divider">6. Số tài khoản nhận quà mừng</div>
+        <div class="sec-divider">7. Số tài khoản nhận quà mừng</div>
 
         <div class="field">
           <label>Ngân hàng (Nhà Trai / Chú Rể)</label>
@@ -612,7 +647,7 @@
           <input id="f-holder-bride" type="text" placeholder="VD: TRAN THAO VY" />
         </div>
 
-        <div class="sec-divider">7. Tên khách mời (tùy chọn)</div>
+        <div class="sec-divider">8. Tên khách mời (tùy chọn)</div>
 
         <div class="field span-all">
           <label>Tên khách mời hiển thị trên thiệp</label>
@@ -654,6 +689,14 @@
       { id: "none", title: "Tắt hiệu ứng mở thiệp", hasSound: false }
     ];
 
+    const DEFAULT_SCHEDULE = [
+      { t: "17:30", n: "Đón khách" },
+      { t: "18:00", n: "Khai tiệc" },
+      { t: "18:30", n: "Nghi thức cưới" },
+      { t: "19:00", n: "Cắt bánh & nâng ly" },
+      { t: "20:30", n: "Kết thúc tiệc" }
+    ];
+
     const MAX_ALBUM = 10;
     const DB_NAME = "WeddingCardDB";
     const DB_STORE = "drafts";
@@ -664,6 +707,7 @@
     let previewingMusicId = "";
     let coverPhotoData = "";
     let albumPhotoSlots = Array(MAX_ALBUM).fill("");
+    let scheduleItems = DEFAULT_SCHEDULE.map((item) => ({ ...item }));
     let editorAudioCtx = null;
 
     function unlockEditorAudioContext() {
@@ -744,6 +788,30 @@
           );
         });
       });
+    }
+
+    function renderScheduleEditor() {
+      const box = document.getElementById("schedule-editor-list");
+      if (!box) return;
+      box.innerHTML = scheduleItems.map((item, idx) => `
+        <div class="schedule-edit-row">
+          <input type="text" value="${item.t}" placeholder="18:30" oninput="updateScheduleField(${idx}, 't', this.value)" aria-label="Giờ mốc ${idx + 1}" />
+          <input type="text" value="${item.n}" placeholder="Tên mục lịch trình" oninput="updateScheduleField(${idx}, 'n', this.value)" aria-label="Nội dung mốc ${idx + 1}" />
+        </div>
+      `).join("");
+    }
+
+    function updateScheduleField(idx, field, val) {
+      if (!scheduleItems[idx]) return;
+      scheduleItems[idx][field] = val;
+      if (idx === 0 && field === "t") {
+        const welcomeInp = document.getElementById("f-welcome");
+        if (welcomeInp) welcomeInp.value = val;
+      }
+      if (idx === 1 && field === "t") {
+        const timeInp = document.getElementById("f-time");
+        if (timeInp) timeInp.value = val;
+      }
     }
 
     function renderSfxPicker() {
@@ -932,6 +1000,7 @@
       setStatus("");
       renderMusicPicker();
       renderSfxPicker();
+      renderScheduleEditor();
       renderCoverPreview();
       renderTenSlots();
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1051,15 +1120,9 @@
       }).join("");
     }
 
-    function buildTargetUrl(targetFile, payload, guestName) {
+    function buildCompactTargetUrl(targetFile, payload) {
       const baseHref = window.location.href.split("#")[0];
       const nextUrl = new URL(targetFile, baseHref);
-      if (guestName) nextUrl.searchParams.set("khach", guestName);
-      if (payload.groom) nextUrl.searchParams.set("cr", payload.groom);
-      if (payload.bride) nextUrl.searchParams.set("cd", payload.bride);
-      if (payload.date) nextUrl.searchParams.set("ngay", payload.date);
-      if (payload.time) nextUrl.searchParams.set("gio", payload.time);
-      if (payload.venue) nextUrl.searchParams.set("diadiem", payload.venue);
       if (payload.musicId) nextUrl.searchParams.set("nhac", payload.musicId);
       if (payload.openSfxId) nextUrl.searchParams.set("amthanh", payload.openSfxId);
       return nextUrl.toString();
@@ -1079,16 +1142,24 @@
 
       const chosenMusic = MUSIC_LIBRARY.find((m) => m.id === selectedMusicId) || MUSIC_LIBRARY[0];
       const chosenSfx = OPEN_SFX_LIBRARY.find((s) => s.id === selectedSfxId) || OPEN_SFX_LIBRARY[0];
+      const cleanSchedule = scheduleItems
+        .map((row) => ({
+          t: (row.t || "").trim() || "18:00",
+          n: (row.n || "").trim() || "Chương trình tiệc cưới"
+        }))
+        .filter((row) => row.n);
 
       const payload = {
         groom: document.getElementById("f-groom").value.trim(),
         bride: document.getElementById("f-bride").value.trim(),
+        guest: document.getElementById("f-guest").value.trim(),
         date: document.getElementById("f-date").value,
         time: document.getElementById("f-time").value.trim(),
         welcomeTime: document.getElementById("f-welcome").value.trim(),
         lunar: document.getElementById("f-lunar").value.trim(),
         parentGroom: document.getElementById("f-parent-groom").value.trim(),
         parentBride: document.getElementById("f-parent-bride").value.trim(),
+        schedule: cleanSchedule.length ? cleanSchedule : DEFAULT_SCHEDULE,
         venue: document.getElementById("f-venue").value.trim(),
         map: document.getElementById("f-map").value.trim(),
         bankGroom: document.getElementById("f-bank-groom").value.trim(),
@@ -1107,8 +1178,7 @@
         photos: mergedPhotos
       };
 
-      const guestName = document.getElementById("f-guest").value.trim();
-      const urlToOpen = buildTargetUrl(targetFile, payload, guestName);
+      const urlToOpen = buildCompactTargetUrl(targetFile, payload);
 
       await saveToIndexedDB(payload);
 
