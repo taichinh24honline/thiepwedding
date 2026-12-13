@@ -293,6 +293,8 @@
     .view-only-mode .bottom-checkout-bar,
     .view-only-mode .frame-gesture-hint { display: none !important; }
     .view-only-mode .page-frame { padding-bottom: 64px; }
+    .view-only-mode .floating-controls { bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+    .view-only-mode .dried-flower-bottom-left { bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
     .view-only-mode .polaroid-frame-crop img,
     .view-only-mode .deck-card.active img,
     .view-only-mode .qr-modal-frame img {
@@ -320,9 +322,9 @@
 
     .leaf-svg-left { position: absolute; left: -6px; top: 76px; width: 88px; height: 220px; opacity: 0.22; pointer-events: none; z-index: 1; }
     .leaf-svg-mid { position: absolute; right: -8px; top: 560px; width: 92px; height: 200px; opacity: 0.45; pointer-events: none; z-index: 2; }
-    .dried-flower-bottom-left { position: fixed; left: 6px; bottom: 66px; width: 76px; height: 132px; opacity: 0.85; pointer-events: none; z-index: 8; }
+    .dried-flower-bottom-left { position: fixed; left: 6px; bottom: calc(80px + env(safe-area-inset-bottom, 0px)); width: 76px; height: 132px; opacity: 0.85; pointer-events: none; z-index: 8; }
 
-    .floating-controls { position: fixed; right: 14px; bottom: 72px; display: flex; flex-direction: column; gap: 9px; z-index: 25; }
+    .floating-controls { position: fixed; right: 14px; bottom: calc(86px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; gap: 9px; z-index: 25; }
     .fab-btn {
       width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.5);
       background: rgba(122, 102, 88, 0.9); color: #fbf7f0; font-size: 16px; display: grid; place-items: center; cursor: pointer;
@@ -460,11 +462,11 @@
     .bottom-checkout-bar {
       position: fixed; left: 50%; bottom: 0; transform: translateX(-50%); width: 100%; max-width: 480px;
       background: rgba(248, 242, 232, 0.96); backdrop-filter: blur(10px); border-top: 1px solid rgba(122, 102, 88, 0.22);
-      padding: 10px 14px; display: grid; grid-template-columns: 1fr 1.45fr; gap: 10px; z-index: 30;
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)); display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: 8px; z-index: 30;
     }
 
-    .save-draft-btn { padding: 11px 12px; border-radius: 12px; border: 1px solid #7a6658; background: #fbf8f3; color: #4f4036; font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit; }
-    .pay-link-btn { padding: 11px 14px; border-radius: 12px; border: none; background: linear-gradient(135deg, #7c685a, #5c493d); color: #fbf7f0; font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit; }
+    .save-draft-btn { padding: 12px 6px; white-space: nowrap; border-radius: 12px; border: 1px solid #7a6658; background: #fbf8f3; color: #4f4036; font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit; }
+    .pay-link-btn { padding: 12px 6px; white-space: nowrap; border-radius: 12px; border: none; background: linear-gradient(135deg, #7c685a, #5c493d); color: #fbf7f0; font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit; }
 
     .modal-bg { position: fixed; inset: 0; background: rgba(45, 34, 28, 0.58); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 60; }
     .modal-bg.open { display: flex; }
@@ -783,9 +785,9 @@
   </div>
 
   <div class="bottom-checkout-bar edit-only">
-    <button class="save-draft-btn" type="button" onclick="saveCurrentDraft()">💾 Lưu lại</button>
+    <button class="save-draft-btn" type="button" onclick="saveCurrentDraft()">💾 Lưu</button>
     <button class="save-draft-btn" type="button" onclick="openGuestList()">👥 Khách</button>
-    <button class="pay-link-btn" type="button" onclick="openCheckoutModal()">💳 Kích hoạt &amp; lấy link</button>
+    <button class="pay-link-btn" type="button" onclick="openCheckoutModal()">💳 Kích hoạt</button>
   </div>
 
   <div id="qr-modal" class="modal-bg" onclick="closeQrModal()">
