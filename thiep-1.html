@@ -450,8 +450,16 @@
       color: #5b2a30; font-size: 13.5px; font-weight: 600; }
     .map-fallback svg { width: 42px; height: 42px; filter: drop-shadow(0 4px 6px rgba(122, 38, 48, 0.3)); }
     .map-fallback span { padding: 8px 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.85); border: 1px solid rgba(201, 162, 87, 0.6); }
-    .map-links { display: flex; justify-content: space-around; padding-top: 10px; font-size: 12px; }
-    .map-links a { color: #5d4d42; font-weight: 600; text-decoration: none; }
+    .map-links { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 10px; padding-top: 12px; }
+    .map-links a {
+      display: flex; align-items: center; justify-content: center; gap: 7px;
+      height: 40px; padding: 0 8px; border-radius: 999px;
+      border: 1px solid rgba(93, 77, 66, .28); background: rgba(255, 255, 255, .55);
+      color: #5d4d42; font-size: 13px; font-weight: 600; line-height: 1; letter-spacing: 0;
+      text-decoration: none; white-space: nowrap; -webkit-tap-highlight-color: transparent;
+    }
+    .map-links a:active { background: rgba(93, 77, 66, .1); }
+    .map-links svg { width: 15px; height: 15px; flex: 0 0 15px; display: block; }
 
     .dress-sub { text-align: center; font-size: 12.5px; color: #7a695e; margin-top: -8px; margin-bottom: 14px; }
     .color-dots { display: flex; justify-content: center; gap: 16px; }
@@ -596,10 +604,13 @@
       content: ""; position: absolute; inset: 8px; border-radius: 14px; pointer-events: none;
       border: 1px solid rgba(201, 166, 107, 0.6);
     }
-    .cover-card-shell > *:not(svg) { position: relative; z-index: 3; }
-    .cover-corner-tl, .cover-corner-br { width: 206px; height: auto; opacity: 1; z-index: 2; overflow: visible; }
-    .cover-corner-tl { top: -36px; left: -18px; }
-    .cover-corner-br { right: -18px; bottom: -36px; left: auto; top: auto; }
+    .cover-card-shell > *:not(svg):not(.cover-corner-tl):not(.cover-corner-br) { position: relative; z-index: 3; }
+    /* Bó hoa khô ảnh thật (hoa-goc.webp — ảnh Annie Spratt / Unsplash, giấy phép Unsplash) */
+    .cover-corner-tl, .cover-corner-br { position: absolute; width: min(210px, 56vw); height: auto; opacity: .96; z-index: 2; overflow: visible; pointer-events: none; }
+    .cover-corner-tl img, .cover-corner-br img { display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; }
+    .cover-corner-tl img { transform: rotate(180deg); }
+    .cover-corner-tl { top: -18px; left: -16px; }
+    .cover-corner-br { right: -16px; bottom: -18px; left: auto; top: auto; }
 
     /* Bó hoa đung đưa nhẹ quanh điểm gốc ở góc thiệp */
     @keyframes bouquetSwayTL {
@@ -610,8 +621,8 @@
       0%, 100% { transform: rotate(1.8deg); }
       50%      { transform: rotate(-2.4deg); }
     }
-    .cover-corner-tl { transform-origin: 7% 9%; animation: bouquetSwayTL 5.8s ease-in-out infinite; will-change: transform; }
-    .cover-corner-br { transform-origin: 93% 91%; animation: bouquetSwayBR 6.6s ease-in-out -2.2s infinite; will-change: transform; }
+    .cover-corner-tl { transform-origin: 4% 5%; animation: bouquetSwayTL 5.8s ease-in-out infinite; will-change: transform; }
+    .cover-corner-br { transform-origin: 96% 95%; animation: bouquetSwayBR 6.6s ease-in-out -2.2s infinite; will-change: transform; }
     @media (prefers-reduced-motion: reduce) { .cover-corner-tl, .cover-corner-br { animation: none; } }
 
     .cover-heart-ring {
@@ -910,24 +921,7 @@
     <div id="floating-petals" class="floating-petals"></div>
 
     <div class="cover-card-shell">
-      <svg class="cover-corner-tl" viewBox="0 0 190 176" aria-hidden="true">
-<path d="M158 -8 C122 22 78 12 50 52 C30 82 46 112 24 156" fill="none" stroke="url(#gGold)" stroke-width="3.4" stroke-linecap="round"/>
-<path d="M158 -8 C122 22 78 12 50 52 C30 82 46 112 24 156" fill="none" stroke="#fff6d8" stroke-opacity=".6" stroke-width=".8" stroke-linecap="round" transform="translate(-1 -.8)"/>
-<path d="M118 -8 C104 12 76 6 60 34 C46 58 56 80 40 108" fill="none" stroke="url(#gWine)" stroke-width="2.8" stroke-linecap="round" opacity=".92"/>
-<use href="#dfPlume" transform="translate(4 2) rotate(116) scale(1.08) translate(0 -100)"/>
-<use href="#dfPlume" transform="translate(2 6) rotate(154) scale(1.0) translate(0 -100)"/>
-<use href="#dfPlume" transform="translate(4 4) rotate(134) scale(0.78) translate(0 -100)"/>
-<use href="#dfWheat" transform="translate(0 22) rotate(100) scale(1.0) translate(0 -110)"/>
-<use href="#dfWheat" transform="translate(20 0) rotate(170) scale(0.96) translate(0 -110)"/>
-<use href="#dfEuca" transform="translate(2 14) rotate(110) scale(1.0) translate(0 -98)"/>
-<use href="#dfEuca" transform="translate(10 2) rotate(160) scale(0.92) translate(0 -98)"/>
-<use href="#dfBaby" transform="translate(6 6) rotate(128) scale(1.2) translate(0 -90)"/>
-<use href="#dfBaby" transform="translate(6 6) rotate(148) scale(1.05) translate(0 -90)"/>
-<use href="#dfBaby" transform="translate(0 12) rotate(112) scale(0.95) translate(0 -90)"/>
-<use href="#dfRoseA" transform="translate(40 38) scale(.92)"/>
-<use href="#dfRoseB" transform="translate(16 68) rotate(20) scale(.64)"/>
-<use href="#dfRoseC" transform="translate(72 24) rotate(-24) scale(.5)"/>
-      </svg>
+      <div class="cover-corner-tl" aria-hidden="true"><img src="hoa-goc.webp" alt="" decoding="async" draggable="false"></div>
 
       <div id="splash-heart" class="cover-heart-ring" onclick="openWeddingCard()" style="cursor:pointer;"><span class="heart-glyph"><svg viewBox="0 0 44 30" aria-hidden="true">
         <path d="M13 26 C5 19.5 2 15.5 2 11 C2 7.2 4.7 4.6 8 4.6 C10.2 4.6 12 5.8 13 7.8 C14 5.8 15.8 4.6 18 4.6 C21.3 4.6 24 7.2 24 11 C24 15.5 21 19.5 13 26Z" fill="none" stroke="url(#gGold)" stroke-width="1.7" stroke-linejoin="round"/>
@@ -963,26 +957,7 @@
 
       <button class="open-card-cta" type="button" onclick="openWeddingCard()"><span>Mở thiệp</span><span class="cta-arrow" aria-hidden="true">→</span></button>
 
-      <svg class="cover-corner-br" viewBox="0 0 190 176" aria-hidden="true">
-        <g transform="rotate(180 95 88)">
-<path d="M158 -8 C122 22 78 12 50 52 C30 82 46 112 24 156" fill="none" stroke="url(#gGold)" stroke-width="3.4" stroke-linecap="round"/>
-<path d="M158 -8 C122 22 78 12 50 52 C30 82 46 112 24 156" fill="none" stroke="#fff6d8" stroke-opacity=".6" stroke-width=".8" stroke-linecap="round" transform="translate(-1 -.8)"/>
-<path d="M118 -8 C104 12 76 6 60 34 C46 58 56 80 40 108" fill="none" stroke="url(#gWine)" stroke-width="2.8" stroke-linecap="round" opacity=".92"/>
-<use href="#dfPlume" transform="translate(4 2) rotate(116) scale(1.08) translate(0 -100)"/>
-<use href="#dfPlume" transform="translate(2 6) rotate(154) scale(1.0) translate(0 -100)"/>
-<use href="#dfPlume" transform="translate(4 4) rotate(134) scale(0.78) translate(0 -100)"/>
-<use href="#dfWheat" transform="translate(0 22) rotate(100) scale(1.0) translate(0 -110)"/>
-<use href="#dfWheat" transform="translate(20 0) rotate(170) scale(0.96) translate(0 -110)"/>
-<use href="#dfEuca" transform="translate(2 14) rotate(110) scale(1.0) translate(0 -98)"/>
-<use href="#dfEuca" transform="translate(10 2) rotate(160) scale(0.92) translate(0 -98)"/>
-<use href="#dfBaby" transform="translate(6 6) rotate(128) scale(1.2) translate(0 -90)"/>
-<use href="#dfBaby" transform="translate(6 6) rotate(148) scale(1.05) translate(0 -90)"/>
-<use href="#dfBaby" transform="translate(0 12) rotate(112) scale(0.95) translate(0 -90)"/>
-<use href="#dfRoseA" transform="translate(40 38) scale(.92)"/>
-<use href="#dfRoseB" transform="translate(16 68) rotate(20) scale(.64)"/>
-<use href="#dfRoseC" transform="translate(72 24) rotate(-24) scale(.5)"/>
-        </g>
-      </svg>
+      <div class="cover-corner-br" aria-hidden="true"><img src="hoa-goc.webp" alt="" decoding="async" draggable="false"></div>
     </div>
   </div>
 
@@ -1136,8 +1111,8 @@
         </a>
       </div>
       <div class="map-links">
-        <a id="gmap-open" target="_blank" rel="noopener">Mở trong Maps ↗</a>
-        <a id="gmap-dir" target="_blank" rel="noopener">➤ Chỉ đường</a>
+        <a id="gmap-open" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Mở trong Maps</span></a>
+        <a id="gmap-dir" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg><span>Chỉ đường</span></a>
       </div>
     </section>
 
