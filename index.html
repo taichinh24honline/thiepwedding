@@ -188,7 +188,16 @@
     .photo-card-desc { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
 
     .schedule-edit-list { display: grid; gap: 8px; }
-    .schedule-edit-row { display: grid; grid-template-columns: 92px 1fr; gap: 8px; align-items: center; }
+    .schedule-edit-row { display: grid; grid-template-columns: 66px minmax(0, 1fr) 34px; gap: 6px; align-items: center; }
+    .schedule-edit-row input { padding: 9px 8px !important; }
+    .schedule-edit-row input:first-child { text-align: center; }
+    .schedule-del-btn { height: 38px !important; }
+    #schedule-editor-list { margin: 0 -4px; }
+    .schedule-del-btn { height: 40px; border-radius: 10px; border: 1px solid #e3cfc8; background: #fff; color: #b3261e; font-size: 20px; font-weight: 600; line-height: 1; cursor: pointer; }
+    .schedule-del-btn:disabled { opacity: 0.35; cursor: default; }
+    .schedule-add-btn { margin-top: 10px; width: 100%; padding: 10px; border-radius: 10px; border: 1.5px dashed #c9a66b; background: #fffaf1; color: #7a5a22; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .schedule-add-btn:disabled { opacity: 0.45; cursor: default; }
+    .field-hint { display: block; margin-top: 5px; font-size: 11.5px; color: var(--muted); line-height: 1.45; }
     .schedule-edit-row input { width: 100%; padding: 9px 11px; border: 1px solid #d8c8b6; border-radius: 10px; font-family: inherit; font-size: 13px; background: #faf6f0; }
 
     .music-picker-list { display: grid; gap: 8px; }
@@ -273,7 +282,6 @@
     }
 
     /* Nút tạo thiệp luôn nằm dưới màn hình khi đang điền */
-    .submit-bar { position: sticky; bottom: 0; z-index: 20; margin-top: 16px; padding: 12px 0 calc(12px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(180deg, rgba(251,247,240,0), var(--card) 28%); }
 
     /* ================= TRANG ĐẦU — thiepwedding.com ================= */
     :root { --wine: #7a2630; --wine-d: #5f1a25; --gold-l: #e6c985; }
@@ -684,7 +692,7 @@
         </div>
         <div class="field">
           <label>Ngày âm lịch</label>
-          <input id="f-lunar" type="text" placeholder="VD: Tức ngày 15 tháng 11 năm Ất Tỵ" />
+          <input id="f-lunar" type="text" placeholder="VD: Tức ngày 15/11 năm Ất Tỵ" />
         </div>
         <div class="field span-all">
           <label>Dòng chữ lời mời trên bìa thiệp</label>
@@ -698,11 +706,12 @@
 
         <div class="field span-all">
           <label>Thông tin Nhà Trai</label>
-          <input id="f-parent-groom" type="text" placeholder="VD: Trần Quốc Hưng — Nguyễn Thị Hồng • Quận 1, TP. Hồ Chí Minh" />
+          <input id="f-parent-groom" type="text" placeholder="VD: Trần Hưng — Lê Hồng" />
+          <small class="field-hint">Ghi tên bố — tên mẹ. Muốn thêm địa chỉ thì thêm dấu • rồi ghi địa chỉ.</small>
         </div>
         <div class="field span-all">
           <label>Thông tin Nhà Gái</label>
-          <input id="f-parent-bride" type="text" placeholder="VD: Lê Văn Thành — Phạm Thị Lan • Quận 3, TP. Hồ Chí Minh" />
+          <input id="f-parent-bride" type="text" placeholder="VD: Lê Thành — Phạm Lan" />
         </div>
           </div>
         </details>
@@ -742,10 +751,11 @@
           <div class="photo-upload-card">
             <div class="photo-card-head">
               <span class="photo-card-title">◷ Chỉnh sửa các mốc giờ &amp; nội dung lịch trình</span>
-              <span class="photo-pill-count">5 mốc</span>
+              <span id="schedule-count" class="photo-pill-count">5 mốc</span>
             </div>
-            <p class="photo-card-desc">Sửa trực tiếp giờ và tên từng mục để hiển thị đúng theo chương trình ngày cưới của bạn.</p>
+            <p class="photo-card-desc">Sửa giờ và tên từng mục. Bấm <strong>+ Thêm mốc</strong> để thêm, bấm <strong>−</strong> để bỏ một mốc.</p>
             <div id="schedule-editor-list" class="schedule-edit-list"></div>
+            <button id="schedule-add-btn" class="schedule-add-btn" type="button" onclick="addScheduleRow()">+ Thêm mốc</button>
           </div>
         </div>
           </div>
@@ -788,11 +798,11 @@
 
         <div class="field span-all">
           <label>Địa điểm tổ chức tiệc</label>
-          <input id="f-venue" type="text" placeholder="VD: Trung Tâm Hội Nghị White Palace, 194 Hoàng Văn Thụ, Phú Nhuận" />
+          <input id="f-venue" type="text" placeholder="VD: White Palace, Phú Nhuận" />
         </div>
         <div class="field span-all">
           <label>Link Google Maps chỉ đường</label>
-          <input id="f-map" type="url" placeholder="Dán link Google Maps đã ghim vị trí" />
+          <input id="f-map" type="url" placeholder="Dán link Google Maps" />
         </div>
         <div class="field span-all">
           <label>Toạ độ vị trí tiệc <span style="font-weight:500;color:var(--muted);">(nếu link không đọc được)</span></label>
@@ -1008,12 +1018,33 @@
     function renderScheduleEditor() {
       const box = document.getElementById("schedule-editor-list");
       if (!box) return;
+      const one = scheduleItems.length <= 1;
       box.innerHTML = scheduleItems.map((item, idx) => `
         <div class="schedule-edit-row">
-          <input type="text" value="${item.t}" placeholder="18:30" oninput="updateScheduleField(${idx}, 't', this.value)" />
-          <input type="text" value="${item.n}" placeholder="Tên mục lịch trình" oninput="updateScheduleField(${idx}, 'n', this.value)" />
+          <input type="text" inputmode="numeric" value="${TW.esc(item.t)}" placeholder="18:30" oninput="updateScheduleField(${idx}, 't', this.value)" />
+          <input type="text" value="${TW.esc(item.n)}" placeholder="Tên mục" oninput="updateScheduleField(${idx}, 'n', this.value)" />
+          <button class="schedule-del-btn" type="button" onclick="removeScheduleRow(${idx})" aria-label="Bỏ mốc này"${one ? " disabled" : ""}>−</button>
         </div>
       `).join("");
+      const cnt = document.getElementById("schedule-count");
+      if (cnt) cnt.textContent = `${scheduleItems.length} mốc`;
+      const add = document.getElementById("schedule-add-btn");
+      if (add) add.disabled = scheduleItems.length >= SCHEDULE_MAX;
+    }
+
+    const SCHEDULE_MAX = 12;
+    function addScheduleRow() {
+      if (scheduleItems.length >= SCHEDULE_MAX) return;
+      scheduleItems.push({ t: "", n: "" });
+      renderScheduleEditor();
+      const rows = document.querySelectorAll("#schedule-editor-list .schedule-edit-row");
+      const last = rows[rows.length - 1];
+      if (last) last.querySelector("input").focus();
+    }
+    function removeScheduleRow(idx) {
+      if (scheduleItems.length <= 1) return;
+      scheduleItems.splice(idx, 1);
+      renderScheduleEditor();
     }
 
     function updateScheduleField(idx, field, val) {
@@ -1476,6 +1507,7 @@
       const chosenMusic = MUSIC_LIBRARY.find((m) => m.id === selectedMusicId) || MUSIC_LIBRARY[0];
       const chosenSfx = OPEN_SFX_LIBRARY.find((s) => s.id === selectedSfxId) || OPEN_SFX_LIBRARY[0];
       const cleanSchedule = scheduleItems
+        .filter((row) => (row.t || "").trim() || (row.n || "").trim())
         .map((row) => ({
           t: (row.t || "").trim() || "18:00",
           n: (row.n || "").trim() || "Chương trình tiệc cưới"
