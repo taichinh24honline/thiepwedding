@@ -12,6 +12,7 @@
     BUCKET: "wedding-photos",
 
     SITE_DOMAIN: "thiepwedding.com",          // tên miền hiển thị trên trang
+    SITE_URL: "https://thiepwedding.com",     // địa chỉ chính: mọi link gửi khách đều bắt đầu bằng địa chỉ này
     PRICE_TEXT: "199.000đ",                   // giá hiển thị cho khách
     VALID_TEXT: "Thiệp hoạt động 12 tháng",   // thời hạn hiển thị cho khách
 
@@ -28,6 +29,23 @@
     SAMPLE_CARD_ID: ""
   };
   /* ------------------------------------------- */
+
+  /* ---------- luôn dùng tên miền chính ---------- */
+  const SITE = new URL(CONFIG.SITE_URL);
+  // Ai mở bằng địa chỉ *.vercel.app hoặc www. sẽ được chuyển sang tên miền chính (giữ nguyên đường dẫn & tham số)
+  (function redirectToMainDomain() {
+    const h = location.hostname.toLowerCase();
+    if (h === SITE.hostname) return;
+    if (h.endsWith(".vercel.app") || h === "www." + SITE.hostname) {
+      location.replace(SITE.origin + location.pathname + location.search + location.hash);
+    }
+  })();
+  // Gốc dùng để tạo link: tên miền chính khi chạy trên web thật, địa chỉ hiện tại khi chạy thử trên máy
+  function siteBase() {
+    const h = location.hostname.toLowerCase();
+    const isLocal = !h || h === "localhost" || h === "127.0.0.1" || location.protocol === "file:";
+    return isLocal ? location.origin : SITE.origin;
+  }
 
   let sbClient = null;
   try {
@@ -241,6 +259,7 @@
   }
 
   window.TW = {
+    siteBase,
     parseMapLink, isShortMapLink,
     CONFIG, esc, safeSrc, newId, newKey, orderCode, getKey, setKey, withTimeout,
     saveCard, loadPublic, loadForEditor, submitRsvp, listRsvps, paymentQrUrl, paymentConfigured

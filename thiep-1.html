@@ -2545,10 +2545,10 @@
         nhac: currentCfg.musicId || "50-nam",
         amthanh: currentCfg.openSfxId || "crystal"
       });
-      return `${window.location.origin}${cleanPath}?${params.toString()}`;
+      return `${TW.siteBase()}${cleanPath}?${params.toString()}`;
     }
     function buildEditLink() {
-      const u = new URL(window.location.href);
+      const u = new URL(window.location.pathname, TW.siteBase());
       u.search = "";
       u.hash = "";
       u.searchParams.set("id", currentCfg.cardId);

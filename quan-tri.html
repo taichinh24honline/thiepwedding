@@ -246,7 +246,7 @@
     }
     function guestLink(id) {
       const base = location.pathname.replace(/[^/]*$/, "");
-      return `${location.origin}${base}thiep-1.html?view=1&id=${encodeURIComponent(id)}`;
+      return `${(window.TW && TW.siteBase) ? TW.siteBase() : location.origin}${base}thiep-1.html?view=1&id=${encodeURIComponent(id)}`;
     }
 
     function parseRef(raw) {
