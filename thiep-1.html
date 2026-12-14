@@ -2268,7 +2268,7 @@
         vp.innerHTML = list.map((src, idx) => {
           const cls = deckClassFor(idx, activeSlide, total);
           const tr = formatCropTransform(crops[idx]);
-          return `<div class="deck-card ${cls}" onclick="setDeck(${idx})"><img src="${esc(TW.safeSrc(src))}" alt="Album ảnh ${idx + 1}" draggable="false" style="transform:${tr}" /></div>`;
+          return `<div class="deck-card ${cls}" onclick="setDeck(${idx})"><img src="${esc(TW.safeSrc(src))}" alt="Album ảnh ${idx + 1}" draggable="false" loading="lazy" decoding="async" style="transform:${tr}" /></div>`;
         }).join("");
         Array.from(vp.children).forEach((card, idx) => refitImgTransform(card.querySelector("img"), crops[idx]));
       } else {

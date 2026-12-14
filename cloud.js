@@ -90,19 +90,32 @@
   }
 
   /* ---------- nén & upload ảnh ---------- */
-  function compress(dataUrl, maxSide, quality) {
+  // Nén ảnh: ưu tiên WebP (nhẹ hơn JPEG ~30–50%), máy không hỗ trợ thì dùng JPEG.
+  // Không bao giờ trả về ảnh nặng hơn ảnh gốc.
+  function compress(dataUrl, maxSide, quality, preferWebp) {
     return new Promise((resolve) => {
       const img = new Image();
       img.onload = () => {
-        let w = img.naturalWidth || 1, h = img.naturalHeight || 1;
-        const k = Math.min(1, maxSide / Math.max(w, h));
-        w = Math.max(1, Math.round(w * k)); h = Math.max(1, Math.round(h * k));
+        const ow = img.naturalWidth || 1, oh = img.naturalHeight || 1;
+        const k = Math.min(1, maxSide / Math.max(ow, oh));
+        const w = Math.max(1, Math.round(ow * k)), h = Math.max(1, Math.round(oh * k));
         const c = document.createElement("canvas");
         c.width = w; c.height = h;
         const ctx = c.getContext("2d");
         ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, w, h);   // PNG trong suốt → nền trắng
         ctx.drawImage(img, 0, 0, w, h);
-        try { resolve(c.toDataURL("image/jpeg", quality)); } catch (_) { resolve(dataUrl); }
+        let out = "";
+        try {
+          if (preferWebp) {
+            const webp = c.toDataURL("image/webp", quality);
+            if (webp.startsWith("data:image/webp")) out = webp;
+          }
+          if (!out) out = c.toDataURL("image/jpeg", quality);
+        } catch (_) { out = dataUrl; }
+        const sameSize = k === 1;
+        const origOk = /^data:image\/(jpeg|webp)/i.test(dataUrl);
+        if (sameSize && origOk && out.length >= dataUrl.length) out = dataUrl;
+        resolve(out);
       };
       img.onerror = () => resolve(dataUrl);
       img.src = dataUrl;
@@ -126,11 +139,14 @@
   async function uploadOne(cardId, dataUrl, isQr) {
     const cacheKey = (isQr ? "q|" : "p|") + dataUrl;
     if (uploadCache.has(cacheKey)) return uploadCache.get(cacheKey);
-    const jpeg = await compress(dataUrl, isQr ? 900 : 1280, isQr ? 0.92 : 0.78);
-    const hash = (await sha256Hex(jpeg)).slice(0, 24);
-    const path = cardId + "/" + hash + ".jpg";
-    const { error } = await need().storage.from(CONFIG.BUCKET).upload(path, dataUrlToBlob(jpeg), {
-      contentType: "image/jpeg", cacheControl: "31536000", upsert: false
+    // QR giữ JPEG chất lượng cao để máy quét đọc tốt; ảnh cưới dùng WebP
+    const packed = await compress(dataUrl, isQr ? 900 : 1200, isQr ? 0.92 : 0.8, !isQr);
+    const mime = (packed.match(/^data:([^;,]+)/) || [])[1] || "image/jpeg";
+    const ext = mime === "image/webp" ? "webp" : mime === "image/png" ? "png" : "jpg";
+    const hash = (await sha256Hex(packed)).slice(0, 24);
+    const path = cardId + "/" + hash + "." + ext;
+    const { error } = await need().storage.from(CONFIG.BUCKET).upload(path, dataUrlToBlob(packed), {
+      contentType: mime, cacheControl: "31536000", upsert: false
     });
     if (error && !/exist|duplicate|409/i.test(String(error.message || "") + String(error.statusCode || ""))) {
       throw new Error("Không tải được ảnh lên máy chủ: " + (error.message || "lỗi không rõ"));
