@@ -373,6 +373,12 @@
     .lp-footer a { color: var(--taupe-dark); }
     .lp-footer-copy { margin-top: 8px; font-size: 11.5px; }
 
+    .map-check { font-size: 12.5px; line-height: 1.55; padding: 9px 12px; border-radius: 10px; }
+    .map-check.ok { background: #e7f3ea; color: #2f7a46; }
+    .map-check.warn { background: #fbf1df; color: #7a5a22; }
+    .map-preview { margin-top: 8px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+    .map-preview iframe { display: block; width: 100%; height: 200px; border: 0; }
+
     @media (max-width: 380px) {
       .lp-flora { width: 170px; }
       .lp-hero { padding: 58px 16px 34px; }
@@ -786,7 +792,15 @@
         </div>
         <div class="field span-all">
           <label>Link Google Maps chỉ đường</label>
-          <input id="f-map" type="url" placeholder="Dán link Google Maps (nếu bỏ trống sẽ tự tạo theo địa điểm)" />
+          <input id="f-map" type="url" placeholder="Dán link Google Maps đã ghim vị trí" />
+        </div>
+        <div class="field span-all">
+          <label>Toạ độ vị trí tiệc <span style="font-weight:500;color:var(--muted);">(nếu link không đọc được)</span></label>
+          <input id="f-map-coord" type="text" inputmode="decimal" placeholder="VD: 10.7946, 106.6670" />
+        </div>
+        <div class="field span-all">
+          <div id="map-check" class="map-check" hidden></div>
+          <div id="map-preview-wrap" class="map-preview" hidden><iframe id="map-preview" loading="lazy" title="Xem trước bản đồ"></iframe></div>
         </div>
           </div>
         </details>
@@ -1069,6 +1083,53 @@
         document.getElementById("footer-contact").innerHTML = 'Hỗ trợ Zalo: <a href="https://zalo.me/' + encodeURIComponent(C.ZALO_PHONE) + '">' + TW.esc(C.ZALO_PHONE) + '</a>';
       }
     })();
+
+    // ===== Kiểm tra link bản đồ ngay khi dán =====
+    function checkMapInputs() {
+      const link = document.getElementById("f-map").value.trim();
+      const coordRaw = document.getElementById("f-map-coord").value.trim();
+      const venue = document.getElementById("f-venue").value.trim();
+      const box = document.getElementById("map-check");
+      const wrap = document.getElementById("map-preview-wrap");
+      const frame = document.getElementById("map-preview");
+      const coord = TW.parseMapLink(coordRaw);
+      const fromLink = TW.parseMapLink(link);
+      const loc = coord || fromLink;
+      let msg = "", kind = "ok", target = "";
+
+      if (coordRaw && !coord) {
+        msg = "Toạ độ chưa đúng dạng. Ví dụ đúng: 10.7946, 106.6670"; kind = "warn";
+      } else if (loc && loc.lat != null) {
+        target = `${loc.lat},${loc.lng}`;
+        msg = coord ? `✓ Dùng toạ độ ${target}. Bản đồ trên thiệp sẽ ghim đúng điểm này.` : `✓ Đã đọc được vị trí ghim (${target}). Kiểm tra bản đồ bên dưới.`;
+      } else if (loc && loc.q) {
+        target = loc.q;
+        msg = `✓ Đã đọc được địa điểm "${loc.q}". Kiểm tra bản đồ bên dưới, nếu lệch hãy nhập toạ độ.`; kind = "warn";
+      } else if (link) {
+        msg = TW.isShortMapLink(link)
+          ? "Link rút gọn (maps.app.goo.gl) không đọc được vị trí. Nút mở bản đồ vẫn đúng chỗ ghim, nhưng ảnh bản đồ trên thiệp sẽ không hiện. Muốn hiện: mở Google Maps, giữ ngón tay lên đúng vị trí tiệc, sao chép dãy toạ độ (VD 10.7946, 106.6670) rồi dán vào ô Toạ độ."
+          : "Không đọc được vị trí từ link này. Hãy dán toạ độ vào ô Toạ độ để bản đồ hiện đúng.";
+        kind = "warn";
+      } else if (venue) {
+        target = venue;
+        msg = "Chưa có link ghim: bản đồ sẽ tìm theo tên địa điểm. Nên dán link hoặc toạ độ để chính xác.";
+        kind = "warn";
+      }
+
+      box.hidden = !msg; box.textContent = msg; box.className = "map-check " + kind;
+      if (target) {
+        const src = `https://www.google.com/maps?q=${encodeURIComponent(target)}${loc && loc.lat != null ? "&z=17" : ""}&hl=vi&output=embed`;
+        if (frame.getAttribute("src") !== src) frame.src = src;
+        wrap.hidden = false;
+      } else {
+        wrap.hidden = true; frame.removeAttribute("src");
+      }
+    }
+    let mapCheckTimer = null;
+    ["f-map", "f-map-coord", "f-venue"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("input", () => { clearTimeout(mapCheckTimer); mapCheckTimer = setTimeout(checkMapInputs, 450); });
+    });
 
     function setStatus(msg) {
       document.getElementById("status-note").textContent = msg || "";
@@ -1440,6 +1501,7 @@
         schedule: cleanSchedule.length ? cleanSchedule : DEFAULT_SCHEDULE,
         venue: document.getElementById("f-venue").value.trim(),
         map: document.getElementById("f-map").value.trim(),
+        mapCoord: document.getElementById("f-map-coord").value.trim(),
         bankGroom: document.getElementById("f-bank-groom").value.trim(),
         accGroom: document.getElementById("f-acc-groom").value.trim(),
         holderGroom: document.getElementById("f-holder-groom").value.trim(),

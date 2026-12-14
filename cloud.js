@@ -207,7 +207,41 @@
     return !/CHƯA/i.test(CONFIG.PAY_ACC + CONFIG.ZALO_PHONE);
   }
 
+  /* ---------- đọc vị trí từ link Google Maps / toạ độ ---------- */
+  function okLatLng(a, b) {
+    const lat = parseFloat(a), lng = parseFloat(b);
+    if (!isFinite(lat) || !isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return null;
+    if (lat === 0 && lng === 0) return null;
+    return { lat: +lat.toFixed(6), lng: +lng.toFixed(6) };
+  }
+  // Trả về {lat,lng} hoặc {q:"tên địa điểm"} hoặc null
+  function parseMapLink(raw) {
+    let s = String(raw || "").trim();
+    if (!s) return null;
+    try { s = decodeURIComponent(s.replace(/\+/g, " ")); } catch (_) {}
+    let m;
+    // Dãy toạ độ dán thẳng: "10.7946, 106.6670"
+    if ((m = s.match(/^\s*(-?\d{1,2}(?:\.\d+)?)\s*[,;\s]\s*(-?\d{1,3}(?:\.\d+)?)\s*$/))) return okLatLng(m[1], m[2]);
+    // Vị trí ghim chính xác trong link dài: !3dLAT!4dLNG
+    if ((m = s.match(/!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)/))) { const r = okLatLng(m[1], m[2]); if (r) return r; }
+    // ?q=LAT,LNG  ?query=  ?ll=  ?destination=  ?daddr=
+    if ((m = s.match(/[?&](?:q|query|ll|destination|daddr|center|sll)=\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)/i))) { const r = okLatLng(m[1], m[2]); if (r) return r; }
+    // /search/LAT,LNG
+    if ((m = s.match(/\/(?:search|dir)\/[^?]*?(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)/))) { const r = okLatLng(m[1], m[2]); if (r) return r; }
+    // /place/TÊN/  (khi link không có toạ độ ghim)
+    if ((m = s.match(/\/place\/([^/@?]+)/))) { const q = m[1].trim(); if (q) return { q }; }
+    // @LAT,LNG = tâm khung nhìn (gần đúng)
+    if ((m = s.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/))) { const r = okLatLng(m[1], m[2]); if (r) return r; }
+    // ?q=tên  ?query=tên  ?destination=tên
+    if ((m = s.match(/[?&](?:q|query|destination|daddr)=([^&#]+)/i))) { const q = m[1].trim(); if (q) return { q }; }
+    return null;
+  }
+  function isShortMapLink(raw) {
+    return /^(https?:\/\/)?(maps\.app\.goo\.gl|goo\.gl\/maps|g\.co\/kgs|maps\.google\.com\/\?cid=)/i.test(String(raw || "").trim());
+  }
+
   window.TW = {
+    parseMapLink, isShortMapLink,
     CONFIG, esc, safeSrc, newId, newKey, orderCode, getKey, setKey, withTimeout,
     saveCard, loadPublic, loadForEditor, submitRsvp, listRsvps, paymentQrUrl, paymentConfigured
   };
