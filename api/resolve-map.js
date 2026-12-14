@@ -41,17 +41,30 @@ function viewportFromUrl(raw) {
   return m ? okLatLng(m[1], m[2]) : null;
 }
 
-// Đọc vị trí từ nội dung trang Google Maps (khi địa chỉ không chứa toạ độ)
+// Đọc vị trí từ nội dung trang Google Maps (khi địa chỉ không chứa toạ độ).
+// CHỈ lấy điểm ghim (markers / !3d!4d). KHÔNG lấy "center" hay khung nhìn mặc định,
+// vì máy chủ Vercel đặt ở Mỹ nên khung nhìn mặc định của Google là nước Mỹ.
 function fromHtml(html) {
   let m;
   const h = String(html || "");
-  // Ảnh xem trước của trang luôn ghim đúng điểm: ...staticmap?center=LAT%2CLNG  hoặc  markers=LAT%2CLNG
   if ((m = h.match(/markers=(-?\d+\.\d+)(?:%2C|,)(-?\d+\.\d+)/))) { const r = okLatLng(m[1], m[2]); if (r) return r; }
-  if ((m = h.match(/center=(-?\d+\.\d+)(?:%2C|,)(-?\d+\.\d+)/))) { const r = okLatLng(m[1], m[2]); if (r) return r; }
   if ((m = h.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/))) { const r = okLatLng(m[1], m[2]); if (r) return r; }
-  // window.APP_INITIALIZATION_STATE=[[[khoảng_cách, KINH_ĐỘ, VĨ_ĐỘ]
-  if ((m = h.match(/APP_INITIALIZATION_STATE=\[\[\[[-\d.]+,(-?\d+\.\d+),(-?\d+\.\d+)\]/))) { const r = okLatLng(m[2], m[1]); if (r) return r; }
   return null;
+}
+function ftidFromUrl(raw) {
+  const m = safeDecode(raw).match(/[?&]ftid=(0x[0-9a-f]+:0x[0-9a-f]+)/i);
+  return m ? m[1] : "";
+}
+// Ép Google trả kết quả theo Việt Nam (máy chủ ở Mỹ)
+function withVN(url) {
+  try {
+    const u = new URL(url);
+    if (/google\./i.test(u.hostname) && !/^consent\./i.test(u.hostname)) {
+      if (!u.searchParams.has("hl")) u.searchParams.set("hl", "vi");
+      if (!u.searchParams.has("gl")) u.searchParams.set("gl", "vn");
+    }
+    return u.toString();
+  } catch (_) { return url; }
 }
 
 async function fetchWithTimeout(url, opts, ms) {
@@ -74,7 +87,15 @@ async function resolve(input) {
     const direct = fromUrl(url);
     if (direct) return Object.assign({ ok: true, via: "url", finalUrl: url }, direct);
 
-    const r = await fetchWithTimeout(url, {
+    // Link dạng tìm kiếm theo tên (không có toạ độ): trả về tên để trình duyệt của khách
+    // (ở Việt Nam) tự tìm — không đọc trang ở máy chủ Mỹ vì dễ ra sai nước.
+    const isPlace = /\/maps\/place\//i.test(u.pathname);
+    const name0 = nameFromUrl(url);
+    if (name0 && !isPlace && !/goo\.gl$|^g\.co$/i.test(u.hostname)) {
+      return { ok: true, via: "name", q: name0, ftid: ftidFromUrl(url), finalUrl: url };
+    }
+
+    const r = await fetchWithTimeout(withVN(url), {
       redirect: "manual",
       headers: { "User-Agent": UA, "Accept-Language": "vi,en;q=0.8", Accept: "text/html" }
     }, 7000);
@@ -92,10 +113,12 @@ async function resolve(input) {
     const html = r.ok ? (await r.text()).slice(0, 2000000) : "";
     const fromPage = fromHtml(html);
     if (fromPage) return Object.assign({ ok: true, via: "page", finalUrl: url }, fromPage);
-    const vp = viewportFromUrl(url);
-    if (vp) return Object.assign({ ok: true, via: "viewport", finalUrl: url }, vp);
+    if (isPlace) {
+      const vp = viewportFromUrl(url);
+      if (vp) return Object.assign({ ok: true, via: "viewport", finalUrl: url }, vp);
+    }
     const q = nameFromUrl(url);
-    if (q) return { ok: true, via: "name", q, finalUrl: url };
+    if (q) return { ok: true, via: "name", q, ftid: ftidFromUrl(url), finalUrl: url };
     return { ok: false, error: "Không tìm thấy vị trí trong link", finalUrl: url };
   }
   return { ok: false, error: "Link chuyển tiếp quá nhiều lần", hops };
@@ -106,7 +129,7 @@ module.exports = async function handler(req, res) {
     res.statusCode = code;
     res.setHeader("Content-Type", "application/json; charset=utf-8");
     res.setHeader("Access-Control-Allow-Origin", "*");
-    if (cache) res.setHeader("Cache-Control", "public, s-maxage=604800, max-age=86400");
+    if (cache) res.setHeader("Cache-Control", "public, s-maxage=86400, max-age=3600");
     res.end(JSON.stringify(obj));
   };
   try {
