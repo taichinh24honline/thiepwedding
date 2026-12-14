@@ -17,6 +17,11 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     [hidden] { display: none !important; }
+    .brand .ver { font-size: 10.5px; font-weight: 500; color: #b3a397; }
+    #diag { margin: 16px auto 0; max-width: 640px; padding: 0 16px; }
+    #diag .box { background: #fbeaea; color: #8a1f17; border: 1px solid rgba(179, 38, 30, 0.3); border-radius: 14px; padding: 12px 14px; font-size: 13px; line-height: 1.55; overflow-wrap: anywhere; }
+    #diag .box + .box { margin-top: 8px; }
+    #diag button { margin-top: 8px; border: 0; border-radius: 10px; padding: 9px 14px; background: #8a1f17; color: #fff; font: inherit; font-weight: 700; }
     html { -webkit-text-size-adjust: 100%; }
     body { font-family: 'Be Vietnam Pro', system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; min-height: 100dvh; }
     button { font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -90,8 +95,31 @@
   </style>
 </head>
 <body>
+  <div id="diag"></div>
+  <script>
+    (function () {
+      function show(msg) {
+        var d = document.getElementById("diag"); if (!d) return;
+        var b = document.createElement("div"); b.className = "box"; b.textContent = msg;
+        var r = document.createElement("button"); r.textContent = "Tải lại trang"; r.onclick = function () { location.reload(); };
+        b.appendChild(document.createElement("br")); b.appendChild(r); d.appendChild(b);
+      }
+      window.__qtShow = show;
+      window.addEventListener("error", function (e) {
+        show("Lỗi trang: " + (e.message || "không rõ") + (e.filename ? " (" + e.filename.split("/").pop() + ":" + e.lineno + ")" : ""));
+      });
+      window.addEventListener("unhandledrejection", function (e) {
+        var r = e.reason; show("Lỗi kết nối: " + ((r && (r.message || r)) || "không rõ"));
+      });
+      setTimeout(function () {
+        if (window.__qtRan) return;
+        show(window.TW ? "Mã trang quản trị chưa chạy sau 6 giây (cloud.js đã tải). Hãy tải lại trang; nếu vẫn vậy, chụp màn hình gửi hỗ trợ."
+                       : "Sau 6 giây vẫn chưa tải được file cloud.js. Kiểm tra cloud.js đã có trên GitHub chưa, hoặc mạng đang chậm.");
+      }, 6000);
+    })();
+  </script>
   <header class="top">
-    <div class="brand">♥ Quản trị thiệp<small id="sub-line">Duyệt đơn đã thanh toán</small></div>
+    <div class="brand">♥ Quản trị thiệp<small id="sub-line">Duyệt đơn đã thanh toán</small><small class="ver">Phiên bản 15/12 · 23:40</small></div>
     <div class="top-actions" id="top-actions" hidden>
       <button id="btn-refresh" class="icon-btn" type="button" aria-label="Tải lại" onclick="load(true)">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg>
@@ -411,6 +439,7 @@
     setInterval(() => { if (!document.hidden && adminKey && !document.getElementById("app").hidden) load(); }, 30000);
     document.addEventListener("visibilitychange", () => { if (!document.hidden && adminKey) load(); });
 
+    window.__qtRan = true;
     adminKey = readKey();
     if (adminKey) load(); else showGate("", "");
   </script>
