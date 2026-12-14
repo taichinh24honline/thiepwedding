@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Thiệp Wedding — Chọn Mẫu & Tạo Thiệp</title>
+  <title>thiepwedding.com — Thiệp cưới online</title>
+  <meta name="description" content="Tạo thiệp cưới online đẹp trong vài phút: ảnh cưới, nhạc nền, bản đồ, mã QR mừng cưới, xác nhận tham dự. Gửi khách bằng một đường link." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Be+Vietnam+Pro:wght@400;500;600;700&family=Great+Vibes&family=Dancing+Script:wght@500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #f6f0e6;
@@ -273,27 +274,376 @@
 
     /* Nút tạo thiệp luôn nằm dưới màn hình khi đang điền */
     .submit-bar { position: sticky; bottom: 0; z-index: 20; margin-top: 16px; padding: 12px 0 calc(12px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(180deg, rgba(251,247,240,0), var(--card) 28%); }
+
+    /* ================= TRANG ĐẦU — thiepwedding.com ================= */
+    :root { --wine: #7a2630; --wine-d: #5f1a25; --gold-l: #e6c985; }
+    html { scroll-behavior: smooth; }
+    body { background:
+      radial-gradient(70% 40% at 50% 0%, #fbf4e8 0%, transparent 70%),
+      var(--bg); }
+    .lp-brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-family: 'Cormorant Garamond', serif;
+      font-size: 21px; font-weight: 700; color: var(--wine); letter-spacing: 0.2px; }
+    .lp-logo { width: 30px; height: 21px; flex: none; overflow: visible; }
+
+    .lp-hero { position: relative; overflow: hidden; text-align: center; padding: 64px 22px 40px; border-radius: 24px;
+      border: 1.5px solid #d6b977;
+      background:
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45 0 0 0 0 .36 0 0 0 0 .25 0 0 0 .07 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"),
+        radial-gradient(120% 80% at 50% 0%, #fffaf1 0%, #f7eee0 70%, #f2e6d4 100%);
+      box-shadow: 0 24px 50px rgba(74, 50, 40, 0.14), 0 0 0 6px rgba(255, 255, 255, 0.4); }
+    .lp-hero::before { content: ""; position: absolute; inset: 9px; border-radius: 17px; border: 1px solid rgba(201, 166, 107, 0.55); pointer-events: none; }
+    .lp-hero > *:not(.lp-flora) { position: relative; z-index: 2; }
+    .lp-flora { position: absolute; width: 210px; height: auto; z-index: 1; pointer-events: none; overflow: visible; }
+    .lp-flora-tl { top: -40px; left: -34px; }
+    .lp-flora-br { right: -34px; bottom: -40px; transform: rotate(180deg); }
+
+    .lp-kicker { display: flex; align-items: center; justify-content: center; gap: 10px;
+      font-family: 'Be Vietnam Pro', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 3.2px; text-transform: uppercase; color: #5b2a30; }
+    .lp-kicker::before, .lp-kicker::after { content: ""; flex: 0 0 30px; height: 1px; background: linear-gradient(90deg, transparent, #c9a257); }
+    .lp-kicker::after { background: linear-gradient(270deg, transparent, #c9a257); }
+
+    .lp-title { font-family: 'Great Vibes', 'Dancing Script', cursive; font-weight: 400; font-size: clamp(44px, 13vw, 72px);
+      line-height: 1.12; color: var(--wine); margin: 14px 0 6px; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7); }
+    .lp-orn { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 4px auto 14px; }
+    .lp-orn span { width: 60px; height: 1px; background: linear-gradient(90deg, transparent, #c9a257); }
+    .lp-orn span:last-child { background: linear-gradient(270deg, transparent, #c9a257); }
+    .lp-orn .lp-logo { width: 34px; height: 24px; }
+    .lp-sub { max-width: 470px; margin: 0 auto; font-size: 14.5px; line-height: 1.65; color: #6e5e53; }
+
+    .lp-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
+    .lp-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 24px; border-radius: 999px;
+      text-decoration: none; font-family: 'Be Vietnam Pro', sans-serif; font-size: 14.5px; font-weight: 700; letter-spacing: 0.2px;
+      transition: transform 0.15s ease, box-shadow 0.2s ease; }
+    .lp-btn:active { transform: translateY(1px) scale(0.99); }
+    .lp-btn-main { background: linear-gradient(180deg, #912f3a 0%, var(--wine-d) 100%); color: #fff7ea; border: 2px solid #d9b66f;
+      box-shadow: 0 0 0 3px rgba(217, 182, 111, 0.2), 0 12px 22px rgba(101, 29, 39, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.2); }
+    .lp-btn-ghost { background: rgba(255, 255, 255, 0.8); color: var(--wine); border: 1.5px solid rgba(201, 162, 87, 0.7); }
+    .lp-trust { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; margin-top: 16px; font-size: 12.5px; color: #8a6d4a; font-weight: 500; }
+
+    .lp-features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 18px; }
+    @media (min-width: 720px) { .lp-features { grid-template-columns: repeat(3, 1fr); } }
+    .lp-feat { display: flex; gap: 10px; align-items: flex-start; padding: 13px 12px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; }
+    .lp-feat-ic { flex: none; width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; color: var(--wine);
+      background: linear-gradient(160deg, #fbf1df, #f1e1c4); border: 1px solid rgba(201, 162, 87, 0.45); }
+    .lp-feat-ic svg { width: 19px; height: 19px; }
+    .lp-feat-t { font-size: 13.5px; font-weight: 700; color: var(--taupe-dark); line-height: 1.3; }
+    .lp-feat-d { font-size: 12px; color: var(--muted); line-height: 1.4; margin-top: 2px; }
+
+    .lp-section-head { text-align: center; margin: 40px 0 4px; scroll-margin-top: 76px; }
+    .lp-h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(28px, 7.5vw, 36px); font-weight: 700; color: var(--wine); margin-top: 6px; line-height: 1.15; }
+
+    .tpl-grid { margin-top: 16px; grid-template-columns: repeat(auto-fill, minmax(280px, 380px)); justify-content: center; }
+    @media (max-width: 640px) { .tpl-grid { grid-template-columns: 1fr; } }
+    .tpl-card { border: 1.5px solid #dcc394; border-radius: 22px; box-shadow: 0 16px 34px rgba(74, 50, 40, 0.1); background: #fffaf2; }
+    .tpl-thumb { height: 260px; }
+    .tpl-thumb::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(40, 24, 20, 0.35)); pointer-events: none; }
+    .tpl-badge { background: rgba(255, 250, 242, 0.92); color: var(--wine); border: 1px solid rgba(201, 162, 87, 0.6); font-size: 11.5px; padding: 5px 12px; z-index: 1; }
+    .tpl-body { padding: 18px; }
+    .tpl-body h2 { font-size: 26px; color: var(--wine); }
+    .tpl-body p { font-size: 13.5px; line-height: 1.6; }
+    .tpl-card .btn-primary { background: linear-gradient(180deg, #912f3a 0%, var(--wine-d) 100%); border: 2px solid #d9b66f; color: #fff7ea; font-size: 14px; }
+    .tpl-card .btn-secondary { color: var(--wine); border: 1.5px solid rgba(201, 162, 87, 0.7); text-decoration: none; font-weight: 700; }
+
+    .lp-steps { list-style: none; display: grid; gap: 10px; margin-top: 16px; padding: 0; }
+    @media (min-width: 720px) { .lp-steps { grid-template-columns: repeat(3, 1fr); } }
+    .lp-steps li { display: flex; gap: 12px; align-items: flex-start; padding: 15px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; }
+    .lp-step-n { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+      font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 700; color: #fff7ea;
+      background: linear-gradient(160deg, #d8b46a, #b8893d); box-shadow: 0 4px 10px rgba(185, 137, 61, 0.35); }
+    .lp-steps strong { font-size: 14.5px; color: var(--taupe-dark); }
+    .lp-steps p { font-size: 12.5px; color: var(--muted); margin-top: 2px; line-height: 1.5; }
+
+    .lp-price { position: relative; text-align: center; margin: 40px auto 8px; max-width: 460px; padding: 28px 22px 24px; border-radius: 24px;
+      background: radial-gradient(120% 90% at 50% 0%, #fffaf1 0%, #f6ecdc 100%); border: 1.5px solid #d6b977;
+      box-shadow: 0 20px 44px rgba(74, 50, 40, 0.12); }
+    .lp-price::before { content: ""; position: absolute; inset: 9px; border-radius: 17px; border: 1px solid rgba(201, 166, 107, 0.5); pointer-events: none; }
+    .lp-price > * { position: relative; }
+    .lp-price-num { font-family: 'Cormorant Garamond', serif; font-size: 48px; font-weight: 700; color: var(--wine); line-height: 1.1; margin-top: 10px; }
+    .lp-price-valid { font-size: 13px; color: #8a6d4a; font-weight: 600; }
+    .lp-price-list { list-style: none; text-align: left; display: grid; gap: 8px; margin: 18px auto 20px; padding: 0; max-width: 300px; }
+    .lp-price-list li { position: relative; padding-left: 26px; font-size: 13.5px; color: var(--ink); }
+    .lp-price-list li::before { content: "✓"; position: absolute; left: 0; top: 0; width: 18px; height: 18px; border-radius: 50%;
+      display: grid; place-items: center; font-size: 11px; font-weight: 700; color: #fff; background: #b8893d; }
+    .lp-price .lp-btn { width: 100%; max-width: 300px; }
+    .lp-price-note { font-size: 12px; color: var(--muted); margin-top: 12px; }
+
+    .lp-footer { text-align: center; padding: 30px 16px 8px; margin-top: 30px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--muted); }
+    .lp-footer-brand { display: inline-flex; align-items: center; gap: 8px; font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 700; color: var(--wine); }
+    .lp-footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; margin-top: 8px; }
+    .lp-footer a { color: var(--taupe-dark); }
+    .lp-footer-copy { margin-top: 8px; font-size: 11.5px; }
+
+    @media (max-width: 380px) {
+      .lp-flora { width: 170px; }
+      .lp-hero { padding: 58px 16px 34px; }
+      .lp-features { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+
+<linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0d99b"/><stop offset=".5" stop-color="#c9a257"/><stop offset="1" stop-color="#e6c985"/></linearGradient>
+<linearGradient id="gWine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8f2e3a"/><stop offset="1" stop-color="#5f1a25"/></linearGradient>
+<radialGradient id="gPlume" cx=".5" cy=".62" r=".6"><stop offset="0" stop-color="#f4e6c9" stop-opacity=".98"/><stop offset=".7" stop-color="#dcc294" stop-opacity=".88"/><stop offset="1" stop-color="#d4b98d" stop-opacity="0"/></radialGradient>
+<radialGradient id="gRoseA" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#d79a9c"/><stop offset="1" stop-color="#a4535c"/></radialGradient>
+<radialGradient id="gRoseB" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#e9cdb4"/><stop offset="1" stop-color="#c3a07f"/></radialGradient>
+<radialGradient id="gRoseC" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#c47a74"/><stop offset="1" stop-color="#8b4044"/></radialGradient>
+<linearGradient id="gGrain" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dcba73"/><stop offset="1" stop-color="#b58a43"/></linearGradient>
+<g id="dfPlume">
+<path d="M0 100 C0.6 70 -0.4 44 0 26" stroke="#a89873" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+<path d="M0 34 C-22 18 -20 -12 -5 -30 C-2 -34 2 -34 5 -30 C20 -12 22 18 0 34Z" fill="url(#gPlume)"/>
+<path d="M0 5.5 Q-4.8 -3.4 -4.4 -10.7" stroke="#d8c19a" stroke-opacity="0.51" stroke-width="0.38" fill="none" stroke-linecap="round"/>
+<path d="M0 14.4 Q-1.9 1.5 -2.6 -9" stroke="#c9ad80" stroke-opacity="0.38" stroke-width="0.66" fill="none" stroke-linecap="round"/>
+<path d="M0 35.5 Q-6.7 23.5 -8 13.8" stroke="#d8c19a" stroke-opacity="0.60" stroke-width="0.42" fill="none" stroke-linecap="round"/>
+<path d="M0 10.1 Q-5.8 -3.4 -8.9 -14.4" stroke="#d8c19a" stroke-opacity="0.61" stroke-width="0.70" fill="none" stroke-linecap="round"/>
+<path d="M0 7.9 Q-5.2 -6.2 -9.2 -17.7" stroke="#c9ad80" stroke-opacity="0.70" stroke-width="0.61" fill="none" stroke-linecap="round"/>
+<path d="M0 34.3 Q5.1 18 6.5 4.7" stroke="#cfb487" stroke-opacity="0.39" stroke-width="0.52" fill="none" stroke-linecap="round"/>
+<path d="M0 13.8 Q7 3.2 8.8 -5.5" stroke="#d8c19a" stroke-opacity="0.58" stroke-width="0.44" fill="none" stroke-linecap="round"/>
+<path d="M0 6.4 Q3.5 -11.2 9.1 -25.6" stroke="#e6d5b6" stroke-opacity="0.50" stroke-width="0.54" fill="none" stroke-linecap="round"/>
+<path d="M0 13.8 Q1.7 4.2 1.8 -3.7" stroke="#d8c19a" stroke-opacity="0.38" stroke-width="0.74" fill="none" stroke-linecap="round"/>
+<path d="M0 21.1 Q4.3 8.7 4.8 -1.4" stroke="#d8c19a" stroke-opacity="0.77" stroke-width="0.55" fill="none" stroke-linecap="round"/>
+<path d="M0 19.3 Q1.5 3 2.9 -10.4" stroke="#cfb487" stroke-opacity="0.53" stroke-width="0.85" fill="none" stroke-linecap="round"/>
+<path d="M0 13.8 Q-6.1 0.2 -7.4 -11" stroke="#c9ad80" stroke-opacity="0.74" stroke-width="0.50" fill="none" stroke-linecap="round"/>
+<path d="M0 9.9 Q4.1 -1.6 9 -11.1" stroke="#d8c19a" stroke-opacity="0.43" stroke-width="0.48" fill="none" stroke-linecap="round"/>
+<path d="M0 1.2 Q4.2 -8.2 8.8 -15.9" stroke="#cfb487" stroke-opacity="0.54" stroke-width="0.55" fill="none" stroke-linecap="round"/>
+<path d="M0 17.2 Q-6 4.4 -10 -6" stroke="#d8c19a" stroke-opacity="0.56" stroke-width="0.83" fill="none" stroke-linecap="round"/>
+<path d="M0 35.7 Q4 23.4 6 13.4" stroke="#c9ad80" stroke-opacity="0.38" stroke-width="0.39" fill="none" stroke-linecap="round"/>
+<path d="M0 0 Q-1.6 -14.6 -3.3 -26.6" stroke="#cfb487" stroke-opacity="0.59" stroke-width="0.87" fill="none" stroke-linecap="round"/>
+<path d="M0 19.5 Q-5.1 6.4 -12.9 -4.3" stroke="#e6d5b6" stroke-opacity="0.78" stroke-width="0.68" fill="none" stroke-linecap="round"/>
+<path d="M0 12.8 Q-7.4 -3.7 -15.8 -17.2" stroke="#c9ad80" stroke-opacity="0.49" stroke-width="0.43" fill="none" stroke-linecap="round"/>
+<path d="M0 26 Q5 11 8.5 -1.2" stroke="#cfb487" stroke-opacity="0.78" stroke-width="0.64" fill="none" stroke-linecap="round"/>
+<path d="M0 -3 Q-5.6 -13.1 -8.7 -21.5" stroke="#d8c19a" stroke-opacity="0.66" stroke-width="0.49" fill="none" stroke-linecap="round"/>
+<path d="M0 7.6 Q-3.9 -3.1 -4.8 -11.8" stroke="#e6d5b6" stroke-opacity="0.64" stroke-width="0.69" fill="none" stroke-linecap="round"/>
+<path d="M0 27.8 Q-7.8 12.7 -13.7 0.4" stroke="#cfb487" stroke-opacity="0.44" stroke-width="0.62" fill="none" stroke-linecap="round"/>
+<path d="M0 25.1 Q-4.6 13 -10.8 3.1" stroke="#e6d5b6" stroke-opacity="0.55" stroke-width="0.87" fill="none" stroke-linecap="round"/>
+<path d="M0 37.4 Q2.6 27.7 1.9 19.7" stroke="#e6d5b6" stroke-opacity="0.44" stroke-width="0.69" fill="none" stroke-linecap="round"/>
+<path d="M0 33.2 Q-6.1 18.7 -8.3 6.7" stroke="#d8c19a" stroke-opacity="0.73" stroke-width="0.42" fill="none" stroke-linecap="round"/>
+<path d="M0 8.6 Q-5.2 -1.4 -5.7 -9.7" stroke="#e6d5b6" stroke-opacity="0.39" stroke-width="0.87" fill="none" stroke-linecap="round"/>
+<path d="M0 24.6 Q5.9 7.1 8.7 -7.2" stroke="#cfb487" stroke-opacity="0.80" stroke-width="0.37" fill="none" stroke-linecap="round"/>
+<path d="M0 18.4 Q6.2 9.2 8.3 1.7" stroke="#c9ad80" stroke-opacity="0.65" stroke-width="0.54" fill="none" stroke-linecap="round"/>
+<path d="M0 16.3 Q-3.8 -0.3 -2.4 -14" stroke="#d8c19a" stroke-opacity="0.59" stroke-width="0.86" fill="none" stroke-linecap="round"/>
+<path d="M0 10.8 Q-4.2 1.1 -9 -6.8" stroke="#e6d5b6" stroke-opacity="0.58" stroke-width="0.77" fill="none" stroke-linecap="round"/>
+<path d="M0 5.6 Q5.7 -2.7 7.9 -9.5" stroke="#c9ad80" stroke-opacity="0.65" stroke-width="0.80" fill="none" stroke-linecap="round"/>
+<path d="M0 14.8 Q-3 1.6 -8.2 -9.2" stroke="#c9ad80" stroke-opacity="0.70" stroke-width="0.68" fill="none" stroke-linecap="round"/>
+<path d="M0 27.2 Q-4.2 13.9 -3.8 3" stroke="#d8c19a" stroke-opacity="0.50" stroke-width="0.64" fill="none" stroke-linecap="round"/>
+<path d="M0 16.7 Q-3.6 8.5 -8.2 1.7" stroke="#d8c19a" stroke-opacity="0.70" stroke-width="0.63" fill="none" stroke-linecap="round"/>
+<path d="M0 17 Q-4.7 2.7 -7.6 -9" stroke="#cfb487" stroke-opacity="0.66" stroke-width="0.60" fill="none" stroke-linecap="round"/>
+<path d="M0 15.6 Q4.3 4.9 6.4 -3.8" stroke="#e6d5b6" stroke-opacity="0.77" stroke-width="0.84" fill="none" stroke-linecap="round"/>
+<path d="M0 -0.3 Q2.6 -10.1 2.5 -18.2" stroke="#d8c19a" stroke-opacity="0.65" stroke-width="0.59" fill="none" stroke-linecap="round"/>
+<path d="M0 0.2 Q5.5 -15.7 14.1 -28.7" stroke="#e6d5b6" stroke-opacity="0.41" stroke-width="0.84" fill="none" stroke-linecap="round"/>
+<path d="M0 36.4 Q-6.1 27.6 -7.5 20.4" stroke="#cfb487" stroke-opacity="0.80" stroke-width="0.81" fill="none" stroke-linecap="round"/>
+<path d="M0 -2.2 Q5.8 -12.8 11.9 -21.4" stroke="#e6d5b6" stroke-opacity="0.49" stroke-width="0.75" fill="none" stroke-linecap="round"/>
+<path d="M0 -9.1 Q2.7 -16.6 4 -22.7" stroke="#e6d5b6" stroke-opacity="0.58" stroke-width="0.39" fill="none" stroke-linecap="round"/>
+<path d="M0 37.3 Q-4.3 28.9 -9.3 22" stroke="#d8c19a" stroke-opacity="0.76" stroke-width="0.45" fill="none" stroke-linecap="round"/>
+<path d="M0 26.3 Q8.4 12.6 13.1 1.4" stroke="#c9ad80" stroke-opacity="0.42" stroke-width="0.86" fill="none" stroke-linecap="round"/>
+<path d="M0 17.4 Q3.4 8.1 1.9 0.5" stroke="#c9ad80" stroke-opacity="0.75" stroke-width="0.50" fill="none" stroke-linecap="round"/>
+<path d="M0 -9.2 Q-5.8 -16.7 -6.8 -22.8" stroke="#d8c19a" stroke-opacity="0.47" stroke-width="0.42" fill="none" stroke-linecap="round"/>
+<path d="M0 -9.4 Q3.7 -18 9 -25.1" stroke="#cfb487" stroke-opacity="0.77" stroke-width="0.88" fill="none" stroke-linecap="round"/>
+<path d="M0 2.6 Q-2.5 -9.1 -3.6 -18.7" stroke="#cfb487" stroke-opacity="0.48" stroke-width="0.63" fill="none" stroke-linecap="round"/>
+<path d="M0 -1.5 Q5.3 -17.8 14.8 -31.2" stroke="#d8c19a" stroke-opacity="0.68" stroke-width="0.65" fill="none" stroke-linecap="round"/>
+<path d="M0 -0.9 Q4.2 -13.7 4.5 -24.2" stroke="#c9ad80" stroke-opacity="0.65" stroke-width="0.65" fill="none" stroke-linecap="round"/>
+<path d="M0 32.7 Q6 15.6 13.3 1.7" stroke="#cfb487" stroke-opacity="0.53" stroke-width="0.54" fill="none" stroke-linecap="round"/>
+<path d="M0 -7.4 Q-4.2 -20.8 -1.9 -31.7" stroke="#c9ad80" stroke-opacity="0.42" stroke-width="0.40" fill="none" stroke-linecap="round"/>
+<path d="M0 30.4 Q3.7 15.7 10.1 3.8" stroke="#cfb487" stroke-opacity="0.42" stroke-width="0.60" fill="none" stroke-linecap="round"/>
+<path d="M0 2.6 Q5.7 -9.5 13.4 -19.5" stroke="#e6d5b6" stroke-opacity="0.45" stroke-width="0.45" fill="none" stroke-linecap="round"/>
+<path d="M0 6.1 Q-3.4 -7.1 -7.4 -17.8" stroke="#d8c19a" stroke-opacity="0.39" stroke-width="0.80" fill="none" stroke-linecap="round"/>
+<path d="M0 -3.1 Q-4.4 -14 -5.3 -22.8" stroke="#d8c19a" stroke-opacity="0.61" stroke-width="0.64" fill="none" stroke-linecap="round"/>
+<path d="M0 26 Q6.3 11.6 12.4 -0.1" stroke="#e6d5b6" stroke-opacity="0.68" stroke-width="0.70" fill="none" stroke-linecap="round"/>
+<path d="M0 -7.9 Q4.5 -21.5 11.3 -32.6" stroke="#d8c19a" stroke-opacity="0.72" stroke-width="0.67" fill="none" stroke-linecap="round"/>
+<path d="M0 32.9 Q-3.2 23.7 -1.9 16.2" stroke="#d8c19a" stroke-opacity="0.52" stroke-width="0.60" fill="none" stroke-linecap="round"/>
+<path d="M0 -7.6 Q-5.2 -20.5 -9.2 -31" stroke="#d8c19a" stroke-opacity="0.56" stroke-width="0.39" fill="none" stroke-linecap="round"/>
+<path d="M0 34.8 Q-5.2 26 -6.6 18.9" stroke="#e6d5b6" stroke-opacity="0.71" stroke-width="0.82" fill="none" stroke-linecap="round"/>
+<path d="M0 1.3 Q-3.6 -13.7 -5 -26" stroke="#c9ad80" stroke-opacity="0.38" stroke-width="0.85" fill="none" stroke-linecap="round"/>
+<path d="M0 3.8 Q-3.8 -10.3 -10 -21.9" stroke="#cfb487" stroke-opacity="0.50" stroke-width="0.71" fill="none" stroke-linecap="round"/>
+<path d="M0 23.3 Q-1.5 13.9 -1.3 6.2" stroke="#d8c19a" stroke-opacity="0.66" stroke-width="0.72" fill="none" stroke-linecap="round"/>
+<path d="M0 4 Q3 -8.9 7.1 -19.4" stroke="#cfb487" stroke-opacity="0.49" stroke-width="0.40" fill="none" stroke-linecap="round"/>
+<path d="M0 12.7 Q7 -3.5 8.9 -16.7" stroke="#c9ad80" stroke-opacity="0.80" stroke-width="0.56" fill="none" stroke-linecap="round"/>
+<path d="M0 34 Q-3.6 24.4 -1.9 16.5" stroke="#e6d5b6" stroke-opacity="0.78" stroke-width="0.42" fill="none" stroke-linecap="round"/>
+<path d="M0 29.4 Q5.8 15.6 13.8 4.3" stroke="#c9ad80" stroke-opacity="0.53" stroke-width="0.44" fill="none" stroke-linecap="round"/>
+<path d="M0 35.6 Q4.4 20.2 7.7 7.5" stroke="#c9ad80" stroke-opacity="0.49" stroke-width="0.81" fill="none" stroke-linecap="round"/>
+<path d="M0 -9.9 Q6.2 -17.5 7.2 -23.7" stroke="#d8c19a" stroke-opacity="0.76" stroke-width="0.51" fill="none" stroke-linecap="round"/>
+</g><g id="dfWheat">
+<path d="M0 110 C1 80 -1 50 0 22" stroke="#a8935f" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+<ellipse cx="-3.2" cy="22" rx="2.9" ry="6.4" transform="rotate(-28 -3.2 22)" fill="url(#gGrain)"/>
+<path d="M-3.8 18 L-9 3" stroke="#cfae6c" stroke-width=".5" stroke-linecap="round"/>
+<ellipse cx="3.2" cy="22" rx="2.9" ry="6.4" transform="rotate(28 3.2 22)" fill="url(#gGrain)"/>
+<path d="M3.8 18 L9 3" stroke="#cfae6c" stroke-width=".5" stroke-linecap="round"/>
+<ellipse cx="-3.2" cy="12.6" rx="2.9" ry="6.4" transform="rotate(-28 -3.2 12.6)" fill="url(#gGrain)"/>
+<path d="M-3.8 8.6 L-9 -6.4" stroke="#cfae6c" stroke-width=".5" stroke-linecap="round"/>
+<ellipse cx="3.2" cy="12.6" rx="2.9" ry="6.4" transform="rotate(28 3.2 12.6)" fill="url(#gGrain)"/>
+<path d="M3.8 8.6 L9 -6.4" stroke="#cfae6c" stroke-width=".5" stroke-linecap="round"/>
+<ellipse cx="-3.2" cy="3.2" rx="2.9" ry="6.4" transform="rotate(-28 -3.2 3.2)" fill="url(#gGrain)"/>
+<path d="M-3.8 -0.8 L-9 -15.8" stroke="#cfae6c" stroke-width=".5" stroke-linecap="round"/>
+<ellipse cx="3.2" cy="3.2" rx="2.9" ry="6.4" transform="rotate(28 3.2 3.2)" fill="url(#gGrain)"/>
+<path d="M3.8 -0.8 L9 -15.8" stroke="#cfae6c" stroke-width=".5" stroke-linecap="round"/>
+<ellipse cx="-3.2" cy="-6.2" rx="2.9" ry="6.4" transform="rotate(-28 -3.2 -6.2)" fill="url(#gGrain)"/>
+<path d="M-3.8 -10.2 L-9 -25.2" stroke="#cfae6c" stroke-width=".5" stroke-linecap="round"/>
+<ellipse cx="3.2" cy="-6.2" rx="2.9" ry="6.4" transform="rotate(28 3.2 -6.2)" fill="url(#gGrain)"/>
+<path d="M3.8 -10.2 L9 -25.2" stroke="#cfae6c" stroke-width=".5" stroke-linecap="round"/>
+<ellipse cx="-3.2" cy="-15.6" rx="2.9" ry="6.4" transform="rotate(-28 -3.2 -15.6)" fill="url(#gGrain)"/>
+<path d="M-3.8 -19.6 L-9 -34.6" stroke="#cfae6c" stroke-width=".5" stroke-linecap="round"/>
+<ellipse cx="3.2" cy="-15.6" rx="2.9" ry="6.4" transform="rotate(28 3.2 -15.6)" fill="url(#gGrain)"/>
+<path d="M3.8 -19.6 L9 -34.6" stroke="#cfae6c" stroke-width=".5" stroke-linecap="round"/>
+<ellipse cx="-3.2" cy="-25" rx="2.9" ry="6.4" transform="rotate(-28 -3.2 -25)" fill="url(#gGrain)"/>
+<path d="M-3.8 -29 L-9 -44" stroke="#cfae6c" stroke-width=".5" stroke-linecap="round"/>
+<ellipse cx="3.2" cy="-25" rx="2.9" ry="6.4" transform="rotate(28 3.2 -25)" fill="url(#gGrain)"/>
+<path d="M3.8 -29 L9 -44" stroke="#cfae6c" stroke-width=".5" stroke-linecap="round"/>
+<ellipse cx="-3.2" cy="-34.4" rx="2.9" ry="6.4" transform="rotate(-28 -3.2 -34.4)" fill="url(#gGrain)"/>
+<path d="M-3.8 -38.4 L-9 -53.4" stroke="#cfae6c" stroke-width=".5" stroke-linecap="round"/>
+<ellipse cx="3.2" cy="-34.4" rx="2.9" ry="6.4" transform="rotate(28 3.2 -34.4)" fill="url(#gGrain)"/>
+<path d="M3.8 -38.4 L9 -53.4" stroke="#cfae6c" stroke-width=".5" stroke-linecap="round"/>
+<ellipse cx="0" cy="-44" rx="2.6" ry="6.2" fill="url(#gGrain)"/><path d="M0 -49 L0 -66" stroke="#cfae6c" stroke-width=".5"/>
+</g><g id="dfBaby">
+<g stroke="#b2a27c" stroke-width=".55" stroke-linecap="round" fill="none"><path d="M0 90 L0 56" /><path d="M0 56 L-3.2 34.9" /><path d="M-3.2 34.9 L2.9 22" /><path d="M-3.2 34.9 L-3.2 19.2" /><path d="M0 56 L1.5 34.7" /><path d="M1.5 34.7 L-2.5 22.9" /><path d="M1.5 34.7 L-0.5 21.5" /><path d="M0 56 L-5.4 32.4" /><path d="M-5.4 32.4 L-0.8 19.2" /><path d="M-5.4 32.4 L-4 19.1" /><path d="M0 56 L-1.3 39.1" /><path d="M-1.3 39.1 L-0.9 29.7" /><path d="M-1.3 39.1 L-5.5 29.1" /><path d="M0 70 L-8.7 43.4" /><path d="M-8.7 43.4 L-20.5 27.7" /><path d="M-20.5 27.7 L-31.8 18.5" /><path d="M-20.5 27.7 L-23 14.2" /><path d="M-8.7 43.4 L-19.8 32.1" /><path d="M-19.8 32.1 L-29.4 29.2" /><path d="M-19.8 32.1 L-29.1 25.3" /><path d="M-8.7 43.4 L-18.8 25.3" /><path d="M-18.8 25.3 L-31.4 18.1" /><path d="M-18.8 25.3 L-22.1 10.8" /><path d="M-8.7 43.4 L-12.8 30" /><path d="M-12.8 30 L-18.6 23.2" /><path d="M-12.8 30 L-11.8 20.5" /><path d="M0 70 L9.6 43.7" /><path d="M9.6 43.7 L16.9 28.1" /><path d="M16.9 28.1 L21 15.9" /><path d="M16.9 28.1 L25.4 21.1" /><path d="M9.6 43.7 L13.8 26.7" /><path d="M13.8 26.7 L17.5 17.5" /><path d="M13.8 26.7 L13.6 16" /><path d="M9.6 43.7 L8.6 27.7" /><path d="M8.6 27.7 L3.1 18.6" /><path d="M8.6 27.7 L7.8 16.3" /><path d="M9.6 43.7 L15.6 31.1" /><path d="M15.6 31.1 L20.9 23.3" /><path d="M15.6 31.1 L20.6 22.6" /></g>
+<circle cx="5.6" cy="23.6" r="1.4" fill="#f5ecdc"/><circle cx="-0" cy="23" r="1.3" fill="#efe2c9"/><circle cx="1.4" cy="22" r="1.9" fill="#efe2c9"/><circle cx="4.7" cy="21.5" r="1.9" fill="#f5ecdc"/><circle cx="-2.9" cy="20.6" r="2.0" fill="#f5ecdc"/><circle cx="-3.7" cy="20" r="1.7" fill="#efe2c9"/><circle cx="-4.5" cy="16.3" r="1.3" fill="#efe2c9"/><circle cx="-3.7" cy="17.8" r="1.8" fill="#e2cfa8"/><circle cx="-0.1" cy="17.7" r="1.4" fill="#efe2c9"/><circle cx="-2.5" cy="24.9" r="1.6" fill="#efe2c9"/><circle cx="-3.6" cy="24.5" r="1.2" fill="#f8f1e4"/><circle cx="-4.5" cy="20.3" r="1.7" fill="#e2cfa8"/><circle cx="-2.4" cy="18.4" r="1.5" fill="#f8f1e4"/><circle cx="1.1" cy="19.6" r="1.4" fill="#e2cfa8"/><circle cx="-3.3" cy="20.1" r="1.2" fill="#e2cfa8"/><circle cx="-0.5" cy="22.3" r="1.2" fill="#efe2c9"/><circle cx="2" cy="20.7" r="1.5" fill="#f8f1e4"/><circle cx="0.5" cy="21.7" r="2.1" fill="#f8f1e4"/><circle cx="-0.9" cy="16.4" r="2.1" fill="#f8f1e4"/><circle cx="-2.4" cy="16.7" r="1.3" fill="#efe2c9"/><circle cx="2.2" cy="16.7" r="1.2" fill="#f8f1e4"/><circle cx="-5.7" cy="21.8" r="2.1" fill="#e2cfa8"/><circle cx="-3.1" cy="19.3" r="1.8" fill="#f8f1e4"/><circle cx="-6.4" cy="16.4" r="1.5" fill="#efe2c9"/><circle cx="2.3" cy="28.3" r="1.7" fill="#e2cfa8"/><circle cx="1.5" cy="29.5" r="1.6" fill="#efe2c9"/><circle cx="-3.9" cy="29.1" r="1.2" fill="#e2cfa8"/><circle cx="-2.9" cy="32.1" r="1.2" fill="#f8f1e4"/><circle cx="-7.3" cy="26.1" r="1.8" fill="#e2cfa8"/><circle cx="-6.4" cy="28.4" r="1.9" fill="#f5ecdc"/><circle cx="-4" cy="29.1" r="1.6" fill="#efe2c9"/><circle cx="-7.4" cy="30.8" r="1.3" fill="#efe2c9"/><circle cx="-31.1" cy="21" r="1.5" fill="#f8f1e4"/><circle cx="-30.7" cy="21.3" r="2.0" fill="#efe2c9"/><circle cx="-34.6" cy="15.4" r="1.5" fill="#efe2c9"/><circle cx="-30.4" cy="16.5" r="2.0" fill="#f8f1e4"/><circle cx="-20.3" cy="13.1" r="1.8" fill="#efe2c9"/><circle cx="-22.9" cy="14" r="1.8" fill="#e2cfa8"/><circle cx="-23.8" cy="13.4" r="1.5" fill="#e2cfa8"/><circle cx="-29" cy="30.8" r="1.5" fill="#f8f1e4"/><circle cx="-27.3" cy="31.2" r="1.2" fill="#f8f1e4"/><circle cx="-28.1" cy="27.2" r="1.3" fill="#f8f1e4"/><circle cx="-28.3" cy="23.7" r="1.1" fill="#f8f1e4"/><circle cx="-32.1" cy="22.5" r="1.4" fill="#f5ecdc"/><circle cx="-27.5" cy="27.8" r="1.5" fill="#e2cfa8"/><circle cx="-32.5" cy="16.6" r="1.8" fill="#f5ecdc"/><circle cx="-30.8" cy="20" r="1.1" fill="#f5ecdc"/><circle cx="-33.1" cy="17.9" r="2.1" fill="#f8f1e4"/><circle cx="-32.1" cy="16.5" r="1.9" fill="#f8f1e4"/><circle cx="-33.7" cy="18.1" r="1.9" fill="#f5ecdc"/><circle cx="-21.4" cy="9.7" r="1.6" fill="#e2cfa8"/><circle cx="-20.3" cy="11.4" r="1.5" fill="#efe2c9"/><circle cx="-24.3" cy="10.2" r="1.6" fill="#f5ecdc"/><circle cx="-15.5" cy="21.7" r="1.3" fill="#f5ecdc"/><circle cx="-19.1" cy="26.4" r="1.3" fill="#f8f1e4"/><circle cx="-20.9" cy="23" r="1.8" fill="#efe2c9"/><circle cx="-10" cy="19.2" r="1.7" fill="#e2cfa8"/><circle cx="-12.6" cy="22" r="1.5" fill="#efe2c9"/><circle cx="-13.8" cy="18.8" r="2.0" fill="#e2cfa8"/><circle cx="21.2" cy="16.8" r="1.8" fill="#f5ecdc"/><circle cx="24.1" cy="13.3" r="2.0" fill="#f8f1e4"/><circle cx="19.3" cy="15.5" r="1.1" fill="#e2cfa8"/><circle cx="19.7" cy="13.4" r="1.7" fill="#efe2c9"/><circle cx="23.1" cy="13.9" r="1.5" fill="#f5ecdc"/><circle cx="27.2" cy="22.1" r="1.2" fill="#f5ecdc"/><circle cx="26" cy="21.8" r="1.1" fill="#efe2c9"/><circle cx="24.4" cy="18.1" r="1.1" fill="#e2cfa8"/><circle cx="26.9" cy="23.7" r="1.9" fill="#f5ecdc"/><circle cx="19.4" cy="17.9" r="1.5" fill="#f5ecdc"/><circle cx="19.4" cy="18.6" r="1.7" fill="#efe2c9"/><circle cx="14.8" cy="15.4" r="1.5" fill="#e2cfa8"/><circle cx="12.4" cy="16.4" r="1.5" fill="#e2cfa8"/><circle cx="10.5" cy="17.7" r="1.7" fill="#e2cfa8"/><circle cx="12.9" cy="15.4" r="1.5" fill="#f5ecdc"/><circle cx="2.9" cy="16.4" r="1.2" fill="#f5ecdc"/><circle cx="0.8" cy="20.5" r="1.2" fill="#f8f1e4"/><circle cx="3.9" cy="17.7" r="1.2" fill="#efe2c9"/><circle cx="1.7" cy="18.7" r="1.2" fill="#f5ecdc"/><circle cx="6.6" cy="18.5" r="2.1" fill="#f5ecdc"/><circle cx="7.7" cy="13.4" r="1.2" fill="#f8f1e4"/><circle cx="9.2" cy="17.5" r="1.7" fill="#efe2c9"/><circle cx="23" cy="21.2" r="1.1" fill="#efe2c9"/><circle cx="23.7" cy="21.1" r="1.2" fill="#e2cfa8"/><circle cx="19.3" cy="24.7" r="1.1" fill="#efe2c9"/><circle cx="21.6" cy="21.4" r="1.7" fill="#f8f1e4"/><circle cx="20.9" cy="23.4" r="1.7" fill="#e2cfa8"/><circle cx="19.3" cy="21" r="1.8" fill="#f8f1e4"/>
+</g><g id="dfEuca">
+<path d="M0 98 C-3 66 3 34 0 -2" stroke="#8d8a68" stroke-width="1" fill="none" stroke-linecap="round"/>
+<g transform="translate(-2 79) rotate(-37.1)"><ellipse cx="0" cy="-8.4" rx="6.2" ry="8.4" fill="#8f9a82" fill-opacity=".92"/><path d="M0 0 L0 -14.3" stroke="#7e8468" stroke-width=".5" stroke-opacity=".7"/></g>
+<g transform="translate(2 85) rotate(32.9)"><ellipse cx="0" cy="-8.4" rx="6.2" ry="8.4" fill="#a9ad92" fill-opacity=".92"/><path d="M0 0 L0 -14.3" stroke="#7e8468" stroke-width=".5" stroke-opacity=".7"/></g>
+<g transform="translate(-2 67.5) rotate(-39.9)"><ellipse cx="0" cy="-7.9" rx="5.8" ry="7.9" fill="#8f9a82" fill-opacity=".92"/><path d="M0 0 L0 -13.4" stroke="#7e8468" stroke-width=".5" stroke-opacity=".7"/></g>
+<g transform="translate(2 73.5) rotate(37.4)"><ellipse cx="0" cy="-7.9" rx="5.8" ry="7.9" fill="#8f9a82" fill-opacity=".92"/><path d="M0 0 L0 -13.4" stroke="#7e8468" stroke-width=".5" stroke-opacity=".7"/></g>
+<g transform="translate(-2 56) rotate(-42.2)"><ellipse cx="0" cy="-7.3" rx="5.4" ry="7.3" fill="#8f9a82" fill-opacity=".92"/><path d="M0 0 L0 -12.5" stroke="#7e8468" stroke-width=".5" stroke-opacity=".7"/></g>
+<g transform="translate(2 62) rotate(43.4)"><ellipse cx="0" cy="-7.3" rx="5.4" ry="7.3" fill="#8f9a82" fill-opacity=".92"/><path d="M0 0 L0 -12.5" stroke="#7e8468" stroke-width=".5" stroke-opacity=".7"/></g>
+<g transform="translate(-2 44.5) rotate(-36.4)"><ellipse cx="0" cy="-6.8" rx="5" ry="6.8" fill="#a9ad92" fill-opacity=".92"/><path d="M0 0 L0 -11.6" stroke="#7e8468" stroke-width=".5" stroke-opacity=".7"/></g>
+<g transform="translate(2 50.5) rotate(32.1)"><ellipse cx="0" cy="-6.8" rx="5" ry="6.8" fill="#8f9a82" fill-opacity=".92"/><path d="M0 0 L0 -11.6" stroke="#7e8468" stroke-width=".5" stroke-opacity=".7"/></g>
+<g transform="translate(-2 33) rotate(-35.8)"><ellipse cx="0" cy="-6.3" rx="4.6" ry="6.3" fill="#8f9a82" fill-opacity=".92"/><path d="M0 0 L0 -10.7" stroke="#7e8468" stroke-width=".5" stroke-opacity=".7"/></g>
+<g transform="translate(2 39) rotate(38.1)"><ellipse cx="0" cy="-6.3" rx="4.6" ry="6.3" fill="#a9ad92" fill-opacity=".92"/><path d="M0 0 L0 -10.7" stroke="#7e8468" stroke-width=".5" stroke-opacity=".7"/></g>
+<g transform="translate(-2 21.5) rotate(-30.7)"><ellipse cx="0" cy="-5.7" rx="4.2" ry="5.7" fill="#97a084" fill-opacity=".92"/><path d="M0 0 L0 -9.8" stroke="#7e8468" stroke-width=".5" stroke-opacity=".7"/></g>
+<g transform="translate(2 27.5) rotate(31.3)"><ellipse cx="0" cy="-5.7" rx="4.2" ry="5.7" fill="#b2b49b" fill-opacity=".92"/><path d="M0 0 L0 -9.8" stroke="#7e8468" stroke-width=".5" stroke-opacity=".7"/></g>
+<g transform="translate(-2 10) rotate(-42.4)"><ellipse cx="0" cy="-5.2" rx="3.9" ry="5.2" fill="#a89f86" fill-opacity=".92"/><path d="M0 0 L0 -8.9" stroke="#7e8468" stroke-width=".5" stroke-opacity=".7"/></g>
+<g transform="translate(2 16) rotate(31.3)"><ellipse cx="0" cy="-5.2" rx="3.9" ry="5.2" fill="#a89f86" fill-opacity=".92"/><path d="M0 0 L0 -8.9" stroke="#7e8468" stroke-width=".5" stroke-opacity=".7"/></g>
+<ellipse cx="0" cy="-6" rx="3.6" ry="6" fill="#a9ad92"/>
+</g><g id="dfRoseA">
+<circle r="22" fill="#a4535c" opacity=".18"/>
+<ellipse cx="0" cy="-12.5" rx="11.5" ry="13.5" transform="rotate(0)" fill="url(#gRoseA)" stroke="#6e2d37" stroke-opacity=".5" stroke-width=".7"/>
+<ellipse cx="0" cy="-12.5" rx="11.5" ry="13.5" transform="rotate(72)" fill="url(#gRoseA)" stroke="#6e2d37" stroke-opacity=".5" stroke-width=".7"/>
+<ellipse cx="0" cy="-12.5" rx="11.5" ry="13.5" transform="rotate(144)" fill="url(#gRoseA)" stroke="#6e2d37" stroke-opacity=".5" stroke-width=".7"/>
+<ellipse cx="0" cy="-12.5" rx="11.5" ry="13.5" transform="rotate(216)" fill="url(#gRoseA)" stroke="#6e2d37" stroke-opacity=".5" stroke-width=".7"/>
+<ellipse cx="0" cy="-12.5" rx="11.5" ry="13.5" transform="rotate(288)" fill="url(#gRoseA)" stroke="#6e2d37" stroke-opacity=".5" stroke-width=".7"/>
+<ellipse cx="0" cy="-7" rx="8.2" ry="9.6" transform="rotate(36)" fill="url(#gRoseA)" stroke="#6e2d37" stroke-opacity=".55" stroke-width=".7"/>
+<ellipse cx="0" cy="-7" rx="8.2" ry="9.6" transform="rotate(126)" fill="url(#gRoseA)" stroke="#6e2d37" stroke-opacity=".55" stroke-width=".7"/>
+<ellipse cx="0" cy="-7" rx="8.2" ry="9.6" transform="rotate(216)" fill="url(#gRoseA)" stroke="#6e2d37" stroke-opacity=".55" stroke-width=".7"/>
+<ellipse cx="0" cy="-7" rx="8.2" ry="9.6" transform="rotate(306)" fill="url(#gRoseA)" stroke="#6e2d37" stroke-opacity=".55" stroke-width=".7"/>
+<circle r="6.4" fill="url(#gRoseA)" stroke="#6e2d37" stroke-opacity=".6" stroke-width=".7"/>
+<path d="M0 -2 C4.4 -2.4 6 2.4 2.4 4.6 C-2 6.6 -6 2.4 -4.2 -2.4 C-2.4 -6.2 3.6 -6 5.4 -2" stroke="#6e2d37" stroke-opacity=".75" stroke-width=".8" fill="none" stroke-linecap="round"/>
+</g><g id="dfRoseB">
+<circle r="22" fill="#c3a07f" opacity=".18"/>
+<ellipse cx="0" cy="-12.5" rx="11.5" ry="13.5" transform="rotate(0)" fill="url(#gRoseB)" stroke="#8d6c4c" stroke-opacity=".5" stroke-width=".7"/>
+<ellipse cx="0" cy="-12.5" rx="11.5" ry="13.5" transform="rotate(72)" fill="url(#gRoseB)" stroke="#8d6c4c" stroke-opacity=".5" stroke-width=".7"/>
+<ellipse cx="0" cy="-12.5" rx="11.5" ry="13.5" transform="rotate(144)" fill="url(#gRoseB)" stroke="#8d6c4c" stroke-opacity=".5" stroke-width=".7"/>
+<ellipse cx="0" cy="-12.5" rx="11.5" ry="13.5" transform="rotate(216)" fill="url(#gRoseB)" stroke="#8d6c4c" stroke-opacity=".5" stroke-width=".7"/>
+<ellipse cx="0" cy="-12.5" rx="11.5" ry="13.5" transform="rotate(288)" fill="url(#gRoseB)" stroke="#8d6c4c" stroke-opacity=".5" stroke-width=".7"/>
+<ellipse cx="0" cy="-7" rx="8.2" ry="9.6" transform="rotate(36)" fill="url(#gRoseB)" stroke="#8d6c4c" stroke-opacity=".55" stroke-width=".7"/>
+<ellipse cx="0" cy="-7" rx="8.2" ry="9.6" transform="rotate(126)" fill="url(#gRoseB)" stroke="#8d6c4c" stroke-opacity=".55" stroke-width=".7"/>
+<ellipse cx="0" cy="-7" rx="8.2" ry="9.6" transform="rotate(216)" fill="url(#gRoseB)" stroke="#8d6c4c" stroke-opacity=".55" stroke-width=".7"/>
+<ellipse cx="0" cy="-7" rx="8.2" ry="9.6" transform="rotate(306)" fill="url(#gRoseB)" stroke="#8d6c4c" stroke-opacity=".55" stroke-width=".7"/>
+<circle r="6.4" fill="url(#gRoseB)" stroke="#8d6c4c" stroke-opacity=".6" stroke-width=".7"/>
+<path d="M0 -2 C4.4 -2.4 6 2.4 2.4 4.6 C-2 6.6 -6 2.4 -4.2 -2.4 C-2.4 -6.2 3.6 -6 5.4 -2" stroke="#8d6c4c" stroke-opacity=".75" stroke-width=".8" fill="none" stroke-linecap="round"/>
+</g><g id="dfRoseC">
+<circle r="22" fill="#8b4044" opacity=".18"/>
+<ellipse cx="0" cy="-12.5" rx="11.5" ry="13.5" transform="rotate(0)" fill="url(#gRoseC)" stroke="#5e2429" stroke-opacity=".5" stroke-width=".7"/>
+<ellipse cx="0" cy="-12.5" rx="11.5" ry="13.5" transform="rotate(72)" fill="url(#gRoseC)" stroke="#5e2429" stroke-opacity=".5" stroke-width=".7"/>
+<ellipse cx="0" cy="-12.5" rx="11.5" ry="13.5" transform="rotate(144)" fill="url(#gRoseC)" stroke="#5e2429" stroke-opacity=".5" stroke-width=".7"/>
+<ellipse cx="0" cy="-12.5" rx="11.5" ry="13.5" transform="rotate(216)" fill="url(#gRoseC)" stroke="#5e2429" stroke-opacity=".5" stroke-width=".7"/>
+<ellipse cx="0" cy="-12.5" rx="11.5" ry="13.5" transform="rotate(288)" fill="url(#gRoseC)" stroke="#5e2429" stroke-opacity=".5" stroke-width=".7"/>
+<ellipse cx="0" cy="-7" rx="8.2" ry="9.6" transform="rotate(36)" fill="url(#gRoseC)" stroke="#5e2429" stroke-opacity=".55" stroke-width=".7"/>
+<ellipse cx="0" cy="-7" rx="8.2" ry="9.6" transform="rotate(126)" fill="url(#gRoseC)" stroke="#5e2429" stroke-opacity=".55" stroke-width=".7"/>
+<ellipse cx="0" cy="-7" rx="8.2" ry="9.6" transform="rotate(216)" fill="url(#gRoseC)" stroke="#5e2429" stroke-opacity=".55" stroke-width=".7"/>
+<ellipse cx="0" cy="-7" rx="8.2" ry="9.6" transform="rotate(306)" fill="url(#gRoseC)" stroke="#5e2429" stroke-opacity=".55" stroke-width=".7"/>
+<circle r="6.4" fill="url(#gRoseC)" stroke="#5e2429" stroke-opacity=".6" stroke-width=".7"/>
+<path d="M0 -2 C4.4 -2.4 6 2.4 2.4 4.6 C-2 6.6 -6 2.4 -4.2 -2.4 C-2.4 -6.2 3.6 -6 5.4 -2" stroke="#5e2429" stroke-opacity=".75" stroke-width=".8" fill="none" stroke-linecap="round"/>
+</g>
+  </defs></svg>
   <header class="topbar">
-    <div class="brand">♥ Thiệp Wedding</div>
+    <a class="brand lp-brand" href="./" aria-label="thiepwedding.com"><svg class="lp-logo" viewBox="0 0 44 30" aria-hidden="true"><path d="M13 26 C5 19.5 2 15.5 2 11 C2 7.2 4.7 4.6 8 4.6 C10.2 4.6 12 5.8 13 7.8 C14 5.8 15.8 4.6 18 4.6 C21.3 4.6 24 7.2 24 11 C24 15.5 21 19.5 13 26Z" fill="none" stroke="url(#gGold)" stroke-width="2" stroke-linejoin="round"/><path d="M29 25.4 C21.5 19.4 18.6 15.6 18.6 11.4 C18.6 8 21.1 5.6 24.2 5.6 C26.3 5.6 28 6.7 29 8.5 C30 6.7 31.7 5.6 33.8 5.6 C36.9 5.6 39.4 8 39.4 11.4 C39.4 15.6 36.5 19.4 29 25.4Z" fill="none" stroke="url(#gGold)" stroke-width="2" stroke-linejoin="round"/></svg><span id="brand-domain">thiepwedding.com</span></a>
     <button id="btn-back" class="back-btn" type="button" onclick="returnToTemplates()">← Đổi mẫu khác</button>
   </header>
 
   <main class="container">
     <section id="showcase-view">
-      <div class="hero">
-        <div id="brand-domain" class="serif" style="font-style:italic;font-size:23px;color:var(--taupe);">Thiepwedding.vercel.app</div>
-        <h1 class="serif">Chọn Mẫu Thiệp Cưới</h1>
-        <p>Chọn mẫu thiệp mong muốn, nhập thông tin, chọn nhạc nền, tải riêng <strong>ảnh chung cô dâu chú rể</strong>, <strong>mã QR nhận tiền hai bên</strong> và <strong>album 10 ảnh</strong> rồi bấm <strong>Tạo thiệp</strong>.</p>
+      <div class="lp-hero">
+        <svg class="lp-flora lp-flora-tl" viewBox="0 0 190 176" aria-hidden="true"><path d="M158 -8 C122 22 78 12 50 52 C30 82 46 112 24 156" fill="none" stroke="url(#gGold)" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M158 -8 C122 22 78 12 50 52 C30 82 46 112 24 156" fill="none" stroke="#fff6d8" stroke-opacity=".6" stroke-width=".8" stroke-linecap="round" transform="translate(-1 -.8)"/>
+<path d="M118 -8 C104 12 76 6 60 34 C46 58 56 80 40 108" fill="none" stroke="url(#gWine)" stroke-width="2.8" stroke-linecap="round" opacity=".92"/>
+<use href="#dfPlume" transform="translate(4 2) rotate(116) scale(1.08) translate(0 -100)"/>
+<use href="#dfPlume" transform="translate(2 6) rotate(154) scale(1.0) translate(0 -100)"/>
+<use href="#dfPlume" transform="translate(4 4) rotate(134) scale(0.78) translate(0 -100)"/>
+<use href="#dfWheat" transform="translate(0 22) rotate(100) scale(1.0) translate(0 -110)"/>
+<use href="#dfWheat" transform="translate(20 0) rotate(170) scale(0.96) translate(0 -110)"/>
+<use href="#dfEuca" transform="translate(2 14) rotate(110) scale(1.0) translate(0 -98)"/>
+<use href="#dfEuca" transform="translate(10 2) rotate(160) scale(0.92) translate(0 -98)"/>
+<use href="#dfBaby" transform="translate(6 6) rotate(128) scale(1.2) translate(0 -90)"/>
+<use href="#dfBaby" transform="translate(6 6) rotate(148) scale(1.05) translate(0 -90)"/>
+<use href="#dfBaby" transform="translate(0 12) rotate(112) scale(0.95) translate(0 -90)"/>
+<use href="#dfRoseA" transform="translate(40 38) scale(.92)"/>
+<use href="#dfRoseB" transform="translate(16 68) rotate(20) scale(.64)"/>
+<use href="#dfRoseC" transform="translate(72 24) rotate(-24) scale(.5)"/></svg>
+        <svg class="lp-flora lp-flora-br" viewBox="0 0 190 176" aria-hidden="true"><path d="M158 -8 C122 22 78 12 50 52 C30 82 46 112 24 156" fill="none" stroke="url(#gGold)" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M158 -8 C122 22 78 12 50 52 C30 82 46 112 24 156" fill="none" stroke="#fff6d8" stroke-opacity=".6" stroke-width=".8" stroke-linecap="round" transform="translate(-1 -.8)"/>
+<path d="M118 -8 C104 12 76 6 60 34 C46 58 56 80 40 108" fill="none" stroke="url(#gWine)" stroke-width="2.8" stroke-linecap="round" opacity=".92"/>
+<use href="#dfPlume" transform="translate(4 2) rotate(116) scale(1.08) translate(0 -100)"/>
+<use href="#dfPlume" transform="translate(2 6) rotate(154) scale(1.0) translate(0 -100)"/>
+<use href="#dfPlume" transform="translate(4 4) rotate(134) scale(0.78) translate(0 -100)"/>
+<use href="#dfWheat" transform="translate(0 22) rotate(100) scale(1.0) translate(0 -110)"/>
+<use href="#dfWheat" transform="translate(20 0) rotate(170) scale(0.96) translate(0 -110)"/>
+<use href="#dfEuca" transform="translate(2 14) rotate(110) scale(1.0) translate(0 -98)"/>
+<use href="#dfEuca" transform="translate(10 2) rotate(160) scale(0.92) translate(0 -98)"/>
+<use href="#dfBaby" transform="translate(6 6) rotate(128) scale(1.2) translate(0 -90)"/>
+<use href="#dfBaby" transform="translate(6 6) rotate(148) scale(1.05) translate(0 -90)"/>
+<use href="#dfBaby" transform="translate(0 12) rotate(112) scale(0.95) translate(0 -90)"/>
+<use href="#dfRoseA" transform="translate(40 38) scale(.92)"/>
+<use href="#dfRoseB" transform="translate(16 68) rotate(20) scale(.64)"/>
+<use href="#dfRoseC" transform="translate(72 24) rotate(-24) scale(.5)"/></svg>
+        <div class="lp-kicker"><span>Thiệp cưới online</span></div>
+        <h1 class="lp-title">Gửi lời mời<br />trọn vẹn yêu thương</h1>
+        <div class="lp-orn" aria-hidden="true"><span></span><svg class="lp-logo" viewBox="0 0 44 30" aria-hidden="true"><path d="M13 26 C5 19.5 2 15.5 2 11 C2 7.2 4.7 4.6 8 4.6 C10.2 4.6 12 5.8 13 7.8 C14 5.8 15.8 4.6 18 4.6 C21.3 4.6 24 7.2 24 11 C24 15.5 21 19.5 13 26Z" fill="none" stroke="url(#gGold)" stroke-width="2" stroke-linejoin="round"/><path d="M29 25.4 C21.5 19.4 18.6 15.6 18.6 11.4 C18.6 8 21.1 5.6 24.2 5.6 C26.3 5.6 28 6.7 29 8.5 C30 6.7 31.7 5.6 33.8 5.6 C36.9 5.6 39.4 8 39.4 11.4 C39.4 15.6 36.5 19.4 29 25.4Z" fill="none" stroke="url(#gGold)" stroke-width="2" stroke-linejoin="round"/></svg><span></span></div>
+        <p class="lp-sub">Tạo thiệp cưới online đẹp chỉ trong vài phút. Ảnh cưới, nhạc nền, bản đồ, mã QR mừng cưới và xác nhận tham dự, gửi khách bằng một đường link.</p>
+        <div class="lp-cta">
+          <a class="lp-btn lp-btn-main" href="#mau-thiep">Chọn mẫu ngay <span aria-hidden="true">→</span></a>
+          <a id="hero-sample" class="lp-btn lp-btn-ghost" href="thiep-1.html?view=1">Xem thiệp mẫu</a>
+        </div>
+        <div class="lp-trust"><span>✓ Làm & xem thử miễn phí</span><span>✓ Chỉ trả phí khi gửi khách</span></div>
       </div>
-      <div id="price-box" class="hero" style="margin-top:16px;padding:16px;">
-        <div style="font-size:13px;color:var(--muted);">Làm thiệp miễn phí, xem thử thoải mái. Chỉ trả phí khi muốn gửi cho khách.</div>
-        <div class="serif" style="font-size:30px;color:var(--taupe-dark);margin-top:4px;" id="price-line"></div>
-        <div style="font-size:12.5px;color:var(--muted);margin-top:2px;" id="valid-line"></div>
+
+      <div class="lp-features">
+          <div class="lp-feat"><div class="lp-feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="10.5" r="1.8"/><path d="M21 16l-5-5-8 8"/></svg></div><div><div class="lp-feat-t">Ảnh cưới & album</div><div class="lp-feat-d">Ảnh bìa polaroid, album 10 ảnh vuốt tay</div></div></div>
+          <div class="lp-feat"><div class="lp-feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></div><div><div class="lp-feat-t">Nhạc nền</div><div class="lp-feat-d">Phát nhạc khi khách mở thiệp</div></div></div>
+          <div class="lp-feat"><div class="lp-feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><div><div class="lp-feat-t">Lịch & bản đồ</div><div class="lp-feat-d">Ngày âm dương, chỉ đường tới tiệc</div></div></div>
+          <div class="lp-feat"><div class="lp-feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg></div><div><div class="lp-feat-t">QR mừng cưới</div><div class="lp-feat-d">Tài khoản nhà trai & nhà gái</div></div></div>
+          <div class="lp-feat"><div class="lp-feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></div><div><div class="lp-feat-t">Xác nhận tham dự</div><div class="lp-feat-d">Khách gửi lời chúc, bạn xem danh sách</div></div></div>
+          <div class="lp-feat"><div class="lp-feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></div><div><div class="lp-feat-t">Gửi bằng một link</div><div class="lp-feat-d">Qua Zalo, Messenger, có tên từng khách</div></div></div>
+      </div>
+
+      <div class="lp-section-head" id="mau-thiep">
+        <div class="lp-kicker"><span>Bộ sưu tập</span></div>
+        <h2 class="lp-h2">Mẫu thiệp cưới</h2>
       </div>
       <div id="template-cards" class="tpl-grid"></div>
+
+      <div class="lp-section-head">
+        <div class="lp-kicker"><span>Đơn giản</span></div>
+        <h2 class="lp-h2">3 bước có thiệp</h2>
+      </div>
+      <ol class="lp-steps">
+        <li><span class="lp-step-n">1</span><div><strong>Chọn mẫu</strong><p>Xem thử mẫu thiệp, chọn mẫu bạn thích.</p></div></li>
+        <li><span class="lp-step-n">2</span><div><strong>Nhập thông tin & ảnh</strong><p>Tên cô dâu chú rể, ngày cưới, địa điểm, ảnh và nhạc.</p></div></li>
+        <li><span class="lp-step-n">3</span><div><strong>Kích hoạt & gửi link</strong><p>Chuyển khoản, thiệp được kích hoạt, gửi link cho khách.</p></div></li>
+      </ol>
+
+      <div id="price-box" class="lp-price">
+        <div class="lp-kicker"><span>Chi phí</span></div>
+        <div class="lp-price-num" id="price-line"></div>
+        <div class="lp-price-valid" id="valid-line"></div>
+        <ul class="lp-price-list">
+          <li>Đầy đủ ảnh, album, nhạc nền, bản đồ</li>
+          <li>Mã QR mừng cưới hai bên</li>
+          <li>Danh sách khách xác nhận & lời chúc</li>
+          <li>Sửa thiệp không giới hạn</li>
+        </ul>
+        <a class="lp-btn lp-btn-main" href="#mau-thiep">Bắt đầu tạo thiệp</a>
+        <div class="lp-price-note">Làm thiệp và xem thử miễn phí. Chỉ trả phí khi muốn gửi cho khách.</div>
+      </div>
     </section>
 
     <section id="editor-view">
@@ -523,9 +873,13 @@
       <div id="status-note" class="status-note"></div>
     </section>
   </main>
-  <footer style="text-align:center;font-size:12px;color:var(--muted);padding:10px 14px 0;">
-    <a href="dieu-khoan.html" style="color:var(--taupe-dark);">Điều khoản &amp; Chính sách dữ liệu</a>
-    <span id="footer-contact"></span>
+  <footer class="lp-footer">
+    <div class="lp-footer-brand"><svg class="lp-logo" viewBox="0 0 44 30" aria-hidden="true"><path d="M13 26 C5 19.5 2 15.5 2 11 C2 7.2 4.7 4.6 8 4.6 C10.2 4.6 12 5.8 13 7.8 C14 5.8 15.8 4.6 18 4.6 C21.3 4.6 24 7.2 24 11 C24 15.5 21 19.5 13 26Z" fill="none" stroke="url(#gGold)" stroke-width="2" stroke-linejoin="round"/><path d="M29 25.4 C21.5 19.4 18.6 15.6 18.6 11.4 C18.6 8 21.1 5.6 24.2 5.6 C26.3 5.6 28 6.7 29 8.5 C30 6.7 31.7 5.6 33.8 5.6 C36.9 5.6 39.4 8 39.4 11.4 C39.4 15.6 36.5 19.4 29 25.4Z" fill="none" stroke="url(#gGold)" stroke-width="2" stroke-linejoin="round"/></svg><span>thiepwedding.com</span></div>
+    <div class="lp-footer-links">
+      <a href="dieu-khoan.html">Điều khoản &amp; Chính sách dữ liệu</a>
+      <span id="footer-contact"></span>
+    </div>
+    <div class="lp-footer-copy">© <span id="footer-year">2026</span> thiepwedding.com</div>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -708,8 +1062,11 @@
       document.getElementById("brand-domain").textContent = C.SITE_DOMAIN;
       document.getElementById("price-line").textContent = C.PRICE_TEXT;
       document.getElementById("valid-line").textContent = C.VALID_TEXT;
+      const hs = document.getElementById("hero-sample");
+      if (hs && TEMPLATE_LIST[0]) hs.href = sampleLink(TEMPLATE_LIST[0]);
+      document.getElementById("footer-year").textContent = new Date().getFullYear();
       if (!/CHƯA/i.test(C.ZALO_PHONE)) {
-        document.getElementById("footer-contact").innerHTML = ' • Hỗ trợ Zalo: <a href="https://zalo.me/' + encodeURIComponent(C.ZALO_PHONE) + '" style="color:var(--taupe-dark);">' + TW.esc(C.ZALO_PHONE) + '</a>';
+        document.getElementById("footer-contact").innerHTML = 'Hỗ trợ Zalo: <a href="https://zalo.me/' + encodeURIComponent(C.ZALO_PHONE) + '">' + TW.esc(C.ZALO_PHONE) + '</a>';
       }
     })();
 

@@ -11,7 +11,7 @@
     SUPABASE_ANON_KEY: "sb_publishable_xMQQTctDJjpMao0TPs9zNA_w6RfkJgt",
     BUCKET: "wedding-photos",
 
-    SITE_DOMAIN: "Thiepwedding.vercel.app",   // đổi thành tên miền riêng khi có
+    SITE_DOMAIN: "thiepwedding.com",          // tên miền hiển thị trên trang
     PRICE_TEXT: "199.000đ",                   // giá hiển thị cho khách
     VALID_TEXT: "Thiệp hoạt động 12 tháng",   // thời hạn hiển thị cho khách
 
