@@ -136,17 +136,12 @@
 
   <div id="toast" class="toast"></div>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="cloud.js"></script>
   <script>
     const KEY_STORE = "tw_admin_key";
     const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-    let sb = null;
-    try {
-      const C = window.TW && window.TW.CONFIG;
-      sb = window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY);
-    } catch (e) { console.error(e); }
+    const sbReady = (window.TW && TW.client) ? TW.client() : Promise.resolve(null);
 
     let adminKey = "";
     let tab = "draft";
@@ -183,7 +178,8 @@
       return "Lỗi: " + m;
     }
     async function call(name, args) {
-      if (!sb) throw new Error("Không kết nối được máy chủ. Hãy tải lại trang.");
+      const sb = await sbReady;
+      if (!sb) throw new Error("Không tải được cloud.js. Hãy kiểm tra file cloud.js đã có trên web chưa.");
       let res;
       try {
         res = await Promise.race([
