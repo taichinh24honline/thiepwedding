@@ -374,7 +374,7 @@
     }
     .polaroid-card { background: #ffffff; padding: 9px 9px 28px; box-shadow: 0 14px 28px rgba(74, 61, 53, 0.14); transform: rotate(-3.2deg); }
     .polaroid-frame-crop { width: 100%; aspect-ratio: 3 / 4.25; overflow: hidden; position: relative; background: #efe8de; display: flex; align-items: center; justify-content: center; }
-    .polaroid-frame-crop img { width: 100%; height: 100%; object-fit: contain; display: block; transform-origin: center center; }
+    .polaroid-frame-crop img { width: 100%; height: 100%; object-fit: cover; display: block; transform-origin: center center; }
 
     .hero-edit-chips { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
     .edit-photo-chip {
@@ -406,12 +406,20 @@
 
     .deck-wrap { position: relative; max-width: 340px; margin: 8px auto 0; }
     .deck-viewport { position: relative; height: 330px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-    .deck-card { position: absolute; width: 215px; aspect-ratio: 3 / 4.2; border-radius: 14px; overflow: hidden; box-shadow: 0 12px 24px rgba(74, 61, 53, 0.16); border: 2px solid #fff; background: #efe8de; display: flex; align-items: center; justify-content: center; transition: transform 0.32s ease, opacity 0.3s ease; }
-    .deck-card img { width: 100%; height: 100%; object-fit: contain; display: block; transform-origin: center center; }
-    .deck-card.prev { transform: translate3d(-82px, 0, 0) scale(0.84); opacity: 0.72; z-index: 1; }
-    .deck-card.active { transform: translate3d(0, 0, 0) scale(1); opacity: 1; z-index: 3; }
-    .deck-card.next { transform: translate3d(82px, 0, 0) scale(0.84); opacity: 0.72; z-index: 1; }
-    .deck-card.hidden-card { opacity: 0; transform: scale(0.7); pointer-events: none; z-index: 0; }
+    .deck-card {
+      position: absolute; width: 215px; aspect-ratio: 3 / 4.2; border-radius: 14px; overflow: hidden;
+      border: 2px solid #fff; background: #efe8de; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 12px 26px rgba(74, 61, 53, 0.16);
+      will-change: transform, opacity;
+      transition: transform 0.9s cubic-bezier(0.22, 0.9, 0.24, 1), opacity 0.65s ease, filter 0.65s ease, box-shadow 0.65s ease;
+    }
+    .deck-card img { width: 100%; height: 100%; object-fit: cover; display: block; transform-origin: center center; }
+    .deck-card.prev { transform: translate3d(-92px, 8px, 0) scale(0.82) rotate(-5deg); opacity: 0.62; filter: brightness(0.93) saturate(0.9); z-index: 1; }
+    .deck-card.active { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); opacity: 1; z-index: 3; box-shadow: 0 22px 40px rgba(74, 61, 53, 0.28); }
+    .deck-card.next { transform: translate3d(92px, 8px, 0) scale(0.82) rotate(5deg); opacity: 0.62; filter: brightness(0.93) saturate(0.9); z-index: 1; }
+    .deck-card.hidden-left { transform: translate3d(-160px, 14px, 0) scale(0.7) rotate(-10deg); opacity: 0; pointer-events: none; z-index: 0; }
+    .deck-card.hidden-right { transform: translate3d(160px, 14px, 0) scale(0.7) rotate(10deg); opacity: 0; pointer-events: none; z-index: 0; }
+    @media (prefers-reduced-motion: reduce) { .deck-card { transition-duration: 0.01s; } }
 
     .deck-controls { display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 10px; flex-wrap: wrap; }
     .deck-arrow { width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(122, 102, 88, 0.25); background: #fbf8f3; color: #5d4d42; font-size: 18px; cursor: pointer; }
@@ -478,7 +486,7 @@
     .music-modal-item.active { border-color: #7c685a; background: #efe5d5; }
 
     .crop-preview-stage { width: 240px; height: 290px; margin: 12px auto; border-radius: 12px; overflow: hidden; border: 2px solid #7a6658; background: #efe8de; position: relative; display: flex; align-items: center; justify-content: center; }
-    .crop-preview-stage img { width: 100%; height: 100%; object-fit: contain; display: block; transform-origin: center center; }
+    .crop-preview-stage img { width: 100%; height: 100%; object-fit: cover; display: block; transform-origin: center center; }
 
     .slider-row { margin-top: 10px; font-size: 12px; color: #55463c; }
     .slider-row label { display: flex; justify-content: space-between; font-weight: 600; margin-bottom: 4px; }
@@ -933,6 +941,7 @@
     const esc = TW.esc;
     let currentEditKey = "";     // khóa chỉnh sửa (chỉ chủ thiệp mới có)
     let cardStatus = "draft";    // draft | paid
+    let isDemoView = false;      // đang xem thiệp mẫu (không có id)
 
     function compressImageDataUrl(rawDataUrl, maxSide = 1280, quality = 0.78) {
       return new Promise((resolve) => {
@@ -1598,6 +1607,8 @@
 
       imgEl.addEventListener("pointerdown", (e) => {
         if (document.body.classList.contains("view-only-mode")) return;
+        const deckCard = imgEl.closest(".deck-card");
+        if (deckCard && !deckCard.classList.contains("active")) return;
         e.preventDefault();
         e.stopPropagation();
         pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -1799,19 +1810,39 @@
       }
     }
 
+    let deckSignature = "";
+    function deckClassFor(idx, active, total) {
+      let off = (((idx - active) % total) + total) % total;
+      if (off > total / 2) off -= total;
+      if (off === 0) return "active";
+      if (off === -1) return "prev";
+      if (off === 1) return "next";
+      return off < 0 ? "hidden-left" : "hidden-right";
+    }
+
     function renderDeck(CFG = currentCfg) {
       const list = CFG.albumPhotos && CFG.albumPhotos.length ? CFG.albumPhotos : SAMPLE_PHOTOS;
       const crops = Array.isArray(CFG.albumCrops) ? CFG.albumCrops : [];
       const total = list.length;
       const vp = document.getElementById("deck-viewport");
-      vp.innerHTML = list.map((src, idx) => {
-        let cls = "deck-card hidden-card";
-        if (idx === activeSlide) cls = "deck-card active";
-        else if (idx === (activeSlide - 1 + total) % total) cls = "deck-card prev";
-        else if (idx === (activeSlide + 1) % total) cls = "deck-card next";
-        const tr = formatCropTransform(crops[idx]);
-        return `<div class="${cls}" onclick="setDeck(${idx})"><img src="${esc(TW.safeSrc(src))}" alt="Album ảnh ${idx + 1}" style="transform:${tr}" /></div>`;
-      }).join("");
+      const sig = list.map((u) => String(u).length + ":" + String(u).slice(-24)).join("|");
+
+      if (sig !== deckSignature || vp.children.length !== total) {
+        // Ảnh thay đổi: dựng lại toàn bộ
+        deckSignature = sig;
+        vp.innerHTML = list.map((src, idx) => {
+          const cls = deckClassFor(idx, activeSlide, total);
+          const tr = formatCropTransform(crops[idx]);
+          return `<div class="deck-card ${cls}" onclick="setDeck(${idx})"><img src="${esc(TW.safeSrc(src))}" alt="Album ảnh ${idx + 1}" draggable="false" style="transform:${tr}" /></div>`;
+        }).join("");
+      } else {
+        // Chỉ đổi lớp CSS: các thẻ trượt mượt thay vì nhảy cóc
+        Array.from(vp.children).forEach((card, idx) => {
+          card.className = "deck-card " + deckClassFor(idx, activeSlide, total);
+          const img = card.querySelector("img");
+          if (img && !img.classList.contains("dragging")) img.style.transform = formatCropTransform(crops[idx]);
+        });
+      }
       document.getElementById("deck-counter").textContent = `${activeSlide + 1}/${total}`;
       bindDirectPhotoDragging();
     }
@@ -1832,8 +1863,8 @@
     function startAlbumAutoSlide() {
       if (albumTimer) clearInterval(albumTimer);
       albumTimer = setInterval(() => {
-        if (!document.hidden) stepDeck(1);
-      }, 2400);
+        if (!document.hidden && !document.querySelector(".modal-bg.open")) stepDeck(1);
+      }, 3800);
     }
 
     let autoScrollEnabled = true;
@@ -2283,9 +2314,9 @@
     async function sendRsvp() {
       const name = document.getElementById("guest-name-inp").value.trim();
       if (!name) return showToastBar("Vui lòng nhập tên của bạn");
-      if (!isViewOnlyCard) {
+      if (!isViewOnlyCard || isDemoView) {
         toggleRsvp(false);
-        return showToastBar("Đây là bản xem thử. Khách sẽ gửi được sau khi thiệp được kích hoạt");
+        return showToastBar(isDemoView ? "Đây là thiệp mẫu. Thiệp thật sẽ lưu xác nhận của khách" : "Đây là bản xem thử. Khách sẽ gửi được sau khi thiệp được kích hoạt");
       }
       const attend = document.getElementById("guest-attend-inp").value;
       const wish = document.getElementById("guest-wish-inp").value.trim();
@@ -2301,7 +2332,93 @@
       }
     }
 
+    // ===== Hiệu ứng lá rơi nhẹ nhàng =====
+    function startLeafFall() {
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if (document.getElementById("leaf-fall")) return;
+      const cv = document.createElement("canvas");
+      cv.id = "leaf-fall";
+      cv.setAttribute("aria-hidden", "true");
+      cv.style.cssText = "position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:7;";
+      document.body.appendChild(cv);
+      const ctx = cv.getContext("2d");
+      if (!ctx) return;
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      let W = 0, H = 0;
+      function resize() {
+        W = window.innerWidth; H = window.innerHeight;
+        cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener("resize", resize);
+
+      const COLORS = ["#c9a66b", "#b59a6a", "#a9a97c", "#8f9a6b", "#d8bf90", "#c4a484"];
+      const COUNT = W < 500 ? 14 : 22;
+      function makeLeaf(initial) {
+        return {
+          x: Math.random() * W,
+          y: initial ? Math.random() * H : -30 - Math.random() * H * 0.35,
+          s: 6 + Math.random() * 8,
+          vy: 26 + Math.random() * 34,
+          sway: 16 + Math.random() * 26,
+          f: 0.5 + Math.random() * 0.9,
+          ph: Math.random() * 6.283,
+          rot: Math.random() * 6.283,
+          vr: (Math.random() - 0.5) * 1.3,
+          flip: Math.random() * 6.283,
+          vf: 1 + Math.random() * 1.6,
+          a: 0.45 + Math.random() * 0.4,
+          c: COLORS[(Math.random() * COLORS.length) | 0],
+          t: 0
+        };
+      }
+      const leaves = Array.from({ length: COUNT }, () => makeLeaf(true));
+
+      function drawLeaf(l) {
+        const s = l.s;
+        ctx.save();
+        ctx.translate(l.x, l.y);
+        ctx.rotate(l.rot);
+        ctx.scale(1, 0.35 + 0.65 * Math.abs(Math.cos(l.flip)));
+        ctx.globalAlpha = l.a;
+        ctx.fillStyle = l.c;
+        ctx.beginPath();
+        ctx.moveTo(0, -s);
+        ctx.bezierCurveTo(s * 0.8, -s * 0.4, s * 0.8, s * 0.5, 0, s);
+        ctx.bezierCurveTo(-s * 0.8, s * 0.5, -s * 0.8, -s * 0.4, 0, -s);
+        ctx.fill();
+        ctx.globalAlpha = l.a * 0.6;
+        ctx.strokeStyle = "rgba(255,255,255,0.55)";
+        ctx.lineWidth = 0.8;
+        ctx.beginPath();
+        ctx.moveTo(0, -s * 0.85);
+        ctx.lineTo(0, s * 0.85);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      let last = performance.now();
+      function frame(now) {
+        const dt = Math.min(0.05, (now - last) / 1000);
+        last = now;
+        ctx.clearRect(0, 0, W, H);
+        for (const l of leaves) {
+          l.t += dt;
+          l.y += l.vy * dt;
+          l.x += Math.sin(l.t * l.f + l.ph) * l.sway * dt;
+          l.rot += (l.vr + Math.cos(l.t * l.f + l.ph) * 0.35) * dt;
+          l.flip += l.vf * dt;
+          if (l.y > H + 30 || l.x < -40 || l.x > W + 40) Object.assign(l, makeLeaf(false));
+          drawLeaf(l);
+        }
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+
     (async function boot() {
+      try { startLeafFall(); } catch (_) {}
       initFloatingPetals();
       const qs = new URLSearchParams(window.location.search);
       const cardIdFromUrl = (qs.get("id") || "").trim();
@@ -2330,6 +2447,14 @@
       // Có id mà không có khóa => chỉ được xem, không được sửa
       const viewOnly = wantsView || (!!cardIdFromUrl && !editKey);
       applyViewModeState(viewOnly);
+      isDemoView = viewOnly && !cardIdFromUrl;
+      if (isDemoView) {
+        const back = document.createElement("a");
+        back.href = "index.html";
+        back.textContent = "← Quay lại chọn mẫu";
+        back.style.cssText = "position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:10px;z-index:90;padding:8px 14px;border-radius:999px;background:rgba(85,70,60,.88);color:#fbf7f0;font:600 12.5px system-ui,sans-serif;text-decoration:none;backdrop-filter:blur(6px);";
+        document.body.appendChild(back);
+      }
 
       if (viewOnly) {
         // KHÁCH XEM: chỉ lấy dữ liệu từ máy chủ, và chỉ thiệp đã kích hoạt mới mở được
