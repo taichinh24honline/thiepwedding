@@ -16,6 +16,7 @@
       --ok: #2f7a46; --ok-bg: #e7f3ea; --err: #b3261e; --err-bg: #fbeaea;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
     html { -webkit-text-size-adjust: 100%; }
     body { font-family: 'Be Vietnam Pro', system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; min-height: 100dvh; }
     button { font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -183,7 +184,17 @@
     }
     async function call(name, args) {
       if (!sb) throw new Error("Không kết nối được máy chủ. Hãy tải lại trang.");
-      const { data, error } = await sb.rpc(name, { p_key: adminKey, ...args });
+      let res;
+      try {
+        res = await Promise.race([
+          sb.rpc(name, { p_key: adminKey, ...args }),
+          new Promise((_, rej) => setTimeout(() => rej(new Error("TIMEOUT")), 20000))
+        ]);
+      } catch (e) {
+        if (e.message === "TIMEOUT") throw new Error("Máy chủ không phản hồi sau 20 giây. Kiểm tra mạng hoặc vào Supabase xem dự án có đang bị tạm dừng (Paused) không, rồi bấm ↻.");
+        throw new Error(friendly(e));
+      }
+      const { data, error } = res;
       if (error) {
         const msg = friendly(error);
         if (msg === "BAD_KEY") {
@@ -198,6 +209,7 @@
 
     /* ---------- giao diện ---------- */
     function showGate(msg, kind) {
+      delete document.getElementById("app").dataset.loaded;
       document.getElementById("app").hidden = true;
       document.getElementById("top-actions").hidden = true;
       document.getElementById("gate").hidden = false;
@@ -306,6 +318,11 @@
       if (!adminKey) return showGate("", "");
       if (loadingNow) return;
       loadingNow = true;
+      const firstLoad = !document.getElementById("app").dataset.loaded;
+      if (firstLoad) {
+        showApp();
+        document.getElementById("list").innerHTML = '<div class="empty">Đang tải danh sách…</div>';
+      }
       const btn = document.getElementById("btn-refresh");
       btn.classList.add("spin");
       try {
@@ -314,13 +331,16 @@
           call("admin_list_cards", { p_status: "paid" })
         ]);
         cache.draft = d; cache.paid = p;
+        document.getElementById("app").dataset.loaded = "1";
         showApp();
         render(flashId);
         if (manual === true) toast("Đã tải lại danh sách");
       } catch (e) {
         if (e.message !== "BAD_KEY") {
-          if (document.getElementById("app").hidden) showGate(e.message, "err");
-          else setResult("result", e.message, "err");
+          setResult("result", e.message, "err");
+          if (!document.getElementById("app").dataset.loaded) {
+            document.getElementById("list").innerHTML = '<div class="empty">Chưa tải được danh sách. Bấm nút ↻ ở góc trên để thử lại.</div>';
+          }
         }
       } finally {
         loadingNow = false;
