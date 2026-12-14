@@ -4,17 +4,32 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>thiepwedding.com — Thiệp cưới online</title>
-  <meta property="og:title" content="thiepwedding.com — Thiệp cưới online" />
-  <meta property="og:description" content="Tạo thiệp cưới online đẹp trong vài phút: ảnh cưới, nhạc nền, bản đồ, mã QR mừng cưới, xác nhận tham dự." />
-  <meta property="og:site_name" content="thiepwedding.com" />
-  <meta property="og:type" content="website" />
   <meta name="description" content="Tạo thiệp cưới online đẹp trong vài phút: ảnh cưới, nhạc nền, bản đồ, mã QR mừng cưới, xác nhận tham dự. Gửi khách bằng một đường link." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Be+Vietnam+Pro:wght@400;500;600;700&family=Great+Vibes&family=Dancing+Script:wght@500;600&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --bg: #f6f0e6;
+      --card: #fbf7f0;
+      --card-alt: #f3ece0;
+      --ink: #4a3d35;
+      --muted: #8c7b70;
+      --border: rgba(122, 102, 88, 0.22);
+      --taupe: #7c685a;
+      --taupe-dark: #55463c;
+      --gold: #c9a66b;
+    }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      padding-bottom: 64px;
+    }
 
     .serif { font-family: 'Cormorant Garamond', serif; font-weight: 700; }
 
@@ -48,7 +63,54 @@
     .back-btn.show { display: inline-block; }
 
     .container { max-width: 960px; margin: 0 auto; padding: 20px 14px; }
+
+    .hero {
+      text-align: center;
+      padding: 26px 16px;
+      border-radius: 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 24px rgba(74, 61, 53, 0.05);
+    }
+
+    .hero h1 { font-size: clamp(28px, 6vw, 40px); color: var(--taupe-dark); line-height: 1.15; margin-bottom: 8px; }
+    .hero p { font-size: 13.5px; color: var(--muted); max-width: 540px; margin: 0 auto; }
+
+    .tpl-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .tpl-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(74, 61, 53, 0.06);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tpl-thumb { height: 215px; position: relative; background: var(--card-alt); }
     .tpl-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .tpl-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(85, 70, 60, 0.92);
+      color: #fbf7f0;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .tpl-body { padding: 15px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .tpl-body h2 { font-size: 22px; color: var(--taupe-dark); margin-bottom: 4px; }
+    .tpl-body p { font-size: 13px; color: var(--muted); }
 
     .btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
 
@@ -107,9 +169,21 @@
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
     @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
 
+    .sec-divider {
+      grid-column: 1 / -1;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--taupe-dark);
+      background: var(--card-alt);
+      border-left: 3px solid var(--gold);
+      padding: 7px 12px;
+      border-radius: 8px;
+      margin-top: 6px;
+    }
 
     .photo-upload-card { background: #fff; border: 1px solid #d8c8b6; border-radius: 16px; padding: 14px; }
     .photo-card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+    .photo-card-title { font-size: 13.5px; font-weight: 700; color: var(--taupe-dark); }
     .photo-pill-count { font-size: 11.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--card-alt); color: var(--taupe-dark); }
     .photo-card-desc { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
 
@@ -171,6 +245,7 @@
     }
     .field small { display: block; font-size: 11px; color: var(--muted); margin-top: 6px; }
     .span-all { grid-column: 1 / -1; }
+    .submit-bar { margin-top: 22px; display: flex; gap: 10px; flex-wrap: wrap; }
     .status-note { margin-top: 10px; font-size: 12.5px; color: #6e5e53; min-height: 18px; }
 
     /* ===== Form gọn gàng: mục gập/mở ===== */
@@ -187,7 +262,7 @@
     details.sec[open] > summary { border-bottom: 1px solid var(--border); background: #fdfaf5; }
     .sec-body.form-grid { margin-top: 0; padding: 14px; gap: 12px; }
     .sec-body .photo-upload-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
-    .photo-card-title { font-weight: 700; color: var(--taupe-dark); font-size: 13px; }
+    .photo-card-title { font-size: 13px; }
 
     /* Ô nhập: không tràn khung, không bị iPhone phóng to */
     .field input { min-width: 0; max-width: 100%; box-sizing: border-box; }
@@ -198,42 +273,14 @@
     }
 
     /* Nút tạo thiệp luôn nằm dưới màn hình khi đang điền */
-    .submit-bar {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      position: sticky;
-      bottom: 0;
-      z-index: 20;
-      margin-top: 16px;
-      padding: 12px 0 calc(12px + env(safe-area-inset-bottom, 0px));
-      background: linear-gradient(180deg, rgba(251,247,240,0), var(--card) 28%);
-    }
+    .submit-bar { position: sticky; bottom: 0; z-index: 20; margin-top: 16px; padding: 12px 0 calc(12px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(180deg, rgba(251,247,240,0), var(--card) 28%); }
 
     /* ================= TRANG ĐẦU — thiepwedding.com ================= */
-    :root {
-      --bg: #f6f0e6;
-      --card: #fbf7f0;
-      --card-alt: #f3ece0;
-      --ink: #4a3d35;
-      --muted: #8c7b70;
-      --border: rgba(122, 102, 88, 0.22);
-      --taupe: #7c685a;
-      --taupe-dark: #55463c;
-      --gold: #c9a66b;
-      --wine: #7a2630;
-      --wine-d: #5f1a25;
-      --gold-l: #e6c985;
-    }
+    :root { --wine: #7a2630; --wine-d: #5f1a25; --gold-l: #e6c985; }
     html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Be Vietnam Pro', sans-serif;
-      color: var(--ink);
-      line-height: 1.55;
-      padding-bottom: 64px;
-      background: radial-gradient(70% 40% at 50% 0%, #fbf4e8 0%, transparent 70%),
-      var(--bg);
-    }
+    body { background:
+      radial-gradient(70% 40% at 50% 0%, #fbf4e8 0%, transparent 70%),
+      var(--bg); }
     .lp-brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-family: 'Cormorant Garamond', serif;
       font-size: 21px; font-weight: 700; color: var(--wine); letter-spacing: 0.2px; }
     .lp-logo { width: 30px; height: 21px; flex: none; overflow: visible; }
@@ -285,35 +332,15 @@
     .lp-section-head { text-align: center; margin: 40px 0 4px; scroll-margin-top: 76px; }
     .lp-h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(28px, 7.5vw, 36px); font-weight: 700; color: var(--wine); margin-top: 6px; line-height: 1.15; }
 
-    .tpl-grid { display: grid; gap: 16px; margin-top: 16px; grid-template-columns: repeat(auto-fill, minmax(280px, 380px)); justify-content: center; }
+    .tpl-grid { margin-top: 16px; grid-template-columns: repeat(auto-fill, minmax(280px, 380px)); justify-content: center; }
     @media (max-width: 640px) { .tpl-grid { grid-template-columns: 1fr; } }
-    .tpl-card {
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      border: 1.5px solid #dcc394;
-      border-radius: 22px;
-      box-shadow: 0 16px 34px rgba(74, 50, 40, 0.1);
-      background: #fffaf2;
-    }
-    .tpl-thumb { position: relative; background: var(--card-alt); height: 260px; }
+    .tpl-card { border: 1.5px solid #dcc394; border-radius: 22px; box-shadow: 0 16px 34px rgba(74, 50, 40, 0.1); background: #fffaf2; }
+    .tpl-thumb { height: 260px; }
     .tpl-thumb::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(40, 24, 20, 0.35)); pointer-events: none; }
-    .tpl-badge {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      font-weight: 600;
-      border-radius: 999px;
-      background: rgba(255, 250, 242, 0.92);
-      color: var(--wine);
-      border: 1px solid rgba(201, 162, 87, 0.6);
-      font-size: 11.5px;
-      padding: 5px 12px;
-      z-index: 1;
-    }
-    .tpl-body { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; padding: 18px; }
-    .tpl-body h2 { margin-bottom: 4px; font-size: 26px; color: var(--wine); }
-    .tpl-body p { color: var(--muted); font-size: 13.5px; line-height: 1.6; }
+    .tpl-badge { background: rgba(255, 250, 242, 0.92); color: var(--wine); border: 1px solid rgba(201, 162, 87, 0.6); font-size: 11.5px; padding: 5px 12px; z-index: 1; }
+    .tpl-body { padding: 18px; }
+    .tpl-body h2 { font-size: 26px; color: var(--wine); }
+    .tpl-body p { font-size: 13.5px; line-height: 1.6; }
     .tpl-card .btn-primary { background: linear-gradient(180deg, #912f3a 0%, var(--wine-d) 100%); border: 2px solid #d9b66f; color: #fff7ea; font-size: 14px; }
     .tpl-card .btn-secondary { color: var(--wine); border: 1.5px solid rgba(201, 162, 87, 0.7); text-decoration: none; font-weight: 700; }
 
@@ -357,7 +384,6 @@
       .lp-hero { padding: 58px 16px 34px; }
       .lp-features { grid-template-columns: 1fr; }
     }
-  
   </style>
 </head>
 <body>
@@ -870,6 +896,7 @@
     <div class="lp-footer-copy">© <span id="footer-year">2026</span> thiepwedding.com</div>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="cloud.js"></script>
   <script>
     const TEMPLATE_LIST = [
@@ -1078,9 +1105,6 @@
       } else if (loc && loc.q) {
         target = loc.q;
         msg = `✓ Đã đọc được địa điểm "${loc.q}". Kiểm tra bản đồ bên dưới, nếu lệch hãy nhập toạ độ.`; kind = "warn";
-      } else if (link && !/^https?:\/\//i.test(link)) {
-        msg = "Link bản đồ phải bắt đầu bằng https:// (copy từ Google Maps).";
-        kind = "warn";
       } else if (link) {
         msg = TW.isShortMapLink(link)
           ? "Link rút gọn (maps.app.goo.gl) không đọc được vị trí. Nút mở bản đồ vẫn đúng chỗ ghim, nhưng ảnh bản đồ trên thiệp sẽ không hiện. Muốn hiện: mở Google Maps, giữ ngón tay lên đúng vị trí tiệc, sao chép dãy toạ độ (VD 10.7946, 106.6670) rồi dán vào ô Toạ độ."

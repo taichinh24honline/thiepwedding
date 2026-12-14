@@ -47,111 +47,17 @@
     return isLocal ? location.origin : SITE.origin;
   }
 
-  /* ---------- kết nối Supabase: không bao giờ để trang đứng chờ ----------
-     1) Tải thư viện supabase-js ở chế độ nền: jsdelivr trước, sau 2,5 giây chưa xong thì tải song song unpkg.
-     2) Cả hai không tải được → dùng bộ kết nối dự phòng gọi thẳng API của Supabase. */
-  const LIB_SOURCES = [
-    "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2",
-    "https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js"
-  ];
-  const hasLib = () => !!(window.supabase && typeof window.supabase.createClient === "function");
-
-  // Bộ kết nối dự phòng: chỉ những gì trang này dùng (rpc, đọc 1 thiệp, tải ảnh lên)
-  function miniClient(url, key) {
-    const base = url.replace(/\/+$/, "");
-    const headers = { apikey: key, Authorization: "Bearer " + key };
-    async function call(path, opts) {
-      const ctl = typeof AbortController !== "undefined" ? new AbortController() : null;
-      const timer = ctl ? setTimeout(() => ctl.abort(), 30000) : null;
-      try {
-        const r = await fetch(base + path, Object.assign({}, opts, { signal: ctl && ctl.signal }));
-        const text = await r.text();
-        let body = null;
-        try { body = text ? JSON.parse(text) : null; } catch (_) { body = text; }
-        if (!r.ok) {
-          const err = body && typeof body === "object" ? body : { message: String(body || r.statusText) };
-          if (err.statusCode == null) err.statusCode = String(r.status);
-          return { data: null, error: err };
-        }
-        return { data: body, error: null };
-      } catch (e) {
-        return { data: null, error: { message: e && e.name === "AbortError" ? "Failed to fetch (timeout)" : "Failed to fetch" } };
-      } finally { if (timer) clearTimeout(timer); }
-    }
-    return {
-      rpc: (fn, args) => call("/rest/v1/rpc/" + encodeURIComponent(fn), {
-        method: "POST", headers: Object.assign({ "Content-Type": "application/json" }, headers), body: JSON.stringify(args || {})
-      }),
-      from: (table) => ({
-        select: (cols) => {
-          const filters = [];
-          const q = {
-            eq: (c, v) => { filters.push(encodeURIComponent(c) + "=eq." + encodeURIComponent(v)); return q; },
-            maybeSingle: async () => {
-              const r = await call("/rest/v1/" + encodeURIComponent(table) + "?select=" + encodeURIComponent(cols) + (filters.length ? "&" + filters.join("&") : ""),
-                { method: "GET", headers: Object.assign({ Accept: "application/json" }, headers) });
-              return r.error ? r : { data: Array.isArray(r.data) ? (r.data[0] || null) : r.data, error: null };
-            }
-          };
-          return q;
-        }
-      }),
-      storage: {
-        from: (bucket) => ({
-          upload: (path, blob, opt) => call("/storage/v1/object/" + bucket + "/" + path, {
-            method: "POST",
-            headers: Object.assign({
-              "Content-Type": (opt && opt.contentType) || (blob && blob.type) || "application/octet-stream",
-              "cache-control": "max-age=" + ((opt && opt.cacheControl) || "3600"),
-              "x-upsert": String(!!(opt && opt.upsert))
-            }, headers),
-            body: blob
-          }),
-          getPublicUrl: (path) => ({ data: { publicUrl: base + "/storage/v1/object/public/" + bucket + "/" + path } })
-        })
-      }
-    };
+  let sbClient = null;
+  try {
+    sbClient = window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY);
+  } catch (e) {
+    console.error("Không khởi tạo được Supabase:", e);
   }
-
-  // Tải thư viện: bắt đầu với jsdelivr; sau 2,5 giây chưa xong thì tải song song unpkg; nguồn nào xong trước dùng nguồn đó
-  function fetchLibFast() {
-    return new Promise((resolve) => {
-      let done = false, failed = 0;
-      LIB_SOURCES.forEach((src, i) => {
-        setTimeout(async () => {
-          if (done) return;
-          try {
-            const ctl = typeof AbortController !== "undefined" ? new AbortController() : null;
-            const t = setTimeout(() => ctl && ctl.abort(), 8000);
-            const r = await fetch(src, { signal: ctl && ctl.signal, mode: "cors", credentials: "omit" });
-            const code = r.ok ? await r.text() : "";
-            clearTimeout(t);
-            if (!r.ok || !code) throw new Error("HTTP " + r.status);
-            if (done) return;
-            done = true;
-            const el = document.createElement("script");
-            el.text = code;
-            document.head.appendChild(el);
-            resolve(true);
-          } catch (_) {
-            if (++failed === LIB_SOURCES.length && !done) { done = true; resolve(false); }
-          }
-        }, i * 2500);
-      });
-    });
+  // Nếu thư viện không tải được, trang vẫn chạy (nhạc, giao diện...) chỉ các chức năng lưu/đọc báo lỗi.
+  function need() {
+    if (!sbClient) throw new Error("Không kết nối được máy chủ. Hãy tải lại trang.");
+    return sbClient;
   }
-
-  let clientMode = "";
-  const clientReady = (async () => {
-    if (!hasLib()) { try { await fetchLibFast(); } catch (_) {} }
-    if (hasLib()) {
-      try { clientMode = "supabase-js"; return window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY); }
-      catch (e) { console.error("Không khởi tạo được supabase-js:", e); }
-    }
-    clientMode = "mini";
-    return miniClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY);
-  })();
-  const need = () => clientReady;
 
   /* ---------- tiện ích ---------- */
   function esc(v) {
@@ -239,13 +145,13 @@
     const ext = mime === "image/webp" ? "webp" : mime === "image/png" ? "png" : "jpg";
     const hash = (await sha256Hex(packed)).slice(0, 24);
     const path = cardId + "/" + hash + "." + ext;
-    const { error } = await (await need()).storage.from(CONFIG.BUCKET).upload(path, dataUrlToBlob(packed), {
+    const { error } = await need().storage.from(CONFIG.BUCKET).upload(path, dataUrlToBlob(packed), {
       contentType: mime, cacheControl: "31536000", upsert: false
     });
     if (error && !/exist|duplicate|409/i.test(String(error.message || "") + String(error.statusCode || ""))) {
       throw new Error("Không tải được ảnh lên máy chủ: " + (error.message || "lỗi không rõ"));
     }
-    const url = (await need()).storage.from(CONFIG.BUCKET).getPublicUrl(path).data.publicUrl;
+    const url = need().storage.from(CONFIG.BUCKET).getPublicUrl(path).data.publicUrl;
     uploadCache.set(cacheKey, url);
     return url;
   }
@@ -288,7 +194,7 @@
     delete clean.editKey;
     const counter = { done: 0, total: countImages(clean) };
     const lean = await externalizeImages(clean, clean.cardId, "", progress, counter);
-    const { error } = await (await need()).rpc("save_card", { p_id: lean.cardId, p_payload: lean, p_edit_key: editKey });
+    const { error } = await need().rpc("save_card", { p_id: lean.cardId, p_payload: lean, p_edit_key: editKey });
     if (error) {
       if (/forbidden/i.test(error.message)) throw new Error("Không có quyền sửa thiệp này (sai khóa chỉnh sửa).");
       throw new Error("Lưu thiệp thất bại: " + error.message);
@@ -298,32 +204,27 @@
 
   async function loadPublic(cardId) {
     if (!cardId) return null;
-    // Cách mới (an toàn): hàm get_card_public chỉ trả đúng 1 thiệp đã kích hoạt
-    const r = await (await need()).rpc("get_card_public", { p_id: cardId });
-    if (!r.error) return r.data || null;
-    // Dự phòng khi Supabase chưa chạy file supabase-bao-mat.sql
-    if (!/get_card_public|PGRST202|could not find/i.test(String(r.error.message || "") + String(r.error.code || ""))) return null;
-    const { data, error } = await (await need()).from("wedding_cards").select("payload").eq("id", cardId).maybeSingle();
+    const { data, error } = await need().from("wedding_cards").select("payload").eq("id", cardId).maybeSingle();
     if (error || !data) return null;
     return data.payload;
   }
 
   async function loadForEditor(cardId, editKey) {
     if (!cardId || !editKey) return null;
-    const { data, error } = await (await need()).rpc("get_card_editor", { p_id: cardId, p_edit_key: editKey });
+    const { data, error } = await need().rpc("get_card_editor", { p_id: cardId, p_edit_key: editKey });
     if (error || !data) return null;
     return data;   // { payload, status }
   }
 
   /* ---------- RSVP ---------- */
   async function submitRsvp(cardId, name, attend, wish) {
-    const { error } = await (await need()).rpc("submit_rsvp", {
+    const { error } = await need().rpc("submit_rsvp", {
       p_card_id: cardId, p_name: name, p_attend: attend, p_wish: wish
     });
     if (error) throw new Error(error.message);
   }
   async function listRsvps(cardId, editKey) {
-    const { data, error } = await (await need()).rpc("list_rsvps", { p_card_id: cardId, p_edit_key: editKey });
+    const { data, error } = await need().rpc("list_rsvps", { p_card_id: cardId, p_edit_key: editKey });
     if (error) throw new Error(error.message);
     return data || [];
   }
@@ -374,7 +275,6 @@
   }
 
   window.TW = {
-    client: need, clientMode: () => clientMode,
     siteBase,
     parseMapLink, isShortMapLink,
     CONFIG, esc, safeSrc, newId, newKey, orderCode, getKey, setKey, withTimeout,
