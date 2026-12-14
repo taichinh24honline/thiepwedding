@@ -1139,7 +1139,7 @@
       if (seq !== mapCheckSeq) return null;             // người dùng đã sửa link trong lúc chờ
       mapResolved = loc; mapResolvedFor = link;
       if (loc && loc.lat != null) setMapMsg("✓ Đã đọc được vị trí ghim. Kiểm tra bản đồ bên dưới.", "ok");
-      else if (loc && loc.q) setMapMsg(`Đọc được tên địa điểm "${loc.q}". Kiểm tra bản đồ bên dưới, nếu lệch hãy chọn lại đúng điểm trong Google Maps rồi chia sẻ lại.`, "warn");
+      else if (loc && loc.q) setMapMsg(`✓ Đã đọc được địa điểm "${loc.q}". Kiểm tra bản đồ bên dưới — nếu lệch, hãy bấm đúng điểm ghim trong Google Maps rồi chia sẻ lại link.`, "ok");
       else setMapMsg("Chưa đọc được vị trí từ link này. Khách vẫn bấm mở đúng chỗ, nhưng thiệp sẽ chưa hiện ảnh bản đồ. Hãy thử sao chép lại link từ nút Chia sẻ của Google Maps.", "warn");
       showMapPreview(loc);
       return loc;

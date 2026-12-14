@@ -296,7 +296,7 @@
     try {
       const ctl = typeof AbortController !== "undefined" ? new AbortController() : null;
       const t = setTimeout(() => ctl && ctl.abort(), 15000);
-      const r = await fetch("/api/resolve-map?url=" + encodeURIComponent(s), { signal: ctl && ctl.signal });
+      const r = await fetch("/api/resolve-map?v=2&url=" + encodeURIComponent(s), { signal: ctl && ctl.signal });
       clearTimeout(t);
       const j = await r.json();
       if (j && j.ok) out = j.lat != null ? { lat: j.lat, lng: j.lng } : (j.q ? { q: j.q } : out);
