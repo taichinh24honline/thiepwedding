@@ -32,13 +32,18 @@
 
   /* ---------- luôn dùng tên miền chính ---------- */
   const SITE = new URL(CONFIG.SITE_URL);
-  // Ai mở bằng địa chỉ *.vercel.app hoặc www. sẽ được chuyển sang tên miền chính (giữ nguyên đường dẫn & tham số)
+  // Chỉ chuyển từ địa chỉ *.vercel.app sang tên miền chính.
+  // KHÔNG tự chuyển giữa "www." và không "www." — việc đó để Vercel lo, tránh hai bên đẩy qua lại gây tải lại liên tục.
   (function redirectToMainDomain() {
     const h = location.hostname.toLowerCase();
-    if (h === SITE.hostname) return;
-    if (h.endsWith(".vercel.app") || h === "www." + SITE.hostname) {
-      location.replace(SITE.origin + location.pathname + location.search + location.hash);
-    }
+    if (!h.endsWith(".vercel.app")) return;
+    // Chốt an toàn: đã chuyển trong 15 giây gần đây thì không chuyển nữa
+    try {
+      const last = +sessionStorage.getItem("tw_redirect_at") || 0;
+      if (Date.now() - last < 15000) return;
+      sessionStorage.setItem("tw_redirect_at", String(Date.now()));
+    } catch (_) {}
+    location.replace(SITE.origin + location.pathname + location.search + location.hash);
   })();
   // Gốc dùng để tạo link: tên miền chính khi chạy trên web thật, địa chỉ hiện tại khi chạy thử trên máy
   function siteBase() {
