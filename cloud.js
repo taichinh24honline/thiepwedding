@@ -284,7 +284,35 @@
     return /^(https?:\/\/)?(maps\.app\.goo\.gl|goo\.gl\/maps|g\.co\/kgs|maps\.google\.com\/\?cid=)/i.test(String(raw || "").trim());
   }
 
+  // Đọc vị trí từ link Google Maps; link rút gọn được mở giúp bởi /api/resolve-map (chạy trên Vercel)
+  const mapCache = new Map();
+  async function resolveMapLink(raw) {
+    const s = String(raw || "").trim();
+    if (!/^https?:\/\//i.test(s)) return null;
+    const local = parseMapLink(s);
+    if (local && local.lat != null) return local;
+    if (mapCache.has(s)) return mapCache.get(s);
+    let out = local || null;
+    try {
+      const ctl = typeof AbortController !== "undefined" ? new AbortController() : null;
+      const t = setTimeout(() => ctl && ctl.abort(), 15000);
+      const r = await fetch("/api/resolve-map?url=" + encodeURIComponent(s), { signal: ctl && ctl.signal });
+      clearTimeout(t);
+      const j = await r.json();
+      if (j && j.ok) out = j.lat != null ? { lat: j.lat, lng: j.lng } : (j.q ? { q: j.q } : out);
+    } catch (_) {}
+    mapCache.set(s, out);
+    return out;
+  }
+  function validPin(p) {
+    if (!p || typeof p !== "object") return null;
+    if (p.lat != null && isFinite(p.lat) && isFinite(p.lng) && Math.abs(p.lat) <= 90 && Math.abs(p.lng) <= 180) return { lat: +p.lat, lng: +p.lng };
+    if (typeof p.q === "string" && p.q.trim()) return { q: p.q.trim() };
+    return null;
+  }
+
   window.TW = {
+    resolveMapLink, validPin,
     siteBase,
     parseMapLink, isShortMapLink,
     CONFIG, esc, safeSrc, newId, newKey, orderCode, getKey, setKey, withTimeout,

@@ -797,16 +797,14 @@
           <div class="sec-body form-grid">
 
         <div class="field span-all">
-          <label>Địa điểm tổ chức tiệc</label>
+          <label>Địa chỉ tổ chức tiệc</label>
           <input id="f-venue" type="text" placeholder="VD: White Palace, Phú Nhuận" />
+          <small class="field-hint">Chữ này hiện trên thiệp. Bản đồ lấy theo link Google Maps bên dưới.</small>
         </div>
         <div class="field span-all">
           <label>Link Google Maps chỉ đường</label>
           <input id="f-map" type="url" placeholder="Dán link Google Maps" />
-        </div>
-        <div class="field span-all">
-          <label>Toạ độ vị trí tiệc <span style="font-weight:500;color:var(--muted);">(nếu link không đọc được)</span></label>
-          <input id="f-map-coord" type="text" inputmode="decimal" placeholder="VD: 10.7946, 106.6670" />
+          <small class="field-hint">Mở Google Maps → chọn nơi tổ chức → Chia sẻ → Sao chép đường liên kết → dán vào đây.</small>
         </div>
         <div class="field span-all">
           <div id="map-check" class="map-check" hidden></div>
@@ -1115,52 +1113,39 @@
       }
     })();
 
-    // ===== Kiểm tra link bản đồ ngay khi dán =====
-    function checkMapInputs() {
-      const link = document.getElementById("f-map").value.trim();
-      const coordRaw = document.getElementById("f-map-coord").value.trim();
-      const venue = document.getElementById("f-venue").value.trim();
-      const box = document.getElementById("map-check");
+    // ===== Đọc vị trí từ link Google Maps ngay khi dán =====
+    let mapResolved = null, mapResolvedFor = "", mapCheckSeq = 0;
+    function showMapPreview(loc) {
       const wrap = document.getElementById("map-preview-wrap");
       const frame = document.getElementById("map-preview");
-      const coord = TW.parseMapLink(coordRaw);
-      const fromLink = TW.parseMapLink(link);
-      const loc = coord || fromLink;
-      let msg = "", kind = "ok", target = "";
-
-      if (coordRaw && !coord) {
-        msg = "Toạ độ chưa đúng dạng. Ví dụ đúng: 10.7946, 106.6670"; kind = "warn";
-      } else if (loc && loc.lat != null) {
-        target = `${loc.lat},${loc.lng}`;
-        msg = coord ? `✓ Dùng toạ độ ${target}. Bản đồ trên thiệp sẽ ghim đúng điểm này.` : `✓ Đã đọc được vị trí ghim (${target}). Kiểm tra bản đồ bên dưới.`;
-      } else if (loc && loc.q) {
-        target = loc.q;
-        msg = `✓ Đã đọc được địa điểm "${loc.q}". Kiểm tra bản đồ bên dưới, nếu lệch hãy nhập toạ độ.`; kind = "warn";
-      } else if (link) {
-        msg = TW.isShortMapLink(link)
-          ? "Link rút gọn (maps.app.goo.gl) không đọc được vị trí. Nút mở bản đồ vẫn đúng chỗ ghim, nhưng ảnh bản đồ trên thiệp sẽ không hiện. Muốn hiện: mở Google Maps, giữ ngón tay lên đúng vị trí tiệc, sao chép dãy toạ độ (VD 10.7946, 106.6670) rồi dán vào ô Toạ độ."
-          : "Không đọc được vị trí từ link này. Hãy dán toạ độ vào ô Toạ độ để bản đồ hiện đúng.";
-        kind = "warn";
-      } else if (venue) {
-        target = venue;
-        msg = "Chưa có link ghim: bản đồ sẽ tìm theo tên địa điểm. Nên dán link hoặc toạ độ để chính xác.";
-        kind = "warn";
-      }
-
-      box.hidden = !msg; box.textContent = msg; box.className = "map-check " + kind;
-      if (target) {
-        const src = `https://www.google.com/maps?q=${encodeURIComponent(target)}${loc && loc.lat != null ? "&z=17" : ""}&hl=vi&output=embed`;
-        if (frame.getAttribute("src") !== src) frame.src = src;
-        wrap.hidden = false;
-      } else {
-        wrap.hidden = true; frame.removeAttribute("src");
-      }
+      if (!loc) { wrap.hidden = true; frame.removeAttribute("src"); return; }
+      const target = loc.lat != null ? `${loc.lat},${loc.lng}` : loc.q;
+      const src = `https://www.google.com/maps?q=${encodeURIComponent(target)}${loc.lat != null ? "&z=17" : ""}&hl=vi&output=embed`;
+      if (frame.getAttribute("src") !== src) frame.src = src;
+      wrap.hidden = false;
+    }
+    function setMapMsg(msg, kind) {
+      const box = document.getElementById("map-check");
+      box.hidden = !msg; box.textContent = msg || ""; box.className = "map-check " + (kind || "ok");
+    }
+    async function checkMapInputs() {
+      const link = document.getElementById("f-map").value.trim();
+      const seq = ++mapCheckSeq;
+      mapResolved = null; mapResolvedFor = "";
+      if (!link) { setMapMsg("", ""); showMapPreview(null); return null; }
+      if (!/^https?:\/\//i.test(link)) { setMapMsg("Link phải bắt đầu bằng https:// (sao chép từ Google Maps).", "warn"); showMapPreview(null); return null; }
+      setMapMsg("Đang đọc vị trí từ link…", "warn");
+      const loc = await TW.resolveMapLink(link);
+      if (seq !== mapCheckSeq) return null;             // người dùng đã sửa link trong lúc chờ
+      mapResolved = loc; mapResolvedFor = link;
+      if (loc && loc.lat != null) setMapMsg("✓ Đã đọc được vị trí ghim. Kiểm tra bản đồ bên dưới.", "ok");
+      else if (loc && loc.q) setMapMsg(`Đọc được tên địa điểm "${loc.q}". Kiểm tra bản đồ bên dưới, nếu lệch hãy chọn lại đúng điểm trong Google Maps rồi chia sẻ lại.`, "warn");
+      else setMapMsg("Chưa đọc được vị trí từ link này. Khách vẫn bấm mở đúng chỗ, nhưng thiệp sẽ chưa hiện ảnh bản đồ. Hãy thử sao chép lại link từ nút Chia sẻ của Google Maps.", "warn");
+      showMapPreview(loc);
+      return loc;
     }
     let mapCheckTimer = null;
-    ["f-map", "f-map-coord", "f-venue"].forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) el.addEventListener("input", () => { clearTimeout(mapCheckTimer); mapCheckTimer = setTimeout(checkMapInputs, 450); });
-    });
+    document.getElementById("f-map").addEventListener("input", () => { clearTimeout(mapCheckTimer); mapCheckTimer = setTimeout(checkMapInputs, 500); });
 
     function setStatus(msg) {
       document.getElementById("status-note").textContent = msg || "";
@@ -1498,6 +1483,12 @@
         return setStatus("Vui lòng nhập tên chú rể và cô dâu.");
       }
       if (btn) btn.disabled = true;
+      const mapLink = document.getElementById("f-map").value.trim();
+      if (mapLink && mapResolvedFor !== mapLink) {
+        setStatus("Đang đọc vị trí bản đồ...");
+        clearTimeout(mapCheckTimer);
+        await checkMapInputs();
+      }
       setStatus("Đang lưu thiệp lên máy chủ...");
 
       const targetFile = (activeTpl && activeTpl.target) || "thiep-1.html";
@@ -1533,7 +1524,7 @@
         schedule: cleanSchedule.length ? cleanSchedule : DEFAULT_SCHEDULE,
         venue: document.getElementById("f-venue").value.trim(),
         map: document.getElementById("f-map").value.trim(),
-        mapCoord: document.getElementById("f-map-coord").value.trim(),
+        mapPin: (mapResolvedFor === document.getElementById("f-map").value.trim()) ? mapResolved : null,
         bankGroom: document.getElementById("f-bank-groom").value.trim(),
         accGroom: document.getElementById("f-acc-groom").value.trim(),
         holderGroom: document.getElementById("f-holder-groom").value.trim(),
