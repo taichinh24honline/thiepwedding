@@ -17,10 +17,10 @@
     VALID_TEXT: "Thiệp hoạt động 12 tháng",   // thời hạn hiển thị cho khách
 
     // Tài khoản NHẬN TIỀN của bạn (khách chuyển khoản vào đây)
-    PAY_BANK_ID: "VCB",                       // mã ngân hàng theo VietQR (VCB, MB, TCB, ACB...)
-    PAY_BANK_NAME: "Vietcombank",
-    PAY_ACC: "CHƯA_CẤU_HÌNH",                 // số tài khoản
-    PAY_HOLDER: "CHƯA CẤU HÌNH",              // tên chủ tài khoản (IN HOA, không dấu)
+    PAY_BANK_ID: "VPB",                       // mã ngân hàng theo VietQR (VPB = VPBank)
+    PAY_BANK_NAME: "VPBank",
+    PAY_ACC: "123999994444",                  // số tài khoản (đã liên kết SePay để tự kích hoạt)
+    PAY_HOLDER: "TRAN MANH HUNG",             // tên chủ tài khoản (IN HOA, không dấu)
 
     ZALO_PHONE: "CHƯA_CẤU_HÌNH",              // số Zalo hỗ trợ (VD: 0901234567)
 
@@ -248,7 +248,18 @@
       "&addInfo=" + encodeURIComponent(info) + "&accountName=" + encodeURIComponent(CONFIG.PAY_HOLDER);
   }
   function paymentConfigured() {
-    return !/CHƯA/i.test(CONFIG.PAY_ACC + CONFIG.ZALO_PHONE);
+    return !/CHƯA/i.test(CONFIG.PAY_ACC);
+  }
+  function zaloConfigured() {
+    return !/CHƯA/i.test(CONFIG.ZALO_PHONE);
+  }
+  // Trạng thái thiệp (draft | paid) — dùng để tự nhận biết khi khách đã chuyển khoản
+  async function cardStatus(cardId, editKey) {
+    if (!cardId || !editKey) return null;
+    const { data, error } = await need().rpc("get_card_status", { p_id: cardId, p_edit_key: editKey });
+    if (!error) return data || null;
+    const full = await loadForEditor(cardId, editKey);   // dự phòng khi chưa chạy SQL thanh toán
+    return full ? full.status : null;
   }
 
   /* ---------- đọc vị trí từ link Google Maps / toạ độ ---------- */
@@ -316,6 +327,6 @@
     siteBase,
     parseMapLink, isShortMapLink,
     CONFIG, esc, safeSrc, newId, newKey, orderCode, getKey, setKey, withTimeout,
-    saveCard, loadPublic, loadForEditor, submitRsvp, listRsvps, paymentQrUrl, paymentConfigured
+    saveCard, loadPublic, loadForEditor, submitRsvp, listRsvps, paymentQrUrl, paymentConfigured, zaloConfigured, cardStatus
   };
 })();
