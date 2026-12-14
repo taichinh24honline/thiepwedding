@@ -21,7 +21,11 @@
     PAY_ACC: "CHƯA_CẤU_HÌNH",                 // số tài khoản
     PAY_HOLDER: "CHƯA CẤU HÌNH",              // tên chủ tài khoản (IN HOA, không dấu)
 
-    ZALO_PHONE: "CHƯA_CẤU_HÌNH"               // số Zalo hỗ trợ (VD: 0901234567)
+    ZALO_PHONE: "CHƯA_CẤU_HÌNH",              // số Zalo hỗ trợ (VD: 0901234567)
+
+    // Nút "Xem mẫu" sẽ mở THIỆP THẬT này (phải là thiệp đã kích hoạt, status='paid').
+    // Dán id đầy đủ của thiệp vào đây, ví dụ: "thiep-1a2b3c4d5e6f7a8b9c0d". Để trống = dùng thiệp mẫu có sẵn.
+    SAMPLE_CARD_ID: ""
   };
   /* ------------------------------------------- */
 

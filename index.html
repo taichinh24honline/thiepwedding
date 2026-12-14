@@ -226,7 +226,7 @@
       position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 4px;
     }
     .album-slot.filled { border: 1px solid var(--border); padding: 0; }
-    .album-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .album-slot img { width: 100%; height: 100%; object-fit: contain; display: block; }
     .slot-num { font-size: 11px; font-weight: 700; color: var(--muted); }
     .slot-hint { font-size: 10px; color: var(--muted); margin-top: 2px; }
 
@@ -696,6 +696,13 @@
       if (chosen) setStatus(`Đã phát thử hiệu ứng mở thiệp: ${chosen.title}`);
     }
 
+    function sampleLink(tpl) {
+      const id = String((TW.CONFIG && TW.CONFIG.SAMPLE_CARD_ID) || "").trim();
+      const q = new URLSearchParams({ view: "1" });
+      if (id) q.set("id", id);
+      return `${tpl.target}?${q.toString()}`;
+    }
+
     (function applyBrandConfig() {
       const C = TW.CONFIG;
       document.getElementById("brand-domain").textContent = C.SITE_DOMAIN;
@@ -763,7 +770,7 @@
             </div>
             <div class="btn-group">
               <button class="btn-primary" type="button" onclick="openEditorFor(${idx})">Chọn mẫu này</button>
-              <a class="btn-secondary" href="${tpl.target}?view=1">Xem mẫu</a>
+              <a class="btn-secondary" href="${sampleLink(tpl)}">Xem mẫu</a>
             </div>
           </div>
         </article>
