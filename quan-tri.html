@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Quản trị — Duyệt thiệp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f0e6; --card: #fbf7f0; --alt: #f3ece0; --ink: #4a3d35; --muted: #8c7b70;
+      --line: rgba(122, 102, 88, 0.22); --taupe: #7c685a; --dark: #55463c; --gold: #c9a66b;
+      --ok: #2f7a46; --ok-bg: #e7f3ea; --err: #b3261e; --err-bg: #fbeaea;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { font-family: 'Be Vietnam Pro', system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; min-height: 100dvh; }
+    button { font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+
+    .top { position: sticky; top: 0; z-index: 20; background: rgba(246, 240, 230, 0.94); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line); padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand { font-weight: 700; font-size: 15px; color: var(--dark); line-height: 1.25; }
+    .brand small { display: block; font-weight: 500; font-size: 11.5px; color: var(--muted); }
+    .top-actions { display: flex; gap: 8px; }
+    .icon-btn { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--dark);
+      display: grid; place-items: center; font-size: 17px; }
+    .icon-btn.spin svg { animation: spin 0.8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    main { max-width: 640px; margin: 0 auto; padding: 16px 16px 40px; }
+    .panel { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px; box-shadow: 0 8px 22px rgba(74, 61, 53, 0.05); }
+    .panel h1 { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 700; color: var(--dark); line-height: 1.15; }
+    .panel p.hint { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+
+    .approve-row { display: flex; gap: 8px; margin-top: 12px; }
+    .field { flex: 1; min-width: 0; font: inherit; font-size: 16px; padding: 12px 14px; border: 1px solid #d8c8b6; border-radius: 12px;
+      background: #fff; color: var(--ink); letter-spacing: 0.3px; }
+    .field:focus { outline: 2px solid rgba(201, 166, 107, 0.55); outline-offset: 1px; border-color: var(--gold); }
+    .btn { border: 0; border-radius: 12px; padding: 12px 16px; font-size: 14px; font-weight: 700; white-space: nowrap; }
+    .btn-main { background: var(--ok); color: #fff; }
+    .btn-main:disabled { opacity: 0.55; }
+    .btn-ghost { background: #fff; color: var(--dark); border: 1px solid var(--line); font-weight: 600; }
+    .btn-danger { background: #fff; color: var(--err); border: 1px solid rgba(179, 38, 30, 0.35); font-weight: 600; }
+    .btn-danger.armed { background: var(--err); color: #fff; border-color: var(--err); }
+    .btn-sm { padding: 9px 12px; font-size: 13px; border-radius: 10px; }
+
+    .result { margin-top: 10px; font-size: 13.5px; border-radius: 10px; padding: 0 12px; max-height: 0; overflow: hidden; transition: max-height 0.25s ease, padding 0.25s ease; }
+    .result.show { padding: 10px 12px; max-height: 120px; }
+    .result.ok { background: var(--ok-bg); color: var(--ok); }
+    .result.err { background: var(--err-bg); color: var(--err); }
+
+    .tabs { display: flex; gap: 4px; margin: 18px 0 12px; background: var(--alt); padding: 4px; border-radius: 999px; }
+    .tab { flex: 1; border: 0; background: none; padding: 9px 10px; border-radius: 999px; font-size: 13.5px; font-weight: 600; color: var(--muted); }
+    .tab.on { background: #fff; color: var(--dark); box-shadow: 0 2px 8px rgba(74, 61, 53, 0.1); }
+    .count { display: inline-block; min-width: 20px; padding: 0 6px; margin-left: 4px; border-radius: 999px; font-size: 11.5px; line-height: 18px;
+      background: rgba(122, 102, 88, 0.18); color: var(--dark); }
+    .tab[data-tab="draft"] .count.has { background: var(--gold); color: #fff; }
+
+    .list { display: flex; flex-direction: column; gap: 10px; }
+    .item { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 14px; display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; }
+    .item.flash { animation: flash 1.2s ease; }
+    @keyframes flash { 0% { background: var(--ok-bg); } 100% { background: #fff; } }
+    .code { font-family: 'Cormorant Garamond', serif; font-size: 27px; font-weight: 700; letter-spacing: 2.5px; color: var(--dark); line-height: 1; }
+    .names { font-size: 14px; font-weight: 600; margin-top: 5px; overflow-wrap: anywhere; }
+    .meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .meta .id { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; overflow-wrap: anywhere; }
+    .actions { display: flex; flex-direction: column; gap: 6px; }
+    .actions a { text-decoration: none; text-align: center; }
+    .empty { text-align: center; color: var(--muted); padding: 30px 12px; font-size: 14px; background: #fff; border: 1px dashed var(--line); border-radius: 16px; }
+    .loading { opacity: 0.55; pointer-events: none; }
+
+    .gate { max-width: 420px; margin: 40px auto 0; }
+    .gate .approve-row { flex-direction: column; }
+
+    .toast { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 20px); opacity: 0;
+      background: rgba(52, 41, 34, 0.94); color: #fffaf0; padding: 10px 16px; border-radius: 999px; font-size: 13px; z-index: 50;
+      transition: opacity 0.25s ease, transform 0.25s ease; pointer-events: none; max-width: calc(100% - 32px); text-align: center; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 440px) {
+      .approve-row { flex-direction: column; }
+      .item { grid-template-columns: 1fr; }
+      .actions { flex-direction: row; }
+      .actions > * { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">♥ Quản trị thiệp<small id="sub-line">Duyệt đơn đã thanh toán</small></div>
+    <div class="top-actions" id="top-actions" hidden>
+      <button id="btn-refresh" class="icon-btn" type="button" aria-label="Tải lại" onclick="load(true)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg>
+      </button>
+      <button class="icon-btn" type="button" aria-label="Thoát" title="Thoát trên máy này" onclick="logout()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Nhập mã bí mật (chỉ hiện khi link chưa có mã) -->
+    <section id="gate" class="panel gate" hidden>
+      <h1>Nhập mã quản trị</h1>
+      <p class="hint">Mở trang bằng link quản trị riêng của bạn, hoặc nhập mã bí mật vào đây. Mã chỉ lưu trên máy này.</p>
+      <div class="approve-row">
+        <input id="gate-key" class="field" type="password" autocomplete="off" placeholder="Mã bí mật" />
+        <button class="btn btn-main" type="button" onclick="submitGate()">Vào</button>
+      </div>
+      <div id="gate-result" class="result"></div>
+    </section>
+
+    <!-- Trang chính -->
+    <div id="app" hidden>
+      <section class="panel">
+        <h1>Duyệt thiệp</h1>
+        <p class="hint">Dán <strong>mã đơn 6 ký tự</strong>, <strong>ID thiệp</strong>, link thiệp hoặc nội dung chuyển khoản (VD: <em>THIEP E331DF</em>).</p>
+        <div class="approve-row">
+          <input id="ref" class="field" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false"
+                 placeholder="VD: E331DF" />
+          <button id="btn-approve" class="btn btn-main" type="button" onclick="approveFromInput()">Duyệt</button>
+        </div>
+        <div id="result" class="result"></div>
+      </section>
+
+      <div class="tabs" role="tablist">
+        <button class="tab on" data-tab="draft" type="button" onclick="switchTab('draft')">Chờ duyệt <span id="count-draft" class="count">0</span></button>
+        <button class="tab" data-tab="paid" type="button" onclick="switchTab('paid')">Đã duyệt <span id="count-paid" class="count">0</span></button>
+      </div>
+
+      <div id="list" class="list"></div>
+    </div>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="cloud.js"></script>
+  <script>
+    const KEY_STORE = "tw_admin_key";
+    const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+    let sb = null;
+    try {
+      const C = window.TW && window.TW.CONFIG;
+      sb = window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY);
+    } catch (e) { console.error(e); }
+
+    let adminKey = "";
+    let tab = "draft";
+    const cache = { draft: [], paid: [] };
+    let loadingNow = false;
+
+    /* ---------- mã bí mật ---------- */
+    function readKey() {
+      const fromLink = new URLSearchParams(location.hash.replace(/^#/, "")).get("k");
+      if (fromLink) {
+        try { localStorage.setItem(KEY_STORE, fromLink.trim()); } catch (_) {}
+        return fromLink.trim();
+      }
+      try { return localStorage.getItem(KEY_STORE) || ""; } catch (_) { return ""; }
+    }
+    function forgetKey() {
+      try { localStorage.removeItem(KEY_STORE); } catch (_) {}
+      adminKey = "";
+    }
+    function logout() {
+      forgetKey();
+      history.replaceState(null, "", location.pathname);
+      showGate("Đã thoát trên máy này.", "ok");
+    }
+
+    /* ---------- gọi máy chủ ---------- */
+    function friendly(err) {
+      const m = String((err && (err.message || err.details || err.hint)) || err || "");
+      if (/bad key/i.test(m)) return "BAD_KEY";
+      if (/not found/i.test(m)) return "Không tìm thấy thiệp có mã này.";
+      if (/ambiguous/i.test(m)) return "Có nhiều thiệp trùng 6 ký tự này. Hãy dán ID đầy đủ.";
+      if (/could not find the function|PGRST202|does not exist/i.test(m)) return "Supabase chưa có chức năng quản trị. Hãy chạy file supabase-admin.sql.";
+      if (/fetch|network|Failed/i.test(m)) return "Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.";
+      return "Lỗi: " + m;
+    }
+    async function call(name, args) {
+      if (!sb) throw new Error("Không kết nối được máy chủ. Hãy tải lại trang.");
+      const { data, error } = await sb.rpc(name, { p_key: adminKey, ...args });
+      if (error) {
+        const msg = friendly(error);
+        if (msg === "BAD_KEY") {
+          forgetKey();
+          showGate("Mã quản trị không đúng hoặc đã bị đổi.", "err");
+          throw new Error("BAD_KEY");
+        }
+        throw new Error(msg);
+      }
+      return data || [];
+    }
+
+    /* ---------- giao diện ---------- */
+    function showGate(msg, kind) {
+      document.getElementById("app").hidden = true;
+      document.getElementById("top-actions").hidden = true;
+      document.getElementById("gate").hidden = false;
+      setResult("gate-result", msg, kind);
+    }
+    function showApp() {
+      document.getElementById("gate").hidden = true;
+      document.getElementById("app").hidden = false;
+      document.getElementById("top-actions").hidden = false;
+    }
+    function submitGate() {
+      const v = document.getElementById("gate-key").value.trim();
+      if (!v) return;
+      adminKey = v;
+      try { localStorage.setItem(KEY_STORE, v); } catch (_) {}
+      setResult("gate-result", "", "");
+      load(true);
+    }
+    function setResult(id, msg, kind) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.className = "result" + (msg ? " show " + kind : "");
+      el.textContent = msg || "";
+    }
+    let toastTimer = null;
+    function toast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    function ago(ts) {
+      if (!ts) return "";
+      const s = Math.max(0, (Date.now() - new Date(ts).getTime()) / 1000);
+      if (s < 60) return "vừa xong";
+      if (s < 3600) return Math.floor(s / 60) + " phút trước";
+      if (s < 86400) return Math.floor(s / 3600) + " giờ trước";
+      if (s < 86400 * 30) return Math.floor(s / 86400) + " ngày trước";
+      return new Date(ts).toLocaleDateString("vi-VN");
+    }
+    function fmtDate(d) {
+      const m = String(d || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
+      return m ? `${m[3]}/${m[2]}/${m[1]}` : (d || "—");
+    }
+    function guestLink(id) {
+      const base = location.pathname.replace(/[^/]*$/, "");
+      return `${location.origin}${base}thiep-1.html?view=1&id=${encodeURIComponent(id)}`;
+    }
+
+    function parseRef(raw) {
+      let v = String(raw || "").trim();
+      const m = v.match(/[?&#]id=([^&#\s]+)/i);
+      if (m) { try { v = decodeURIComponent(m[1]); } catch (_) { v = m[1]; } }
+      v = v.replace(/^(mã\s*đơn|ma\s*don)\s*[:\-]?\s*/i, "").replace(/^thiep\s+/i, "").trim();
+      if (/^[0-9a-z]{6}$/i.test(v)) v = v.toUpperCase();
+      return v;
+    }
+
+    function switchTab(t) {
+      tab = t;
+      document.querySelectorAll(".tab").forEach((b) => b.classList.toggle("on", b.dataset.tab === t));
+      render();
+    }
+
+    function render(flashId) {
+      document.getElementById("count-draft").textContent = cache.draft.length;
+      document.getElementById("count-draft").classList.toggle("has", cache.draft.length > 0);
+      document.getElementById("count-paid").textContent = cache.paid.length;
+      document.getElementById("sub-line").textContent = cache.draft.length
+        ? `${cache.draft.length} đơn đang chờ duyệt` : "Không có đơn chờ duyệt";
+
+      const q = parseRef(document.getElementById("ref").value).toUpperCase();
+      const rows = cache[tab].filter((r) => !q || [r.ma_don, r.id, r.chu_re, r.co_dau].some((x) => String(x || "").toUpperCase().includes(q)));
+      const list = document.getElementById("list");
+
+      if (!rows.length) {
+        list.innerHTML = `<div class="empty">${q ? "Không có thiệp khớp với nội dung đã nhập." :
+          tab === "draft" ? "Chưa có đơn nào chờ duyệt." : "Chưa duyệt thiệp nào."}</div>`;
+        return;
+      }
+      list.innerHTML = rows.map((r) => {
+        const names = [r.chu_re, r.co_dau].filter(Boolean).map(esc).join(" &amp; ") || "(chưa nhập tên)";
+        const when = tab === "draft" ? `Tạo ${ago(r.created_at)}` : `Duyệt ${ago(r.paid_at)}`;
+        const actions = tab === "draft"
+          ? `<button class="btn btn-main btn-sm" type="button" data-act="approve" data-id="${esc(r.id)}">Duyệt</button>
+             <button class="btn btn-ghost btn-sm" type="button" data-act="copy-id" data-id="${esc(r.id)}">Copy ID</button>`
+          : `<a class="btn btn-ghost btn-sm" href="${esc(guestLink(r.id))}" target="_blank" rel="noopener">Xem thiệp</a>
+             <button class="btn btn-ghost btn-sm" type="button" data-act="copy-link" data-id="${esc(r.id)}">Copy link</button>
+             <button class="btn btn-danger btn-sm" type="button" data-act="unapprove" data-id="${esc(r.id)}">Huỷ duyệt</button>`;
+        return `<div class="item${r.id === flashId ? " flash" : ""}">
+          <div>
+            <div class="code">${esc(r.ma_don)}</div>
+            <div class="names">${names}</div>
+            <div class="meta">Cưới ${esc(fmtDate(r.ngay_cuoi))} • ${esc(when)}</div>
+            <div class="meta"><span class="id">${esc(r.id)}</span></div>
+          </div>
+          <div class="actions">${actions}</div>
+        </div>`;
+      }).join("");
+    }
+
+    /* ---------- tải danh sách ---------- */
+    async function load(manual = false, flashId = "") {
+      if (!adminKey) return showGate("", "");
+      if (loadingNow) return;
+      loadingNow = true;
+      const btn = document.getElementById("btn-refresh");
+      btn.classList.add("spin");
+      try {
+        const [d, p] = await Promise.all([
+          call("admin_list_cards", { p_status: "draft" }),
+          call("admin_list_cards", { p_status: "paid" })
+        ]);
+        cache.draft = d; cache.paid = p;
+        showApp();
+        render(flashId);
+        if (manual === true) toast("Đã tải lại danh sách");
+      } catch (e) {
+        if (e.message !== "BAD_KEY") {
+          if (document.getElementById("app").hidden) showGate(e.message, "err");
+          else setResult("result", e.message, "err");
+        }
+      } finally {
+        loadingNow = false;
+        btn.classList.remove("spin");
+      }
+    }
+
+    /* ---------- duyệt / huỷ duyệt ---------- */
+    async function setStatus(ref, status) {
+      const rows = await call("admin_set_status", { p_ref: ref, p_status: status });
+      return rows[0] || null;
+    }
+
+    async function approveFromInput() {
+      const input = document.getElementById("ref");
+      const ref = parseRef(input.value);
+      if (!ref) { setResult("result", "Hãy dán mã đơn hoặc ID thiệp.", "err"); input.focus(); return; }
+      const btn = document.getElementById("btn-approve");
+      btn.disabled = true; btn.textContent = "Đang duyệt...";
+      try {
+        const r = await setStatus(ref, "paid");
+        const names = [r && r.chu_re, r && r.co_dau].filter(Boolean).join(" & ");
+        setResult("result", `✓ Đã duyệt ${r ? r.ma_don : ref}${names ? " — " + names : ""}. Khách mở được thiệp ngay.`, "ok");
+        input.value = "";
+        switchTab("paid");
+        await load(false, r && r.id);
+      } catch (e) {
+        if (e.message !== "BAD_KEY") setResult("result", e.message, "err");
+      } finally {
+        btn.disabled = false; btn.textContent = "Duyệt";
+      }
+    }
+
+    const armed = new Map();
+    document.getElementById("list").addEventListener("click", async (ev) => {
+      const b = ev.target.closest("button[data-act]");
+      if (!b) return;
+      const id = b.dataset.id, act = b.dataset.act;
+
+      if (act === "copy-id" || act === "copy-link") {
+        const text = act === "copy-id" ? id : guestLink(id);
+        try { await navigator.clipboard.writeText(text); toast(act === "copy-id" ? "Đã copy ID" : "Đã copy link gửi khách"); }
+        catch (_) { prompt("Copy nội dung này:", text); }
+        return;
+      }
+
+      if (act === "unapprove" && !b.classList.contains("armed")) {
+        b.classList.add("armed"); b.textContent = "Bấm lần nữa";
+        clearTimeout(armed.get(id));
+        armed.set(id, setTimeout(() => { b.classList.remove("armed"); b.textContent = "Huỷ duyệt"; }, 3000));
+        return;
+      }
+
+      const item = b.closest(".item");
+      item.classList.add("loading");
+      try {
+        const r = await setStatus(id, act === "approve" ? "paid" : "draft");
+        toast(act === "approve" ? `✓ Đã duyệt ${r ? r.ma_don : ""}` : `Đã huỷ duyệt ${r ? r.ma_don : ""}`);
+        setResult("result", "", "");
+        await load(false, act === "approve" ? "" : id);
+      } catch (e) {
+        item.classList.remove("loading");
+        if (e.message !== "BAD_KEY") toast(e.message);
+      }
+    });
+
+    document.getElementById("ref").addEventListener("input", () => render());
+    document.getElementById("ref").addEventListener("keydown", (e) => { if (e.key === "Enter") approveFromInput(); });
+    document.getElementById("gate-key").addEventListener("keydown", (e) => { if (e.key === "Enter") submitGate(); });
+
+    // Tự tải lại mỗi 30 giây khi đang mở trang
+    setInterval(() => { if (!document.hidden && adminKey && !document.getElementById("app").hidden) load(); }, 30000);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden && adminKey) load(); });
+
+    adminKey = readKey();
+    if (adminKey) load(); else showGate("", "");
+  </script>
+</body>
+</html>
