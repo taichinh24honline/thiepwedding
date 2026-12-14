@@ -204,6 +204,11 @@
 
   async function loadPublic(cardId) {
     if (!cardId) return null;
+    // Cách mới (an toàn): hàm get_card_public chỉ trả đúng 1 thiệp đã kích hoạt
+    const r = await need().rpc("get_card_public", { p_id: cardId });
+    if (!r.error) return r.data || null;
+    // Dự phòng khi Supabase chưa chạy file supabase-bao-mat.sql
+    if (!/get_card_public|PGRST202|could not find/i.test(String(r.error.message || "") + String(r.error.code || ""))) return null;
     const { data, error } = await need().from("wedding_cards").select("payload").eq("id", cardId).maybeSingle();
     if (error || !data) return null;
     return data.payload;
