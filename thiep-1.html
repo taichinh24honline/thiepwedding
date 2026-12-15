@@ -962,8 +962,14 @@
     .ck-credit { margin-top: 10px; padding: 12px; border-radius: 12px; background: #fff9ee; border: 1.5px solid #d6b977; text-align: center; }
     .ck-credit[hidden] { display: none; }
     .ck-credit-text { font-size: 13px; color: #55463c; line-height: 1.5; }
-    .ck-acc-link { display: block; width: 100%; margin-top: 6px; border: 0; background: none; color: #85622f; font: inherit; font-size: 12.5px; font-weight: 700; text-decoration: underline; cursor: pointer; }
-    .ck-acc-link[hidden] { display: none; }
+    .ck-acc-box { display: flex; align-items: center; gap: 10px; margin-top: 10px; padding: 10px 10px 10px 14px; border-radius: 14px; background: linear-gradient(135deg, #fbf5e8, #f4e8cf); border: 1px solid rgba(176,138,72,.45); }
+    .ck-acc-box[hidden] { display: none; }
+    .ck-acc-txt { flex: 1 1 auto; font-size: 11.5px; line-height: 1.4; color: #6e5a3f; text-align: left; }
+    .ck-acc-txt b { display: block; font-size: 12.5px; color: #5a4325; }
+    .ck-outline-btn { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 38px; padding: 0 14px; border-radius: 999px; border: 1.5px solid #a9834a; background: #fffdf8; color: #7a5a2c; font: inherit; font-size: 12px; font-weight: 700; letter-spacing: .3px; text-decoration: none; white-space: nowrap; cursor: pointer; box-shadow: 0 2px 8px rgba(122,90,44,.12); }
+    .ck-outline-btn[hidden] { display: none; }
+    .ck-outline-btn:active { transform: scale(.97); background: #f6ecd8; }
+    .ck-outline-btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   </style>
 
 </head>
@@ -1615,7 +1621,16 @@
         <div class="summary-box ck-edit-box">
           <div><strong>Link chỉnh sửa của riêng bạn</strong> — giữ kín, dùng để sửa thiệp trên máy khác. Không gửi cho khách.</div>
           <button class="rsvp-pill-btn ck-main-btn" type="button" onclick="copyEditLink()">Sao chép link chỉnh sửa</button>
-          <button id="btn-copy-account" class="ck-acc-link" type="button" onclick="copyAccountLink()" hidden>🔐 Sao chép link quản lý tài khoản</button>
+        </div>
+        <!-- Gói Studio / Trọn Đời: link tài khoản. Gói Lẻ: nút nâng cấp -->
+        <div id="ck-acc-box" class="ck-acc-box" hidden>
+          <div class="ck-acc-txt" id="ck-acc-txt"></div>
+          <button id="btn-copy-account" class="ck-outline-btn" type="button" onclick="copyAccountLink()">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/></svg>
+            <span>Sao chép link tài khoản</span></button>
+          <a id="btn-upgrade" class="ck-outline-btn" href="tai-khoan.html" target="_blank" rel="noopener" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+            <span>Nâng cấp gói</span></a>
         </div>
       </div>
 
@@ -3254,12 +3269,28 @@
     function showPaidState() {
       cardStatus = "paid";
       updateEditBar();
-      const accBtn = document.getElementById("btn-copy-account");
-      if (accBtn) accBtn.hidden = !TW.getAccount();
+      updateAccountBox();
       stopPaymentWatch();
       const line = document.getElementById("order-status-line");
       line.textContent = "✓ Link đã được mở";
       showCheckoutStep(3);
+    }
+    // Bước 3: Studio / Trọn Đời → link tài khoản; Gói Lẻ → nút nâng cấp
+    async function updateAccountBox() {
+      const box = document.getElementById("ck-acc-box");
+      if (!box) return;
+      box.hidden = true;
+      if (!TW.getAccount()) return;
+      let a = null;
+      try { a = await TW.withTimeout(TW.accountGet(), 10000, "Tải tài khoản"); } catch (_) {}
+      if (!a) return;
+      const P = TW.CONFIG.PLANS, big = a.plan === "vip" || a.plan === "studio";
+      document.getElementById("ck-acc-txt").innerHTML = big
+        ? `<b>${esc((P[a.plan] || P.le).name)}</b>${a.plan === "vip" ? "Không giới hạn thiệp" : `Còn ${Number(a.credits || 0)} lượt tạo thiệp`}`
+        : `<b>Tạo nhiều thiệp?</b>Studio · Trọn Đời`;
+      document.getElementById("btn-copy-account").hidden = !big;
+      document.getElementById("btn-upgrade").hidden = big;
+      box.hidden = false;
     }
     function stopPaymentWatch() {
       clearTimeout(payWatchTimer); payWatchTimer = null;
