@@ -177,8 +177,12 @@
       if (!node.startsWith("data:image/")) return node;
       const isQr = /^qr/i.test(parentKey || "");
       const url = await uploadOne(cardId, node, isQr);
-      counter.done++;
-      if (progress) progress(counter.done, counter.total);
+      // Cùng 1 ảnh xuất hiện nhiều chỗ (album + danh sách ảnh) chỉ tính 1 lần
+      if (!counter.seen.has(node)) {
+        counter.seen.add(node);
+        counter.done++;
+        if (progress) progress(counter.done, counter.total);
+      }
       return url;
     }
     if (Array.isArray(node)) {
@@ -193,11 +197,13 @@
     }
     return node;
   }
-  function countImages(node) {
-    if (typeof node === "string") return node.startsWith("data:image/") ? 1 : 0;
-    if (Array.isArray(node)) return node.reduce((s, x) => s + countImages(x), 0);
-    if (node && typeof node === "object") return Object.keys(node).reduce((s, k) => s + countImages(node[k]), 0);
-    return 0;
+  // Đếm số ảnh KHÁC NHAU cần tải lên
+  function countImages(node, set) {
+    set = set || new Set();
+    if (typeof node === "string") { if (node.startsWith("data:image/")) set.add(node); }
+    else if (Array.isArray(node)) node.forEach((x) => countImages(x, set));
+    else if (node && typeof node === "object") Object.keys(node).forEach((k) => countImages(node[k], set));
+    return set.size;
   }
 
   /* ---------- lưu / đọc thiệp ---------- */
@@ -207,7 +213,7 @@
     if (!editKey) throw new Error("Thiếu khóa chỉnh sửa");
     const clean = JSON.parse(JSON.stringify(payload));
     delete clean.editKey;
-    const counter = { done: 0, total: countImages(clean) };
+    const counter = { done: 0, total: countImages(clean), seen: new Set() };
     const lean = await externalizeImages(clean, clean.cardId, "", progress, counter);
     const { error } = await need().rpc("save_card", { p_id: lean.cardId, p_payload: lean, p_edit_key: editKey });
     if (error) {
@@ -393,7 +399,7 @@
     resolveMapLink, validPin,
     siteBase,
     parseMapLink, isShortMapLink,
-    CONFIG, esc, safeSrc, newId, newKey, orderCode, getKey, setKey, withTimeout,
+    countImages, CONFIG, esc, safeSrc, newId, newKey, orderCode, getKey, setKey, withTimeout,
     saveCard, loadPublic, loadForEditor, submitRsvp, listRsvps, paymentQrUrl, paymentConfigured, zaloConfigured, cardStatus
   };
 })();

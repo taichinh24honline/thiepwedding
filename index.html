@@ -1694,7 +1694,7 @@
       };
 
       const editKey = TW.newKey();
-      const photoCount = JSON.stringify(payload).split('"data:image/').length - 1;
+      const photoCount = TW.countImages(payload);   // ảnh trùng (album + danh sách) chỉ tính 1 lần
       if (photoCount) setCreateStep(2, `Đang tải ảnh 1/${photoCount}…`, 12, 15 + 70 / photoCount);
       else setCreateStep(3, "Đang lưu thiệp…", 15, 80);
       await saveToIndexedDB(payload);
