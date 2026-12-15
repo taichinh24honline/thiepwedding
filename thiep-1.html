@@ -3240,27 +3240,57 @@
       const frame = document.getElementById("main-page-frame");
       if (!frame) return;
       let branches = [], lastH = 0;
-      function layout() {
+      // Những khối "đặc" (bản đồ, album, lịch, ảnh, hộp quà…) — cành lá phải tránh, không nằm bên dưới
+      const OBSTACLES = ".map-box, .map-links, .deck-viewport, .deck-wrap, .calendar-panel, .polaroid-box, .gift-card-item, .color-dots, .family-grid, iframe";
+      const SIZE = { r: { w: 138, h: 138 * 1.653 }, l: { w: 122, h: 122 * 1.106 } };
+      function busyRanges(side) {
+        const fr = frame.getBoundingClientRect();
+        const zone = side === "r" ? [fr.width - 100, fr.width] : [0, 85];
+        const out = [];
+        frame.querySelectorAll(OBSTACLES).forEach((el) => {
+          const r = el.getBoundingClientRect();
+          if (!r.height || !r.width) return;
+          const x1 = r.left - fr.left, x2 = r.right - fr.left;
+          if (x2 < zone[0] || x1 > zone[1]) return;          // không chạm mép bên này
+          out.push([r.top - fr.top - 14, r.bottom - fr.top + 14]);
+        });
+        return out;
+      }
+      function freeY(y, h, ranges, limit) {
+        for (let tries = 0; tries < 40 && y + h < limit; tries++) {
+          const hit = ranges.find(([a, b]) => y < b && y + h > a);
+          if (!hit) return y;
+          y = hit[1];                                         // nhảy xuống ngay dưới khối đang vướng
+        }
+        return -1;
+      }
+      function layout(force) {
         const H = frame.scrollHeight;
-        if (Math.abs(H - lastH) < 40 && branches.length) return;
+        if (!force && Math.abs(H - lastH) < 40 && branches.length) return;
         lastH = H;
         branches.forEach((b) => b.remove());
         branches = [];
-        const STEP = 720;                      // khoảng cách giữa 2 cành
-        let right = true;
-        for (let y = 20; y < H - 160; y += STEP / 2) {
-          const d = document.createElement("div");
-          d.className = "gold-branch " + (right ? "gb-r" : "gb-l");
-          d.setAttribute("aria-hidden", "true");
-          d.style.top = y + "px";
-          d.innerHTML = `<img src="${right ? "canh-la-1.webp" : "canh-la-2.webp"}" alt="" decoding="async" loading="lazy" draggable="false">`;
-          frame.insertBefore(d, frame.firstChild);
-          branches.push(d);
-          right = !right;
-        }
+        const busy = { r: busyRanges("r"), l: busyRanges("l") };
+        const next = { r: 20, l: 380 };                       // vị trí mong muốn kế tiếp của mỗi bên
+        const GAP = 720;
+        ["r", "l"].forEach((side) => {
+          let y = next[side];
+          while (y < H - 140) {
+            const fy = freeY(y, SIZE[side].h, busy[side], H - 20);
+            if (fy < 0) break;
+            const d = document.createElement("div");
+            d.className = "gold-branch gb-" + side;
+            d.setAttribute("aria-hidden", "true");
+            d.style.top = fy + "px";
+            d.innerHTML = `<img src="${side === "r" ? "canh-la-1.webp" : "canh-la-2.webp"}" alt="" decoding="async" loading="lazy" draggable="false">`;
+            frame.insertBefore(d, frame.firstChild);
+            branches.push(d);
+            y = fy + GAP;
+          }
+        });
       }
       let lt = 0;
-      const relayout = () => { clearTimeout(lt); lt = setTimeout(layout, 250); };
+      const relayout = () => { clearTimeout(lt); lt = setTimeout(() => layout(true), 300); };
       if (window.ResizeObserver) new ResizeObserver(relayout).observe(frame);
       window.addEventListener("load", relayout);
       window.addEventListener("resize", relayout);
