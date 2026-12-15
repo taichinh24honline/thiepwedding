@@ -937,6 +937,7 @@
     .info-actions .rsvp-pill-btn { width: 100%; margin: 0; }
     .info-actions .copy-btn { border-radius: 999px; }
     #edit-bar #btn-edit-info { flex: 0 0 28%; }
+    .info-note { font-size: 11.5px; color: #a3958a; margin-top: 6px; }
     #edit-bar > button { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     #edit-bar.has-guests > button { font-size: 13px; padding: 13px 4px; }
     #edit-bar.has-guests #btn-edit-info { flex: 0 0 27%; }
@@ -1438,8 +1439,19 @@
       </details>
       <details class="info-sec">
         <summary>Gia đình hai bên</summary>
-        <label>Bố mẹ nhà trai<input id="ie-parentGroom" type="text" maxlength="90" placeholder="Tên bố — Tên mẹ" /></label>
-        <label>Bố mẹ nhà gái<input id="ie-parentBride" type="text" maxlength="90" placeholder="Tên bố — Tên mẹ" /></label>
+        <div class="info-group">Nhà trai</div>
+        <div class="info-row2">
+          <label>Tên bố<input id="ie-dadGroom" type="text" maxlength="45" placeholder="VD: Trần Hưng" /></label>
+          <label>Tên mẹ<input id="ie-momGroom" type="text" maxlength="45" placeholder="VD: Lê Hồng" /></label>
+        </div>
+        <label>Địa chỉ nhà trai (không bắt buộc)<input id="ie-addrGroom" type="text" maxlength="80" placeholder="VD: Hưng Yên" /></label>
+        <div class="info-group">Nhà gái</div>
+        <div class="info-row2">
+          <label>Tên bố<input id="ie-dadBride" type="text" maxlength="45" placeholder="VD: Lê Thành" /></label>
+          <label>Tên mẹ<input id="ie-momBride" type="text" maxlength="45" placeholder="VD: Phạm Lan" /></label>
+        </div>
+        <label>Địa chỉ nhà gái (không bắt buộc)<input id="ie-addrBride" type="text" maxlength="80" placeholder="VD: Quảng Ninh" /></label>
+        <p class="info-note">Chỉ có bố hoặc mẹ thì để trống ô còn lại.</p>
       </details>
       <details class="info-sec">
         <summary>Lịch trình ngày cưới</summary>
@@ -2122,6 +2134,13 @@
           state[k] = draft[k];
         }
       }
+      // Các ô bố / mẹ / địa chỉ riêng và vị trí ghim bản đồ (không có trong mẫu gốc)
+      ["mapPin", "dadGroom", "momGroom", "addrGroom", "dadBride", "momBride", "addrBride"].forEach((k) => {
+        if (draft[k] !== undefined) state[k] = draft[k];
+      });
+      // Thiệp mới (có ô riêng): bỏ trống bố mẹ thì giữ trống, không hiện tên mẫu
+      if ("dadGroom" in draft || "momGroom" in draft) state.parentGroom = draft.parentGroom || "";
+      if ("dadBride" in draft || "momBride" in draft) state.parentBride = draft.parentBride || "";
     }
 
     function shortPair(full) {
@@ -2242,8 +2261,10 @@
       coverImg.src = CFG.coverPhoto || SAMPLE_PHOTOS[0];
       refitImgTransform(coverImg, CFG.coverCrop);
 
-      const pGroom = parseParentBlock(CFG.parentGroom, "Trần Quốc Hưng — Nguyễn Thị Hồng", "");
-      const pBride = parseParentBlock(CFG.parentBride, "Lê Văn Thành — Phạm Thị Lan", "");
+      // Thiệp thật bỏ trống thông tin bố mẹ thì để trống, không hiện tên mẫu
+      const sampleOk = isDemoView || !CFG.cardId;
+      const pGroom = parseParentBlock(CFG.parentGroom, sampleOk ? "Trần Quốc Hưng — Nguyễn Thị Hồng" : "", "");
+      const pBride = parseParentBlock(CFG.parentBride, sampleOk ? "Lê Văn Thành — Phạm Thị Lan" : "", "");
       document.getElementById("groom-parents-text").innerHTML = esc(pGroom.names).replace(/\s*[—-]\s*/g, "<br/>");
       document.getElementById("groom-home-text").textContent = pGroom.city;
       document.getElementById("bride-parents-text").innerHTML = esc(pBride.names).replace(/\s*[—-]\s*/g, "<br/>");
@@ -2855,8 +2876,20 @@
     }
 
     // ===== SỬA THÔNG TIN THIỆP (tên, ngày giờ, gia đình, lịch trình, địa điểm, tài khoản) =====
-    const IE_FIELDS = ["groom", "bride", "coverNote", "date", "time", "welcomeTime", "lunar", "parentGroom", "parentBride",
+    const IE_FIELDS = ["groom", "bride", "coverNote", "date", "time", "welcomeTime", "lunar",
       "venue", "map", "bankGroom", "accGroom", "holderGroom", "bankBride", "accBride", "holderBride"];
+    // "Bố — Mẹ • Địa chỉ"  <->  3 ô riêng
+    function splitParent(raw) {
+      const clean = String(raw || "").replace(/^ông\s*bà\s*/i, "").trim();
+      const [names = "", addr = ""] = clean.split("•");
+      const [dad = "", mom = ""] = names.split(/\s*[—–]\s*|\s+-\s+/);
+      return { dad: dad.trim(), mom: mom.trim(), addr: addr.trim() };
+    }
+    function composeParent(dad, mom, addr) {
+      const t = (x) => String(x || "").trim().replace(/\s*[—•]\s*/g, " ");
+      const names = [t(dad), t(mom)].filter(Boolean).join(" — ");
+      return names ? (t(addr) ? `${names} • ${t(addr)}` : names) : "";
+    }
     function ieScheduleRowHtml(item = { t: "", n: "" }) {
       return `<div class="ie-row"><input type="time" value="${esc(item.t || "")}" aria-label="Giờ" /><input type="text" maxlength="40" value="${esc(item.n || "")}" placeholder="Tên mục" aria-label="Tên mục" /><button type="button" onclick="this.parentElement.remove()" aria-label="Xoá">−</button></div>`;
     }
@@ -2871,6 +2904,15 @@
       IE_FIELDS.forEach((f) => {
         const el = document.getElementById("ie-" + f);
         if (el) el.value = currentCfg[f] != null ? String(currentCfg[f]) : "";
+      });
+      [["Groom", currentCfg.parentGroom], ["Bride", currentCfg.parentBride]].forEach(([side, raw]) => {
+        // Ưu tiên các ô riêng đã lưu (biết rõ ai là bố, ai là mẹ); thiệp cũ thì tách từ dòng ghép
+        const p = ("dad" + side) in currentCfg || ("mom" + side) in currentCfg
+          ? { dad: currentCfg["dad" + side] || "", mom: currentCfg["mom" + side] || "", addr: currentCfg["addr" + side] || "" }
+          : splitParent(raw);
+        document.getElementById("ie-dad" + side).value = p.dad;
+        document.getElementById("ie-mom" + side).value = p.mom;
+        document.getElementById("ie-addr" + side).value = p.addr;
       });
       const sch = Array.isArray(currentCfg.schedule) && currentCfg.schedule.length ? currentCfg.schedule : [{ t: "", n: "" }];
       document.getElementById("ie-schedule").innerHTML = sch.map(ieScheduleRowHtml).join("");
@@ -2904,6 +2946,12 @@
           currentCfg.mapCoord = "";
         }
         Object.assign(currentCfg, v);
+        const val = (id) => document.getElementById(id).value;
+        ["Groom", "Bride"].forEach((side) => {
+          ["dad", "mom", "addr"].forEach((k) => { currentCfg[k + side] = val(`ie-${k}${side}`).trim(); });
+        });
+        currentCfg.parentGroom = composeParent(currentCfg.dadGroom, currentCfg.momGroom, currentCfg.addrGroom);
+        currentCfg.parentBride = composeParent(currentCfg.dadBride, currentCfg.momBride, currentCfg.addrBride);
         currentCfg.coverNote = v.coverNote || "Trân trọng kính mời";
         currentCfg.schedule = schedule.length ? schedule : DEFAULT_SCHEDULE.map((i) => ({ ...i }));
         const guest = (new URLSearchParams(location.search).get("khach") || "").trim() || (currentCfg.guest || "").trim();

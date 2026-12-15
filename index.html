@@ -416,6 +416,13 @@
     .cp-steps li.ok { color: #2f7a46; }
     .cp-steps li.ok .cp-ico { background: #2f7a46; border-color: #2f7a46; color: #fff; animation: none; }
     .cp-note { margin-top: 14px; font-size: 11.5px; color: #a3958a; }
+    .parent-block { background: #fbf8f3; border: 1px solid rgba(122, 102, 88, .18); border-radius: 12px; padding: 12px; }
+    .parent-head { font-weight: 700; font-size: 14px; color: #55463c; margin-bottom: 6px; }
+    .parent-block label { display: block; font-size: 12.5px; color: #7a6a5c; margin-top: 8px; }
+    .parent-block label input { margin-top: 4px; }
+    .parent-block .opt { font-weight: 400; color: #a3958a; }
+    .pair-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .pair-row label { margin-top: 0; }
   </style>
 </head>
 <body>
@@ -750,14 +757,22 @@
           <summary><span class="sec-num">2</span><span class="sec-title">Thông tin gia đình hai bên</span><span class="sec-tag ">Tùy chọn</span></summary>
           <div class="sec-body form-grid">
 
-        <div class="field span-all">
-          <label>Thông tin Nhà Trai</label>
-          <input id="f-parent-groom" type="text" placeholder="VD: Trần Hưng — Lê Hồng" />
-          <small class="field-hint">Ghi tên bố — tên mẹ. Muốn thêm địa chỉ thì thêm dấu • rồi ghi địa chỉ.</small>
+        <div class="field span-all parent-block">
+          <div class="parent-head">👨‍👩‍👦 Nhà Trai</div>
+          <div class="pair-row">
+            <label>Tên bố<input id="f-dad-groom" type="text" placeholder="VD: Trần Hưng" /></label>
+            <label>Tên mẹ<input id="f-mom-groom" type="text" placeholder="VD: Lê Hồng" /></label>
+          </div>
+          <label>Địa chỉ nhà trai <span class="opt">(không bắt buộc)</span><input id="f-addr-groom" type="text" placeholder="VD: Hưng Yên" /></label>
         </div>
-        <div class="field span-all">
-          <label>Thông tin Nhà Gái</label>
-          <input id="f-parent-bride" type="text" placeholder="VD: Lê Thành — Phạm Lan" />
+        <div class="field span-all parent-block">
+          <div class="parent-head">👨‍👩‍👧 Nhà Gái</div>
+          <div class="pair-row">
+            <label>Tên bố<input id="f-dad-bride" type="text" placeholder="VD: Lê Thành" /></label>
+            <label>Tên mẹ<input id="f-mom-bride" type="text" placeholder="VD: Phạm Lan" /></label>
+          </div>
+          <label>Địa chỉ nhà gái <span class="opt">(không bắt buộc)</span><input id="f-addr-bride" type="text" placeholder="VD: Quảng Ninh" /></label>
+          <small class="field-hint">Chỉ có bố hoặc mẹ thì để trống ô còn lại.</small>
         </div>
           </div>
         </details>
@@ -1519,6 +1534,14 @@
       return nextUrl.toString();
     }
 
+    // Ghép tên bố, mẹ, địa chỉ thành 1 dòng "Bố — Mẹ • Địa chỉ" (đúng định dạng thiệp đang dùng)
+    function composeParent(side) {
+      const v = (id) => (document.getElementById(id + "-" + side)?.value || "").trim().replace(/\s*[—•]\s*/g, " ");
+      const names = [v("f-dad"), v("f-mom")].filter(Boolean).join(" — ");
+      const addr = v("f-addr");
+      return names ? (addr ? `${names} • ${addr}` : names) : "";
+    }
+
     // ---- Màn hình tiến độ "Đang tạo thiệp" ----
     let cpShown = 0, cpTarget = 0, cpTimer = 0;
     function cpRender() {
@@ -1614,8 +1637,14 @@
         time: document.getElementById("f-time").value.trim(),
         welcomeTime: document.getElementById("f-welcome").value.trim(),
         lunar: document.getElementById("f-lunar").value.trim(),
-        parentGroom: document.getElementById("f-parent-groom").value.trim(),
-        parentBride: document.getElementById("f-parent-bride").value.trim(),
+        parentGroom: composeParent("groom"),
+        parentBride: composeParent("bride"),
+        dadGroom: document.getElementById("f-dad-groom").value.trim(),
+        momGroom: document.getElementById("f-mom-groom").value.trim(),
+        addrGroom: document.getElementById("f-addr-groom").value.trim(),
+        dadBride: document.getElementById("f-dad-bride").value.trim(),
+        momBride: document.getElementById("f-mom-bride").value.trim(),
+        addrBride: document.getElementById("f-addr-bride").value.trim(),
         schedule: cleanSchedule.length ? cleanSchedule : DEFAULT_SCHEDULE,
         venue: document.getElementById("f-venue").value.trim(),
         map: document.getElementById("f-map").value.trim(),
