@@ -775,21 +775,22 @@
     .ck-status { font-size: 12px; color: #2f7a46; }
     .ck-edit-box { font-size: 12px; }
     .ck-edit-box .ck-main-btn { margin-top: 10px; }
-    /* Nền đá cẩm thạch vân vàng (cố định theo màn hình) */
-    .page-frame::before {
-      content: ""; position: fixed; top: 0; bottom: 0; left: 50%; width: min(100%, 480px);
-      transform: translateX(-50%); z-index: -1; pointer-events: none;
-      background: linear-gradient(rgba(255, 252, 247, .42), rgba(255, 252, 247, .42)), url("nen-da.webp") center / cover no-repeat, #fbf5ee;
+    /* Nền đá cẩm thạch vân vàng — trôi theo nội dung khi cuộn */
+    #main-page-frame {
+      background:
+        linear-gradient(rgba(255, 252, 247, .42), rgba(255, 252, 247, .42)) 0 0 / 100% 100% no-repeat,
+        url("nen-da.webp") center top / 100% auto repeat-y,
+        #fbf5ee;
+      overflow-x: clip;
     }
     .leaf-svg-left, .leaf-svg-mid, .dried-flower-bottom-left { display: none !important; }
-    /* 2 cành lá vàng hai bên — đung đưa khi cuộn thiệp */
-    .gold-branch { position: fixed; z-index: 4; pointer-events: none; will-change: transform; }
-    .gold-branch img { display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; animation: branchBreath 5.5s ease-in-out infinite; transform-origin: inherit; }
-    .gold-branch-left { left: calc(50% - min(50%, 240px) - 28px); bottom: calc(84px + env(safe-area-inset-bottom, 0px)); width: 88px; transform-origin: 3% 98%; }
-    .gold-branch-left img { transform-origin: 3% 98%; }
-    .gold-branch-right { right: calc(50% - min(50%, 240px) - 22px); top: 40px; width: 80px; transform-origin: 92% 99%; }
-    .gold-branch-right img { transform-origin: 92% 99%; animation-duration: 6.2s; animation-delay: -2s; animation-direction: alternate-reverse; }
-    .view-only-mode .gold-branch-left { bottom: calc(18px + env(safe-area-inset-bottom, 0px)); }
+    /* Cành lá vàng rải dọc hai bên thiệp — trôi theo nền, đung đưa khi cuộn */
+    .gold-branch { position: absolute; z-index: 1; pointer-events: none; will-change: transform; opacity: .92; }
+    .gold-branch img { display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; animation: branchBreath 5.5s ease-in-out infinite; }
+    .gold-branch.gb-l { left: -42px; width: 122px; transform-origin: 3% 98%; }
+    .gold-branch.gb-l img { transform-origin: 3% 98%; }
+    .gold-branch.gb-r { right: -44px; width: 138px; transform-origin: 92% 99%; }
+    .gold-branch.gb-r img { transform-origin: 92% 99%; animation-duration: 6.2s; animation-delay: -2s; }
     @keyframes branchBreath { 0%, 100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.6deg); } }
     @media (prefers-reduced-motion: reduce) { .gold-branch img { animation: none; } }
     /* ===== Giao diện "chữ trên nền đá": bỏ khung ô, chữ vàng nâu hợp nền cẩm thạch ===== */
@@ -834,11 +835,6 @@
     #main-page-frame .map-links a { border-color: rgba(156, 119, 66, .45); color: var(--gold-deep); }
     #main-page-frame .site-credit { color: var(--gold-ink); }
     .fab-btn { background: linear-gradient(135deg, #c3a063, #93703c) !important; }
-    /* Cành lá vàng: to, nằm SAU chữ (như in trên nền thiệp) */
-    #main-page-frame .gold-branch { z-index: 1; opacity: .9; }
-    #main-page-frame .gold-branch-right { width: 138px; top: 18px; right: calc(50% - min(50%, 240px) - 44px); }
-    #main-page-frame .gold-branch-left { width: 122px; left: calc(50% - min(50%, 240px) - 42px); bottom: calc(110px + env(safe-area-inset-bottom, 0px)); }
-    .view-only-mode #main-page-frame .gold-branch-left { bottom: calc(40px + env(safe-area-inset-bottom, 0px)); }
   </style>
 
 </head>
@@ -1065,8 +1061,6 @@
   </div>
 
   <div id="main-page-frame" class="page-frame" data-theme="warm">
-    <div class="gold-branch gold-branch-left" aria-hidden="true"><img src="canh-la-2.webp" alt="" decoding="async" draggable="false"></div>
-    <div class="gold-branch gold-branch-right" aria-hidden="true"><img src="canh-la-1.webp" alt="" decoding="async" draggable="false"></div>
     <svg class="leaf-svg-left" viewBox="0 0 100 240" fill="none">
       <path d="M22 230 C28 150, 46 85, 76 16" stroke="#7a6658" stroke-width="2"/>
       <ellipse cx="32" cy="180" rx="14" ry="7" transform="rotate(-35 32 180)" fill="#9c8878"/>
@@ -3241,31 +3235,63 @@
       bindDirectPhotoDragging();
     })();
   
-    // ---- Cành lá vàng đung đưa theo cử động cuộn (vuốt tay hoặc tự chạy) ----
-    (function goldBranchSway() {
-      const L = document.querySelector(".gold-branch-left");
-      const R = document.querySelector(".gold-branch-right");
-      if (!L || !R) return;
+    // ---- Cành lá vàng: rải dọc hai bên thiệp, đung đưa theo cử động cuộn ----
+    (function goldBranches() {
+      const frame = document.getElementById("main-page-frame");
+      if (!frame) return;
+      let branches = [], lastH = 0;
+      function layout() {
+        const H = frame.scrollHeight;
+        if (Math.abs(H - lastH) < 40 && branches.length) return;
+        lastH = H;
+        branches.forEach((b) => b.remove());
+        branches = [];
+        const STEP = 720;                      // khoảng cách giữa 2 cành
+        let right = true;
+        for (let y = 20; y < H - 160; y += STEP / 2) {
+          const d = document.createElement("div");
+          d.className = "gold-branch " + (right ? "gb-r" : "gb-l");
+          d.setAttribute("aria-hidden", "true");
+          d.style.top = y + "px";
+          d.innerHTML = `<img src="${right ? "canh-la-1.webp" : "canh-la-2.webp"}" alt="" decoding="async" loading="lazy" draggable="false">`;
+          frame.insertBefore(d, frame.firstChild);
+          branches.push(d);
+          right = !right;
+        }
+      }
+      let lt = 0;
+      const relayout = () => { clearTimeout(lt); lt = setTimeout(layout, 250); };
+      if (window.ResizeObserver) new ResizeObserver(relayout).observe(frame);
+      window.addEventListener("load", relayout);
+      window.addEventListener("resize", relayout);
+      relayout();
+
       if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       let ang = 0, vel = 0, lastY = window.scrollY, lastT = 0, raf = 0;
-      function frame(now) {
+      function apply(a) {
+        const vh = window.innerHeight, top = window.scrollY;
+        for (const b of branches) {
+          const y = b.offsetTop;
+          if (y > top + vh + 200 || y + 260 < top) continue;   // chỉ cành đang thấy trên màn hình
+          const sign = b.classList.contains("gb-l") ? 1 : -0.85;
+          b.style.transform = a === null ? "" : `rotate(${(a * sign).toFixed(2)}deg)`;
+        }
+      }
+      function tick(now) {
         const dt = lastT ? Math.min(0.05, (now - lastT) / 1000) : 0.016;
         lastT = now;
-        vel += (-34 * ang - 3.6 * vel) * dt;       // lò xo kéo về vị trí cũ, giảm dần
+        vel += (-34 * ang - 3.6 * vel) * dt;   // lò xo kéo về, giảm dần
         ang += vel * dt;
         if (ang > 16) { ang = 16; vel *= -0.3; } else if (ang < -16) { ang = -16; vel *= -0.3; }
-        L.style.transform = `rotate(${ang.toFixed(2)}deg)`;
-        R.style.transform = `rotate(${(-ang * 0.85).toFixed(2)}deg)`;
-        if (Math.abs(ang) < 0.03 && Math.abs(vel) < 0.05) {
-          L.style.transform = R.style.transform = ""; raf = 0; lastT = 0; return;
-        }
-        raf = requestAnimationFrame(frame);
+        if (Math.abs(ang) < 0.03 && Math.abs(vel) < 0.05) { ang = vel = 0; apply(null); raf = 0; lastT = 0; return; }
+        apply(ang);
+        raf = requestAnimationFrame(tick);
       }
       window.addEventListener("scroll", () => {
         const y = window.scrollY, dy = y - lastY;
         lastY = y;
         vel += Math.max(-40, Math.min(40, dy * 1.4));
-        if (!raf && !document.hidden) raf = requestAnimationFrame(frame);
+        if (!raf && !document.hidden) raf = requestAnimationFrame(tick);
       }, { passive: true });
     })();
 </script>
