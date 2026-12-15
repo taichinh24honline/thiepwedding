@@ -835,6 +835,40 @@
     #main-page-frame .map-links a { border-color: rgba(156, 119, 66, .45); color: var(--gold-deep); }
     #main-page-frame .site-credit { color: var(--gold-ink); }
     .fab-btn { background: linear-gradient(135deg, #c3a063, #93703c) !important; }
+    /* ===== BÌA THIỆP — nền vàng be, thẻ thiệp đá cẩm thạch + cành lá vàng ở góc ===== */
+    #cover-splash {
+      background:
+        radial-gradient(120% 70% at 15% 10%, rgba(255, 248, 232, .55), transparent 60%),
+        linear-gradient(160deg, #eee1c8 0%, #d8bf91 50%, #b8966a 100%);
+    }
+    #cover-splash .cover-card-shell {
+      overflow: hidden; border: 0; border-radius: 16px;
+      background:
+        linear-gradient(rgba(255, 253, 249, .30), rgba(255, 253, 249, .30)),
+        url("nen-da.webp") 40% 20% / cover no-repeat,
+        #f8f4ee;
+      max-width: 326px; padding: 54px 22px 70px;
+      box-shadow: 0 30px 60px rgba(92, 66, 36, .35), 0 6px 16px rgba(92, 66, 36, .18);
+    }
+    #cover-splash .cover-card-shell::before { display: none; }
+    #cover-splash .cover-kicker { color: #6b5a4b; }
+    #cover-splash .cover-names-serif,
+    #cover-splash .cover-invite-label { color: #8f6c3c; text-shadow: 0 1px 0 rgba(255, 255, 255, .8); }
+    #cover-splash .cover-date-row,
+    #cover-splash .cover-date-label { color: #5e4c3c; }
+    #cover-splash .cover-amp-small { color: #b08d57; }
+    #cover-splash .open-card-cta {
+      background: linear-gradient(135deg, #b4925c 0%, #8f6c3c 100%); color: #fffaf0;
+      border: 0; box-shadow: 0 12px 22px rgba(133, 98, 47, .28), inset 0 1px 0 rgba(255, 255, 255, .25);
+    }
+    #cover-splash .cover-card-shell > .cover-branch { position: absolute; z-index: 1; pointer-events: none; will-change: transform; }
+    .cover-branch img { display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; }
+    #cover-splash .cover-card-shell > .cb-tl { top: -8px; left: -14px; width: 104px; transform-origin: 6% 4%; animation: coverSwayTL 5.4s ease-in-out infinite; }
+    .cb-tl img { transform: scaleY(-1); }
+    #cover-splash .cover-card-shell > .cb-br { right: -12px; bottom: -10px; width: 86px; transform-origin: 94% 98%; animation: coverSwayBR 6.2s ease-in-out -2s infinite; }
+    @keyframes coverSwayTL { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(3.2deg); } }
+    @keyframes coverSwayBR { 0%, 100% { transform: rotate(2deg); } 50% { transform: rotate(-3.2deg); } }
+    @media (prefers-reduced-motion: reduce) { .cover-branch { animation: none; } }
   </style>
 
 </head>
@@ -1020,7 +1054,8 @@
     <div id="floating-petals" class="floating-petals"></div>
 
     <div class="cover-card-shell">
-      <div class="cover-corner-tl" aria-hidden="true"><img src="hoa-goc.webp" alt="" decoding="async" draggable="false"></div>
+      <div class="cover-branch cb-tl" aria-hidden="true"><img src="canh-la-2.webp" alt="" decoding="async" draggable="false"></div>
+      <div class="cover-branch cb-br" aria-hidden="true"><img src="canh-la-1.webp" alt="" decoding="async" draggable="false"></div>
 
       <div id="splash-heart" class="cover-heart-ring" onclick="openWeddingCard()" style="cursor:pointer;"><span class="heart-glyph"><svg viewBox="0 0 44 30" aria-hidden="true">
         <path d="M13 26 C5 19.5 2 15.5 2 11 C2 7.2 4.7 4.6 8 4.6 C10.2 4.6 12 5.8 13 7.8 C14 5.8 15.8 4.6 18 4.6 C21.3 4.6 24 7.2 24 11 C24 15.5 21 19.5 13 26Z" fill="none" stroke="url(#gGold)" stroke-width="1.7" stroke-linejoin="round"/>
@@ -1056,7 +1091,6 @@
 
       <button class="open-card-cta" type="button" onclick="openWeddingCard()"><span>Mở thiệp</span><span class="cta-arrow" aria-hidden="true">→</span></button>
 
-      <div class="cover-corner-br" aria-hidden="true"><img src="hoa-goc.webp" alt="" decoding="async" draggable="false"></div>
     </div>
   </div>
 
