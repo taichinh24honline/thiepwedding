@@ -392,9 +392,55 @@
       .lp-hero { padding: 58px 16px 34px; }
       .lp-features { grid-template-columns: 1fr; }
     }
+    /* ===== Màn hình tiến độ khi bấm "Tạo thiệp" ===== */
+    .cp-overlay { position: fixed; inset: 0; z-index: 200; display: none; align-items: center; justify-content: center; padding: 20px;
+      background: rgba(52, 40, 32, .55); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+    .cp-overlay.open { display: flex; }
+    .cp-box { width: 100%; max-width: 340px; background: #fbf7f0; border-radius: 20px; padding: 26px 22px 22px; text-align: center;
+      box-shadow: 0 24px 60px rgba(40, 28, 20, .35); }
+    .cp-ring { position: relative; width: 84px; height: 84px; margin: 0 auto 14px; }
+    .cp-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .cp-ring .cp-track { fill: none; stroke: rgba(122, 102, 88, .15); stroke-width: 7; }
+    .cp-ring .cp-arc { fill: none; stroke: url(#cpGrad); stroke-width: 7; stroke-linecap: round; transition: stroke-dashoffset .35s ease; }
+    .cp-ring .cp-spin { position: absolute; inset: -6px; border-radius: 50%; border: 2px solid transparent; border-top-color: #c9a66b; animation: cpSpin 1s linear infinite; }
+    .cp-pct { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 700; font-size: 19px; color: #55463c; }
+    .cp-box.done .cp-spin { display: none; }
+    @keyframes cpSpin { to { transform: rotate(360deg); } }
+    .cp-title { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 700; color: #55463c; }
+    .cp-text { margin-top: 4px; min-height: 20px; font-size: 13px; color: #7a6a5c; }
+    .cp-steps { list-style: none; margin: 16px 0 0; padding: 0; text-align: left; display: grid; gap: 9px; }
+    .cp-steps li { display: flex; align-items: center; gap: 10px; font-size: 13px; color: #a3958a; }
+    .cp-steps li .cp-ico { flex: 0 0 20px; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid #d6cabd; display: grid; place-items: center; font-size: 11px; font-weight: 700; }
+    .cp-steps li.on { color: #55463c; font-weight: 600; }
+    .cp-steps li.on .cp-ico { border-color: #c9a66b; border-top-color: transparent; animation: cpSpin .9s linear infinite; }
+    .cp-steps li.ok { color: #2f7a46; }
+    .cp-steps li.ok .cp-ico { background: #2f7a46; border-color: #2f7a46; color: #fff; animation: none; }
+    .cp-note { margin-top: 14px; font-size: 11.5px; color: #a3958a; }
   </style>
 </head>
 <body>
+  <div id="create-progress" class="cp-overlay" role="dialog" aria-modal="true" aria-label="Đang tạo thiệp">
+    <div class="cp-box" id="cp-box">
+      <div class="cp-ring">
+        <svg viewBox="0 0 84 84" aria-hidden="true">
+          <defs><linearGradient id="cpGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9bd84"/><stop offset="1" stop-color="#8f6c3c"/></linearGradient></defs>
+          <circle class="cp-track" cx="42" cy="42" r="36"/>
+          <circle id="cp-arc" class="cp-arc" cx="42" cy="42" r="36" stroke-dasharray="226.2" stroke-dashoffset="226.2"/>
+        </svg>
+        <span class="cp-spin" aria-hidden="true"></span>
+        <div id="cp-pct" class="cp-pct">0%</div>
+      </div>
+      <div id="cp-title" class="cp-title">Đang tạo thiệp…</div>
+      <div id="cp-text" class="cp-text">Đang chuẩn bị</div>
+      <ul class="cp-steps">
+        <li data-step="1"><span class="cp-ico"></span><span>Kiểm tra thông tin &amp; bản đồ</span></li>
+        <li data-step="2"><span class="cp-ico"></span><span id="cp-step2">Tải ảnh lên</span></li>
+        <li data-step="3"><span class="cp-ico"></span><span>Lưu thiệp</span></li>
+        <li data-step="4"><span class="cp-ico"></span><span>Mở thiệp của bạn</span></li>
+      </ul>
+      <div class="cp-note">Vui lòng giữ nguyên màn hình, không tắt trang.</div>
+    </div>
+  </div>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 
 <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0d99b"/><stop offset=".5" stop-color="#c9a257"/><stop offset="1" stop-color="#e6c985"/></linearGradient>
@@ -1473,6 +1519,52 @@
       return nextUrl.toString();
     }
 
+    // ---- Màn hình tiến độ "Đang tạo thiệp" ----
+    let cpShown = 0, cpTarget = 0, cpTimer = 0;
+    function cpRender() {
+      cpShown += Math.max(0.15, (cpTarget - cpShown) * 0.12);   // chạy mượt tới mốc, không nhảy cóc
+      if (cpShown > cpTarget) cpShown = cpTarget;
+      const v = Math.round(cpShown);
+      document.getElementById("cp-pct").textContent = v + "%";
+      document.getElementById("cp-arc").setAttribute("stroke-dashoffset", (226.2 * (1 - v / 100)).toFixed(1));
+    }
+    function showCreateProgress() {
+      cpShown = 0; cpTarget = 3;
+      document.getElementById("cp-box").classList.remove("done");
+      document.getElementById("cp-title").textContent = "Đang tạo thiệp…";
+      document.getElementById("cp-step2").textContent = "Tải ảnh lên";
+      document.querySelectorAll("#create-progress .cp-steps li").forEach((li) => { li.className = ""; li.querySelector(".cp-ico").textContent = ""; });
+      document.getElementById("create-progress").classList.add("open");
+      clearInterval(cpTimer);
+      cpTimer = setInterval(() => {
+        // Trong lúc chờ máy chủ, nhích chậm thêm một chút để khách thấy vẫn đang chạy
+        if (cpTarget < cpCap) cpTarget = Math.min(cpCap, cpTarget + 0.25);
+        cpRender();
+      }, 60);
+    }
+    let cpCap = 8;
+    function setCreateStep(step, text, pct, cap) {
+      document.querySelectorAll("#create-progress .cp-steps li").forEach((li) => {
+        const n = +li.dataset.step;
+        li.className = n < step ? "ok" : n === step ? "on" : "";
+        li.querySelector(".cp-ico").textContent = n < step ? "✓" : "";
+      });
+      if (text) document.getElementById("cp-text").textContent = text;
+      if (pct != null) cpTarget = Math.max(cpTarget, pct);
+      if (cap != null) cpCap = cap;
+    }
+    function finishCreateProgress() {
+      setCreateStep(5, "Xong! Đang mở thiệp…", 100, 100);
+      cpShown = 100; cpRender();
+      document.getElementById("cp-box").classList.add("done");
+      document.getElementById("cp-title").textContent = "Tạo thiệp thành công";
+      clearInterval(cpTimer);
+    }
+    function hideCreateProgress() {
+      clearInterval(cpTimer);
+      document.getElementById("create-progress").classList.remove("open");
+    }
+
     async function createWeddingCard() {
       stopPreviewAudio();
       const btn = document.getElementById("btn-create-card");
@@ -1483,9 +1575,12 @@
         return setStatus("Vui lòng nhập tên chú rể và cô dâu.");
       }
       if (btn) btn.disabled = true;
+      showCreateProgress();
+      setCreateStep(1, "Đang kiểm tra thông tin…", 4, 10);
       const mapLink = document.getElementById("f-map").value.trim();
       if (mapLink && mapResolvedFor !== mapLink) {
         setStatus("Đang đọc vị trí bản đồ...");
+        setCreateStep(1, "Đang đọc vị trí trên bản đồ…", 4, 12);
         clearTimeout(mapCheckTimer);
         await checkMapInputs();
       }
@@ -1544,6 +1639,9 @@
       };
 
       const editKey = TW.newKey();
+      const photoCount = JSON.stringify(payload).split('"data:image/').length - 1;
+      if (photoCount) setCreateStep(2, `Đang tải ảnh 1/${photoCount}…`, 12, 15 + 70 / photoCount);
+      else setCreateStep(3, "Đang lưu thiệp…", 15, 80);
       await saveToIndexedDB(payload);
       try {
         localStorage.setItem(DRAFT_KEY, JSON.stringify(payload));
@@ -1558,9 +1656,16 @@
 
       // Lưu lên máy chủ — PHẢI thành công mới chuyển trang (tránh cấp link hỏng)
       try {
-        await TW.withTimeout(TW.saveCard(payload, editKey, (d, t) => setStatus(`Đang tải ảnh lên ${d}/${t}...`)), 120000, "Lưu thiệp");
+        await TW.withTimeout(TW.saveCard(payload, editKey, (d, t) => {
+          setStatus(`Đang tải ảnh lên ${d}/${t}...`);
+          document.getElementById("cp-step2").textContent = `Tải ảnh lên (${d}/${t})`;
+          if (d < t) setCreateStep(2, `Đang tải ảnh ${d + 1}/${t}…`, 15 + (d / t) * 70, 15 + ((d + 1) / t) * 70);
+          else setCreateStep(3, "Đang lưu thiệp…", 85, 96);
+        }), 120000, "Lưu thiệp");
+        finishCreateProgress();
       } catch (err) {
         console.error(err);
+        hideCreateProgress();
         setStatus("Chưa lưu được thiệp: " + (err.message || "lỗi kết nối") + ". Bản nháp vẫn còn trên máy, bấm Tạo thiệp để thử lại.");
         if (btn) btn.disabled = false;
         return;
