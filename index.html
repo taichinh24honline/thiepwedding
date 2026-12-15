@@ -1003,6 +1003,20 @@
       { id: "none", title: "Không bật nhạc nền", file: "" }
     ];
 
+    // Nhạc thêm từ thư mục "nhac" trên GitHub (danh sách do Vercel tự tạo khi cập nhật web)
+    const musicListReady = fetch("nhac/danh-sach.json", { cache: "no-cache" })
+      .then((r) => (r.ok ? r.json() : []))
+      .then((list) => {
+        if (!Array.isArray(list)) return;
+        const noneIdx = MUSIC_LIBRARY.findIndex((m) => !m.file);
+        const extra = list.filter((m) => m && m.id && m.file && m.title && !MUSIC_LIBRARY.some((x) => x.id === m.id || x.file === m.file))
+          .map((m) => ({ id: String(m.id).replace(/[^a-z0-9-]/g, ""), title: String(m.title).replace(/[<>"'`\\]/g, ""), file: String(m.file).replace(/[<>"'`\\]/g, "") }));
+        MUSIC_LIBRARY.splice(noneIdx < 0 ? MUSIC_LIBRARY.length : noneIdx, 0, ...extra);
+        if (extra.length && document.getElementById("music-picker-list")) { try { renderMusicPicker(); } catch (_) {} }
+        return extra.length;
+      })
+      .catch(() => 0);
+
     const OPEN_SFX_LIBRARY = [
       { id: "crystal", title: "Chuông pha lê", hasSound: true },
       { id: "piano", title: "Piano & lật giấy", hasSound: true },

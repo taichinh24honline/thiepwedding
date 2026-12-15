@@ -1767,6 +1767,19 @@
       { id: "none", title: "Tắt nhạc nền", file: "" }
     ];
 
+    // Nhạc thêm từ thư mục "nhac" trên GitHub (danh sách do Vercel tự tạo khi cập nhật web)
+    const musicListReady = fetch("nhac/danh-sach.json", { cache: "no-cache" })
+      .then((r) => (r.ok ? r.json() : []))
+      .then((list) => {
+        if (!Array.isArray(list)) return;
+        const noneIdx = MUSIC_LIBRARY.findIndex((m) => !m.file);
+        const extra = list.filter((m) => m && m.id && m.file && m.title && !MUSIC_LIBRARY.some((x) => x.id === m.id || x.file === m.file))
+          .map((m) => ({ id: String(m.id).replace(/[^a-z0-9-]/g, ""), title: String(m.title).replace(/[<>"'`\\]/g, ""), file: String(m.file).replace(/[<>"'`\\]/g, "") }));
+        MUSIC_LIBRARY.splice(noneIdx < 0 ? MUSIC_LIBRARY.length : noneIdx, 0, ...extra);
+        return extra.length;
+      })
+      .catch(() => 0);
+
     const OPEN_SFX_LIBRARY = [
       { id: "crystal", title: "Chuông pha lê" },
       { id: "piano", title: "Piano & lật giấy" },
@@ -1881,6 +1894,13 @@
       if (musicFile) {
         const byFile = MUSIC_LIBRARY.find((m) => m.file === musicFile);
         if (byFile) return byFile;
+        // Bài trong thư mục "nhac" (danh sách chưa tải xong / bài đã đổi tên) → vẫn phát đúng file đã chọn
+        if (/^nhac\//.test(musicFile)) {
+          const t = decodeURIComponent(musicFile.slice(5)).replace(/\.[a-z0-9]+$/i, "").replace(/_+/g, " ");
+          let title = t;
+          try { if (currentCfg && currentCfg.musicFile === musicFile && currentCfg.musicTitle) title = currentCfg.musicTitle; } catch (_) {}
+          return { id: musicId || "n-file", title, file: musicFile };
+        }
       }
       return MUSIC_LIBRARY[0];
     }
@@ -3815,8 +3835,8 @@
         if (qs.get("diadiem")) state.venue = qs.get("diadiem").trim();
         if (qs.get("map")) state.map = qs.get("map").trim();
       }
-      if (qs.get("nhac")) {
-        const trackFromUrl = resolveTrackByIdOrFile(qs.get("nhac").trim(), "");
+      const trackFromUrl = qs.get("nhac") ? MUSIC_LIBRARY.find((m) => m.id === qs.get("nhac").trim()) : null;
+      if (trackFromUrl) {
         state.musicId = trackFromUrl.id;
         state.musicFile = trackFromUrl.file;
         state.musicTitle = trackFromUrl.title;
