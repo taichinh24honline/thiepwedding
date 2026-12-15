@@ -1578,6 +1578,7 @@
           <div id="ck-credit-text" class="ck-credit-text"></div>
           <button id="btn-use-credit" class="rsvp-pill-btn ck-main-btn" type="button" onclick="activateByCredit()">Kích hoạt bằng 1 lượt (miễn phí)</button>
         </div>
+        <div id="ck-acc-loading" class="ck-note" style="text-align:center;padding:18px 0;" hidden>Đang kiểm tra gói của bạn…</div>
         <div id="ck-plans-wrap">
           <div class="ck-plans-label">Chọn gói</div>
           <div id="ck-plans" class="ck-plans" role="radiogroup" aria-label="Chọn gói"></div>
@@ -3114,10 +3115,13 @@
     }
     async function refreshAccountForCheckout() {
       const box = document.getElementById("ck-credit-box"), wrap = document.getElementById("ck-plans-wrap");
-      box.hidden = true; wrap.style.display = "";
+      const ld = document.getElementById("ck-acc-loading");
+      box.hidden = true; wrap.style.display = ""; ld.hidden = true;
       ckAccount = null;
       if (!TW.getAccount()) return;
+      wrap.style.display = "none"; ld.hidden = false;   // tránh hiện bảng giá rồi mới đổi sang gói đang dùng
       try { ckAccount = await TW.withTimeout(TW.accountGet(), 10000, "Tải tài khoản"); } catch (_) { ckAccount = null; }
+      ld.hidden = true; wrap.style.display = "";
       if (!ckAccount) return;
       renderPlanChoices(ckAccount);
       const P = TW.CONFIG.PLANS;
