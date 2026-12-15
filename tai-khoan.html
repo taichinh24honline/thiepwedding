@@ -204,8 +204,15 @@
       try { data = await TW.withTimeout(TW.accountGet(acc), 15000, "Tải tài khoản"); }
       catch (e) { document.getElementById("sub").textContent = "Không tải được tài khoản: " + e.message; return; }
       if (!data) {
-        document.getElementById("sub").textContent = "Link tài khoản không đúng, hoặc tài khoản chưa được kích hoạt (chưa thanh toán).";
-        document.getElementById("no-acc").classList.remove("hidden");
+        // Máy đã có mã tài khoản (vừa tạo đơn) nhưng chưa có khoản thanh toán nào khớp
+        document.getElementById("sub").textContent = "";
+        const box = document.getElementById("no-acc");
+        box.innerHTML = 'Tài khoản <b>chưa được kích hoạt</b> vì chưa nhận được thanh toán.<br />'
+          + 'Hãy chuyển khoản đúng <b>số tiền</b> và <b>nội dung</b> trên mã QR. Tài khoản tự mở ngay khi nhận được tiền.'
+          + '<div style="margin-top:14px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">'
+          + '<button class="btn" type="button" onclick="location.reload()">↻ Kiểm tra lại</button>'
+          + '<a class="btn btn-main" href="./#mau-thiep">Tạo thiệp</a></div>';
+        box.classList.remove("hidden");
         return;
       }
       document.getElementById("acc").classList.remove("hidden");

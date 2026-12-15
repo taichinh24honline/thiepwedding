@@ -1190,7 +1190,8 @@
           + (extra ? `<div class="lp-plan-extra">${TW.esc(extra)}</div>` : "")
           + `<ul>${p.perks.map((x) => `<li>${TW.esc(x)}</li>`).join("")}</ul></div>`;
       }).join("");
-      if (TW.getAccount()) document.getElementById("btn-account").hidden = false;
+      // Chỉ hiện nút Tài khoản khi tài khoản đã thanh toán (tồn tại trên máy chủ)
+      if (TW.getAccount()) TW.accountGet().then((d) => { if (d) document.getElementById("btn-account").hidden = false; }).catch(() => {});
       const hs = document.getElementById("hero-sample");
       if (hs && TEMPLATE_LIST[0]) hs.href = sampleLink(TEMPLATE_LIST[0]);
       document.getElementById("footer-year").textContent = new Date().getFullYear();
