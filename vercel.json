@@ -1,5 +1,4 @@
 {
-  "buildCommand": "node tao-danh-sach-nhac.js",
   "rewrites": [
     { "source": "/:slug([a-z0-9]+(?:-[a-z0-9]+)+)", "destination": "/api/s?slug=:slug" }
   ],

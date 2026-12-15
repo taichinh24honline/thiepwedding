@@ -997,17 +997,24 @@
     ];
 
     const MUSIC_LIBRARY = [
-      { id: "50-nam", title: "50 Năm Về Sau", file: "50Namvesau.MP3" },
-      { id: "em-dong-y", title: "Em Đồng Ý", file: "Emdongy.MP3" },
-      { id: "mot-doi", title: "Một Đời", file: "Motdoi.MP3" },
+      { id: "50-nam", title: "50 Năm Về Sau", file: "nhac/50%20na%CC%86m%20ve%CC%82%CC%80%20sau.mp3", old: "50Namvesau.MP3" },
+      { id: "em-dong-y", title: "Em Đồng Ý", file: "nhac/Em%20%C4%90o%CC%82%CC%80ng%20Y%CC%81%20(I%20Do).mp3", old: "Emdongy.MP3" },
+      { id: "mot-doi", title: "Một Đời", file: "nhac/mo%CC%A3%CC%82t%20%C4%91o%CC%9B%CC%80i%20(14%20Casper%2C%20Bon%20Nghie%CC%82m%2C%20buitruonglinh)%20.mp3", old: "Motdoi.MP3" },
       { id: "none", title: "Không bật nhạc nền", file: "" }
     ];
 
-    // Nhạc thêm từ thư mục "nhac" trên GitHub (danh sách do Vercel tự tạo khi cập nhật web)
-    const musicListReady = fetch("nhac/danh-sach.json", { cache: "no-cache" })
+    // Nhạc trong thư mục "nhac" trên GitHub — /api/nhac đọc danh sách, tự cập nhật sau vài phút
+    const musicListReady = fetch("api/nhac")
       .then((r) => (r.ok ? r.json() : []))
       .then((list) => {
-        if (!Array.isArray(list)) return;
+        if (!Array.isArray(list)) return 0;
+        // 3 bài có sẵn: lấy đúng file trong thư mục nhac (kể cả khi bạn đổi tên file sau này)
+        MUSIC_LIBRARY.forEach((b) => {
+          if (!b.old) return;
+          const hit = list.find((m) => m && typeof m.id === "string" && m.id.indexOf("n-" + b.id) === 0);
+          if (hit) { b.file = String(hit.file); hit.builtin = true; }
+        });
+        list = list.filter((m) => m && !m.builtin);
         const noneIdx = MUSIC_LIBRARY.findIndex((m) => !m.file);
         const extra = list.filter((m) => m && m.id && m.file && m.title && !MUSIC_LIBRARY.some((x) => x.id === m.id || x.file === m.file))
           .map((m) => ({ id: String(m.id).replace(/[^a-z0-9-]/g, ""), title: String(m.title).replace(/[<>"'`\\]/g, ""), file: String(m.file).replace(/[<>"'`\\]/g, "") }));
