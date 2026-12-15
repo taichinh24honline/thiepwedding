@@ -880,6 +880,19 @@
     html { overscroll-behavior-y: none; }
     html.cover-lock, html.cover-lock body { overflow: hidden; height: 100%; overscroll-behavior: none; }
     .cover-splash { touch-action: none; overscroll-behavior: contain; }
+    /* ===== Album ảnh: hiệu ứng 3D xoay vòng (coverflow) ===== */
+    #main-page-frame .deck-wrap { max-width: none; margin: 6px -18px 0; }
+    #main-page-frame .deck-viewport { height: 340px; perspective: 900px; perspective-origin: 50% 45%; overflow: hidden; }
+    #main-page-frame .deck-card {
+      width: min(232px, 62vw); aspect-ratio: 3 / 4; border-radius: 12px; border: 0;
+      background: #efe8de; transform-style: preserve-3d; backface-visibility: hidden;
+      transition: transform .85s cubic-bezier(.25, .8, .25, 1), opacity .6s ease, filter .6s ease, box-shadow .6s ease;
+      box-shadow: 0 14px 28px rgba(74, 61, 53, .22);
+    }
+    #main-page-frame .deck-card.active { box-shadow: 0 24px 44px rgba(74, 61, 53, .32); }
+    #main-page-frame .deck-dots { display: none; }
+    .deck-num { margin-top: 10px; text-align: center; font-size: 13px; letter-spacing: 2px; color: #85622f; font-weight: 600; }
+    body:not(.view-only-mode) .deck-num { display: none; }
   </style>
 
 </head>
@@ -1232,6 +1245,7 @@
       <h2 class="card-heading">ALBUM ẢNH</h2>
       <div class="deck-wrap">
         <div id="deck-viewport" class="deck-viewport"></div>
+        <div id="deck-num" class="deck-num">1 / 4</div>
         <div id="deck-dots" class="deck-dots"></div>
         <div id="deck-swipe-hint" class="deck-swipe-hint"><span class="chev">‹</span><span>Vuốt để xem ảnh</span><span class="chev">›</span></div>
         <div class="deck-controls">
@@ -2423,6 +2437,41 @@
     }
 
     let deckSignature = "";
+    // Vị trí lệch (âm = bên trái, dương = bên phải) của ảnh so với ảnh đang giữa
+    function deckOffset(idx, active, total) {
+      let off = (((idx - active) % total) + total) % total;
+      if (off > total / 2) off -= total;
+      return off;
+    }
+    // Hình dạng 3D cho 1 vị trí lệch (có thể lẻ khi đang vuốt)
+    function coverflowStyle(o) {
+      const a = Math.abs(o), sg = o < 0 ? -1 : 1, near = Math.min(a, 1), far = Math.max(0, a - 1);
+      const w = (document.querySelector("#deck-viewport .deck-card") || {}).offsetWidth || 232;
+      const x = sg * (near * w * 0.5 + Math.min(far, 3) * w * 0.17);
+      const z = -(near * 150 + Math.min(far, 3) * 90);
+      const ry = -sg * (near * 44 + Math.min(far, 3) * 6);
+      const sc = 1 - near * 0.06 - Math.min(far, 3) * 0.05;
+      return {
+        transform: `translate3d(${x.toFixed(1)}px, 0, ${z.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg) scale(${sc.toFixed(3)})`,
+        opacity: a > 3.4 ? "0" : "1",
+        filter: `brightness(${(1 - Math.min(a, 3) * 0.08).toFixed(3)})`,
+        zIndex: String(100 - Math.round(a * 10))
+      };
+    }
+    function applyCoverflow(card, o, animate = true) {
+      const st = coverflowStyle(o);
+      const prev = card.dataset.off == null ? null : +card.dataset.off;
+      // Ảnh nhảy từ mép này sang mép kia (vòng lại): đặt thẳng, không cho bay ngang qua giữa
+      const jump = prev !== null && Math.abs(o - prev) > 2.5;
+      if (!animate || jump) card.style.transition = "none";
+      card.style.transform = st.transform;
+      card.style.opacity = st.opacity;
+      card.style.filter = st.filter;
+      card.style.zIndex = st.zIndex;
+      card.style.pointerEvents = Math.abs(o) > 3.4 ? "none" : "";
+      card.dataset.off = String(o);
+      if (!animate || jump) { void card.offsetWidth; card.style.removeProperty("transition"); }
+    }
     function deckClassFor(idx, active, total) {
       let off = (((idx - active) % total) + total) % total;
       if (off > total / 2) off -= total;
@@ -2447,16 +2496,22 @@
           const tr = formatCropTransform(crops[idx]);
           return `<div class="deck-card ${cls}" onclick="setDeck(${idx})"><img src="${esc(TW.safeSrc(src))}" alt="Album ảnh ${idx + 1}" draggable="false" loading="lazy" decoding="async" style="transform:${tr}" /></div>`;
         }).join("");
-        Array.from(vp.children).forEach((card, idx) => refitImgTransform(card.querySelector("img"), crops[idx]));
+        Array.from(vp.children).forEach((card, idx) => {
+          applyCoverflow(card, deckOffset(idx, activeSlide, total), false);
+          refitImgTransform(card.querySelector("img"), crops[idx]);
+        });
       } else {
         // Chỉ đổi lớp CSS: các thẻ trượt mượt thay vì nhảy cóc
         Array.from(vp.children).forEach((card, idx) => {
           card.className = "deck-card " + deckClassFor(idx, activeSlide, total);
+          applyCoverflow(card, deckOffset(idx, activeSlide, total));
           const img = card.querySelector("img");
           if (img && !img.classList.contains("dragging")) refitImgTransform(img, crops[idx]);
         });
       }
       document.getElementById("deck-counter").textContent = `${activeSlide + 1}/${total}`;
+      const num = document.getElementById("deck-num");
+      if (num) num.textContent = `${activeSlide + 1} / ${total}`;
       const dotsEl = document.getElementById("deck-dots");
       if (dotsEl) {
         dotsEl.innerHTML = list.map((_, i) =>
@@ -2499,28 +2554,19 @@
         };
       }
       function clearInline() {
-        vp.querySelectorAll(".deck-card").forEach((c) => {
-          c.style.removeProperty("transform");
-          c.style.removeProperty("opacity");
-          c.style.removeProperty("filter");
-          c.style.removeProperty("z-index");
-        });
+        // Trả các ảnh về đúng vị trí 3D (có hiệu ứng trượt)
+        const total = vp.children.length;
+        Array.from(vp.children).forEach((c, idx) => applyCoverflow(c, deckOffset(idx, activeSlide, total)));
       }
       function dragFrame(x) {
-        const { act, prev, next } = cardsNow();
-        if (!act) return;
-        const p = Math.max(-1, Math.min(1, x / 150));
-        const a = Math.abs(p);
-        act.style.transform = `translate3d(${x * 0.9}px, 0, 0) rotate(${p * 7}deg) scale(${1 - a * 0.06})`;
-        act.style.opacity = String(1 - a * 0.25);
-        const inc = p < 0 ? (next || prev) : (prev || next);
-        if (inc) {
-          const sgn = p < 0 ? 1 : -1;
-          inc.style.transform = `translate3d(${sgn * 92 * (1 - a)}px, ${8 * (1 - a)}px, 0) scale(${0.82 + 0.18 * a}) rotate(${sgn * 5 * (1 - a)}deg)`;
-          inc.style.opacity = String(0.62 + 0.38 * a);
-          inc.style.filter = `brightness(${0.93 + 0.07 * a}) saturate(${0.9 + 0.1 * a})`;
-          inc.style.zIndex = "2";
-        }
+        // Kéo tay: cả vòng ảnh xoay theo ngón tay
+        const total = vp.children.length;
+        const shift = Math.max(-1.2, Math.min(1.2, x / 170));
+        Array.from(vp.children).forEach((c, idx) => {
+          const o = deckOffset(idx, activeSlide, total) + shift;
+          const st = coverflowStyle(o);
+          c.style.transform = st.transform; c.style.opacity = st.opacity; c.style.filter = st.filter; c.style.zIndex = st.zIndex;
+        });
       }
 
       vp.addEventListener("pointerdown", (e) => {
@@ -2576,8 +2622,8 @@
     function startAlbumAutoSlide() {
       if (albumTimer) clearInterval(albumTimer);
       albumTimer = setInterval(() => {
-        if (!document.hidden && !document.querySelector(".modal-bg.open") && Date.now() - deckLastUserAt > 7000) stepDeck(1, true);
-      }, 3800);
+        if (!document.hidden && !document.querySelector(".modal-bg.open") && Date.now() - deckLastUserAt > 6000) stepDeck(1, true);
+      }, 3000);
     }
 
     let autoScrollEnabled = true;
