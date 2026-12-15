@@ -279,13 +279,12 @@
       width: 100%;
       max-width: 480px;
       margin: 0 auto;
-      background:
-        radial-gradient(circle at 12% 10%, rgba(214, 186, 138, 0.16), transparent 38%),
-        radial-gradient(circle at 88% 42%, rgba(122, 102, 88, 0.08), transparent 44%),
-        linear-gradient(180deg, #f8f2e8 0%, #f5eee2 55%, #f3ece0 100%);
+      background: #f8f2ea;
       min-height: 100dvh;
       padding: 26px 18px 132px;
       position: relative;
+      z-index: 0;
+      isolation: isolate;
       box-shadow: 0 0 40px rgba(74, 61, 53, 0.08);
     }
 
@@ -776,6 +775,70 @@
     .ck-status { font-size: 12px; color: #2f7a46; }
     .ck-edit-box { font-size: 12px; }
     .ck-edit-box .ck-main-btn { margin-top: 10px; }
+    /* Nền đá cẩm thạch vân vàng (cố định theo màn hình) */
+    .page-frame::before {
+      content: ""; position: fixed; top: 0; bottom: 0; left: 50%; width: min(100%, 480px);
+      transform: translateX(-50%); z-index: -1; pointer-events: none;
+      background: linear-gradient(rgba(255, 252, 247, .42), rgba(255, 252, 247, .42)), url("nen-da.webp") center / cover no-repeat, #fbf5ee;
+    }
+    .leaf-svg-left, .leaf-svg-mid, .dried-flower-bottom-left { display: none !important; }
+    /* 2 cành lá vàng hai bên — đung đưa khi cuộn thiệp */
+    .gold-branch { position: fixed; z-index: 4; pointer-events: none; will-change: transform; }
+    .gold-branch img { display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; animation: branchBreath 5.5s ease-in-out infinite; transform-origin: inherit; }
+    .gold-branch-left { left: calc(50% - min(50%, 240px) - 28px); bottom: calc(84px + env(safe-area-inset-bottom, 0px)); width: 88px; transform-origin: 3% 98%; }
+    .gold-branch-left img { transform-origin: 3% 98%; }
+    .gold-branch-right { right: calc(50% - min(50%, 240px) - 22px); top: 40px; width: 80px; transform-origin: 92% 99%; }
+    .gold-branch-right img { transform-origin: 92% 99%; animation-duration: 6.2s; animation-delay: -2s; animation-direction: alternate-reverse; }
+    .view-only-mode .gold-branch-left { bottom: calc(18px + env(safe-area-inset-bottom, 0px)); }
+    @keyframes branchBreath { 0%, 100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.6deg); } }
+    @media (prefers-reduced-motion: reduce) { .gold-branch img { animation: none; } }
+    /* ===== Giao diện "chữ trên nền đá": bỏ khung ô, chữ vàng nâu hợp nền cẩm thạch ===== */
+    #main-page-frame { --gold-ink: #9c7742; --gold-deep: #85622f; --brown-ink: #4a3d33; --brown-soft: #7a6a5c; }
+    #main-page-frame .cream-card { background: transparent; box-shadow: none; border-radius: 0; padding: 30px 8px 6px; margin-top: 6px; }
+    #main-page-frame .card-heading { color: var(--gold-ink); font-size: 23px; text-shadow: 0 1px 0 rgba(255,255,255,.6); }
+    #main-page-frame .hero-kicker span, #main-page-frame .eyebrow { color: var(--brown-soft); }
+    #main-page-frame .couple-title,
+    #main-page-frame .big-couple-name,
+    #main-page-frame .hero-invite { color: var(--gold-deep); text-shadow: 0 1px 0 rgba(255,255,255,.55); }
+    #main-page-frame .hero-date-row,
+    #main-page-frame .cover-sub-line,
+    #main-page-frame .time-center-big,
+    #main-page-frame .year-text,
+    #main-page-frame .date-row .big-day,
+    #main-page-frame .guest-tag { color: var(--gold-deep); }
+    #main-page-frame .family-role { color: var(--brown-ink); font-size: 14px; letter-spacing: .5px; }
+    #main-page-frame .family-names { color: var(--gold-ink); font-size: 16.5px; }
+    #main-page-frame .family-addr,
+    #main-page-frame .venue-text,
+    #main-page-frame .dress-sub,
+    #main-page-frame .lunar-text { color: var(--brown-soft); }
+    #main-page-frame .family-divider { background: rgba(156, 119, 66, .45); }
+    #main-page-frame .ceremony-lead,
+    #main-page-frame .ceremony-place-line,
+    #main-page-frame .date-row { color: var(--brown-ink); }
+    #main-page-frame .date-row .bar { background: rgba(156, 119, 66, .5); }
+    #main-page-frame .reception-slots .slot-time,
+    #main-page-frame .schedule-time { color: var(--gold-deep); }
+    #main-page-frame .schedule-title { color: var(--brown-ink); }
+    #main-page-frame .node-dot { background: var(--gold-ink); }
+    #main-page-frame .schedule-node::before { background: rgba(156, 119, 66, .4); }
+    #main-page-frame .calendar-panel { background: rgba(255, 255, 255, .38); color: var(--brown-ink); border: 1px solid rgba(156, 119, 66, .45); }
+    #main-page-frame .calendar-header { color: var(--gold-deep); border-bottom-color: rgba(156, 119, 66, .35); }
+    #main-page-frame .cal-cell.heart-day { background: linear-gradient(135deg, #c9a45f, #9c7742); color: #fff; }
+    #main-page-frame .add-cal-btn { color: var(--gold-deep); }
+    #main-page-frame .rsvp-pill-btn { background: linear-gradient(135deg, #c3a063, #93703c); color: #fffaf0; box-shadow: 0 6px 16px rgba(133, 98, 47, .25); }
+    #main-page-frame .gift-card-item { background: rgba(255, 255, 255, .5); border-color: rgba(156, 119, 66, .35); color: var(--brown-ink); }
+    #main-page-frame .copy-btn { border-color: var(--gold-ink); background: rgba(255,255,255,.6); color: var(--gold-deep); }
+    #main-page-frame .map-box { border-color: rgba(156, 119, 66, .45); }
+    #main-page-frame .qr-view-btn { background: linear-gradient(135deg, #c3a063, #93703c); color: #fffaf0; border: none; }
+    #main-page-frame .map-links a { border-color: rgba(156, 119, 66, .45); color: var(--gold-deep); }
+    #main-page-frame .site-credit { color: var(--gold-ink); }
+    .fab-btn { background: linear-gradient(135deg, #c3a063, #93703c) !important; }
+    /* Cành lá vàng: to, nằm SAU chữ (như in trên nền thiệp) */
+    #main-page-frame .gold-branch { z-index: 1; opacity: .9; }
+    #main-page-frame .gold-branch-right { width: 138px; top: 18px; right: calc(50% - min(50%, 240px) - 44px); }
+    #main-page-frame .gold-branch-left { width: 122px; left: calc(50% - min(50%, 240px) - 42px); bottom: calc(110px + env(safe-area-inset-bottom, 0px)); }
+    .view-only-mode #main-page-frame .gold-branch-left { bottom: calc(40px + env(safe-area-inset-bottom, 0px)); }
   </style>
 
 </head>
@@ -1002,6 +1065,8 @@
   </div>
 
   <div id="main-page-frame" class="page-frame" data-theme="warm">
+    <div class="gold-branch gold-branch-left" aria-hidden="true"><img src="canh-la-2.webp" alt="" decoding="async" draggable="false"></div>
+    <div class="gold-branch gold-branch-right" aria-hidden="true"><img src="canh-la-1.webp" alt="" decoding="async" draggable="false"></div>
     <svg class="leaf-svg-left" viewBox="0 0 100 240" fill="none">
       <path d="M22 230 C28 150, 46 85, 76 16" stroke="#7a6658" stroke-width="2"/>
       <ellipse cx="32" cy="180" rx="14" ry="7" transform="rotate(-35 32 180)" fill="#9c8878"/>
@@ -3175,6 +3240,34 @@
       renderAll(state, guestFromUrl);
       bindDirectPhotoDragging();
     })();
-  </script>
+  
+    // ---- Cành lá vàng đung đưa theo cử động cuộn (vuốt tay hoặc tự chạy) ----
+    (function goldBranchSway() {
+      const L = document.querySelector(".gold-branch-left");
+      const R = document.querySelector(".gold-branch-right");
+      if (!L || !R) return;
+      if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      let ang = 0, vel = 0, lastY = window.scrollY, lastT = 0, raf = 0;
+      function frame(now) {
+        const dt = lastT ? Math.min(0.05, (now - lastT) / 1000) : 0.016;
+        lastT = now;
+        vel += (-34 * ang - 3.6 * vel) * dt;       // lò xo kéo về vị trí cũ, giảm dần
+        ang += vel * dt;
+        if (ang > 16) { ang = 16; vel *= -0.3; } else if (ang < -16) { ang = -16; vel *= -0.3; }
+        L.style.transform = `rotate(${ang.toFixed(2)}deg)`;
+        R.style.transform = `rotate(${(-ang * 0.85).toFixed(2)}deg)`;
+        if (Math.abs(ang) < 0.03 && Math.abs(vel) < 0.05) {
+          L.style.transform = R.style.transform = ""; raf = 0; lastT = 0; return;
+        }
+        raf = requestAnimationFrame(frame);
+      }
+      window.addEventListener("scroll", () => {
+        const y = window.scrollY, dy = y - lastY;
+        lastY = y;
+        vel += Math.max(-40, Math.min(40, dy * 1.4));
+        if (!raf && !document.hidden) raf = requestAnimationFrame(frame);
+      }, { passive: true });
+    })();
+</script>
 </body>
 </html>
