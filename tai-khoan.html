@@ -148,6 +148,7 @@
     const fmtDate = (d) => { if (!d) return ""; const x = new Date(d); return `${String(x.getDate()).padStart(2, "0")}/${String(x.getMonth() + 1).padStart(2, "0")}/${x.getFullYear()}`; };
     const shortPair = (n) => { const s = String(n || "").trim().split(/\s+/); return s.length >= 2 ? s.slice(-2).join(" ") : (n || ""); };
     function guestLink(c) {
+      if (c.slug) return `${TW.siteBase()}/${c.slug}`;      // link ngắn
       const u = new URLSearchParams({ view: "1", id: c.id });
       if (c.groom) u.set("cr", shortPair(c.groom));
       if (c.bride) u.set("cd", shortPair(c.bride));
@@ -217,6 +218,14 @@
       }
       document.getElementById("acc").classList.remove("hidden");
       render();
+      // Thiệp đã kích hoạt mà chưa có link ngắn → tạo rồi hiện lại
+      const need = (data.cards || []).filter((c) => c.status === "paid" && !c.slug && c.edit_key);
+      if (need.length) {
+        await Promise.all(need.map(async (c) => {
+          try { const u = await TW.shortLink(c.id, c.edit_key, c); if (u) c.slug = u.split("/").pop(); } catch (_) {}
+        }));
+        render();
+      }
     }
 
     async function buyPlan(plan) {

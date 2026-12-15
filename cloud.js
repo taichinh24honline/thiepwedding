@@ -388,6 +388,22 @@
     if (error) throw new Error(error.message || "Không kích hoạt được");
     return data;
   }
+  // ===== LINK NGẮN: www.thiepwedding.com/hung-hien-7k2p =====
+  function slugWord(name) {
+    const w = String(name || "").trim().split(/\s+/).pop() || "";
+    return w.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[đĐ]/g, "d").toLowerCase().replace(/[^a-z0-9]/g, "");
+  }
+  function slugBase(cfg) {
+    return [slugWord(cfg && cfg.groom), slugWord(cfg && cfg.bride)].filter(Boolean).join("-") || "thiep";
+  }
+  const shortCache = {};
+  async function shortLink(cardId, editKey, cfg) {
+    if (!cardId || !editKey) return "";
+    if (shortCache[cardId]) return shortCache[cardId];
+    const { data, error } = await need().rpc("card_slug", { p_id: cardId, p_edit_key: editKey, p_base: slugBase(cfg) });
+    if (error || !data) return "";            // chưa chạy SQL link ngắn → dùng link dài
+    return (shortCache[cardId] = `${siteBase()}/${data}`);
+  }
   function paymentQrFor(code, amount) {
     return "https://img.vietqr.io/image/" + encodeURIComponent(CONFIG.PAY_BANK_ID) + "-" +
       encodeURIComponent(CONFIG.PAY_ACC) + "-compact.png?amount=" + Number(amount || 0) +
@@ -399,7 +415,7 @@
     resolveMapLink, validPin,
     siteBase,
     parseMapLink, isShortMapLink,
-    countImages, CONFIG, esc, safeSrc, newId, newKey, orderCode, getKey, setKey, withTimeout,
+    countImages, shortLink, slugBase, CONFIG, esc, safeSrc, newId, newKey, orderCode, getKey, setKey, withTimeout,
     saveCard, loadPublic, loadForEditor, submitRsvp, listRsvps, paymentQrUrl, paymentConfigured, zaloConfigured, cardStatus
   };
 })();

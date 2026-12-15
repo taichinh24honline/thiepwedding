@@ -3016,6 +3016,7 @@
         if (lastCreatedLink) {
           lastCreatedLink = buildFreshCardLink(currentCfg.cardId);
           const gl = document.getElementById("generated-link-url"); if (gl) gl.textContent = lastCreatedLink;
+          upgradeGuestLink();
         }
         closeInfoEditor();
         showToastBar("Đã cập nhật thông tin thiệp");
@@ -3270,10 +3271,20 @@
       cardStatus = "paid";
       updateEditBar();
       updateAccountBox();
+      upgradeGuestLink();
       stopPaymentWatch();
       const line = document.getElementById("order-status-line");
       line.textContent = "✓ Link đã được mở";
       showCheckoutStep(3);
+    }
+    // Đổi link gửi khách sang dạng ngắn: thiepwedding.com/hung-hien-7k2p
+    async function upgradeGuestLink() {
+      if (!currentCfg.cardId || !currentEditKey) return;
+      let s = "";
+      try { s = await TW.withTimeout(TW.shortLink(currentCfg.cardId, currentEditKey, currentCfg), 10000, "Link ngắn"); } catch (_) {}
+      if (!s) return;
+      lastCreatedLink = s;
+      const gl = document.getElementById("generated-link-url"); if (gl) gl.textContent = s;
     }
     // Bước 3: Studio / Trọn Đời → link tài khoản; Gói Lẻ → nút nâng cấp
     async function updateAccountBox() {
