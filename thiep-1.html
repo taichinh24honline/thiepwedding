@@ -915,6 +915,32 @@
     .preview-mode .floating-controls { bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
     /* Album: không cắt bóng đổ phía dưới (bỏ vệt kẻ ngang) */
     #main-page-frame .deck-viewport { overflow: visible; overflow-x: clip; overflow-y: visible; }
+    /* Hộp sửa thông tin */
+    .info-box { max-width: 420px; padding: 18px 16px 14px; }
+    .info-title { font-size: 23px; font-weight: 700; color: #55463c; text-align: center; }
+    .info-sub { font-size: 12px; color: #8c7b70; text-align: center; margin: 2px 0 8px; }
+    .info-sec { border: 1px solid rgba(122, 102, 88, .2); border-radius: 12px; background: #fbf8f3; margin-top: 8px; padding: 0 12px; }
+    .info-sec[open] { padding-bottom: 12px; }
+    .info-sec summary { list-style: none; cursor: pointer; padding: 12px 0; font-weight: 700; font-size: 14px; color: #4f4036; display: flex; justify-content: space-between; }
+    .info-sec summary::-webkit-details-marker { display: none; }
+    .info-sec summary::after { content: "⌄"; color: #9c7742; transition: transform .2s; }
+    .info-sec[open] summary::after { transform: rotate(180deg); }
+    .info-sec label { display: block; font-size: 12px; color: #7a6a5c; margin-top: 8px; }
+    .info-sec input { width: 100%; margin-top: 4px; padding: 10px 11px; border-radius: 10px; border: 1px solid #d5c7b6; background: #fff; font: inherit; font-size: 16px; color: #3f332b; }
+    .info-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .info-group { margin-top: 10px; font-size: 12px; font-weight: 700; color: #9c7742; letter-spacing: .5px; text-transform: uppercase; }
+    .ie-row { display: grid; grid-template-columns: 124px minmax(0, 1fr) 36px; gap: 6px; margin-top: 8px; }
+    .ie-row input { margin-top: 0; }
+    .ie-row button { border: 1px solid #d5c7b6; background: #fff; border-radius: 10px; font-size: 18px; color: #8c7b70; cursor: pointer; }
+    #ie-schedule + .copy-btn { margin-top: 10px; }
+    .info-actions { position: sticky; bottom: -14px; display: grid; grid-template-columns: 1fr 2fr; gap: 8px; margin: 14px -16px -14px; padding: 12px 16px 14px; background: var(--paper); border-top: 1px solid rgba(122, 102, 88, .15); }
+    .info-actions .rsvp-pill-btn { width: 100%; margin: 0; }
+    .info-actions .copy-btn { border-radius: 999px; }
+    #edit-bar #btn-edit-info { flex: 0 0 28%; }
+    #edit-bar > button { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    #edit-bar.has-guests > button { font-size: 13px; padding: 13px 4px; }
+    #edit-bar.has-guests #btn-edit-info { flex: 0 0 27%; }
+    #edit-bar.has-guests #btn-guests { flex: 0 0 25%; }
   </style>
 
 </head>
@@ -1166,6 +1192,10 @@
       }
       var shown = false;
       try { shown = fill(JSON.parse(localStorage.getItem("tw_cover_" + id) || "null")); } catch (_) {}
+      if (!shown && (qs.get("cr") || qs.get("cd"))) {
+        // Link gửi khách có sẵn tên + ngày → hiện bìa ngay lần mở đầu tiên
+        shown = fill({ groom: qs.get("cr") || "", bride: qs.get("cd") || "", date: qs.get("ngay") || "", coverNote: qs.get("loi") || "" });
+      }
       if (!shown && !view) {
         try { shown = fill(JSON.parse(localStorage.getItem("wedding_draft_preview_" + id) || "null")); } catch (_) {}
       }
@@ -1216,6 +1246,7 @@
       <div class="hero-edit-chips edit-only">
         <button class="edit-photo-chip" type="button" onclick="triggerPhotoUpload('cover')">Thay ảnh mới</button>
         <button id="edit-music-chip" class="edit-photo-chip" type="button" onclick="openMusicModal()">♪ Nhạc: 50 Năm Về Sau</button>
+        <button class="edit-photo-chip edit-info-chip" type="button" onclick="openInfoEditor()">✏️ Sửa thông tin</button>
       </div>
       <div class="photo-guide-banner edit-only">
         <strong>Hướng dẫn sửa ảnh:</strong> Bấm <strong>Thay ảnh mới</strong> để đổi ảnh • <strong>Kéo 1 ngón</strong> để dịch ảnh • <strong>Chụm 2 ngón</strong> để phóng to/thu nhỏ.
@@ -1373,6 +1404,7 @@
   </div>
 
   <div id="edit-bar" class="bottom-checkout-bar edit-only">
+    <button id="btn-edit-info" class="save-draft-btn" type="button" onclick="openInfoEditor()">✏️ Sửa</button>
     <button id="btn-preview" class="pay-link-btn" type="button" onclick="enterPreview()">👁 Xem thiệp &amp; Thanh toán</button>
     <button id="btn-guests" class="save-draft-btn" type="button" onclick="openGuestList()" style="display:none;">👥 Khách</button>
   </div>
@@ -1382,6 +1414,59 @@
   <div id="preview-bar" class="preview-bar">
     <button class="save-draft-btn" type="button" onclick="exitPreview()">‹ Sửa tiếp</button>
     <button id="btn-pay-now" class="pay-link-btn" type="button" onclick="openCheckoutModal()">💳 Thanh toán để nhận link</button>
+  </div>
+
+  <!-- Sửa thông tin thiệp -->
+  <div id="info-modal" class="modal-bg" onclick="closeInfoEditor()">
+    <div class="modal-box info-box" onclick="event.stopPropagation()">
+      <div class="serif info-title">Sửa thông tin thiệp</div>
+      <p class="info-sub">Sửa xong bấm <strong>Lưu thay đổi</strong>, thiệp cập nhật ngay.</p>
+      <details class="info-sec" open>
+        <summary>Cô dâu &amp; chú rể</summary>
+        <label>Tên chú rể<input id="ie-groom" type="text" maxlength="60" /></label>
+        <label>Tên cô dâu<input id="ie-bride" type="text" maxlength="60" /></label>
+        <label>Lời mời ở bìa<input id="ie-coverNote" type="text" maxlength="60" placeholder="Trân trọng kính mời" /></label>
+      </details>
+      <details class="info-sec">
+        <summary>Ngày giờ</summary>
+        <div class="info-row2">
+          <label>Ngày cưới<input id="ie-date" type="date" /></label>
+          <label>Giờ khai tiệc<input id="ie-time" type="time" /></label>
+        </div>
+        <label>Giờ đón khách<input id="ie-welcomeTime" type="time" /></label>
+        <label>Ngày âm lịch<input id="ie-lunar" type="text" maxlength="80" placeholder="Tức ngày 15 tháng 11 năm Ất Tỵ" /></label>
+      </details>
+      <details class="info-sec">
+        <summary>Gia đình hai bên</summary>
+        <label>Bố mẹ nhà trai<input id="ie-parentGroom" type="text" maxlength="90" placeholder="Tên bố — Tên mẹ" /></label>
+        <label>Bố mẹ nhà gái<input id="ie-parentBride" type="text" maxlength="90" placeholder="Tên bố — Tên mẹ" /></label>
+      </details>
+      <details class="info-sec">
+        <summary>Lịch trình ngày cưới</summary>
+        <div id="ie-schedule"></div>
+        <button class="copy-btn" type="button" onclick="ieAddScheduleRow()">+ Thêm mốc</button>
+      </details>
+      <details class="info-sec">
+        <summary>Địa điểm &amp; bản đồ</summary>
+        <label>Địa chỉ tổ chức tiệc<input id="ie-venue" type="text" maxlength="160" /></label>
+        <label>Link Google Maps<input id="ie-map" type="url" placeholder="Dán link Google Maps" /></label>
+      </details>
+      <details class="info-sec">
+        <summary>Tài khoản nhận quà mừng</summary>
+        <div class="info-group">Nhà trai</div>
+        <label>Ngân hàng<input id="ie-bankGroom" type="text" maxlength="40" /></label>
+        <label>Số tài khoản<input id="ie-accGroom" type="text" inputmode="numeric" maxlength="30" /></label>
+        <label>Chủ tài khoản<input id="ie-holderGroom" type="text" maxlength="60" /></label>
+        <div class="info-group">Nhà gái</div>
+        <label>Ngân hàng<input id="ie-bankBride" type="text" maxlength="40" /></label>
+        <label>Số tài khoản<input id="ie-accBride" type="text" inputmode="numeric" maxlength="30" /></label>
+        <label>Chủ tài khoản<input id="ie-holderBride" type="text" maxlength="60" /></label>
+      </details>
+      <div class="info-actions">
+        <button class="copy-btn" type="button" onclick="closeInfoEditor()">Hủy</button>
+        <button id="ie-save" class="rsvp-pill-btn" type="button" onclick="saveInfoEditor()">Lưu thay đổi</button>
+      </div>
+    </div>
   </div>
 
   <div id="qr-modal" class="modal-bg" onclick="closeQrModal()">
@@ -2769,14 +2854,88 @@
       if (ok) showToastBar("Đã lưu lên máy chủ");
     }
 
+    // ===== SỬA THÔNG TIN THIỆP (tên, ngày giờ, gia đình, lịch trình, địa điểm, tài khoản) =====
+    const IE_FIELDS = ["groom", "bride", "coverNote", "date", "time", "welcomeTime", "lunar", "parentGroom", "parentBride",
+      "venue", "map", "bankGroom", "accGroom", "holderGroom", "bankBride", "accBride", "holderBride"];
+    function ieScheduleRowHtml(item = { t: "", n: "" }) {
+      return `<div class="ie-row"><input type="time" value="${esc(item.t || "")}" aria-label="Giờ" /><input type="text" maxlength="40" value="${esc(item.n || "")}" placeholder="Tên mục" aria-label="Tên mục" /><button type="button" onclick="this.parentElement.remove()" aria-label="Xoá">−</button></div>`;
+    }
+    function ieAddScheduleRow() {
+      const box = document.getElementById("ie-schedule");
+      if (box.children.length >= 12) return showToastBar("Tối đa 12 mốc");
+      box.insertAdjacentHTML("beforeend", ieScheduleRowHtml());
+      const last = box.lastElementChild; if (last) last.querySelector("input").focus();
+    }
+    function openInfoEditor() {
+      if (isViewOnlyCard) return;
+      IE_FIELDS.forEach((f) => {
+        const el = document.getElementById("ie-" + f);
+        if (el) el.value = currentCfg[f] != null ? String(currentCfg[f]) : "";
+      });
+      const sch = Array.isArray(currentCfg.schedule) && currentCfg.schedule.length ? currentCfg.schedule : [{ t: "", n: "" }];
+      document.getElementById("ie-schedule").innerHTML = sch.map(ieScheduleRowHtml).join("");
+      document.getElementById("info-modal").classList.add("open");
+      const box = document.querySelector("#info-modal .modal-box"); if (box) box.scrollTop = 0;
+    }
+    function closeInfoEditor() {
+      document.getElementById("info-modal").classList.remove("open");
+    }
+    async function saveInfoEditor() {
+      const btn = document.getElementById("ie-save");
+      const v = {};
+      IE_FIELDS.forEach((f) => { const el = document.getElementById("ie-" + f); if (el) v[f] = el.value.trim(); });
+      if (!v.groom || !v.bride) return showToastBar("Vui lòng nhập tên cô dâu và chú rể");
+      if (!v.date) return showToastBar("Vui lòng chọn ngày cưới");
+      if (v.map && !/^https?:\/\//i.test(v.map)) return showToastBar("Link bản đồ phải bắt đầu bằng https://");
+      const schedule = Array.from(document.querySelectorAll("#ie-schedule .ie-row")).map((row) => {
+        const [t, n] = row.querySelectorAll("input");
+        return { t: t.value.trim(), n: n.value.trim() };
+      }).filter((r) => r.t || r.n);
+
+      btn.disabled = true; btn.textContent = "Đang lưu…";
+      try {
+        // Đổi link bản đồ → đọc lại vị trí ghim
+        if (v.map !== (currentCfg.map || "")) {
+          let pin = null;
+          if (v.map && TW.resolveMapLink) {
+            try { pin = await TW.withTimeout(TW.resolveMapLink(v.map), 16000, "Đọc bản đồ"); } catch (_) {}
+          }
+          currentCfg.mapPin = TW.validPin ? TW.validPin(pin) : pin;
+          currentCfg.mapCoord = "";
+        }
+        Object.assign(currentCfg, v);
+        currentCfg.coverNote = v.coverNote || "Trân trọng kính mời";
+        currentCfg.schedule = schedule.length ? schedule : DEFAULT_SCHEDULE.map((i) => ({ ...i }));
+        const guest = (new URLSearchParams(location.search).get("khach") || "").trim() || (currentCfg.guest || "").trim();
+        renderAll(currentCfg, guest);
+        persistStateNow(currentCfg);
+        try {
+          localStorage.setItem("tw_cover_" + currentCfg.cardId, JSON.stringify({
+            groom: currentCfg.groom, bride: currentCfg.bride, date: currentCfg.date, coverNote: currentCfg.coverNote, guest: currentCfg.guest
+          }));
+        } catch (_) {}
+        if (lastCreatedLink) {
+          lastCreatedLink = buildFreshCardLink(currentCfg.cardId);
+          const gl = document.getElementById("generated-link-url"); if (gl) gl.textContent = lastCreatedLink;
+        }
+        closeInfoEditor();
+        showToastBar("Đã cập nhật thông tin thiệp");
+        syncCardToServer(currentCfg);
+      } finally {
+        btn.disabled = false; btn.textContent = "Lưu thay đổi";
+      }
+    }
+
     // ===== XEM TRƯỚC thiệp hoàn chỉnh rồi mới thanh toán =====
     let isPreviewing = false;
     function updateEditBar() {
       const paid = cardStatus === "paid" && !!currentEditKey;
       const g = document.getElementById("btn-guests");
       if (g) g.style.display = paid ? "" : "none";
+      const bar = document.getElementById("edit-bar");
+      if (bar) bar.classList.toggle("has-guests", paid);
       const pv = document.getElementById("btn-preview");
-      if (pv) pv.textContent = paid ? "👁 Xem thiệp & lấy link" : "👁 Xem thiệp & Thanh toán";
+      if (pv) pv.textContent = paid ? "👁 Xem & lấy link" : "👁 Xem thiệp & Thanh toán";
       const pay = document.getElementById("btn-pay-now");
       if (pay) pay.textContent = paid ? "🔗 Lấy link gửi khách" : `💳 Thanh toán · ${TW.CONFIG.PRICE_TEXT}`;
     }
@@ -2835,6 +2994,13 @@
         nhac: currentCfg.musicId || "50-nam",
         amthanh: currentCfg.openSfxId || "crystal"
       });
+      // Tên + ngày đi kèm link để bìa hiện NGAY khi khách bấm (không phải chờ máy chủ)
+      const cr = shortPair(currentCfg.groom || ""), cd = shortPair(currentCfg.bride || "");
+      if (cr) params.set("cr", cr);
+      if (cd) params.set("cd", cd);
+      if (currentCfg.date) params.set("ngay", currentCfg.date);
+      const note = (currentCfg.coverNote || "").trim();
+      if (note && note !== "Trân trọng kính mời") params.set("loi", note);
       return `${TW.siteBase()}${cleanPath}?${params.toString()}`;
     }
     function buildEditLink() {
@@ -3418,14 +3584,17 @@
 
       if (qs.get("mau")) state.templateId = qs.get("mau").trim();
       if (qs.get("theme")) state.theme = qs.get("theme").trim();
-      if (qs.get("cr")) state.groom = qs.get("cr").trim();
-      if (qs.get("cd")) state.bride = qs.get("cd").trim();
-      if (qs.get("ngay")) state.date = qs.get("ngay").trim();
-      if (qs.get("gio")) state.time = qs.get("gio").trim();
-      if (qs.get("nhatrai")) state.parentGroom = qs.get("nhatrai").trim();
-      if (qs.get("nhagai")) state.parentBride = qs.get("nhagai").trim();
-      if (qs.get("diadiem")) state.venue = qs.get("diadiem").trim();
-      if (qs.get("map")) state.map = qs.get("map").trim();
+      // Thông tin trên link chỉ dùng cho thiệp mẫu; thiệp thật luôn lấy theo dữ liệu đã lưu
+      if (!cardIdFromUrl) {
+        if (qs.get("cr")) state.groom = qs.get("cr").trim();
+        if (qs.get("cd")) state.bride = qs.get("cd").trim();
+        if (qs.get("ngay")) state.date = qs.get("ngay").trim();
+        if (qs.get("gio")) state.time = qs.get("gio").trim();
+        if (qs.get("nhatrai")) state.parentGroom = qs.get("nhatrai").trim();
+        if (qs.get("nhagai")) state.parentBride = qs.get("nhagai").trim();
+        if (qs.get("diadiem")) state.venue = qs.get("diadiem").trim();
+        if (qs.get("map")) state.map = qs.get("map").trim();
+      }
       if (qs.get("nhac")) {
         const trackFromUrl = resolveTrackByIdOrFile(qs.get("nhac").trim(), "");
         state.musicId = trackFromUrl.id;
