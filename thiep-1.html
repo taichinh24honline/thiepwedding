@@ -893,6 +893,28 @@
     #main-page-frame .deck-dots { display: none; }
     .deck-num { margin-top: 10px; text-align: center; font-size: 13px; letter-spacing: 2px; color: #85622f; font-weight: 600; }
     body:not(.view-only-mode) .deck-num { display: none; }
+    /* Thanh dưới khi sửa: 1 nút chính (+ nút Khách khi đã thanh toán) */
+    #edit-bar { display: flex; gap: 8px; }
+    #edit-bar > button { flex: 1 1 0; font-size: 14px; padding: 13px 8px; }
+    #edit-bar #btn-guests { flex: 0 0 34%; }
+    /* Chế độ xem trước */
+    .preview-bar, .preview-ribbon { display: none; }
+    .preview-mode .preview-bar {
+      display: flex; gap: 8px; position: fixed; left: 50%; bottom: 0; transform: translateX(-50%); width: 100%; max-width: 480px; z-index: 55;
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+      background: rgba(250, 245, 236, .96); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-top: 1px solid rgba(156, 119, 66, .3);
+    }
+    .preview-mode .preview-bar > button { font-size: 14px; padding: 13px 8px; }
+    .preview-mode .preview-bar > .save-draft-btn { flex: 0 0 34%; }
+    .preview-mode .preview-bar > .pay-link-btn { flex: 1 1 0; background: linear-gradient(135deg, #c3a063, #8f6c3c); }
+    .preview-mode .preview-ribbon {
+      display: block; position: fixed; top: calc(8px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%); z-index: 76;
+      padding: 5px 12px; border-radius: 999px; background: rgba(60, 46, 36, .72); color: #f6ead2; font-size: 11px; letter-spacing: .5px; white-space: nowrap; pointer-events: none;
+    }
+    .preview-mode .page-frame { padding-bottom: 120px; }
+    .preview-mode .floating-controls { bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
+    /* Album: không cắt bóng đổ phía dưới (bỏ vệt kẻ ngang) */
+    #main-page-frame .deck-viewport { overflow: visible; overflow-x: clip; overflow-y: visible; }
   </style>
 
 </head>
@@ -1350,10 +1372,16 @@
     <button id="music-toggle" class="fab-btn" type="button" onclick="toggleMusicNote()" title="Bật / tắt nhạc nền">♪</button>
   </div>
 
-  <div class="bottom-checkout-bar edit-only">
-    <button class="save-draft-btn" type="button" onclick="saveCurrentDraft()">💾 Lưu</button>
-    <button class="save-draft-btn" type="button" onclick="openGuestList()">👥 Khách</button>
-    <button class="pay-link-btn" type="button" onclick="openCheckoutModal()">💳 Kích hoạt</button>
+  <div id="edit-bar" class="bottom-checkout-bar edit-only">
+    <button id="btn-preview" class="pay-link-btn" type="button" onclick="enterPreview()">👁 Xem thiệp &amp; Thanh toán</button>
+    <button id="btn-guests" class="save-draft-btn" type="button" onclick="openGuestList()" style="display:none;">👥 Khách</button>
+  </div>
+
+  <!-- Chế độ XEM TRƯỚC: thiệp hiện y như khách sẽ thấy, kèm nút thanh toán -->
+  <div class="preview-ribbon" aria-hidden="true">Bản xem trước · chưa gửi cho khách được</div>
+  <div id="preview-bar" class="preview-bar">
+    <button class="save-draft-btn" type="button" onclick="exitPreview()">‹ Sửa tiếp</button>
+    <button id="btn-pay-now" class="pay-link-btn" type="button" onclick="openCheckoutModal()">💳 Thanh toán để nhận link</button>
   </div>
 
   <div id="qr-modal" class="modal-bg" onclick="closeQrModal()">
@@ -2741,6 +2769,44 @@
       if (ok) showToastBar("Đã lưu lên máy chủ");
     }
 
+    // ===== XEM TRƯỚC thiệp hoàn chỉnh rồi mới thanh toán =====
+    let isPreviewing = false;
+    function updateEditBar() {
+      const paid = cardStatus === "paid" && !!currentEditKey;
+      const g = document.getElementById("btn-guests");
+      if (g) g.style.display = paid ? "" : "none";
+      const pv = document.getElementById("btn-preview");
+      if (pv) pv.textContent = paid ? "👁 Xem thiệp & lấy link" : "👁 Xem thiệp & Thanh toán";
+      const pay = document.getElementById("btn-pay-now");
+      if (pay) pay.textContent = paid ? "🔗 Lấy link gửi khách" : `💳 Thanh toán · ${TW.CONFIG.PRICE_TEXT}`;
+    }
+    function showSplashAgain() {
+      const sp = document.getElementById("cover-splash");
+      if (!sp) return;
+      isOpeningSplash = false;
+      sp.classList.remove("opening", "hidden");
+      document.documentElement.classList.add("cover-lock");
+    }
+    function enterPreview() {
+      if (isViewOnlyCard) return;
+      persistStateNow(currentCfg);
+      if (currentEditKey) syncCardToServer(currentCfg);      // lưu ngầm, không làm khách phải chờ
+      isPreviewing = true;
+      updateEditBar();
+      document.body.classList.add("view-only-mode", "preview-mode");
+      window.scrollTo(0, 0);
+      showSplashAgain();
+    }
+    function exitPreview() {
+      isPreviewing = false;
+      closeCheckoutModal();
+      document.body.classList.remove("view-only-mode", "preview-mode");
+      const sp = document.getElementById("cover-splash");
+      if (sp) sp.classList.add("hidden");
+      document.documentElement.classList.remove("cover-lock");
+      window.scrollTo(0, 0);
+    }
+
     function openCheckoutModal() {
       if (isViewOnlyCard) return;
       const track = resolveTrackByIdOrFile(currentCfg.musicId, currentCfg.musicFile);
@@ -2845,6 +2911,7 @@
     }
     function showPaidState() {
       cardStatus = "paid";
+      updateEditBar();
       stopPaymentWatch();
       const line = document.getElementById("order-status-line");
       line.textContent = "✓ Link đã được mở";
@@ -3376,6 +3443,7 @@
       const guestFromUrl = (qs.get("khach") || "").trim() || (state.guest || "").trim();
       renderAll(state, guestFromUrl);
       document.getElementById("cover-splash").classList.remove("cover-pending");
+      updateEditBar();
       if (cardIdFromUrl) {
         try {
           localStorage.setItem("tw_cover_" + cardIdFromUrl, JSON.stringify({
