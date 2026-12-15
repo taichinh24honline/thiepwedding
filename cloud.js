@@ -209,6 +209,12 @@
 
   async function loadPublic(cardId) {
     if (!cardId) return null;
+    // Dùng lại kết quả đã tải sẵn ngay khi trang vừa mở (nhanh hơn, không hỏi máy chủ 2 lần)
+    const pre = window.__twPublicPrefetch;
+    if (pre && pre.id === cardId) {
+      window.__twPublicPrefetch = null;
+      try { const d = await pre.p; if (d && typeof d === "object") return d; } catch (_) {}
+    }
     // Đọc đúng 1 thiệp đã kích hoạt qua hàm an toàn get_card_public (không cho tải hàng loạt)
     const r = await need().rpc("get_card_public", { p_id: cardId });
     if (!r.error) return r.data || null;

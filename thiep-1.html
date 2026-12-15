@@ -1105,6 +1105,48 @@
     </div>
   </div>
 
+  <script>
+    // Hiện bìa NGAY (không chờ thư viện): lấy tên/ngày từ bộ nhớ máy hoặc hỏi thẳng máy chủ song song
+    (function earlyCover() {
+      var sp = document.getElementById("cover-splash");
+      if (!sp) return;
+      var qs = new URLSearchParams(location.search);
+      var id = (qs.get("id") || "").trim();
+      var view = qs.get("view") === "1" || qs.get("readonly") === "1";
+      if (!id) { sp.classList.remove("cover-pending"); return; }     // thiệp mẫu: hiện luôn
+      function shortName(f) { var s = (f || "").trim().split(/\s+/); return s.length >= 2 ? s.slice(-2).join(" ") : f; }
+      function setText(elId, t) { var el = document.getElementById(elId); if (el) el.textContent = t; }
+      function fill(c) {
+        if (!c || !(c.groom || c.bride)) return false;
+        var p = String(c.date || "").split("-");
+        var Y = parseInt(p[0], 10) || 2026, M = parseInt(p[1], 10) || 1, D = parseInt(p[2], 10) || 3;
+        var note = String(c.coverNote || "Trân trọng kính mời").trim();
+        var guest = (qs.get("khach") || "").trim() || String(c.guest || "").trim();
+        setText("splash-groom", shortName(c.groom) || "Hoàng Nam");
+        setText("splash-bride", shortName(c.bride) || "Thảo Vy");
+        setText("splash-date", (D < 10 ? "0" : "") + D + " tháng " + (M < 10 ? "0" : "") + M + ", " + Y);
+        setText("splash-guest", guest ? note + ": " + guest : note);
+        sp.classList.remove("cover-pending");
+        return true;
+      }
+      var shown = false;
+      try { shown = fill(JSON.parse(localStorage.getItem("tw_cover_" + id) || "null")); } catch (_) {}
+      if (!shown && !view) {
+        try { shown = fill(JSON.parse(localStorage.getItem("wedding_draft_preview_" + id) || "null")); } catch (_) {}
+      }
+      if (view && window.fetch) {
+        // Tải dữ liệu thiệp song song với thư viện — cloud.js sẽ dùng lại kết quả này
+        var p = fetch("https://tqeezlymdpbsxhfgvhih.supabase.co/rest/v1/rpc/get_card_public", {
+          method: "POST",
+          headers: { apikey: "sb_publishable_xMQQTctDJjpMao0TPs9zNA_w6RfkJgt", "Content-Type": "application/json" },
+          body: JSON.stringify({ p_id: id })
+        }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+        window.__twPublicPrefetch = { id: id, p: p };
+        if (!shown) p.then(function (d) { if (d && sp.classList.contains("cover-pending")) fill(d); });
+      }
+    })();
+  </script>
+
   <div id="main-page-frame" class="page-frame" data-theme="warm">
     <svg class="leaf-svg-left" viewBox="0 0 100 240" fill="none">
       <path d="M22 230 C28 150, 46 85, 76 16" stroke="#7a6658" stroke-width="2"/>
@@ -3288,6 +3330,13 @@
       const guestFromUrl = (qs.get("khach") || "").trim() || (state.guest || "").trim();
       renderAll(state, guestFromUrl);
       document.getElementById("cover-splash").classList.remove("cover-pending");
+      if (cardIdFromUrl) {
+        try {
+          localStorage.setItem("tw_cover_" + cardIdFromUrl, JSON.stringify({
+            groom: state.groom, bride: state.bride, date: state.date, coverNote: state.coverNote, guest: state.guest
+          }));
+        } catch (_) {}
+      }
       bindDirectPhotoDragging();
     })();
   
