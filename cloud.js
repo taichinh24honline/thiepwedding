@@ -206,6 +206,47 @@
     return set.size;
   }
 
+  /* ---------- ảnh xem trước khi gửi link qua Zalo / Facebook ---------- */
+  // Ảnh JPEG 1200×630: ảnh bìa hiện trọn vẹn ở giữa, nền là chính ảnh đó phóng to + phủ mờ
+  function makeOgImage(src) {
+    return new Promise((resolve) => {
+      const img = new Image();
+      if (!/^data:/.test(src)) img.crossOrigin = "anonymous";
+      img.onload = () => {
+        try {
+          const W = 1200, H = 630, c = document.createElement("canvas");
+          c.width = W; c.height = H;
+          const g = c.getContext("2d");
+          const iw = img.naturalWidth || 1, ih = img.naturalHeight || 1;
+          // nền: phủ kín khung
+          const kc = Math.max(W / iw, H / ih);
+          g.drawImage(img, (W - iw * kc) / 2, (H - ih * kc) / 2, iw * kc, ih * kc);
+          g.fillStyle = "rgba(246,239,228,.72)"; g.fillRect(0, 0, W, H);
+          // ảnh chính: hiện trọn vẹn
+          const k = Math.min((W - 80) / iw, (H - 60) / ih);
+          const w = iw * k, h = ih * k, x = (W - w) / 2, y = (H - h) / 2;
+          g.shadowColor = "rgba(60,40,20,.35)"; g.shadowBlur = 28; g.shadowOffsetY = 8;
+          g.fillStyle = "#fff"; g.fillRect(x - 8, y - 8, w + 16, h + 16);
+          g.shadowColor = "transparent";
+          g.drawImage(img, x, y, w, h);
+          resolve(c.toDataURL("image/jpeg", 0.84));
+        } catch (_) { resolve(""); }   // ảnh khác nguồn không đọc được → bỏ qua
+      };
+      img.onerror = () => resolve("");
+      img.src = src;
+    });
+  }
+  async function uploadOgImage(cardId, src) {
+    const jpg = await makeOgImage(src);
+    if (!jpg) return "";
+    const path = cardId + "/og-" + (await sha256Hex(jpg)).slice(0, 20) + ".jpg";
+    const { error } = await need().storage.from(CONFIG.BUCKET).upload(path, dataUrlToBlob(jpg), {
+      contentType: "image/jpeg", cacheControl: "31536000", upsert: false
+    });
+    if (error && !/exist|duplicate|409/i.test(String(error.message || "") + String(error.statusCode || ""))) return "";
+    return need().storage.from(CONFIG.BUCKET).getPublicUrl(path).data.publicUrl;
+  }
+
   /* ---------- lưu / đọc thiệp ---------- */
   // Ném lỗi nếu thất bại — người gọi PHẢI xử lý để không cấp link hỏng.
   async function saveCard(payload, editKey, progress) {
@@ -215,6 +256,14 @@
     delete clean.editKey;
     const counter = { done: 0, total: countImages(clean), seen: new Set() };
     const lean = await externalizeImages(clean, clean.cardId, "", progress, counter);
+    // Ảnh xem trước khi chia sẻ link — chỉ làm lại khi đổi ảnh bìa; lỗi cũng không chặn việc lưu
+    if (lean.coverPhoto && /^https?:/.test(lean.coverPhoto) && lean.ogFor !== lean.coverPhoto) {
+      try {
+        const src = /^data:image\//.test(payload.coverPhoto || "") ? payload.coverPhoto : lean.coverPhoto;
+        const og = await withTimeout(uploadOgImage(lean.cardId, src), 20000, "Ảnh chia sẻ");
+        if (og) { lean.ogImage = og; lean.ogFor = lean.coverPhoto; }
+      } catch (_) {}
+    }
     const { error } = await need().rpc("save_card", { p_id: lean.cardId, p_payload: lean, p_edit_key: editKey });
     if (error) {
       if (/forbidden/i.test(error.message)) throw new Error("Không có quyền sửa thiệp này (sai khóa chỉnh sửa).");

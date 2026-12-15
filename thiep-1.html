@@ -969,6 +969,11 @@
     .ck-outline-btn { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 38px; padding: 0 14px; border-radius: 999px; border: 1.5px solid #a9834a; background: #fffdf8; color: #7a5a2c; font: inherit; font-size: 12px; font-weight: 700; letter-spacing: .3px; text-decoration: none; white-space: nowrap; cursor: pointer; box-shadow: 0 2px 8px rgba(122,90,44,.12); }
     .ck-outline-btn[hidden] { display: none; }
     .ck-outline-btn:active { transform: scale(.97); background: #f6ecd8; }
+    .ck-vip-btn { border: 0; color: #fffaf0; background: linear-gradient(135deg, #d9b56a 0%, #b48a3e 45%, #8f6a2c 100%); box-shadow: 0 4px 14px rgba(143,106,44,.35), inset 0 1px 0 rgba(255,255,255,.35); text-shadow: 0 1px 1px rgba(80,55,20,.35); position: relative; overflow: hidden; }
+    .ck-vip-btn::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.45) 48%, transparent 66%); transform: translateX(-120%); animation: ckShine 3.2s ease-in-out infinite; }
+    @keyframes ckShine { 0%, 55% { transform: translateX(-120%); } 85%, 100% { transform: translateX(120%); } }
+    .ck-vip-btn:active { background: linear-gradient(135deg, #c9a55a, #8f6a2c); }
+    .ck-vip-btn svg .fill { fill: currentColor; stroke: currentColor; }
     .ck-outline-btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   </style>
 
@@ -1625,8 +1630,8 @@
         <!-- Gói Studio / Trọn Đời: link tài khoản. Gói Lẻ: nút nâng cấp -->
         <div id="ck-acc-box" class="ck-acc-box" hidden>
           <div class="ck-acc-txt" id="ck-acc-txt"></div>
-          <button id="btn-copy-account" class="ck-outline-btn" type="button" onclick="copyAccountLink()">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/></svg>
+          <button id="btn-copy-account" class="ck-outline-btn ck-vip-btn" type="button" onclick="copyAccountLink()">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M3.5 8.2l4.3 3.4L12 5l4.2 6.6 4.3-3.4-1.7 9.3H5.2z"/><path d="M5.4 20h13.2"/></svg>
             <span>Sao chép link tài khoản</span></button>
           <a id="btn-upgrade" class="ck-outline-btn" href="tai-khoan.html" target="_blank" rel="noopener" hidden>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
@@ -1763,7 +1768,7 @@
     const MUSIC_LIBRARY = [
       { id: "50-nam", title: "50 Năm Về Sau", file: "nhac/50%20na%CC%86m%20ve%CC%82%CC%80%20sau.mp3", old: "50Namvesau.MP3" },
       { id: "em-dong-y", title: "Em Đồng Ý", file: "nhac/Em%20%C4%90o%CC%82%CC%80ng%20Y%CC%81%20(I%20Do).mp3", old: "Emdongy.MP3" },
-      { id: "mot-doi", title: "Một Đời", file: "nhac/mo%CC%A3%CC%82t%20%C4%91o%CC%9B%CC%80i%20(14%20Casper%2C%20Bon%20Nghie%CC%82m%2C%20buitruonglinh)%20.mp3", old: "Motdoi.MP3" },
+      { id: "mot-doi", title: "Một Đời", file: "nhac/Mo%CC%A3%CC%82t%20%C4%90o%CC%9B%CC%80i.mp3", old: "Motdoi.MP3" },
       { id: "none", title: "Tắt nhạc nền", file: "" }
     ];
 
@@ -2180,6 +2185,9 @@
 
     function applyDraftToState(state, draft) {
       if (!draft) return;
+      // Ảnh xem trước khi chia sẻ link (Zalo / Facebook)
+      if (typeof draft.ogImage === "string" && /^https?:/.test(draft.ogImage)) state.ogImage = draft.ogImage;
+      if (typeof draft.ogFor === "string") state.ogFor = draft.ogFor;
       for (const k of Object.keys(BASE_INFO)) {
         if (k === "coverPhoto") {
           if (draft.coverPhoto && (draft.coverPhoto.startsWith("data:image") || draft.coverPhoto.startsWith("http"))) {
