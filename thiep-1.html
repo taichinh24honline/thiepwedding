@@ -743,6 +743,39 @@
     @keyframes orderSpin { to { transform: rotate(360deg); } }
     .order-paid-box { margin-top: 10px; padding: 14px 12px; border-radius: 14px; text-align: center; background: #eaf4ec; color: #2f6b40; border: 1px solid rgba(47,122,70,.25); }
     .order-paid-tick { width: 38px; height: 38px; margin: 0 auto 6px; border-radius: 50%; background: #2f7a46; color: #fff; font-size: 22px; line-height: 38px; font-weight: 700; }
+    .site-credit { display: block; width: fit-content; margin: 22px auto 6px; padding: 4px 8px; font-size: 11.5px; font-style: italic; letter-spacing: .04em; color: #9a8676; text-decoration: none; opacity: .9; }
+    .site-credit:active { opacity: .6; }
+    /* Hộp kích hoạt thiệp: 3 bước, mỗi bước gọn trong 1 màn hình */
+    .ck-box { padding: 16px 16px 14px; }
+    .ck-head { text-align: center; }
+    .ck-title { font-size: 23px; font-weight: 700; color: #55463c; line-height: 1.15; }
+    .ck-steps { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 8px; }
+    .ck-steps i { width: 22px; height: 1px; background: rgba(122,102,88,.35); }
+    .ck-dot { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 10.5px; font-weight: 700; color: #8c7b70; border: 1px solid rgba(122,102,88,.4); background: #fbf8f3; }
+    .ck-dot.on { background: #7c685a; border-color: #7c685a; color: #fbf7f0; }
+    .ck-dot.done { background: #2f7a46; border-color: #2f7a46; color: #fff; }
+    .ck-step .summary-box { margin-top: 12px; }
+    .ck-note { font-size: 12.5px; color: #6e5e53; margin-top: 10px; line-height: 1.55; }
+    .ck-main-btn { width: 100%; margin-top: 12px; }
+    .ck-foot { display: flex; gap: 8px; margin-top: 10px; }
+    .ck-foot > * { flex: 1 1 0; display: flex; align-items: center; justify-content: center; min-height: 36px; padding: 6px 10px; border-radius: 999px; text-align: center; }
+    .ck-sub { margin-top: 6px; text-align: center; font-size: 12px; color: #8c7b70; }
+    .ck-sub b { color: #55463c; letter-spacing: 1.5px; font-size: 13px; }
+    .ck-pay { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: #fbf8f3; border: 1px solid rgba(122,102,88,.2); text-align: center; }
+    .ck-qr { width: min(160px, 44vw); margin: 0 auto 6px; border-radius: 10px; background: #fff; }
+    .ck-rows { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; font-size: 12.5px; line-height: 1.45; text-align: left; }
+    .ck-rows .k { color: #8c7b70; }
+    .ck-rows .v { font-weight: 700; color: #3f332b; word-break: break-word; }
+    .ck-rows .hint { grid-column: 1 / -1; color: #8c7b70; font-size: 11.5px; margin-top: 2px; }
+    .ck-step .order-wait { margin-top: 10px; }
+    .ck-step .order-paid-box { display: flex; align-items: center; gap: 12px; text-align: left; margin-top: 12px; padding: 12px; }
+    .ck-step .order-paid-tick { margin: 0; flex: 0 0 38px; }
+    .ck-paid-title { font-size: 19px; font-weight: 700; line-height: 1.2; }
+    .ck-paid-sub { font-size: 12px; margin-top: 2px; line-height: 1.4; }
+    .ck-link-box .new-link-highlight { font-size: 11.5px; max-height: 64px; overflow: hidden; }
+    .ck-status { font-size: 12px; color: #2f7a46; }
+    .ck-edit-box { font-size: 12px; }
+    .ck-edit-box .ck-main-btn { margin-top: 10px; }
   </style>
 
 </head>
@@ -1141,6 +1174,8 @@
       <h2 class="card-heading">HỘP QUÀ MỪNG CƯỚI</h2>
       <div id="gift-cards"></div>
     </section>
+
+    <a class="site-credit" href="https://www.thiepwedding.com" target="_blank" rel="noopener">www.thiepwedding.com</a>
   </div>
 
   <svg class="dried-flower-bottom-left" viewBox="0 0 120 210" fill="none">
@@ -1221,50 +1256,57 @@
   </div>
 
   <div id="checkout-modal" class="modal-bg" onclick="closeCheckoutModal()">
-    <div class="modal-box" onclick="event.stopPropagation()">
-      <div class="serif" style="font-size:24px;font-weight:700;text-align:center;color:#55463c;">Kích hoạt thiệp</div>
-      <div id="checkout-summary" class="summary-box"></div>
-
-      <div id="order-step-1">
-        <p style="font-size:12.5px;color:#6e5e53;margin-top:10px;line-height:1.55;">
-          Bấm nút bên dưới để lưu thiệp và nhận <strong>mã QR thanh toán</strong>. Chuyển khoản xong, thiệp <strong>tự kích hoạt sau khoảng 1 phút</strong>.
-        </p>
-        <button id="btn-submit-order" class="rsvp-pill-btn" style="width:100%;margin-top:14px;" type="button" onclick="submitOrder()">Lưu thiệp &amp; nhận hướng dẫn thanh toán</button>
+    <div class="modal-box ck-box" onclick="event.stopPropagation()">
+      <div class="ck-head">
+        <div id="ck-title" class="serif ck-title">Kích hoạt thiệp</div>
+        <div class="ck-steps" aria-hidden="true">
+          <span class="ck-dot" data-s="1">1</span><i></i><span class="ck-dot" data-s="2">2</span><i></i><span class="ck-dot" data-s="3">3</span>
+        </div>
       </div>
 
-      <div id="order-step-2" style="display:none;">
-        <div class="summary-box" style="margin-top:12px;text-align:center;">
-          <div style="font-size:12px;color:#8c7b70;">Mã đơn của bạn</div>
-          <div id="order-code" class="serif" style="font-size:30px;letter-spacing:3px;color:#55463c;"></div>
-          <div id="order-price" style="font-size:13px;font-weight:700;margin-top:2px;"></div>
+      <!-- BƯỚC 1: xác nhận thông tin -->
+      <div id="order-step-1" class="ck-step">
+        <div id="checkout-summary" class="summary-box"></div>
+        <p class="ck-note">Bấm nút bên dưới để lưu thiệp và nhận <strong>mã QR thanh toán</strong>. Chuyển khoản xong, thiệp <strong>tự kích hoạt sau khoảng 1 phút</strong>.</p>
+        <button id="btn-submit-order" class="rsvp-pill-btn ck-main-btn" type="button" onclick="submitOrder()">Lưu thiệp &amp; nhận hướng dẫn thanh toán</button>
+      </div>
+
+      <!-- BƯỚC 2: quét QR thanh toán -->
+      <div id="order-step-2" class="ck-step" style="display:none;">
+        <div class="ck-sub">Mã đơn <b id="order-code"></b> · <span id="order-price"></span></div>
+        <div id="order-pay-box" class="ck-pay">
+          <img id="order-pay-qr" class="ck-qr" alt="Mã QR thanh toán" style="display:none;" />
+          <div id="order-pay-text" class="ck-rows"></div>
         </div>
-        <div id="order-pay-box" class="summary-box" style="margin-top:10px;text-align:center;">
-          <img id="order-pay-qr" alt="Mã QR thanh toán" style="width:200px;max-width:100%;display:none;margin:0 auto 6px;border-radius:10px;background:#fff;" />
-          <div id="order-pay-text" style="font-size:12.5px;line-height:1.6;text-align:left;"></div>
-          <div id="order-wait" class="order-wait" hidden><span class="order-spin" aria-hidden="true"></span><span>Đang chờ thanh toán… thiệp tự kích hoạt khi nhận được tiền. Giữ nguyên màn hình này.</span></div>
-        </div>
-        <div id="order-paid-box" class="order-paid-box" hidden>
+        <div id="order-wait" class="order-wait" hidden><span class="order-spin" aria-hidden="true"></span><span>Đang chờ thanh toán… thiệp tự kích hoạt khi nhận được tiền.</span></div>
+      </div>
+
+      <!-- BƯỚC 3: đã kích hoạt — gửi link -->
+      <div id="order-step-3" class="ck-step" style="display:none;">
+        <div id="order-paid-box" class="order-paid-box">
           <div class="order-paid-tick" aria-hidden="true">✓</div>
-          <div class="serif" style="font-size:20px;font-weight:700;">Đã nhận thanh toán</div>
-          <div style="font-size:12.5px;margin-top:2px;">Thiệp đã được kích hoạt. Sao chép link bên dưới để gửi cho khách mời.</div>
+          <div>
+            <div class="serif ck-paid-title">Đã nhận thanh toán</div>
+            <div class="ck-paid-sub">Thiệp đã được kích hoạt, sẵn sàng gửi cho khách mời.</div>
+          </div>
         </div>
-        <div class="zalo-share-box" style="margin-top:10px;">
-          <div><strong>Link gửi cho khách mời:</strong></div>
+        <div class="zalo-share-box ck-link-box">
+          <div><strong>Link gửi cho khách mời</strong></div>
           <span id="generated-link-url" class="new-link-highlight"></span>
-          <div id="order-status-line" style="font-size:12px;margin-top:6px;color:#8c7b70;">Link sẽ mở được sau khi thanh toán được xác nhận.</div>
-          <button class="copy-btn" type="button" onclick="copyGeneratedLink()">Sao chép link gửi khách</button>
+          <div id="order-status-line" class="ck-status"></div>
+          <button class="rsvp-pill-btn ck-main-btn" type="button" onclick="copyGeneratedLink()">Sao chép link gửi khách</button>
         </div>
-        <div class="summary-box" style="margin-top:10px;font-size:12px;line-height:1.55;">
-          <strong>Link chỉnh sửa của riêng bạn</strong> — giữ kín, dùng để sửa thiệp hoặc xem danh sách khách trên máy khác. Không gửi cho khách mời.
-          <button class="copy-btn" type="button" style="margin-top:6px;" onclick="copyEditLink()">Sao chép link chỉnh sửa</button>
-        </div>
-        <div style="display:flex;gap:8px;margin-top:10px;">
-          <button id="order-check-btn" class="rsvp-pill-btn" style="flex:1;" type="button" onclick="checkActivation()">Kiểm tra đã kích hoạt</button>
-          <a id="order-zalo-btn" class="rsvp-pill-btn" style="flex:1;text-align:center;text-decoration:none;display:none;" target="_blank" rel="noopener">Nhắn Zalo</a>
+        <div class="summary-box ck-edit-box">
+          <div><strong>Link chỉnh sửa của riêng bạn</strong> — giữ kín, dùng để sửa thiệp hoặc xem danh sách khách trên máy khác. Không gửi cho khách mời.</div>
+          <button class="rsvp-pill-btn ck-main-btn" type="button" onclick="copyEditLink()">Sao chép link chỉnh sửa</button>
         </div>
       </div>
 
-      <button class="copy-btn" style="width:100%;margin-top:10px;border-radius:999px;padding:8px;" type="button" onclick="closeCheckoutModal()">Đóng</button>
+      <div class="ck-foot">
+        <button id="order-check-btn" class="copy-btn" type="button" onclick="checkActivation()" style="display:none;">Kiểm tra đã kích hoạt</button>
+        <a id="order-zalo-btn" class="copy-btn" style="display:none;text-decoration:none;" target="_blank" rel="noopener">Zalo hỗ trợ</a>
+        <button class="copy-btn ck-close" type="button" onclick="closeCheckoutModal()">Đóng</button>
+      </div>
     </div>
   </div>
 
@@ -2516,8 +2558,7 @@
         <div><strong>Địa điểm:</strong> ${esc(currentCfg.venue)}</div>
       `;
       const done = !!lastCreatedLink;
-      document.getElementById("order-step-1").style.display = done ? "none" : "block";
-      document.getElementById("order-step-2").style.display = done ? "block" : "none";
+      showCheckoutStep(done ? 2 : 1);
       document.getElementById("checkout-modal").classList.add("open");
       if (done) { if (cardStatus === "paid") showPaidState(); else startPaymentWatch(); }
     }
@@ -2568,42 +2609,53 @@
       lastCreatedLink = buildFreshCardLink(currentCfg.cardId);
       const C = TW.CONFIG;
       document.getElementById("order-code").textContent = TW.orderCode(currentCfg.cardId);
-      document.getElementById("order-price").textContent = `${C.PRICE_TEXT} • ${C.VALID_TEXT}`;
+      document.getElementById("order-price").textContent = C.VALID_TEXT;
       document.getElementById("generated-link-url").textContent = lastCreatedLink;
 
       const qr = document.getElementById("order-pay-qr");
       const txt = document.getElementById("order-pay-text");
       const z = document.getElementById("order-zalo-btn");
-      if (TW.zaloConfigured()) {
-        z.href = `https://zalo.me/${encodeURIComponent(C.ZALO_PHONE)}`;
-        z.style.display = "block";
-      }
+      if (TW.zaloConfigured()) z.href = `https://zalo.me/${encodeURIComponent(C.ZALO_PHONE)}`;
       if (TW.paymentConfigured()) {
         qr.src = TW.paymentQrUrl(currentCfg.cardId);
         qr.style.display = "block";
-        txt.innerHTML = `Ngân hàng: <strong>${esc(C.PAY_BANK_NAME)}</strong><br/>Số tài khoản: <strong>${esc(C.PAY_ACC)}</strong><br/>Chủ tài khoản: <strong>${esc(C.PAY_HOLDER)}</strong><br/>Số tiền: <strong>${esc(C.PRICE_TEXT)}</strong><br/>Nội dung CK: <strong>THIEP ${esc(TW.orderCode(currentCfg.cardId))}</strong><br/><span style="color:#8c7b70;">Quét mã QR bằng app ngân hàng là đủ — số tiền và nội dung đã điền sẵn, không sửa nội dung.</span>`;
+        txt.innerHTML = `<span class="k">Ngân hàng</span><span class="v">${esc(C.PAY_BANK_NAME)}</span>`
+          + `<span class="k">Số tài khoản</span><span class="v">${esc(C.PAY_ACC)}</span>`
+          + `<span class="k">Chủ tài khoản</span><span class="v">${esc(C.PAY_HOLDER)}</span>`
+          + `<span class="k">Số tiền</span><span class="v">${esc(C.PRICE_TEXT)}</span>`
+          + `<span class="k">Nội dung CK</span><span class="v">THIEP ${esc(TW.orderCode(currentCfg.cardId))}</span>`
+          + `<span class="hint">Quét QR bằng app ngân hàng, giữ nguyên nội dung chuyển khoản.</span>`;
       } else {
         qr.style.display = "none";
         txt.textContent = "Chủ website chưa cấu hình tài khoản nhận tiền (xem cloud.js).";
       }
-      document.getElementById("order-step-1").style.display = "none";
-      document.getElementById("order-step-2").style.display = "block";
+      showCheckoutStep(2);
       showToastBar("Đã lưu thiệp. Quét mã QR để thanh toán");
       startPaymentWatch();
     }
 
     // ---- Tự nhận biết khi khách đã chuyển khoản (SePay → Supabase) ----
     let payWatchTimer = null, payWatchUntil = 0, payWatchBusy = false;
+    // Hiện đúng 1 bước trong hộp kích hoạt: 1 = xác nhận, 2 = quét QR, 3 = đã kích hoạt
+    function showCheckoutStep(n) {
+      [1, 2, 3].forEach((i) => { document.getElementById("order-step-" + i).style.display = i === n ? "block" : "none"; });
+      document.getElementById("ck-title").textContent = n === 1 ? "Kích hoạt thiệp" : n === 2 ? "Quét mã thanh toán" : "Thiệp đã sẵn sàng";
+      document.querySelectorAll("#checkout-modal .ck-dot").forEach((d) => {
+        const i = +d.dataset.s;
+        d.className = "ck-dot" + (i < n || (n === 3 && i === 3) ? " done" : i === n ? " on" : "");
+        d.textContent = (i < n || (n === 3 && i === 3)) ? "✓" : String(i);
+      });
+      document.getElementById("order-check-btn").style.display = n === 2 ? "flex" : "none";
+      document.getElementById("order-zalo-btn").style.display = (n === 2 && TW.zaloConfigured()) ? "flex" : "none";
+      const box = document.querySelector("#checkout-modal .modal-box");
+      if (box) box.scrollTop = 0;
+    }
     function showPaidState() {
       cardStatus = "paid";
       stopPaymentWatch();
-      document.getElementById("order-wait").hidden = true;
-      document.getElementById("order-pay-box").style.display = "none";
-      document.getElementById("order-paid-box").hidden = false;
-      document.getElementById("order-check-btn").style.display = "none";
       const line = document.getElementById("order-status-line");
-      line.style.color = "#2f7a46";
-      line.textContent = "✓ Thiệp đã được kích hoạt. Bạn có thể gửi link cho khách.";
+      line.textContent = "✓ Link đã được mở";
+      showCheckoutStep(3);
     }
     function stopPaymentWatch() {
       clearTimeout(payWatchTimer); payWatchTimer = null;
@@ -2638,15 +2690,15 @@
     });
 
     async function checkActivation() {
-      const line = document.getElementById("order-status-line");
-      line.textContent = "Đang kiểm tra...";
+      const btn = document.getElementById("order-check-btn");
+      btn.disabled = true; btn.textContent = "Đang kiểm tra...";
       let st = null;
       try { st = await TW.withTimeout(TW.cardStatus(currentCfg.cardId, currentEditKey), 12000, "Kiểm tra thanh toán"); } catch (_) {}
+      btn.disabled = false; btn.textContent = "Kiểm tra đã kích hoạt";
       if (st === "paid") {
         showPaidState();
       } else {
-        line.style.color = "#8c7b70";
-        line.textContent = "Chưa nhận được thanh toán. Sau khi chuyển khoản, thiệp thường tự kích hoạt trong khoảng 1 phút.";
+        showToastBar("Chưa nhận được thanh toán. Chuyển khoản xong, thiệp tự kích hoạt trong khoảng 1 phút.");
         if (!payWatchTimer) startPaymentWatch();
       }
     }
