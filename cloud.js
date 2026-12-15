@@ -14,7 +14,17 @@
     SITE_DOMAIN: "thiepwedding.com",          // tên miền hiển thị trên trang
     SITE_URL: "https://thiepwedding.com",     // địa chỉ chính: mọi link gửi khách đều bắt đầu bằng địa chỉ này
     PRICE_TEXT: "199.000đ",                   // giá hiển thị cho khách
-    VALID_TEXT: "Thiệp hoạt động 12 tháng",   // thời hạn hiển thị cho khách
+    VALID_TEXT: "Thiệp hoạt động 12 tháng",   // (cũ, không dùng nữa — xem PLANS)
+
+    // 3 GÓI CƯỚC — đổi giá ở đây VÀ trong supabase-goi-cuoc.sql (hàm tw_plan_price)
+    PLANS: {
+      le:     { name: "Gói Lẻ",       price: 199000, returning: 41790, cards: "1 thiệp",              store: "Lưu trữ 6 tháng",
+                perks: ["1 thiệp cưới đầy đủ tính năng", "Từ thiệp thứ 2 chỉ 41.790đ (giảm 79%)", "Lưu trữ thiệp 6 tháng"] },
+      studio: { name: "Gói Studio",   price: 399000, cards: "59 thiệp",             store: "Lưu trữ 1 năm",
+                perks: ["Tạo 59 thiệp miễn phí", "Lưu trữ mỗi thiệp 1 năm", "Hợp cho studio, dịch vụ cưới"] },
+      vip:    { name: "Gói Trọn Đời", price: 599000, cards: "Không giới hạn thiệp", store: "Lưu trữ vĩnh viễn",
+                perks: ["Tạo thiệp không giới hạn", "Hỗ trợ theo yêu cầu", "Lưu trữ thiệp vĩnh viễn"] }
+    },
 
     // Tài khoản NHẬN TIỀN của bạn (khách chuyển khoản vào đây)
     PAY_BANK_ID: "VPB",                       // mã ngân hàng theo VietQR (VPB = VPBank)
@@ -328,7 +338,58 @@
     return null;
   }
 
+  // ===== GÓI CƯỚC & TÀI KHOẢN KHÁCH =====
+  const fmtVnd = (n) => Number(n || 0).toLocaleString("vi-VN").replace(/,/g, ".") + "đ";
+  const ACC_LS = "tw_account";
+  function getAccount() {
+    try { const a = JSON.parse(localStorage.getItem(ACC_LS) || "null"); if (a && /^tk-[a-f0-9]{20}$/.test(a.id) && a.key) return a; } catch (_) {}
+    return null;
+  }
+  function setAccount(acc) {
+    try { localStorage.setItem(ACC_LS, JSON.stringify({ id: acc.id, key: acc.key })); } catch (_) {}
+  }
+  function ensureAccount() {
+    let a = getAccount();
+    if (!a) { a = { id: "tk-" + hex(10), key: hex(16) }; setAccount(a); }
+    return a;
+  }
+  function accountLink(acc) {
+    acc = acc || getAccount();
+    return acc ? `${siteBase()}/tai-khoan.html#tk=${acc.id}&k=${acc.key}` : "";
+  }
+  async function accountGet(acc) {
+    acc = acc || getAccount();
+    if (!acc) return null;
+    const { data, error } = await need().rpc("account_get", { p_acc_id: acc.id, p_acc_key: acc.key });
+    if (error) throw new Error(error.message || "Không tải được tài khoản");
+    return data || null;
+  }
+  async function createOrder(plan, cardId, cardKey) {
+    const acc = ensureAccount();
+    const { data, error } = await need().rpc("create_order", {
+      p_plan: plan, p_card_id: cardId || null, p_card_key: cardKey || null, p_acc_id: acc.id, p_acc_key: acc.key
+    });
+    if (error) {
+      if (/function .*create_order|could not find the function/i.test(error.message || "")) return { ok: false, error: "no_plans" };
+      throw new Error(/forbidden/i.test(error.message || "") ? "Tài khoản trên máy này không khớp, hãy mở lại link quản lý tài khoản" : (error.message || "Không tạo được đơn"));
+    }
+    return data;
+  }
+  async function activateWithCredits(cardId, cardKey) {
+    const acc = getAccount();
+    if (!acc) return { ok: false, error: "no_account" };
+    const { data, error } = await need().rpc("account_activate_card", { p_acc_id: acc.id, p_acc_key: acc.key, p_card_id: cardId, p_card_key: cardKey });
+    if (error) throw new Error(error.message || "Không kích hoạt được");
+    return data;
+  }
+  function paymentQrFor(code, amount) {
+    return "https://img.vietqr.io/image/" + encodeURIComponent(CONFIG.PAY_BANK_ID) + "-" +
+      encodeURIComponent(CONFIG.PAY_ACC) + "-compact.png?amount=" + Number(amount || 0) +
+      "&addInfo=" + encodeURIComponent("THIEP " + code) + "&accountName=" + encodeURIComponent(CONFIG.PAY_HOLDER);
+  }
+
   window.TW = {
+    fmtVnd, getAccount, setAccount, ensureAccount, accountLink, accountGet, createOrder, activateWithCredits, paymentQrFor,
     resolveMapLink, validPin,
     siteBase,
     parseMapLink, isShortMapLink,

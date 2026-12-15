@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Tài khoản của tôi — thiepwedding.com</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f0e6; --card: #fbf7f0; --ink: #4a3d35; --muted: #8c7b70; --border: rgba(122, 102, 88, .22);
+      --taupe: #7c685a; --taupe-dark: #55463c; --gold: #b08d57; --gold-d: #85622f; --wine: #7a2630; --ok: #2f7a46;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Be Vietnam Pro', system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; padding-bottom: 40px; }
+    .serif { font-family: 'Cormorant Garamond', serif; font-weight: 700; }
+    .wrap { max-width: 520px; margin: 0 auto; padding: 0 16px; }
+    header { position: sticky; top: 0; z-index: 20; background: rgba(246, 240, 230, .94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+    header .wrap { display: flex; align-items: center; justify-content: space-between; height: 58px; }
+    .brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-family: 'Cormorant Garamond', serif; font-size: 21px; font-weight: 700; color: var(--wine); }
+    .brand svg { width: 30px; height: 21px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 11px 16px; border-radius: 999px; border: 1px solid var(--taupe); background: #fffdf9; color: var(--taupe-dark); font: inherit; font-size: 14px; font-weight: 700; text-decoration: none; cursor: pointer; }
+    .btn-main { border: 0; background: linear-gradient(135deg, #c3a063, #8f6c3c); color: #fffaf0; box-shadow: 0 8px 18px rgba(133, 98, 47, .25); }
+    .btn-sm { padding: 7px 12px; font-size: 12.5px; }
+    .btn:disabled { opacity: .6; }
+    h1 { font-size: 30px; color: var(--taupe-dark); margin: 22px 0 4px; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 18px; margin-top: 14px; box-shadow: 0 10px 26px rgba(74, 61, 53, .07); }
+    .plan-card { position: relative; overflow: hidden; background: radial-gradient(120% 90% at 50% 0%, #fffaf1 0%, #f3e6cf 100%); border: 1.5px solid #d6b977; text-align: center; }
+    .plan-kicker { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-d); font-weight: 700; }
+    .plan-name { font-size: 32px; color: var(--gold-d); line-height: 1.15; margin-top: 2px; }
+    .plan-stat { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+    .stat { background: rgba(255, 255, 255, .7); border-radius: 12px; padding: 10px; }
+    .stat b { display: block; font-size: 22px; color: var(--taupe-dark); line-height: 1.2; }
+    .stat span { font-size: 11.5px; color: var(--muted); }
+    .plan-note { margin-top: 12px; font-size: 13px; color: var(--taupe-dark); }
+    .row-actions { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 14px; }
+    .sec-title { display: flex; align-items: baseline; justify-content: space-between; margin: 26px 2px 0; }
+    .sec-title h2 { font-size: 22px; color: var(--taupe-dark); }
+    .item { padding: 14px; }
+    .item-top { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+    .item-name { font-weight: 700; color: var(--taupe-dark); font-size: 15px; }
+    .item-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .badge { flex: none; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; background: #e9f3ec; color: var(--ok); }
+    .badge.draft { background: #f1e9dd; color: var(--taupe); }
+    .badge.soon { background: #fdeee3; color: #a5552a; }
+    .item-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .empty { text-align: center; padding: 26px 16px; color: var(--muted); font-size: 13.5px; }
+    .keep { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: #fff6e8; border: 1px dashed #d6b977; font-size: 12.5px; color: #6e5e53; }
+    .keep .btn { margin-top: 8px; }
+    .up-grid { display: grid; gap: 8px; margin-top: 12px; }
+    .up { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-radius: 14px; border: 1.5px solid var(--border); background: #fffdf9; text-align: left; font: inherit; color: inherit; cursor: pointer; width: 100%; }
+    .up b { color: var(--taupe-dark); }
+    .up small { display: block; color: var(--muted); font-size: 12px; }
+    .up .price { font-weight: 800; color: var(--gold-d); white-space: nowrap; }
+    .hidden { display: none !important; }
+    /* Hộp thanh toán nâng cấp */
+    .modal { position: fixed; inset: 0; z-index: 50; background: rgba(45, 34, 28, .58); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .modal.open { display: flex; }
+    .modal-box { width: 100%; max-width: 380px; max-height: 92dvh; overflow-y: auto; background: var(--card); border-radius: 18px; padding: 18px 16px; text-align: center; }
+    .qr { width: min(180px, 50vw); margin: 10px auto 6px; display: block; border-radius: 10px; background: #fff; }
+    .rows { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; font-size: 13px; text-align: left; margin-top: 6px; }
+    .rows .k { color: var(--muted); } .rows .v { font-weight: 700; color: #3f332b; }
+    .wait { display: flex; align-items: center; gap: 8px; justify-content: center; margin-top: 12px; font-size: 12.5px; color: #6e5e53; }
+    .spin { width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(110, 94, 83, .25); border-top-color: var(--wine); animation: sp .9s linear infinite; }
+    @keyframes sp { to { transform: rotate(360deg); } }
+    .toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 80; background: rgba(60, 46, 36, .92); color: #fff; padding: 9px 16px; border-radius: 999px; font-size: 13px; opacity: 0; transition: opacity .25s; pointer-events: none; max-width: 90vw; text-align: center; }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="./"><svg viewBox="0 0 44 30" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0d99b"/><stop offset=".5" stop-color="#c9a257"/><stop offset="1" stop-color="#e6c985"/></linearGradient></defs><path d="M13 26 C5 19.5 2 15.5 2 11 C2 7.2 4.7 4.6 8 4.6 C10.2 4.6 12 5.8 13 7.8 C14 5.8 15.8 4.6 18 4.6 C21.3 4.6 24 7.2 24 11 C24 15.5 21 19.5 13 26Z" fill="none" stroke="url(#g)" stroke-width="2"/><path d="M29 25.4 C21.5 19.4 18.6 15.6 18.6 11.4 C18.6 8 21.1 5.6 24.2 5.6 C26.3 5.6 28 6.7 29 8.5 C30 6.7 31.7 5.6 33.8 5.6 C36.9 5.6 39.4 8 39.4 11.4 C39.4 15.6 36.5 19.4 29 25.4Z" fill="none" stroke="url(#g)" stroke-width="2"/></svg>thiepwedding.com</a>
+      <a class="btn btn-sm" href="./#mau-thiep">＋ Tạo thiệp</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1 class="serif">Tài khoản của tôi</h1>
+    <p class="muted" id="sub">Đang tải…</p>
+
+    <!-- Không có tài khoản trên máy này -->
+    <div id="no-acc" class="card empty hidden">
+      Máy này chưa có tài khoản.<br />Hãy mở <b>link quản lý tài khoản</b> bạn nhận được sau khi thanh toán.
+      <div style="margin-top:14px;"><a class="btn btn-main" href="./#mau-thiep">Tạo thiệp đầu tiên</a></div>
+    </div>
+
+    <div id="acc" class="hidden">
+      <div class="card plan-card">
+        <div class="plan-kicker">Gói đang dùng</div>
+        <div class="plan-name serif" id="plan-name"></div>
+        <div class="muted" id="plan-perks"></div>
+        <div class="plan-stat">
+          <div class="stat"><b id="st-credits">–</b><span id="st-credits-label">Lượt tạo thiệp còn lại</span></div>
+          <div class="stat"><b id="st-cards">0</b><span>Thiệp đã kích hoạt</span></div>
+        </div>
+        <div class="plan-note" id="plan-note"></div>
+        <div class="row-actions">
+          <a class="btn btn-main" href="./#mau-thiep">＋ Tạo thiệp mới</a>
+        </div>
+      </div>
+
+      <div class="keep">
+        🔐 <b>Lưu link này lại</b> (ghi chú, Zalo của chính bạn…). Ai có link này đều vào được tài khoản — không gửi cho người khác.
+        <div><button class="btn btn-sm" type="button" onclick="copyText(TW.accountLink(), 'Đã sao chép link tài khoản')">Sao chép link tài khoản</button></div>
+      </div>
+
+      <div id="upgrade" class="card">
+        <div class="serif" style="font-size:21px;color:var(--taupe-dark);">Nâng cấp gói</div>
+        <div class="muted">Mua gói để tạo nhiều thiệp, không phải chuyển khoản từng thiệp.</div>
+        <div class="up-grid" id="up-grid"></div>
+      </div>
+
+      <div class="sec-title"><h2 class="serif">Thiệp của tôi</h2><span class="muted" id="cards-count"></span></div>
+      <div id="cards"></div>
+    </div>
+  </main>
+
+  <div id="pay-modal" class="modal" onclick="closePay()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="serif" style="font-size:23px;color:var(--taupe-dark);" id="pay-title">Thanh toán</div>
+      <div class="muted" id="pay-sub"></div>
+      <img id="pay-qr" class="qr" alt="Mã QR thanh toán" />
+      <div class="rows" id="pay-rows"></div>
+      <div class="wait" id="pay-wait"><span class="spin"></span><span>Đang chờ thanh toán… gói tự kích hoạt khi nhận được tiền.</span></div>
+      <button class="btn" style="width:100%;margin-top:14px;" type="button" onclick="closePay()">Đóng</button>
+    </div>
+  </div>
+  <div id="toast" class="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="cloud.js"></script>
+  <script>
+    const esc = TW.esc, f = TW.fmtVnd, P = TW.CONFIG.PLANS;
+    let acc = null, data = null, payTimer = null, payBefore = "";
+
+    function toast(t) {
+      const el = document.getElementById("toast"); el.textContent = t; el.classList.add("show");
+      clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+    function copyText(t, msg) {
+      (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject())
+        .then(() => toast(msg || "Đã sao chép")).catch(() => window.prompt("Sao chép:", t));
+    }
+    const fmtDate = (d) => { if (!d) return ""; const x = new Date(d); return `${String(x.getDate()).padStart(2, "0")}/${String(x.getMonth() + 1).padStart(2, "0")}/${x.getFullYear()}`; };
+    const shortPair = (n) => { const s = String(n || "").trim().split(/\s+/); return s.length >= 2 ? s.slice(-2).join(" ") : (n || ""); };
+    function guestLink(c) {
+      const u = new URLSearchParams({ view: "1", id: c.id });
+      if (c.groom) u.set("cr", shortPair(c.groom));
+      if (c.bride) u.set("cd", shortPair(c.bride));
+      if (c.date) u.set("ngay", c.date);
+      return `${TW.siteBase()}/thiep-1.html?${u.toString()}`;
+    }
+    const editLink = (c) => `${TW.siteBase()}/thiep-1.html?id=${encodeURIComponent(c.id)}&key=${encodeURIComponent(c.edit_key)}`;
+
+    function render() {
+      const plan = P[data.plan] || P.le;
+      document.getElementById("sub").textContent = "Quản lý gói và các thiệp của bạn.";
+      document.getElementById("plan-name").textContent = plan.name;
+      document.getElementById("plan-perks").textContent = `${plan.cards} · ${plan.store}`;
+      const cr = document.getElementById("st-credits"), crl = document.getElementById("st-credits-label");
+      if (data.plan === "vip") { cr.textContent = "∞"; crl.textContent = "Không giới hạn thiệp"; }
+      else if (data.plan === "studio") { cr.textContent = String(data.credits || 0); crl.textContent = "Lượt tạo thiệp còn lại"; }
+      else { cr.textContent = f(data.next_price); crl.textContent = "Giá thiệp tiếp theo"; }
+      document.getElementById("st-cards").textContent = String(data.paid_cards || 0);
+      document.getElementById("plan-note").innerHTML =
+        data.plan === "vip" ? "Tạo thiệp mới và bấm <b>Kích hoạt bằng 1 lượt</b> — miễn phí. Cần hỗ trợ gì cứ nhắn cho chúng tôi."
+        : data.plan === "studio" && data.credits > 0 ? "Tạo thiệp mới rồi bấm <b>Kích hoạt bằng 1 lượt</b> — không cần chuyển khoản."
+        : data.paid_cards > 0 ? `Bạn là khách quen: thiệp tiếp theo chỉ <b>${f(P.le.returning)}</b> (giảm 79%).` : "";
+
+      // Nâng cấp
+      const ups = [];
+      if (data.plan !== "vip") {
+        if (data.plan !== "studio" || (data.credits || 0) < 5)
+          ups.push(["studio", P.studio, data.plan === "studio" ? "Mua thêm 59 lượt" : ""]);
+        ups.push(["vip", P.vip, ""]);
+      }
+      document.getElementById("upgrade").classList.toggle("hidden", !ups.length);
+      document.getElementById("up-grid").innerHTML = ups.map(([id, p, label]) =>
+        `<button class="up" type="button" onclick="buyPlan('${id}')"><span><b>${esc(label || p.name)}</b><small>${esc(p.cards)} · ${esc(p.store)}</small></span><span class="price">${f(p.price)}</span></button>`).join("");
+
+      // Danh sách thiệp
+      const cards = data.cards || [];
+      document.getElementById("cards-count").textContent = cards.length ? `${cards.length} thiệp` : "";
+      document.getElementById("cards").innerHTML = cards.length ? cards.map((c) => {
+        const paid = c.status === "paid";
+        const days = c.expires_at ? Math.ceil((new Date(c.expires_at) - Date.now()) / 864e5) : null;
+        const badge = !paid ? `<span class="badge draft">Bản nháp</span>`
+          : days !== null && days <= 14 ? `<span class="badge soon">Còn ${Math.max(days, 0)} ngày</span>` : `<span class="badge">Đang hoạt động</span>`;
+        const store = !paid ? "" : c.expires_at ? `Lưu trữ đến ${fmtDate(c.expires_at)}` : "Lưu trữ vĩnh viễn";
+        return `<div class="card item"><div class="item-top"><div><div class="item-name">${esc(shortPair(c.groom))} &amp; ${esc(shortPair(c.bride))}</div>`
+          + `<div class="item-sub">${c.date ? "Cưới " + esc(c.date.split("-").reverse().join("/")) : ""}${store ? " · " + esc(store) : ""}</div></div>${badge}</div>`
+          + `<div class="item-actions"><a class="btn btn-sm" href="${esc(editLink(c))}">✏️ Sửa thiệp</a>`
+          + (paid ? `<button class="btn btn-sm" type="button" data-link="${esc(guestLink(c))}" onclick="copyText(this.dataset.link,'Đã sao chép link gửi khách')">🔗 Link gửi khách</button>`
+                  + `<a class="btn btn-sm" href="${esc(guestLink(c))}" target="_blank" rel="noopener">👁 Xem</a>` : "")
+          + `</div></div>`;
+      }).join("") : `<div class="card empty">Chưa có thiệp nào được kích hoạt.<div style="margin-top:12px;"><a class="btn btn-main" href="./#mau-thiep">＋ Tạo thiệp mới</a></div></div>`;
+    }
+
+    async function load() {
+      try { data = await TW.withTimeout(TW.accountGet(acc), 15000, "Tải tài khoản"); }
+      catch (e) { document.getElementById("sub").textContent = "Không tải được tài khoản: " + e.message; return; }
+      if (!data) {
+        document.getElementById("sub").textContent = "Link tài khoản không đúng, hoặc tài khoản chưa được kích hoạt (chưa thanh toán).";
+        document.getElementById("no-acc").classList.remove("hidden");
+        return;
+      }
+      document.getElementById("acc").classList.remove("hidden");
+      render();
+    }
+
+    async function buyPlan(plan) {
+      let o;
+      try { o = await TW.withTimeout(TW.createOrder(plan, null, null), 15000, "Tạo đơn"); }
+      catch (e) { return toast(e.message); }
+      if (!o || !o.ok) return toast(o && o.error === "already_vip" ? "Bạn đã ở gói cao nhất" : "Không tạo được đơn, hãy thử lại");
+      const C = TW.CONFIG;
+      document.getElementById("pay-title").textContent = `Mua ${P[plan].name}`;
+      document.getElementById("pay-sub").textContent = `${P[plan].cards} · ${P[plan].store}`;
+      document.getElementById("pay-qr").src = TW.paymentQrFor(o.code, o.amount);
+      document.getElementById("pay-rows").innerHTML =
+        `<span class="k">Ngân hàng</span><span class="v">${esc(C.PAY_BANK_NAME)}</span>`
+        + `<span class="k">Số tài khoản</span><span class="v">${esc(C.PAY_ACC)}</span>`
+        + `<span class="k">Chủ tài khoản</span><span class="v">${esc(C.PAY_HOLDER)}</span>`
+        + `<span class="k">Số tiền</span><span class="v">${f(o.amount)}</span>`
+        + `<span class="k">Nội dung CK</span><span class="v">THIEP ${esc(o.code)}</span>`;
+      document.getElementById("pay-modal").classList.add("open");
+      payBefore = `${data.plan}|${data.credits}`;
+      clearInterval(payTimer);
+      payTimer = setInterval(async () => {
+        if (document.hidden) return;
+        try {
+          const d = await TW.accountGet(acc);
+          if (d && `${d.plan}|${d.credits}` !== payBefore) {
+            clearInterval(payTimer); data = d; render(); closePay();
+            toast(`Đã kích hoạt ${P[d.plan].name}!`);
+          }
+        } catch (_) {}
+      }, 5000);
+    }
+    function closePay() { clearInterval(payTimer); document.getElementById("pay-modal").classList.remove("open"); }
+
+    (function init() {
+      // Mở từ link quản lý: #tk=...&k=...  → cất vào máy rồi ẩn khỏi thanh địa chỉ
+      const h = new URLSearchParams(location.hash.slice(1));
+      if (h.get("tk") && h.get("k")) {
+        TW.setAccount({ id: h.get("tk"), key: h.get("k") });
+        try { history.replaceState(null, "", location.pathname); } catch (_) {}
+      }
+      acc = TW.getAccount();
+      if (!acc) {
+        document.getElementById("sub").textContent = "";
+        document.getElementById("no-acc").classList.remove("hidden");
+        return;
+      }
+      load();
+    })();
+  </script>
+</body>
+</html>

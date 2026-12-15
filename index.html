@@ -423,6 +423,24 @@
     .parent-block .opt { font-weight: 400; color: #a3958a; }
     .pair-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .pair-row label { margin-top: 0; }
+    /* Bảng giá 3 gói */
+    .lp-plans { text-align: center; margin: 40px auto 8px; max-width: 980px; }
+    .lp-plans-sub { font-size: 13px; color: var(--muted); margin-top: 6px; }
+    .lp-plan-grid { display: grid; gap: 14px; margin-top: 18px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .lp-plan { position: relative; text-align: left; padding: 22px 20px 18px; border-radius: 20px; background: #fffdf8; border: 1.5px solid rgba(201, 166, 107, .55); box-shadow: 0 14px 30px rgba(74, 50, 40, .08); }
+    .lp-plan.hot { background: radial-gradient(120% 90% at 50% 0%, #fffaf1 0%, #f6ecdc 100%); border-color: #c9a257; box-shadow: 0 20px 44px rgba(133, 98, 47, .18); }
+    .lp-plan-tag { position: absolute; top: -11px; right: 16px; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; color: #fff; background: linear-gradient(135deg, #c9a257, #8f6c3c); }
+    .lp-plan-name { font-family: 'Cormorant Garamond', serif; font-size: 25px; font-weight: 700; color: var(--taupe-dark); }
+    .lp-plan-price { font-family: 'Cormorant Garamond', serif; font-size: 38px; font-weight: 700; color: var(--wine); line-height: 1.1; }
+    .lp-plan-extra { font-size: 12.5px; font-weight: 700; color: #2f7a46; margin-top: 2px; }
+    .lp-plan ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 7px; }
+    .lp-plan li { position: relative; padding-left: 24px; font-size: 13.5px; color: var(--ink); }
+    .lp-plan li::before { content: "✓"; position: absolute; left: 0; top: 1px; width: 17px; height: 17px; border-radius: 50%; display: grid; place-items: center; font-size: 10.5px; font-weight: 700; color: #fff; background: #b8893d; }
+    .lp-plan-common { margin: 18px auto 18px !important; }
+    .lp-plans .lp-btn { width: 100%; max-width: 300px; }
+    .acc-btn { margin-left: auto; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(201, 166, 107, .7); background: #fffaf0; color: #85622f; font-size: 12px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+    .acc-btn[hidden] { display: none; }
+    .back-btn.show ~ .acc-btn { display: none; }
   </style>
 </head>
 <body>
@@ -625,6 +643,7 @@
   <header class="topbar">
     <a class="brand lp-brand" href="./" aria-label="thiepwedding.com"><svg class="lp-logo" viewBox="0 0 44 30" aria-hidden="true"><path d="M13 26 C5 19.5 2 15.5 2 11 C2 7.2 4.7 4.6 8 4.6 C10.2 4.6 12 5.8 13 7.8 C14 5.8 15.8 4.6 18 4.6 C21.3 4.6 24 7.2 24 11 C24 15.5 21 19.5 13 26Z" fill="none" stroke="url(#gGold)" stroke-width="2" stroke-linejoin="round"/><path d="M29 25.4 C21.5 19.4 18.6 15.6 18.6 11.4 C18.6 8 21.1 5.6 24.2 5.6 C26.3 5.6 28 6.7 29 8.5 C30 6.7 31.7 5.6 33.8 5.6 C36.9 5.6 39.4 8 39.4 11.4 C39.4 15.6 36.5 19.4 29 25.4Z" fill="none" stroke="url(#gGold)" stroke-width="2" stroke-linejoin="round"/></svg><span id="brand-domain">thiepwedding.com</span></a>
     <button id="btn-back" class="back-btn" type="button" onclick="returnToTemplates()">← Đổi mẫu khác</button>
+    <a id="btn-account" class="acc-btn" href="tai-khoan.html" hidden>👤 Tài khoản</a>
   </header>
 
   <main class="container">
@@ -698,18 +717,16 @@
         <li><span class="lp-step-n">3</span><div><strong>Kích hoạt & gửi link</strong><p>Chuyển khoản, thiệp được kích hoạt, gửi link cho khách.</p></div></li>
       </ol>
 
-      <div id="price-box" class="lp-price">
-        <div class="lp-kicker"><span>Chi phí</span></div>
-        <div class="lp-price-num" id="price-line"></div>
-        <div class="lp-price-valid" id="valid-line"></div>
-        <ul class="lp-price-list">
-          <li>Đầy đủ ảnh, album, nhạc nền, bản đồ</li>
-          <li>Mã QR mừng cưới hai bên</li>
-          <li>Danh sách khách xác nhận & lời chúc</li>
-          <li>Sửa thiệp không giới hạn</li>
+      <div id="price-box" class="lp-plans">
+        <div class="lp-kicker"><span>Bảng giá</span></div>
+        <p class="lp-plans-sub">Làm thiệp và xem thử miễn phí. Chỉ trả phí khi muốn gửi cho khách.</p>
+        <div class="lp-plan-grid" id="plan-grid"></div>
+        <ul class="lp-price-list lp-plan-common">
+          <li>Mọi gói đều đủ ảnh, album 3D, nhạc nền, bản đồ</li>
+          <li>Mã QR mừng cưới, danh sách khách xác nhận &amp; lời chúc</li>
+          <li>Thanh toán bằng QR, thiệp tự kích hoạt sau ~1 phút</li>
         </ul>
         <a class="lp-btn lp-btn-main" href="#mau-thiep">Bắt đầu tạo thiệp</a>
-        <div class="lp-price-note">Làm thiệp và xem thử miễn phí. Chỉ trả phí khi muốn gửi cho khách.</div>
       </div>
     </section>
 
@@ -1164,8 +1181,16 @@
     (function applyBrandConfig() {
       const C = TW.CONFIG;
       document.getElementById("brand-domain").textContent = C.SITE_DOMAIN;
-      document.getElementById("price-line").textContent = C.PRICE_TEXT;
-      document.getElementById("valid-line").textContent = C.VALID_TEXT;
+      const P = C.PLANS, f = TW.fmtVnd;
+      const plans = [["le", "", `Từ thiệp thứ 2: ${f(P.le.returning)}`], ["studio", "Phổ biến cho studio", ""], ["vip", "Tiết kiệm nhất", ""]];
+      document.getElementById("plan-grid").innerHTML = plans.map(([id, tag, extra]) => {
+        const p = P[id];
+        return `<div class="lp-plan${id === "studio" ? " hot" : ""}">${tag ? `<div class="lp-plan-tag">${TW.esc(tag)}</div>` : ""}`
+          + `<div class="lp-plan-name">${TW.esc(p.name)}</div><div class="lp-plan-price">${f(p.price)}</div>`
+          + (extra ? `<div class="lp-plan-extra">${TW.esc(extra)}</div>` : "")
+          + `<ul>${p.perks.map((x) => `<li>${TW.esc(x)}</li>`).join("")}</ul></div>`;
+      }).join("");
+      if (TW.getAccount()) document.getElementById("btn-account").hidden = false;
       const hs = document.getElementById("hero-sample");
       if (hs && TEMPLATE_LIST[0]) hs.href = sampleLink(TEMPLATE_LIST[0]);
       document.getElementById("footer-year").textContent = new Date().getFullYear();

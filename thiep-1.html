@@ -942,6 +942,28 @@
     #edit-bar.has-guests > button { font-size: 13px; padding: 13px 4px; }
     #edit-bar.has-guests #btn-edit-info { flex: 0 0 27%; }
     #edit-bar.has-guests #btn-guests { flex: 0 0 25%; }
+    /* Chọn gói trong hộp kích hoạt */
+    .ck-mini { margin-top: 10px; text-align: center; font-size: 12.5px; color: #7a6a5c; }
+    .ck-mini b { color: #55463c; }
+    .ck-plans-label { margin-top: 10px; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: #9c7742; font-weight: 700; }
+    .ck-plans { display: grid; gap: 7px; margin-top: 6px; }
+    .ck-plan { position: relative; display: block; cursor: pointer; }
+    .ck-plan input { position: absolute; opacity: 0; pointer-events: none; }
+    .ck-plan-body { display: block; padding: 10px 12px 10px 38px; border-radius: 12px; border: 1.5px solid rgba(122, 102, 88, .22); background: #fbf8f3; transition: border-color .2s, background .2s, box-shadow .2s; }
+    .ck-plan-body::before { content: ""; position: absolute; left: 12px; top: 13px; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid #b9a894; background: #fff; }
+    .ck-plan input:checked + .ck-plan-body { border-color: #b08d57; background: #fff9ee; box-shadow: 0 6px 16px rgba(133, 98, 47, .14); }
+    .ck-plan input:checked + .ck-plan-body::before { border: 5px solid #a8844f; }
+    .ck-plan-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .ck-plan-name { font-weight: 700; font-size: 14px; color: #4f4036; }
+    .ck-plan-price { font-weight: 800; font-size: 15px; color: #85622f; white-space: nowrap; }
+    .ck-plan-price s { font-weight: 500; font-size: 11.5px; color: #a3958a; margin-right: 4px; }
+    .ck-plan-desc { margin-top: 2px; font-size: 11.5px; color: #7a6a5c; line-height: 1.45; }
+    .ck-plan-tag { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; font-size: 10px; font-weight: 700; background: #2f7a46; color: #fff; vertical-align: 2px; }
+    .ck-credit { margin-top: 10px; padding: 12px; border-radius: 12px; background: #fff9ee; border: 1.5px solid #d6b977; text-align: center; }
+    .ck-credit[hidden] { display: none; }
+    .ck-credit-text { font-size: 13px; color: #55463c; line-height: 1.5; }
+    .ck-acc-link { display: block; width: 100%; margin-top: 6px; border: 0; background: none; color: #85622f; font: inherit; font-size: 12.5px; font-weight: 700; text-decoration: underline; cursor: pointer; }
+    .ck-acc-link[hidden] { display: none; }
   </style>
 
 </head>
@@ -1551,9 +1573,17 @@
 
       <!-- BƯỚC 1: xác nhận thông tin -->
       <div id="order-step-1" class="ck-step">
-        <div id="checkout-summary" class="summary-box"></div>
-        <p class="ck-note">Bấm nút bên dưới để lưu thiệp và nhận <strong>mã QR thanh toán</strong>. Chuyển khoản xong, thiệp <strong>tự kích hoạt sau khoảng 1 phút</strong>.</p>
-        <button id="btn-submit-order" class="rsvp-pill-btn ck-main-btn" type="button" onclick="submitOrder()">Lưu thiệp &amp; nhận hướng dẫn thanh toán</button>
+        <div id="checkout-summary" class="ck-mini"></div>
+        <div id="ck-credit-box" class="ck-credit" hidden>
+          <div id="ck-credit-text" class="ck-credit-text"></div>
+          <button id="btn-use-credit" class="rsvp-pill-btn ck-main-btn" type="button" onclick="activateByCredit()">Kích hoạt bằng 1 lượt (miễn phí)</button>
+        </div>
+        <div id="ck-plans-wrap">
+          <div class="ck-plans-label">Chọn gói</div>
+          <div id="ck-plans" class="ck-plans" role="radiogroup" aria-label="Chọn gói"></div>
+          <p class="ck-note">Chuyển khoản xong, thiệp <strong>tự kích hoạt sau khoảng 1 phút</strong>. Bạn nhận thêm <strong>link quản lý tài khoản</strong> để tạo các thiệp sau.</p>
+          <button id="btn-submit-order" class="rsvp-pill-btn ck-main-btn" type="button" onclick="submitOrder()">Lưu thiệp &amp; nhận mã QR</button>
+        </div>
       </div>
 
       <!-- BƯỚC 2: quét QR thanh toán -->
@@ -1582,8 +1612,9 @@
           <button class="rsvp-pill-btn ck-main-btn" type="button" onclick="copyGeneratedLink()">Sao chép link gửi khách</button>
         </div>
         <div class="summary-box ck-edit-box">
-          <div><strong>Link chỉnh sửa của riêng bạn</strong> — giữ kín, dùng để sửa thiệp hoặc xem danh sách khách trên máy khác. Không gửi cho khách mời.</div>
+          <div><strong>Link chỉnh sửa của riêng bạn</strong> — giữ kín, dùng để sửa thiệp trên máy khác. Không gửi cho khách.</div>
           <button class="rsvp-pill-btn ck-main-btn" type="button" onclick="copyEditLink()">Sao chép link chỉnh sửa</button>
+          <button id="btn-copy-account" class="ck-acc-link" type="button" onclick="copyAccountLink()" hidden>🔐 Sao chép link quản lý tài khoản</button>
         </div>
       </div>
 
@@ -2026,7 +2057,10 @@
           const keyed = localStorage.getItem(`${DRAFT_KEY}_${cardId}`);
           if (keyed) return JSON.parse(keyed);
         }
-        return JSON.parse(localStorage.getItem(DRAFT_KEY) || "null");
+        const generic = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null");
+        // Bản nháp chung của thiệp KHÁC thì bỏ qua
+        if (cardId && generic && generic.cardId && generic.cardId !== cardId) return null;
+        return generic;
       } catch (e) {
         return null;
       }
@@ -2059,7 +2093,8 @@
                 if (getReq.result) return resolve(getReq.result);
                 if (lookupKey !== "current") {
                   const fb = store.get("current");
-                  fb.onsuccess = () => resolve(fb.result || null);
+                  // Chỉ dùng bản nháp chung nếu đúng là của thiệp này (tránh lẫn thiệp khác trên cùng máy)
+                  fb.onsuccess = () => resolve(fb.result && (!fb.result.cardId || fb.result.cardId === cardId) ? fb.result : null);
                   fb.onerror = () => resolve(null);
                 } else {
                   resolve(null);
@@ -2985,7 +3020,7 @@
       const pv = document.getElementById("btn-preview");
       if (pv) pv.textContent = paid ? "👁 Xem & lấy link" : "👁 Xem thiệp & Thanh toán";
       const pay = document.getElementById("btn-pay-now");
-      if (pay) pay.textContent = paid ? "🔗 Lấy link gửi khách" : `💳 Thanh toán · ${TW.CONFIG.PRICE_TEXT}`;
+      if (pay) pay.textContent = paid ? "🔗 Lấy link gửi khách" : "💳 Chọn gói & thanh toán";
     }
     function showSplashAgain() {
       const sp = document.getElementById("cover-splash");
@@ -3017,12 +3052,11 @@
     function openCheckoutModal() {
       if (isViewOnlyCard) return;
       const track = resolveTrackByIdOrFile(currentCfg.musicId, currentCfg.musicFile);
-      document.getElementById("checkout-summary").innerHTML = `
-        <div><strong>Tiêu đề thiệp:</strong> ${esc(formatCoupleHeading(currentCfg.groom, currentCfg.bride))}</div>
-        <div><strong>Ngày cưới:</strong> ${esc(currentCfg.date)} — <strong>Giờ:</strong> ${esc(currentCfg.time)}</div>
-        <div><strong>Nhạc nền:</strong> ${esc(track.title)}</div>
-        <div><strong>Địa điểm:</strong> ${esc(currentCfg.venue)}</div>
-      `;
+      const [yy, mm, dd] = String(currentCfg.date || "").split("-");
+      document.getElementById("checkout-summary").innerHTML =
+        `Thiệp <b>${esc(shortPair(currentCfg.groom))} &amp; ${esc(shortPair(currentCfg.bride))}</b>${dd ? ` · ${esc(dd)}/${esc(mm)}/${esc(yy)}` : ""} · ♪ ${esc(track.title)}`;
+      renderPlanChoices(null);
+      refreshAccountForCheckout();
       const done = !!lastCreatedLink;
       showCheckoutStep(done ? 2 : 1);
       document.getElementById("checkout-modal").classList.add("open");
@@ -3060,29 +3094,119 @@
       return u.toString();
     }
 
-    async function submitOrder() {
-      const btn = document.getElementById("btn-submit-order");
-      if (!currentEditKey || !currentCfg.cardId) return showToastBar("Thiếu khóa chỉnh sửa, hãy tạo thiệp từ trang chọn mẫu");
-      btn.disabled = true;
-      btn.textContent = "Đang lưu thiệp...";
+    // ===== CHỌN GÓI =====
+    let ckPlan = "le", ckAccount = null, ckOrder = null;
+    function renderPlanChoices(acc) {
+      const P = TW.CONFIG.PLANS, f = TW.fmtVnd;
+      const returning = !!(acc && acc.paid_cards > 0);
+      const rows = [
+        ["le", P.le.name, returning ? `<s>${f(P.le.price)}</s>${f(P.le.returning)}` : f(P.le.price),
+          returning ? `Giá khách quen (giảm 79%) · ${P.le.store}` : `1 thiệp · ${P.le.store} · từ thiệp thứ 2 chỉ ${f(P.le.returning)}`,
+          returning ? "Khách quen" : ""],
+        ["studio", P.studio.name, f(P.studio.price), `${P.studio.cards} · ${P.studio.store} mỗi thiệp`, ""],
+        ["vip", P.vip.name, f(P.vip.price), `${P.vip.cards} · ${P.vip.store} · hỗ trợ theo yêu cầu`, ""]
+      ];
+      document.getElementById("ck-plans").innerHTML = rows.map(([id, name, price, desc, tag]) =>
+        `<label class="ck-plan"><input type="radio" name="ck-plan" value="${id}"${id === ckPlan ? " checked" : ""} onchange="ckPlan=this.value" />`
+        + `<span class="ck-plan-body"><span class="ck-plan-top"><span class="ck-plan-name">${esc(name)}${tag ? `<span class="ck-plan-tag">${esc(tag)}</span>` : ""}</span>`
+        + `<span class="ck-plan-price">${price}</span></span><span class="ck-plan-desc">${esc(desc)}</span></span></label>`
+      ).join("");
+    }
+    async function refreshAccountForCheckout() {
+      const box = document.getElementById("ck-credit-box"), wrap = document.getElementById("ck-plans-wrap");
+      box.hidden = true; wrap.style.display = "";
+      ckAccount = null;
+      if (!TW.getAccount()) return;
+      try { ckAccount = await TW.withTimeout(TW.accountGet(), 10000, "Tải tài khoản"); } catch (_) { ckAccount = null; }
+      if (!ckAccount) return;
+      renderPlanChoices(ckAccount);
+      const P = TW.CONFIG.PLANS;
+      if (ckAccount.plan === "vip" || (ckAccount.credits || 0) > 0) {
+        document.getElementById("ck-credit-text").innerHTML = ckAccount.plan === "vip"
+          ? `Bạn đang dùng <b>${esc(P.vip.name)}</b> — tạo thiệp <b>không giới hạn</b>.`
+          : `Bạn đang dùng <b>${esc(P.studio.name)}</b> — còn <b>${ckAccount.credits}</b> lượt tạo thiệp.`;
+        box.hidden = false; wrap.style.display = "none";
+      }
+    }
+    async function saveCardBeforeActivate(btn, label) {
+      btn.disabled = true; btn.textContent = "Đang lưu thiệp...";
       persistStateNow(currentCfg);
       try {
         await TW.withTimeout(TW.saveCard(JSON.parse(JSON.stringify(currentCfg)), currentEditKey, (d, t) => {
           btn.textContent = `Đang tải ảnh ${d}/${t}...`;
         }), 90000, "Lưu thiệp");
+        return true;
       } catch (err) {
         console.error(err);
-        btn.disabled = false;
-        btn.textContent = "Thử lại";
-        return showToastBar(err.message || "Không lưu được thiệp, hãy thử lại");
+        showToastBar(err.message || "Không lưu được thiệp, hãy thử lại");
+        return false;
+      } finally {
+        btn.disabled = false; btn.textContent = label;
       }
-      btn.disabled = false;
-      btn.textContent = "Lưu thiệp & nhận hướng dẫn thanh toán";
+    }
+    async function activateByCredit() {
+      const btn = document.getElementById("btn-use-credit");
+      if (!currentEditKey || !currentCfg.cardId) return showToastBar("Thiếu khóa chỉnh sửa, hãy tạo thiệp từ trang chọn mẫu");
+      if (!(await saveCardBeforeActivate(btn, "Kích hoạt bằng 1 lượt (miễn phí)"))) return;
+      btn.disabled = true; btn.textContent = "Đang kích hoạt...";
+      try {
+        const r = await TW.withTimeout(TW.activateWithCredits(currentCfg.cardId, currentEditKey), 15000, "Kích hoạt");
+        if (!r || !r.ok) {
+          showToastBar(r && r.error === "no_credits" ? "Gói đã hết lượt, hãy chọn gói để thanh toán" : "Không kích hoạt được, hãy thử lại");
+          return refreshAccountForCheckout();
+        }
+        lastCreatedLink = buildFreshCardLink(currentCfg.cardId);
+        document.getElementById("generated-link-url").textContent = lastCreatedLink;
+        showPaidState();
+        showToastBar("Đã kích hoạt thiệp bằng gói của bạn");
+      } catch (err) {
+        showToastBar(err.message || "Không kích hoạt được, hãy thử lại");
+      } finally {
+        btn.disabled = false; btn.textContent = "Kích hoạt bằng 1 lượt (miễn phí)";
+      }
+    }
+    function copyAccountLink() {
+      const link = TW.accountLink();
+      if (!link) return;
+      (navigator.clipboard ? navigator.clipboard.writeText(link) : Promise.reject())
+        .then(() => showToastBar("Đã sao chép link quản lý tài khoản — hãy lưu lại cẩn thận"))
+        .catch(() => window.prompt("Sao chép link quản lý tài khoản:", link));
+    }
+
+    async function submitOrder() {
+      const btn = document.getElementById("btn-submit-order");
+      const LABEL = "Lưu thiệp & nhận mã QR";
+      if (!currentEditKey || !currentCfg.cardId) return showToastBar("Thiếu khóa chỉnh sửa, hãy tạo thiệp từ trang chọn mẫu");
+      if (!(await saveCardBeforeActivate(btn, LABEL))) return;
+
+      const C = TW.CONFIG;
+      let code = TW.orderCode(currentCfg.cardId), amount = C.PLANS.le.price, planName = C.PLANS.le.name;
+      btn.disabled = true; btn.textContent = "Đang tạo đơn...";
+      try {
+        const o = await TW.withTimeout(TW.createOrder(ckPlan, currentCfg.cardId, currentEditKey), 15000, "Tạo đơn");
+        if (o && o.ok) {
+          ckOrder = o; code = o.code; amount = o.amount; planName = (C.PLANS[o.plan] || C.PLANS.le).name;
+        } else if (o && o.error === "already_paid") {
+          cardStatus = "paid"; lastCreatedLink = buildFreshCardLink(currentCfg.cardId);
+          document.getElementById("generated-link-url").textContent = lastCreatedLink;
+          return showPaidState();
+        } else if (o && (o.error === "use_credits" || o.error === "already_vip")) {
+          showToastBar("Tài khoản của bạn còn lượt — kích hoạt miễn phí bằng gói");
+          return refreshAccountForCheckout();
+        } else if (!(o && o.error === "no_plans")) {
+          throw new Error("Không tạo được đơn, hãy thử lại");
+        }
+        // no_plans: máy chủ chưa chạy SQL gói cước → dùng mã cũ, giá Gói Lẻ
+      } catch (err) {
+        console.error(err);
+        return showToastBar(err.message || "Không tạo được đơn, hãy thử lại");
+      } finally {
+        btn.disabled = false; btn.textContent = LABEL;
+      }
 
       lastCreatedLink = buildFreshCardLink(currentCfg.cardId);
-      const C = TW.CONFIG;
-      document.getElementById("order-code").textContent = TW.orderCode(currentCfg.cardId);
-      document.getElementById("order-price").textContent = C.VALID_TEXT;
+      document.getElementById("order-code").textContent = code;
+      document.getElementById("order-price").textContent = `${planName} · ${TW.fmtVnd(amount)}`;
       document.getElementById("generated-link-url").textContent = lastCreatedLink;
 
       const qr = document.getElementById("order-pay-qr");
@@ -3090,13 +3214,13 @@
       const z = document.getElementById("order-zalo-btn");
       if (TW.zaloConfigured()) z.href = `https://zalo.me/${encodeURIComponent(C.ZALO_PHONE)}`;
       if (TW.paymentConfigured()) {
-        qr.src = TW.paymentQrUrl(currentCfg.cardId);
+        qr.src = TW.paymentQrFor(code, amount);
         qr.style.display = "block";
         txt.innerHTML = `<span class="k">Ngân hàng</span><span class="v">${esc(C.PAY_BANK_NAME)}</span>`
           + `<span class="k">Số tài khoản</span><span class="v">${esc(C.PAY_ACC)}</span>`
           + `<span class="k">Chủ tài khoản</span><span class="v">${esc(C.PAY_HOLDER)}</span>`
-          + `<span class="k">Số tiền</span><span class="v">${esc(C.PRICE_TEXT)}</span>`
-          + `<span class="k">Nội dung CK</span><span class="v">THIEP ${esc(TW.orderCode(currentCfg.cardId))}</span>`
+          + `<span class="k">Số tiền</span><span class="v">${esc(TW.fmtVnd(amount))}</span>`
+          + `<span class="k">Nội dung CK</span><span class="v">THIEP ${esc(code)}</span>`
           + `<span class="hint">Quét QR bằng app ngân hàng, giữ nguyên nội dung chuyển khoản.</span>`;
       } else {
         qr.style.display = "none";
@@ -3126,6 +3250,8 @@
     function showPaidState() {
       cardStatus = "paid";
       updateEditBar();
+      const accBtn = document.getElementById("btn-copy-account");
+      if (accBtn) accBtn.hidden = !TW.getAccount();
       stopPaymentWatch();
       const line = document.getElementById("order-status-line");
       line.textContent = "✓ Link đã được mở";
