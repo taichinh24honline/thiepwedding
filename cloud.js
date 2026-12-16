@@ -311,6 +311,17 @@
     return data || [];
   }
 
+  /* ---------- Sổ lưu bút ---------- */
+  async function listWishes(cardId, before) {
+    const { data, error } = await need().rpc("list_wishes", { p_card_id: cardId, p_limit: 30, p_before: before || null });
+    if (error) throw new Error(error.message);
+    return data || [];
+  }
+  async function hideWish(cardId, editKey, id, hidden) {
+    const { error } = await need().rpc("hide_wish", { p_card_id: cardId, p_edit_key: editKey, p_id: id, p_hidden: hidden !== false });
+    if (error) throw new Error(error.message);
+  }
+
   /* ---------- thanh toán thủ công (VietQR) ---------- */
   function paymentQrUrl(id) {
     const amount = String(CONFIG.PRICE_TEXT).replace(/[^\d]/g, "");
@@ -466,6 +477,6 @@
     siteBase,
     parseMapLink, isShortMapLink,
     countImages, shortLink, slugBase, CONFIG, esc, safeSrc, newId, newKey, orderCode, getKey, setKey, withTimeout,
-    saveCard, loadPublic, loadForEditor, submitRsvp, listRsvps, paymentQrUrl, paymentConfigured, zaloConfigured, cardStatus
+    saveCard, loadPublic, loadForEditor, submitRsvp, listRsvps, listWishes, hideWish, paymentQrUrl, paymentConfigured, zaloConfigured, cardStatus
   };
 })();

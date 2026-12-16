@@ -744,6 +744,33 @@
     @keyframes orderSpin { to { transform: rotate(360deg); } }
     .order-paid-box { margin-top: 10px; padding: 14px 12px; border-radius: 14px; text-align: center; background: #eaf4ec; color: #2f6b40; border: 1px solid rgba(47,122,70,.25); }
     .order-paid-tick { width: 38px; height: 38px; margin: 0 auto 6px; border-radius: 50%; background: #2f7a46; color: #fff; font-size: 22px; line-height: 38px; font-weight: 700; }
+
+    /* ---------- Sổ lưu bút ---------- */
+    .guestbook { text-align: center; }
+    .gb-sub { font-family: 'Great Vibes', 'Dancing Script', cursive; font-size: 24px; color: #85622f; margin: -8px 0 14px; }
+    .gb-form { display: flex; flex-direction: column; gap: 8px; max-width: 420px; margin: 0 auto; padding: 14px; border-radius: 18px;
+      background: rgba(255, 252, 246, .82); border: 1px solid rgba(201, 162, 87, .45); box-shadow: 0 8px 22px rgba(133, 98, 47, .08); }
+    .gb-form input, .gb-form textarea { width: 100%; box-sizing: border-box; border: 1px solid rgba(169, 131, 74, .35); border-radius: 12px; background: #fffdf9;
+      padding: 11px 12px; font: inherit; font-size: 15px; color: #4a3d33; outline: none; resize: vertical; }
+    .gb-form input:focus, .gb-form textarea:focus { border-color: #b8893d; box-shadow: 0 0 0 3px rgba(201, 162, 87, .18); }
+    .gb-send { align-self: center; margin-top: 2px; }
+    .gb-send:disabled { opacity: .6; }
+    .gb-count { margin: 18px 0 8px; font-size: 12px; letter-spacing: 1.4px; text-transform: uppercase; color: #9c7742; }
+    .gb-list { display: flex; flex-direction: column; gap: 10px; max-width: 420px; margin: 0 auto; text-align: left; }
+    .gb-item { position: relative; padding: 14px 16px 12px 40px; border-radius: 16px; background: rgba(255, 252, 246, .9);
+      border: 1px solid rgba(201, 162, 87, .3); box-shadow: 0 4px 14px rgba(133, 98, 47, .07); animation: gbIn .4s ease both; }
+    .gb-item::before { content: "“"; position: absolute; left: 12px; top: 2px; font-family: 'Cormorant Garamond', serif; font-size: 46px; line-height: 1; color: #c9a257; }
+    .gb-item.new { border-color: #c9a257; box-shadow: 0 0 0 3px rgba(201, 162, 87, .18); }
+    .gb-text { font-family: 'Cormorant Garamond', serif; font-size: 17px; font-style: italic; line-height: 1.45; color: #4a3d33; white-space: pre-line; overflow-wrap: anywhere; }
+    .gb-foot { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: 6px; }
+    .gb-name { font-family: 'Great Vibes', 'Dancing Script', cursive; font-size: 24px; color: #85622f; line-height: 1.1; overflow-wrap: anywhere; }
+    .gb-time { font-size: 11px; color: #a08d7c; white-space: nowrap; }
+    .gb-hide { margin-left: 8px; border: 1px solid rgba(169,131,74,.4); background: #fff; color: #85622f; border-radius: 999px; padding: 2px 9px; font-size: 11px; font-weight: 600; }
+    .gb-empty { padding: 16px; font-size: 13.5px; color: #8c7b70; font-style: italic; text-align: center; }
+    .gb-more { display: block; margin: 12px auto 0; border: 1px solid rgba(169,131,74,.45); background: rgba(255,253,248,.9); color: #85622f;
+      border-radius: 999px; padding: 9px 18px; font: inherit; font-size: 13px; font-weight: 600; }
+    .gb-more[hidden] { display: none; }
+    @keyframes gbIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
     .site-credit { display: block; width: fit-content; margin: 22px auto 6px; padding: 4px 8px; font-size: 11.5px; font-style: italic; letter-spacing: .04em; color: #9a8676; text-decoration: none; opacity: .9; }
     .site-credit:active { opacity: .6; }
     /* Hộp kích hoạt thiệp: 3 bước, mỗi bước gọn trong 1 màn hình */
@@ -1437,6 +1464,19 @@
     <section class="cream-card">
       <h2 class="card-heading">HỘP QUÀ MỪNG CƯỚI</h2>
       <div id="gift-cards"></div>
+    </section>
+
+    <section id="guestbook" class="cream-card guestbook">
+      <h2 class="card-heading">SỔ LƯU BÚT</h2>
+      <div class="gb-sub">Gửi đôi lời chúc phúc đến cô dâu &amp; chú rể</div>
+      <form class="gb-form" onsubmit="event.preventDefault(); postWish();">
+        <input id="gb-name" type="text" maxlength="60" placeholder="Tên của bạn" autocomplete="name" />
+        <textarea id="gb-wish" maxlength="500" rows="3" placeholder="Viết lời chúc của bạn…"></textarea>
+        <button id="gb-send" class="rsvp-pill-btn gb-send" type="submit">Gửi lời chúc ♥</button>
+      </form>
+      <div id="gb-count" class="gb-count"></div>
+      <div id="gb-list" class="gb-list"></div>
+      <button id="gb-more" class="gb-more" type="button" hidden onclick="loadWishes(true)">Xem thêm lời chúc</button>
     </section>
 
     <a class="site-credit" href="https://www.thiepwedding.com" target="_blank" rel="noopener">www.thiepwedding.com</a>
@@ -3731,12 +3771,113 @@
         document.getElementById("guest-name-inp").value = "";
         document.getElementById("guest-wish-inp").value = "";
         showToastBar(`Đã gửi xác nhận của ${name}`);
+        if (wish) loadWishes(false);
       } catch (err) {
         console.error(err);
         showToastBar("Chưa gửi được, vui lòng thử lại");
       }
     }
 
+
+    // ===== SỔ LƯU BÚT =====
+    const GB_SAMPLES = [
+      { name: "Minh Anh", wish: "Chúc hai bạn trăm năm hạnh phúc, sớm có thiên thần nhỏ nhé! 💕", created_at: Date.now() - 36e5 },
+      { name: "Gia đình chú Tư", wish: "Chúc mừng hạnh phúc hai cháu. Mong hai cháu luôn yêu thương, nhường nhịn nhau.", created_at: Date.now() - 864e5 },
+      { name: "Hội bạn thân", wish: "Cuối cùng cũng đến ngày này rồi! Happy wedding!", created_at: Date.now() - 2 * 864e5 }
+    ];
+    let gbItems = [], gbLoaded = false, gbBusy = false, gbObserver = null;
+    function gbAgo(t) {
+      const s = Math.max(0, (Date.now() - new Date(t).getTime()) / 1000);
+      if (s < 60) return "vừa xong";
+      if (s < 3600) return Math.floor(s / 60) + " phút trước";
+      if (s < 86400) return Math.floor(s / 3600) + " giờ trước";
+      if (s < 30 * 86400) return Math.floor(s / 86400) + " ngày trước";
+      return new Date(t).toLocaleDateString("vi-VN");
+    }
+    function gbIsLive() { return !!(currentCfg && currentCfg.cardId) && !isDemoView && (isViewOnlyCard || cardStatus === "paid"); }
+    function gbCanModerate() { return !isViewOnlyCard && !!currentEditKey && cardStatus === "paid" && !document.body.classList.contains("preview-mode"); }
+    function renderWishes(newId) {
+      const list = document.getElementById("gb-list");
+      if (!list) return;
+      const items = gbIsLive() ? gbItems : (isDemoView ? GB_SAMPLES : []);
+      document.getElementById("gb-count").textContent = items.length ? (gbIsLive() ? `${items.length}${document.getElementById("gb-more").hidden ? "" : "+"} lời chúc` : "Lời chúc mẫu") : "";
+      if (!items.length) {
+        list.innerHTML = `<div class="gb-empty">${gbIsLive() ? "Chưa có lời chúc nào — hãy là người đầu tiên gửi lời chúc!" : "Lời chúc của khách mời sẽ hiện ở đây khi thiệp được gửi đi."}</div>`;
+        return;
+      }
+      const mod = gbCanModerate();
+      list.innerHTML = items.map((w) => `<div class="gb-item${w.id && w.id === newId ? " new" : ""}">
+          <div class="gb-text">${esc(w.wish)}</div>
+          <div class="gb-foot"><span class="gb-name">${esc(w.name)}</span>
+            <span class="gb-time">${esc(gbAgo(w.created_at))}${mod && w.id ? `<button class="gb-hide" type="button" onclick="hideWishItem(${Number(w.id)})">Ẩn</button>` : ""}</span></div>
+        </div>`).join("");
+    }
+    async function loadWishes(more) {
+      if (gbBusy) return;
+      if (!gbIsLive()) { renderWishes(); return; }
+      gbBusy = true;
+      try {
+        const before = more && gbItems.length ? gbItems[gbItems.length - 1].id : null;
+        const rows = await TW.withTimeout(TW.listWishes(currentCfg.cardId, before), 12000, "Sổ lưu bút");
+        gbItems = more ? gbItems.concat(rows) : rows;
+        document.getElementById("gb-more").hidden = rows.length < 30;
+        gbLoaded = true;
+        renderWishes();
+      } catch (e) {
+        console.warn(e);
+        if (!gbItems.length) document.getElementById("gb-list").innerHTML = `<div class="gb-empty">Chưa tải được lời chúc. Kéo xuống lại sau ít phút nhé.</div>`;
+      } finally { gbBusy = false; }
+    }
+    // Chỉ tải khi khách kéo gần tới sổ lưu bút
+    function setupGuestbook(guestName) {
+      const nm = document.getElementById("gb-name");
+      if (nm && guestName && !nm.value) nm.value = guestName;
+      gbItems = []; gbLoaded = false;
+      renderWishes();
+      const sec = document.getElementById("guestbook");
+      if (!sec) return;
+      if (gbObserver) gbObserver.disconnect();
+      if (!("IntersectionObserver" in window)) return loadWishes(false);
+      gbObserver = new IntersectionObserver((ents) => {
+        if (ents.some((e) => e.isIntersecting)) { gbObserver.disconnect(); loadWishes(false); }
+      }, { rootMargin: "600px 0px" });
+      gbObserver.observe(sec);
+    }
+    async function postWish() {
+      const name = document.getElementById("gb-name").value.trim();
+      const wish = document.getElementById("gb-wish").value.trim();
+      if (!name) return showToastBar("Vui lòng nhập tên của bạn");
+      if (!wish) return showToastBar("Vui lòng viết lời chúc");
+      if (!gbIsLive() || !isViewOnlyCard) {
+        return showToastBar(isDemoView ? "Đây là thiệp mẫu — thiệp thật sẽ lưu lời chúc của khách"
+          : cardStatus === "paid" ? "Bạn đang xem với tư cách chủ thiệp — khách mời sẽ gửi lời chúc tại đây"
+          : "Sổ lưu bút mở khi thiệp được kích hoạt");
+      }
+      const btn = document.getElementById("gb-send");
+      btn.disabled = true; btn.textContent = "Đang gửi…";
+      try {
+        await TW.withTimeout(TW.submitRsvp(currentCfg.cardId, name, "", wish), 15000, "Gửi lời chúc");
+        document.getElementById("gb-wish").value = "";
+        try { localStorage.setItem("tw_gb_name", name); } catch (_) {}
+        const rows = await TW.listWishes(currentCfg.cardId, null).catch(() => null);
+        if (rows) { gbItems = rows; document.getElementById("gb-more").hidden = rows.length < 30; }
+        renderWishes(rows && rows[0] ? rows[0].id : null);
+        showToastBar("Cảm ơn lời chúc của bạn ♥");
+      } catch (e) {
+        showToastBar(/slow down/i.test(e.message) ? "Nhiều người đang gửi cùng lúc, thử lại sau ít giây nhé" : "Chưa gửi được, vui lòng thử lại");
+      } finally {
+        btn.disabled = false; btn.textContent = "Gửi lời chúc ♥";
+      }
+    }
+    async function hideWishItem(id) {
+      if (!gbCanModerate()) return;
+      try {
+        await TW.hideWish(currentCfg.cardId, currentEditKey, id, true);
+        gbItems = gbItems.filter((w) => w.id !== id);
+        renderWishes();
+        showToastBar("Đã ẩn lời chúc khỏi sổ lưu bút");
+      } catch (e) { showToastBar("Chưa ẩn được, thử lại nhé"); }
+    }
     // ===== Hiệu ứng lá rơi nhẹ nhàng =====
     function startLeafFall() {
       if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -3930,6 +4071,8 @@
 
       const guestFromUrl = (qs.get("khach") || "").trim() || (state.guest || "").trim();
       renderAll(state, guestFromUrl);
+      let gbName = guestFromUrl; try { gbName = gbName || localStorage.getItem("tw_gb_name") || ""; } catch (_) {}
+      setupGuestbook(gbName);
       document.getElementById("cover-splash").classList.remove("cover-pending");
       updateEditBar();
       if (cardIdFromUrl) {
@@ -3948,7 +4091,7 @@
       if (!frame) return;
       let branches = [], lastH = 0;
       // Những khối "đặc" (bản đồ, album, lịch, ảnh, hộp quà…) — cành lá phải tránh, không nằm bên dưới
-      const OBSTACLES = ".map-box, .map-links, .deck-viewport, .deck-wrap, .calendar-panel, .polaroid-box, .gift-card-item, .color-dots, .family-grid, iframe";
+      const OBSTACLES = ".map-box, .map-links, .deck-viewport, .deck-wrap, .calendar-panel, .polaroid-box, .gift-card-item, .color-dots, .family-grid, .gb-form, .gb-list, iframe";
       const SIZE = { r: { w: 138, h: 138 * 1.653 }, l: { w: 122, h: 122 * 1.106 } };
       function busyRanges(side) {
         const fr = frame.getBoundingClientRect();
