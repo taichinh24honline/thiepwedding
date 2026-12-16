@@ -2,6 +2,8 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
+  <link rel="icon" href="favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
   <title>Tài khoản của tôi — thiepwedding.com</title>
@@ -147,6 +149,14 @@
     }
     const fmtDate = (d) => { if (!d) return ""; const x = new Date(d); return `${String(x.getDate()).padStart(2, "0")}/${String(x.getMonth() + 1).padStart(2, "0")}/${x.getFullYear()}`; };
     const shortPair = (n) => { const s = String(n || "").trim().split(/\s+/); return s.length >= 2 ? s.slice(-2).join(" ") : (n || ""); };
+    // Mở bảng chia sẻ của điện thoại (Zalo, Messenger...); máy không hỗ trợ thì sao chép link
+    async function shareLink(url) {
+      if (navigator.share) {
+        try { await navigator.share({ url }); return; }
+        catch (e) { if (e && e.name === "AbortError") return; }
+      }
+      copyText(url, "Đã sao chép link gửi khách");
+    }
     function guestLink(c) {
       if (c.slug) return `${TW.siteBase()}/${c.slug}`;      // link ngắn
       const u = new URLSearchParams({ view: "1", id: c.id });
@@ -195,7 +205,7 @@
         return `<div class="card item"><div class="item-top"><div><div class="item-name">${esc(shortPair(c.groom))} &amp; ${esc(shortPair(c.bride))}</div>`
           + `<div class="item-sub">${c.date ? "Cưới " + esc(c.date.split("-").reverse().join("/")) : ""}${store ? " · " + esc(store) : ""}</div></div>${badge}</div>`
           + `<div class="item-actions"><a class="btn btn-sm" href="${esc(editLink(c))}">✏️ Sửa thiệp</a>`
-          + (paid ? `<button class="btn btn-sm" type="button" data-link="${esc(guestLink(c))}" onclick="copyText(this.dataset.link,'Đã sao chép link gửi khách')">🔗 Link gửi khách</button>`
+          + (paid ? `<button class="btn btn-sm" type="button" data-link="${esc(guestLink(c))}" onclick="shareLink(this.dataset.link)">📤 Gửi thiệp</button>`
                   + `<a class="btn btn-sm" href="${esc(guestLink(c))}" target="_blank" rel="noopener">👁 Xem</a>` : "")
           + `</div></div>`;
       }).join("") : `<div class="card empty">Chưa có thiệp nào được kích hoạt.<div style="margin-top:12px;"><a class="btn btn-main" href="./#mau-thiep">＋ Tạo thiệp mới</a></div></div>`;

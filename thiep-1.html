@@ -2,6 +2,8 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
+  <link rel="icon" href="favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Wedding Of — Thiệp Cưới</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -962,6 +964,10 @@
     .ck-credit { margin-top: 10px; padding: 12px; border-radius: 12px; background: #fff9ee; border: 1.5px solid #d6b977; text-align: center; }
     .ck-credit[hidden] { display: none; }
     .ck-credit-text { font-size: 13px; color: #55463c; line-height: 1.5; }
+    .ck-share-row { display: flex; gap: 8px; align-items: stretch; }
+    .ck-share-row .ck-share-btn { flex: 1.25; display: inline-flex; align-items: center; justify-content: center; gap: 8px; margin: 0; }
+    .ck-share-row .ck-share-btn svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .ck-share-row .ck-copy-btn { flex: 1; min-height: 0; }
     .ck-acc-box { display: flex; align-items: center; gap: 10px; margin-top: 10px; padding: 10px 10px 10px 14px; border-radius: 14px; background: linear-gradient(135deg, #fbf5e8, #f4e8cf); border: 1px solid rgba(176,138,72,.45); }
     .ck-acc-box[hidden] { display: none; }
     .ck-acc-txt { flex: 1 1 auto; font-size: 11.5px; line-height: 1.4; color: #6e5a3f; text-align: left; }
@@ -1621,7 +1627,12 @@
           <div><strong>Link gửi cho khách mời</strong></div>
           <span id="generated-link-url" class="new-link-highlight"></span>
           <div id="order-status-line" class="ck-status"></div>
-          <button class="rsvp-pill-btn ck-main-btn" type="button" onclick="copyGeneratedLink()">Sao chép link gửi khách</button>
+          <div class="ck-share-row">
+            <button class="rsvp-pill-btn ck-main-btn ck-share-btn" type="button" onclick="shareGuestLink()">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8"/><path d="M8 11H6.5A2.5 2.5 0 0 0 4 13.5v5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5v-5a2.5 2.5 0 0 0-2.5-2.5H16"/></svg>
+              Gửi thiệp</button>
+            <button class="ck-outline-btn ck-copy-btn" type="button" onclick="copyGeneratedLink()">Sao chép link</button>
+          </div>
         </div>
         <div class="summary-box ck-edit-box">
           <div><strong>Link chỉnh sửa của riêng bạn</strong> — giữ kín, dùng để sửa thiệp trên máy khác. Không gửi cho khách.</div>
@@ -3394,6 +3405,16 @@
       if (!target) return;
       navigator.clipboard?.writeText(target);
       showToastBar("Đã sao chép link gửi khách");
+    }
+    // Gửi qua bảng chia sẻ của điện thoại (Zalo, Messenger...) — chỉ gửi link nên hiện dạng thẻ ảnh gọn
+    async function shareGuestLink() {
+      const target = lastCreatedLink || document.getElementById("generated-link-url").textContent.trim();
+      if (!target) return;
+      if (navigator.share) {
+        try { await navigator.share({ url: target }); return; }
+        catch (e) { if (e && e.name === "AbortError") return; }
+      }
+      copyGeneratedLink();
     }
     function copyEditLink() {
       navigator.clipboard?.writeText(buildEditLink());
