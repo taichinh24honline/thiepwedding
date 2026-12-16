@@ -4661,7 +4661,7 @@
         }
         const target = loc.lat != null ? `${loc.lat},${loc.lng}` : loc.q;
         const enc = encodeURIComponent(target);
-        const src = `https://www.google.com/maps?q=${enc}${loc.lat != null ? "&z=17" : ""}&hl=vi&output=embed`;
+        const src = `https://www.google.com/maps?q=${enc}${loc.lat != null ? "&z=17" : loc.ftid ? "&ftid=" + encodeURIComponent(loc.ftid) : ""}&hl=vi&output=embed`;
         if (frame.getAttribute("src") !== src) frame.src = src;
         frame.hidden = false; fallback.hidden = true;
         // Chỉ biết tên + mã địa điểm (cid): mở đúng địa điểm trong Google Maps (bấm "Đường đi" ở đó)
@@ -4669,15 +4669,18 @@
       };
 
       // Vị trí đã đọc sẵn lúc tạo thiệp → dùng ngay; nếu chưa có thì đọc link ngay bây giờ
-      const saved = TW.validPin(CFG.mapPin) || TW.parseMapLink(CFG.mapCoord) || TW.parseMapLink(pinned);
+      let saved = TW.validPin(CFG.mapPin) || TW.parseMapLink(CFG.mapCoord) || TW.parseMapLink(pinned);
+      // Toạ độ đọc nhầm theo vị trí máy chủ (Singapore) → bỏ, đọc lại từ link
+      if (saved && saved.lat != null && saved.lat > 1.1 && saved.lat < 1.5 && saved.lng > 103.5 && saved.lng < 104.2) saved = null;
       if (saved && saved.lat != null) { show(saved); return; }
       show(saved);
       TW.resolveMapLink(pinned).then((loc) => {
         if (!loc) return;
         show(loc);
         // Chủ thiệp mở lại: lưu luôn toạ độ đúng để khách mở thiệp thấy ngay
-        if (loc.lat != null && currentEditKey && !isViewOnlyCard && seq === mapBoxSeq && String(currentCfg.map || "").trim() === pinned) {
-          currentCfg.mapPin = { lat: loc.lat, lng: loc.lng };
+        if (currentEditKey && !isViewOnlyCard && seq === mapBoxSeq && String(currentCfg.map || "").trim() === pinned
+            && JSON.stringify(TW.validPin(currentCfg.mapPin)) !== JSON.stringify(TW.validPin(loc))) {
+          currentCfg.mapPin = TW.validPin(loc);
           persistStateNow(currentCfg);
           syncCardToServer(currentCfg, { silent: true });
         }

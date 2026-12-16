@@ -955,7 +955,7 @@
         <div class="field span-all">
           <label>Link Google Maps chỉ đường</label>
           <input id="f-map" type="url" placeholder="Dán link Google Maps" />
-          <small class="field-hint">Mở Google Maps → chọn nơi tổ chức → Chia sẻ → Sao chép đường liên kết → dán vào đây.</small>
+          <small class="field-hint">Mở Google Maps → <b>nhấn giữ đúng vị trí</b> tới khi hiện ghim đỏ → Chia sẻ → Sao chép đường liên kết → dán vào đây.</small>
         </div>
         <div class="field span-all">
           <div id="map-check" class="map-check" hidden></div>
@@ -1316,7 +1316,7 @@
       const frame = document.getElementById("map-preview");
       if (!loc) { wrap.hidden = true; frame.removeAttribute("src"); return; }
       const target = loc.lat != null ? `${loc.lat},${loc.lng}` : loc.q;
-      const src = `https://www.google.com/maps?q=${encodeURIComponent(target)}${loc.lat != null ? "&z=17" : ""}&hl=vi&output=embed`;
+      const src = `https://www.google.com/maps?q=${encodeURIComponent(target)}${loc.lat != null ? "&z=17" : loc.ftid ? "&ftid=" + encodeURIComponent(loc.ftid) : ""}&hl=vi&output=embed`;
       if (frame.getAttribute("src") !== src) frame.src = src;
       wrap.hidden = false;
     }
@@ -1335,7 +1335,7 @@
       if (seq !== mapCheckSeq) return null;             // người dùng đã sửa link trong lúc chờ
       mapResolved = loc; mapResolvedFor = link;
       if (loc && loc.lat != null) setMapMsg("✓ Đã đọc được vị trí ghim. Kiểm tra bản đồ bên dưới.", "ok");
-      else if (loc && loc.q) setMapMsg(`✓ Đã đọc được địa điểm "${loc.q}". Kiểm tra bản đồ bên dưới — nếu lệch, hãy bấm đúng điểm ghim trong Google Maps rồi chia sẻ lại link.`, "ok");
+      else if (loc && loc.q) setMapMsg(`Link này chỉ có tên địa điểm "${loc.q}", chưa có toạ độ chính xác — bản đồ có thể bị lệch. Để chắc chắn: trong Google Maps NHẤN GIỮ đúng vị trí tới khi hiện ghim đỏ → Chia sẻ → Sao chép đường liên kết → dán lại vào đây.`, "warn");
       else setMapMsg("Chưa đọc được vị trí từ link này. Khách vẫn bấm mở đúng chỗ, nhưng thiệp sẽ chưa hiện ảnh bản đồ. Hãy thử sao chép lại link từ nút Chia sẻ của Google Maps.", "warn");
       showMapPreview(loc);
       return loc;
