@@ -419,10 +419,12 @@
         const when = tab === "draft" ? `Tạo ${ago(r.created_at)}` : `Duyệt ${ago(r.paid_at)}`;
         const actions = tab === "draft"
           ? `<button class="btn btn-main btn-sm" type="button" data-act="approve" data-id="${esc(r.id)}">Duyệt</button>
-             <button class="btn btn-ghost btn-sm" type="button" data-act="copy-id" data-id="${esc(r.id)}">Copy ID</button>`
+             <button class="btn btn-ghost btn-sm" type="button" data-act="copy-id" data-id="${esc(r.id)}">Copy ID</button>
+             <button class="btn btn-ghost btn-sm" type="button" data-act="copy-edit" data-id="${esc(r.id)}">🔑 Link sửa</button>`
           : `${showBtn(r.id)}
              <a class="btn btn-ghost btn-sm" href="${esc(guestLink(r.id))}" target="_blank" rel="noopener">Xem thiệp</a>
              <button class="btn btn-ghost btn-sm" type="button" data-act="copy-link" data-id="${esc(r.id)}">Copy link</button>
+             <button class="btn btn-ghost btn-sm" type="button" data-act="copy-edit" data-id="${esc(r.id)}">🔑 Link sửa</button>
              <button class="btn btn-danger btn-sm" type="button" data-act="unapprove" data-id="${esc(r.id)}">Huỷ duyệt</button>`;
         return `<div class="item${r.id === flashId ? " flash" : ""}">
           <div>
@@ -453,6 +455,7 @@
       const ex = expiryText(c);
       return `<li><div><div class="nm">${nm}</div><div class="ex${ex.off ? " off" : ""}">${esc(PLAN_NAME[c.plan] || "—")} · ${esc(ex.t)}</div></div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
+          <button class="mini-btn" type="button" data-act="copy-edit" data-id="${esc(c.id)}">🔑 Link sửa</button>
           ${c.status === "paid" ? `<button class="mini-btn" type="button" data-act="unlock-names" data-id="${esc(c.id)}">Mở sửa tên</button>` : ""}
           ${withBtn ? `<button class="mini-btn" type="button" data-act="card-plan" data-id="${esc(c.id)}">Đổi gói</button>` : ""}</div></li>`;
     }
@@ -734,6 +737,32 @@
         return;
       }
 
+      if (act === "copy-edit") {
+        // Lấy khoá sửa từ máy chủ rồi chép link (giữ thao tác bấm để iPhone cho phép chép)
+        const p = call("admin_card_edit_key", { p_card: id }).then((k) => {
+          if (!k || typeof k !== "string") throw new Error("NO_KEY");
+          const base = location.pathname.replace(/[^/]*$/, "");
+          return `${(window.TW && TW.siteBase) ? TW.siteBase() : location.origin}${base}thiep-1.html?id=${encodeURIComponent(id)}&key=${encodeURIComponent(k)}`;
+        });
+        const fail = (e) => {
+          if (e && e.message === "BAD_KEY") return;
+          toast(e && e.message === "NO_KEY" ? "Thiệp này chưa có link sửa trên máy chủ — khách mở lại thiệp trên máy cũ 1 lần là có."
+            : /chưa có chức năng|PGRST202|admin_card_edit_key/i.test(String(e && e.message)) ? "Hãy chạy SQL link sửa trên Supabase trước." : (e && e.message) || "Không lấy được link sửa");
+        };
+        try {
+          if (navigator.clipboard && window.ClipboardItem) {
+            await navigator.clipboard.write([new ClipboardItem({ "text/plain": p.then((t) => new Blob([t], { type: "text/plain" })) })]);
+            toast("Đã copy link sửa thiệp — chỉ gửi cho chủ thiệp");
+          } else {
+            const t = await p;
+            try { await navigator.clipboard.writeText(t); toast("Đã copy link sửa thiệp — chỉ gửi cho chủ thiệp"); }
+            catch (_) { prompt("Link sửa thiệp:", t); }
+          }
+        } catch (e) {
+          try { const t = await p; prompt("Link sửa thiệp:", t); } catch (e2) { fail(e2); }
+        }
+        return;
+      }
       if (act === "copy-id" || act === "copy-link") {
         const text = act === "copy-id" ? id : guestLink(id);
         try { await navigator.clipboard.writeText(text); toast(act === "copy-id" ? "Đã copy ID" : "Đã copy link gửi khách"); }
