@@ -53,7 +53,7 @@
     .result.err { background: var(--err-bg); color: var(--err); }
 
     .tabs { display: flex; gap: 4px; margin: 18px 0 12px; background: var(--alt); padding: 4px; border-radius: 999px; }
-    .tab { flex: 1; border: 0; background: none; padding: 9px 10px; border-radius: 999px; font-size: 13.5px; font-weight: 600; color: var(--muted); }
+    .tab { flex: 1; border: 0; background: none; padding: 9px 4px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--muted); white-space: nowrap; }
     .tab.on { background: #fff; color: var(--dark); box-shadow: 0 2px 8px rgba(74, 61, 53, 0.1); }
     .count { display: inline-block; min-width: 20px; padding: 0 6px; margin-left: 4px; border-radius: 999px; font-size: 11.5px; line-height: 18px;
       background: rgba(122, 102, 88, 0.18); color: var(--dark); }
@@ -80,6 +80,43 @@
       transition: opacity 0.25s ease, transform 0.25s ease; pointer-events: none; max-width: calc(100% - 32px); text-align: center; }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+
+    /* ---------- Gói & tài khoản ---------- */
+    .acc { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 14px; }
+    .acc.flash { animation: flash 1.2s ease; }
+    .acc-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .plan-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+    .plan-le { background: #efe7dc; color: var(--dark); }
+    .plan-studio { background: #e6eef7; color: #2f5b86; }
+    .plan-vip { background: linear-gradient(135deg, #e7c77f, #b48a3e); color: #fff; text-shadow: 0 1px 1px rgba(80,55,20,.3); }
+    .acc-stats { font-size: 12.5px; color: var(--muted); }
+    .acc-stats b { color: var(--dark); }
+    .acc-cards { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .acc-cards li { display: flex; justify-content: space-between; gap: 8px; align-items: center; font-size: 13px; background: var(--alt); border-radius: 10px; padding: 8px 10px; }
+    .acc-cards li .nm { font-weight: 600; overflow-wrap: anywhere; }
+    .acc-cards li .ex { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+    .acc-cards li .ex.off { color: var(--err); }
+    .acc-actions { display: flex; gap: 8px; margin-top: 12px; }
+    .acc-actions > * { flex: 1; }
+    .sec-title { font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .6px; margin: 18px 2px 4px; }
+    .mini-btn { border: 1px solid var(--line); background: #fff; color: var(--dark); border-radius: 8px; padding: 5px 9px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+
+    .sheet { position: fixed; inset: 0; z-index: 40; background: rgba(40, 30, 24, .45); display: none; align-items: flex-end; justify-content: center; }
+    .sheet.open { display: flex; }
+    .sheet-box { width: 100%; max-width: 520px; background: var(--card); border-radius: 22px 22px 0 0; padding: 18px 16px calc(18px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -10px 30px rgba(0,0,0,.15); }
+    .sheet-box h2 { font-family: 'Cormorant Garamond', serif; font-size: 24px; color: var(--dark); line-height: 1.15; }
+    .sheet-box .hint { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+    .plan-pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+    .plan-pick button { border: 1.5px solid var(--line); background: #fff; border-radius: 14px; padding: 10px 6px; font-size: 13px; font-weight: 700; color: var(--dark); line-height: 1.25; }
+    .plan-pick button small { display: block; font-weight: 500; font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .plan-pick button.on { border-color: var(--gold); background: #fbf3e2; box-shadow: 0 0 0 3px rgba(201,166,107,.25); }
+    .sheet-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; font-size: 14px; }
+    .sheet-row .field { max-width: 120px; text-align: center; }
+    .check { display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; font-size: 13.5px; line-height: 1.4; }
+    .check input { width: 20px; height: 20px; margin-top: 1px; accent-color: var(--ok); flex: none; }
+    .sheet-btns { display: flex; gap: 8px; margin-top: 18px; }
+    .sheet-btns > * { flex: 1; }
+    .btn-red { background: var(--err); color: #fff; }
     @media (max-width: 440px) {
       .approve-row { flex-direction: column; }
       .item { grid-template-columns: 1fr; }
@@ -127,11 +164,50 @@
       <div class="tabs" role="tablist">
         <button class="tab on" data-tab="draft" type="button" onclick="switchTab('draft')">Chờ duyệt <span id="count-draft" class="count">0</span></button>
         <button class="tab" data-tab="paid" type="button" onclick="switchTab('paid')">Đã duyệt <span id="count-paid" class="count">0</span></button>
+        <button class="tab" data-tab="acc" type="button" onclick="switchTab('acc')">Gói khách <span id="count-acc" class="count">0</span></button>
       </div>
 
       <div id="list" class="list"></div>
     </div>
   </main>
+
+  <!-- Đổi gói -->
+  <div id="plan-sheet" class="sheet" onclick="if (event.target === this) closeSheets()">
+    <div class="sheet-box">
+      <h2 id="ps-title">Đổi gói</h2>
+      <p class="hint" id="ps-sub"></p>
+      <div class="plan-pick" id="ps-pick">
+        <button type="button" data-plan="le">Gói Lẻ<small>lưu 6 tháng</small></button>
+        <button type="button" data-plan="studio">Studio<small>lưu 1 năm</small></button>
+        <button type="button" data-plan="vip">Trọn Đời<small>vĩnh viễn</small></button>
+      </div>
+      <div class="sheet-row" id="ps-credits-row">
+        <span>Số lượt tạo thiệp miễn phí</span>
+        <input id="ps-credits" class="field" type="number" inputmode="numeric" min="0" max="9999" value="0" />
+      </div>
+      <label class="check" id="ps-apply-row"><input id="ps-apply" type="checkbox" checked />
+        <span>Áp dụng hạn lưu trữ của gói mới cho <b>các thiệp đã kích hoạt</b> (tính từ ngày thanh toán; thiệp quá hạn theo gói mới vẫn còn ít nhất 7 ngày).</span></label>
+      <div class="sheet-btns">
+        <button class="btn btn-ghost" type="button" onclick="closeSheets()">Đóng</button>
+        <button class="btn btn-main" id="ps-save" type="button" onclick="savePlan()">Lưu thay đổi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Huỷ gói -->
+  <div id="cancel-sheet" class="sheet" onclick="if (event.target === this) closeSheets()">
+    <div class="sheet-box">
+      <h2>Huỷ gói của khách</h2>
+      <p class="hint" id="cs-sub"></p>
+      <p style="font-size:13.5px;margin-top:12px;line-height:1.5">Tài khoản về <b>Gói Lẻ</b> và <b>mất hết lượt</b> tạo thiệp miễn phí. Thiệp tạo sau phải thanh toán như khách quen (41.790đ).</p>
+      <label class="check"><input id="cs-lock" type="checkbox" />
+        <span><b>Khoá luôn các thiệp</b> của tài khoản này: khách mời không mở được nữa (thiệp chuyển sang <i>Chờ duyệt</i>, duyệt lại được).</span></label>
+      <div class="sheet-btns">
+        <button class="btn btn-ghost" type="button" onclick="closeSheets()">Đóng</button>
+        <button class="btn btn-red" id="cs-save" type="button" onclick="cancelPlan()">Huỷ gói</button>
+      </div>
+    </div>
+  </div>
 
   <div id="toast" class="toast"></div>
 
@@ -149,7 +225,7 @@
 
     let adminKey = "";
     let tab = "draft";
-    const cache = { draft: [], paid: [] };
+    const cache = { draft: [], paid: [], acc: [], loose: [] };
     let loadingNow = false;
 
     /* ---------- mã bí mật ---------- */
@@ -175,7 +251,7 @@
     function friendly(err) {
       const m = String((err && (err.message || err.details || err.hint)) || err || "");
       if (/bad key/i.test(m)) return "BAD_KEY";
-      if (/not found/i.test(m)) return "Không tìm thấy thiệp có mã này.";
+      if (/not found/i.test(m)) return "Không tìm thấy thiệp / tài khoản này.";
       if (/ambiguous/i.test(m)) return "Có nhiều thiệp trùng 6 ký tự này. Hãy dán ID đầy đủ.";
       if (/could not find the function|PGRST202|does not exist/i.test(m)) return "Supabase chưa có chức năng quản trị. Hãy chạy file supabase-admin.sql.";
       if (/fetch|network|Failed/i.test(m)) return "Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.";
@@ -268,6 +344,8 @@
       document.getElementById("count-draft").textContent = cache.draft.length;
       document.getElementById("count-draft").classList.toggle("has", cache.draft.length > 0);
       document.getElementById("count-paid").textContent = cache.paid.length;
+      document.getElementById("count-acc").textContent = cache.acc.length;
+      if (tab === "acc") return renderAccounts(flashId);
       document.getElementById("sub-line").textContent = cache.draft.length
         ? `${cache.draft.length} đơn đang chờ duyệt` : "Không có đơn chờ duyệt";
 
@@ -301,6 +379,127 @@
       }).join("");
     }
 
+
+    /* ---------- Gói & tài khoản khách ---------- */
+    let accErr = "";
+    const PLAN_NAME = { le: "Gói Lẻ", studio: "Gói Studio", vip: "Gói Trọn Đời" };
+    const vnd = (n) => Number(n || 0).toLocaleString("vi-VN") + "đ";
+    function expiryText(c) {
+      if (c.status !== "paid") return { t: "đã khoá", off: true };
+      if (!c.expires_at) return { t: "vĩnh viễn", off: false };
+      const d = new Date(c.expires_at), left = (d - Date.now()) / 86400000;
+      return { t: (left < 0 ? "hết hạn " : "đến ") + d.toLocaleDateString("vi-VN"), off: left < 14 };
+    }
+    function cardLine(c, withBtn) {
+      const nm = [c.groom, c.bride].filter(Boolean).map(esc).join(" &amp; ") || "(chưa nhập tên)";
+      const ex = expiryText(c);
+      return `<li><div><div class="nm">${nm}</div><div class="ex${ex.off ? " off" : ""}">${esc(PLAN_NAME[c.plan] || "—")} · ${esc(ex.t)}</div></div>
+        ${withBtn ? `<button class="mini-btn" type="button" data-act="card-plan" data-id="${esc(c.id)}">Đổi gói</button>` : ""}</li>`;
+    }
+    function renderAccounts(flashId) {
+      const list = document.getElementById("list");
+      if (accErr) {
+        list.innerHTML = `<div class="empty">${/chưa có chức năng|does not exist|PGRST202/i.test(accErr)
+          ? "Supabase chưa có chức năng đổi gói. Hãy chạy đoạn SQL <b>supabase-quan-tri-goi.sql</b>." : esc(accErr)}</div>`;
+        return;
+      }
+      const q = parseRef(document.getElementById("ref").value).toUpperCase();
+      const hit = (arr) => !q || arr.some((x) => String(x || "").toUpperCase().includes(q));
+      const accs = cache.acc.filter((a) => hit([a.id, ...(a.orders || []), ...(a.cards || []).flatMap((c) => [c.id, c.groom, c.bride, c.slug])]));
+      const loose = cache.loose.filter((c) => hit([c.id, c.groom, c.bride, c.slug]));
+      if (!accs.length && !loose.length) {
+        list.innerHTML = `<div class="empty">${q ? "Không có tài khoản khớp với nội dung đã nhập." : "Chưa có tài khoản khách nào."}</div>`;
+        return;
+      }
+      let html = accs.map((a) => {
+        const cr = a.plan === "vip" ? "∞ lượt" : `${Number(a.credits || 0)} lượt`;
+        const cards = (a.cards || []).length ? `<ul class="acc-cards">${a.cards.map((c) => cardLine(c, false)).join("")}</ul>` : "";
+        return `<div class="acc${a.id === flashId ? " flash" : ""}">
+          <div class="acc-head"><span class="plan-badge plan-${esc(a.plan)}">${a.plan === "vip" ? "👑 " : ""}${esc(PLAN_NAME[a.plan] || a.plan)}</span>
+            <span class="acc-stats"><b>${esc(cr)}</b> · ${Number(a.paid_cards || 0)} thiệp · đã trả <b>${esc(vnd(a.paid_total))}</b></span></div>
+          <div class="meta" style="margin-top:6px">Mã đơn: ${(a.orders || []).map(esc).join(", ") || "—"} · cập nhật ${esc(ago(a.updated_at))}</div>
+          <div class="meta"><span class="id">${esc(a.id)}</span></div>
+          ${cards}
+          <div class="acc-actions">
+            <button class="btn btn-ghost btn-sm" type="button" data-act="acc-plan" data-id="${esc(a.id)}">Đổi gói / tặng lượt</button>
+            <button class="btn btn-danger btn-sm" type="button" data-act="acc-cancel" data-id="${esc(a.id)}">Huỷ gói</button>
+          </div></div>`;
+      }).join("");
+      if (loose.length) {
+        html += `<div class="sec-title">Thiệp không có tài khoản (duyệt tay)</div>
+          <div class="acc"><ul class="acc-cards" style="margin:0">${loose.map((c) => cardLine(c, true)).join("")}</ul></div>`;
+      }
+      list.innerHTML = html;
+    }
+
+    let sheetCtx = null;
+    function pickPlan(plan) {
+      document.querySelectorAll("#ps-pick button").forEach((b) => b.classList.toggle("on", b.dataset.plan === plan));
+      sheetCtx.plan = plan;
+      document.getElementById("ps-credits-row").style.display = plan === "vip" || sheetCtx.kind === "card" ? "none" : "";
+    }
+    document.getElementById("ps-pick").addEventListener("click", (e) => { const b = e.target.closest("button[data-plan]"); if (b) pickPlan(b.dataset.plan); });
+    function openPlanSheet(kind, id) {
+      const a = kind === "acc" ? cache.acc.find((x) => x.id === id) : null;
+      const c = kind === "card" ? cache.loose.find((x) => x.id === id) : null;
+      if (!a && !c) return;
+      sheetCtx = { kind, id };
+      document.getElementById("ps-title").textContent = kind === "acc" ? "Đổi gói cho khách" : "Đổi gói cho thiệp";
+      document.getElementById("ps-sub").textContent = kind === "acc"
+        ? `Đang dùng ${PLAN_NAME[a.plan] || a.plan}${a.plan === "vip" ? "" : ` · còn ${Number(a.credits || 0)} lượt`} · ${(a.cards || []).length} thiệp`
+        : `${[c.groom, c.bride].filter(Boolean).join(" & ")} · ${PLAN_NAME[c.plan] || "—"} · ${expiryText(c).t}`;
+      document.getElementById("ps-credits").value = a && a.plan !== "vip" ? Number(a.credits || 0) : (a ? 0 : 0);
+      document.getElementById("ps-apply-row").style.display = kind === "acc" && (a.cards || []).length ? "" : "none";
+      document.getElementById("ps-apply").checked = true;
+      pickPlan(a ? a.plan : (c.plan || "le"));
+      document.getElementById("plan-sheet").classList.add("open");
+    }
+    function closeSheets() {
+      document.querySelectorAll(".sheet").forEach((s) => s.classList.remove("open"));
+    }
+    async function savePlan() {
+      const btn = document.getElementById("ps-save");
+      btn.disabled = true; btn.textContent = "Đang lưu...";
+      try {
+        if (sheetCtx.kind === "acc") {
+          const credits = Math.max(0, Math.min(9999, parseInt(document.getElementById("ps-credits").value, 10) || 0));
+          const r = await call("admin_set_plan", { p_acc: sheetCtx.id, p_plan: sheetCtx.plan, p_credits: credits,
+            p_apply: document.getElementById("ps-apply-row").style.display !== "none" && document.getElementById("ps-apply").checked });
+          toast(`✓ Đã chuyển sang ${PLAN_NAME[sheetCtx.plan]}${r && r.cards ? ` · cập nhật ${r.cards} thiệp` : ""}`);
+        } else {
+          await call("admin_set_card_plan", { p_card: sheetCtx.id, p_plan: sheetCtx.plan });
+          toast(`✓ Thiệp đã chuyển sang ${PLAN_NAME[sheetCtx.plan]}`);
+        }
+        closeSheets();
+        await load(false, sheetCtx.id);
+      } catch (e) {
+        if (e.message !== "BAD_KEY") toast(e.message);
+      } finally {
+        btn.disabled = false; btn.textContent = "Lưu thay đổi";
+      }
+    }
+    function openCancelSheet(id) {
+      const a = cache.acc.find((x) => x.id === id);
+      if (!a) return;
+      sheetCtx = { kind: "cancel", id };
+      document.getElementById("cs-sub").textContent = `${PLAN_NAME[a.plan] || a.plan} · ${(a.cards || []).length} thiệp · mã đơn ${(a.orders || []).join(", ") || "—"}`;
+      document.getElementById("cs-lock").checked = false;
+      document.getElementById("cancel-sheet").classList.add("open");
+    }
+    async function cancelPlan() {
+      const btn = document.getElementById("cs-save");
+      btn.disabled = true; btn.textContent = "Đang huỷ...";
+      try {
+        const r = await call("admin_cancel_plan", { p_acc: sheetCtx.id, p_lock: document.getElementById("cs-lock").checked });
+        toast(`Đã huỷ gói${r && r.cards ? ` · khoá ${r.cards} thiệp` : ""}`);
+        closeSheets();
+        await load(false, sheetCtx.id);
+      } catch (e) {
+        if (e.message !== "BAD_KEY") toast(e.message);
+      } finally {
+        btn.disabled = false; btn.textContent = "Huỷ gói";
+      }
+    }
     /* ---------- tải danh sách ---------- */
     async function load(manual = false, flashId = "") {
       if (!adminKey) return showGate("", "");
@@ -309,11 +508,13 @@
       const btn = document.getElementById("btn-refresh");
       btn.classList.add("spin");
       try {
-        const [d, p] = await Promise.all([
+        const [d, p, a] = await Promise.all([
           call("admin_list_cards", { p_status: "draft" }),
-          call("admin_list_cards", { p_status: "paid" })
+          call("admin_list_cards", { p_status: "paid" }),
+          call("admin_list_accounts", {}).catch((e) => { if (e.message === "BAD_KEY") throw e; accErr = e.message; return null; })
         ]);
         cache.draft = d; cache.paid = p;
+        if (a) { accErr = ""; cache.acc = a.accounts || []; cache.loose = a.cards || []; }
         showApp();
         render(flashId);
         if (manual === true) toast("Đã tải lại danh sách");
@@ -359,6 +560,9 @@
       const b = ev.target.closest("button[data-act]");
       if (!b) return;
       const id = b.dataset.id, act = b.dataset.act;
+      if (act === "acc-plan") return openPlanSheet("acc", id);
+      if (act === "card-plan") return openPlanSheet("card", id);
+      if (act === "acc-cancel") return openCancelSheet(id);
 
       if (act === "copy-id" || act === "copy-link") {
         const text = act === "copy-id" ? id : guestLink(id);
