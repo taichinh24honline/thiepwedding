@@ -3200,10 +3200,12 @@
     let ckPlan = "le", ckAccount = null, ckOrder = null;
     function renderPlanChoices(acc) {
       const P = TW.CONFIG.PLANS, f = TW.fmtVnd;
-      const returning = !!(acc && acc.paid_cards > 0);
+      // Giá khách quen chỉ khi thiệp này cùng chú rể hoặc cô dâu với 1 thiệp đã mua (máy chủ cũng tính như vậy)
+      const returning = !!(acc && (acc.cards || []).some((c) => c.id !== currentCfg.cardId && c.status === "paid"
+        && (nameDiff(c.groom, currentCfg.groom) <= 2 || nameDiff(c.bride, currentCfg.bride) <= 2)));
       const rows = [
         ["le", P.le.name, returning ? `<s>${f(P.le.price)}</s>${f(P.le.returning)}` : f(P.le.price),
-          returning ? `Giá khách quen (giảm 79%) · ${P.le.store}` : `1 thiệp · ${P.le.store} · từ thiệp thứ 2 chỉ ${f(P.le.returning)}`,
+          returning ? `Thiệp thêm cho cùng cặp đôi (giảm 79%) · ${P.le.store}` : `1 thiệp · ${P.le.store} · thiệp thứ 2 cùng cặp đôi chỉ ${f(P.le.returning)}`,
           returning ? "Khách quen" : ""],
         ["studio", P.studio.name, f(P.studio.price), `${P.studio.cards} · ${P.studio.store} mỗi thiệp`, ""],
         ["vip", P.vip.name, f(P.vip.price), `${P.vip.cards} · ${P.vip.store} · hỗ trợ theo yêu cầu`, ""]

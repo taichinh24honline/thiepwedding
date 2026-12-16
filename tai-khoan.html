@@ -176,12 +176,13 @@
       const cr = document.getElementById("st-credits"), crl = document.getElementById("st-credits-label");
       if (data.plan === "vip") { cr.textContent = "∞"; crl.textContent = "Không giới hạn thiệp"; }
       else if (data.plan === "studio") { cr.textContent = String(data.credits || 0); crl.textContent = "Lượt tạo thiệp còn lại"; }
-      else { cr.textContent = f(data.next_price); crl.textContent = "Giá thiệp tiếp theo"; }
+      else if (data.paid_cards > 0) { cr.textContent = f(P.le.returning); crl.textContent = "Thiệp thêm cùng cặp đôi"; }
+      else { cr.textContent = f(P.le.price); crl.textContent = "Giá mỗi thiệp"; }
       document.getElementById("st-cards").textContent = String(data.paid_cards || 0);
       document.getElementById("plan-note").innerHTML =
         data.plan === "vip" ? "Tạo thiệp mới và bấm <b>Kích hoạt bằng 1 lượt</b> — miễn phí. Cần hỗ trợ gì cứ nhắn cho chúng tôi."
         : data.plan === "studio" && data.credits > 0 ? "Tạo thiệp mới rồi bấm <b>Kích hoạt bằng 1 lượt</b> — không cần chuyển khoản."
-        : data.paid_cards > 0 ? `Bạn là khách quen: thiệp tiếp theo chỉ <b>${f(P.le.returning)}</b> (giảm 79%).` : "";
+        : data.paid_cards > 0 ? `Thiệp thêm cho <b>cùng cô dâu chú rể</b> (VD thiệp nhà trai / nhà gái) chỉ <b>${f(P.le.returning)}</b>. Thiệp cho cặp đôi khác: ${f(P.le.price)} — tạo nhiều thiệp nên dùng <b>Gói Studio</b>.` : "";
 
       // Nâng cấp
       const ups = [];

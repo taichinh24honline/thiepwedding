@@ -1205,7 +1205,7 @@
       const C = TW.CONFIG;
       document.getElementById("brand-domain").textContent = C.SITE_DOMAIN;
       const P = C.PLANS, f = TW.fmtVnd;
-      const plans = [["le", "", `Từ thiệp thứ 2: ${f(P.le.returning)}`], ["studio", "Phổ biến cho studio", ""], ["vip", "Tiết kiệm nhất", ""]];
+      const plans = [["le", "", `Thiệp thứ 2 cùng cặp đôi: ${f(P.le.returning)}`], ["studio", "Phổ biến cho studio", ""], ["vip", "Tiết kiệm nhất", ""]];
       document.getElementById("plan-grid").innerHTML = plans.map(([id, tag, extra]) => {
         const p = P[id];
         return `<div class="lp-plan${id === "studio" ? " hot" : ""}">${tag ? `<div class="lp-plan-tag">${TW.esc(tag)}</div>` : ""}`

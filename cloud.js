@@ -19,7 +19,7 @@
     // 3 GÓI CƯỚC — đổi giá ở đây VÀ trong supabase-goi-cuoc.sql (hàm tw_plan_price)
     PLANS: {
       le:     { name: "Gói Lẻ",       price: 199000, returning: 41790, cards: "1 thiệp",              store: "Lưu trữ 6 tháng",
-                perks: ["1 thiệp cưới đầy đủ tính năng", "Từ thiệp thứ 2 chỉ 41.790đ (giảm 79%)", "Lưu trữ thiệp 6 tháng"] },
+                perks: ["1 thiệp cưới đầy đủ tính năng", "Thiệp thêm cho cùng cô dâu chú rể (nhà trai / nhà gái) chỉ 41.790đ", "Lưu trữ thiệp 6 tháng"] },
       studio: { name: "Gói Studio",   price: 399000, cards: "59 thiệp",             store: "Lưu trữ 1 năm",
                 perks: ["Tạo 59 thiệp miễn phí", "Lưu trữ mỗi thiệp 1 năm", "Hợp cho studio, dịch vụ cưới"] },
       vip:    { name: "Gói Trọn Đời", price: 599000, cards: "Không giới hạn thiệp", store: "Lưu trữ vĩnh viễn",
