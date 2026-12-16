@@ -1444,6 +1444,28 @@
     html[data-tpl="mau-4"] #main-page-frame > section.rv { opacity: 0; transform: scale(.86); transition: transform .8s cubic-bezier(.34, 1.56, .5, 1), opacity .5s ease; }
     html[data-tpl="mau-5"] #main-page-frame > section.rv { opacity: 0; transform: translateX(-28px); transition: transform .9s cubic-bezier(.2, .8, .2, 1), opacity .9s ease; }
     html[data-tpl] #main-page-frame > section.rv.rv-in { opacity: 1; transform: none; filter: none; }
+
+    /* ===== Chữ hiện dần khi lướt — MỖI MẪU MỘT KIỂU ===== */
+    #main-page-frame .tx { transition-delay: var(--tx-delay, 0ms) !important; will-change: transform, opacity; }
+    html[data-tpl] #main-page-frame .tx.tx-in { opacity: 1; transform: none; filter: none; clip-path: none; }
+    html[data-tpl="mau-5"] #main-page-frame .tx.tx-in { clip-path: inset(-30px -30px -30px -30px); }
+    /* Mẫu 1 — Cẩm thạch: trồi lên nhẹ, tiêu đề giãn chữ rồi thu lại sang trọng */
+    html[data-tpl="mau-1"] #main-page-frame .tx { opacity: 0; transform: translateY(26px); transition: opacity 1.1s ease, transform 1.1s cubic-bezier(.2, .7, .2, 1), letter-spacing 1.4s ease; }
+    html[data-tpl="mau-1"] #main-page-frame .tx.tx-h:not(.tx-in) { letter-spacing: .42em; transform: translateY(10px); }
+    /* Mẫu 2 — Song Hỷ: khối mở ra như cuộn thư, tiêu đề đóng dấu (phóng to rồi ấn xuống) */
+    html[data-tpl="mau-2"] #main-page-frame .tx { opacity: 0; transform: perspective(700px) rotateX(-75deg); transform-origin: 50% 0; transition: opacity .7s ease, transform .9s cubic-bezier(.2, .9, .3, 1.15); }
+    html[data-tpl="mau-2"] #main-page-frame .tx.tx-h:not(.tx-in) { transform: scale(1.9); transform-origin: 50% 50%; }
+    html[data-tpl="mau-2"] #main-page-frame .tx.tx-h { transition: opacity .45s ease, transform .6s cubic-bezier(.3, 1.7, .5, 1); }
+    /* Mẫu 3 — Sage: trôi ngang trái/phải như lá bay, mờ rồi rõ dần */
+    html[data-tpl="mau-3"] #main-page-frame .tx { opacity: 0; transform: translateX(calc(var(--tx-dir, 1) * 30px)) rotate(calc(var(--tx-dir, 1) * 2deg)); filter: blur(5px); transition: opacity 1.3s ease, transform 1.4s cubic-bezier(.25, .8, .25, 1), filter 1.2s ease; }
+    html[data-tpl="mau-3"] #main-page-frame .tx.tx-h:not(.tx-in) { transform: translateY(18px); filter: blur(8px); }
+    /* Mẫu 4 — Pastel: bật nảy như bong bóng, tiêu đề rơi xuống nảy lên */
+    html[data-tpl="mau-4"] #main-page-frame .tx { opacity: 0; transform: scale(.55); transition: opacity .45s ease, transform .75s cubic-bezier(.34, 1.7, .55, 1); }
+    html[data-tpl="mau-4"] #main-page-frame .tx.tx-h:not(.tx-in) { transform: translateY(-36px) scale(.9); }
+    html[data-tpl="mau-4"] #main-page-frame .tx.tx-h { transition: opacity .4s ease, transform .9s cubic-bezier(.3, 1.9, .5, 1); }
+    /* Mẫu 5 — Tối giản: chữ được "quét" hiện ra từ trái sang, tiêu đề trồi lên từ khe */
+    html[data-tpl="mau-5"] #main-page-frame .tx { opacity: 0; clip-path: inset(-30px 97% -30px -30px); transform: translateX(-8px); transition: clip-path 1s cubic-bezier(.77, 0, .18, 1), opacity .5s ease, transform 1s cubic-bezier(.77, 0, .18, 1); }
+    html[data-tpl="mau-5"] #main-page-frame .tx.tx-h:not(.tx-in) { clip-path: inset(97% -30px -30px -30px); transform: translateY(24px); }
   </style>
 
 </head>
@@ -2636,11 +2658,17 @@
       const track = resolveTrackByIdOrFile(currentCfg.musicId, currentCfg.musicFile);
       if (track.file) syncMusicSource(track, true);
 
-      clearTimeout(splashTimers[0]); clearTimeout(splashTimers[1]);
+      clearTimeout(splashTimers[0]); clearTimeout(splashTimers[1]); clearTimeout(splashTimers[2]);
       const T = tplId();
+      const openDelay = T === "mau-2" ? 450 : T === "mau-5" ? 350 : T === "mau-4" ? 650 : 850;
       splashTimers[0] = setTimeout(() => {
         splash.classList.add("opening");
-      }, T === "mau-2" ? 450 : T === "mau-5" ? 350 : T === "mau-4" ? 650 : 850);
+        startTextReveal();
+      }, openDelay);
+      // Bìa đang mở (đã xuyên chạm) → cho vuốt xem thiệp ngay, không phải chờ hết hiệu ứng
+      splashTimers[2] = setTimeout(() => {
+        document.documentElement.classList.remove("cover-lock");
+      }, openDelay);
 
       splashTimers[1] = setTimeout(() => {
         splash.classList.add("hidden");
@@ -3737,8 +3765,9 @@
       const sp = document.getElementById("cover-splash");
       if (!sp) return;
       // Bìa đang trong lúc mở dở (bấm Xem thiệp ngay sau khi mở bìa) → huỷ hẹn giờ ẩn bìa
-      clearTimeout(splashTimers[0]); clearTimeout(splashTimers[1]);
+      clearTimeout(splashTimers[0]); clearTimeout(splashTimers[1]); clearTimeout(splashTimers[2]);
       isOpeningSplash = false;
+      resetTextReveal(false);
       sp.classList.remove("opening", "hidden", "cover-pending");
       const hh = document.getElementById("splash-heart"); if (hh) hh.classList.remove("twinkle-on-open");
       document.documentElement.classList.add("cover-lock");
@@ -3755,6 +3784,9 @@
     }
     function exitPreview() {
       isPreviewing = false;
+      resetTextReveal(true);
+      clearTimeout(splashTimers[0]); clearTimeout(splashTimers[1]); clearTimeout(splashTimers[2]);
+      isOpeningSplash = false;
       closeCheckoutModal();
       document.body.classList.remove("view-only-mode", "preview-mode");
       const sp = document.getElementById("cover-splash");
@@ -4481,6 +4513,63 @@
       }, { rootMargin: "0px 0px -12% 0px" });
       secs.forEach((el) => { el.classList.add("rv"); io.observe(el); });
     })();
+
+    // ===== Chữ & khối nội dung hiện dần khi lướt — mỗi mẫu một kiểu =====
+    const TX_SEL = [
+      ".hero-kicker", ".couple-title", ".hero-date-row", ".cover-sub-line", ".hero-invite", ".guest-tag", ".polaroid-box",
+      ".card-heading", ".family-grid > div", ".family-divider", ".ceremony-lead", ".big-couple-name", ".amp-symbol",
+      ".ceremony-place-line", ".time-center-big", ".date-row", ".year-text", ".lunar-text", ".reception-slots > div",
+      ".calendar-panel", ".card-footer-actions", ".venue-text", ".map-box", ".map-links", ".dress-sub", ".color-dots",
+      ".schedule-row", ".gift-card-item", ".gb-sub", ".gb-form", ".gb-count"
+    ].map((x) => "#main-page-frame " + x).join(",");
+    const TX_HEAD = ".card-heading, .couple-title, .big-couple-name";
+    let txObserver = null;
+    function startTextReveal() {
+      if (!("IntersectionObserver" in window)) return;
+      if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      resetTextReveal(true);
+      const els = Array.from(document.querySelectorAll(TX_SEL)).filter((el) => el.offsetParent !== null || el.getClientRects().length);
+      els.forEach((el, i) => {
+        el.classList.add("tx");
+        if (el.matches(TX_HEAD)) el.classList.add("tx-h");
+        el.style.setProperty("--tx-dir", i % 2 ? "1" : "-1");
+      });
+      void document.body.offsetWidth;           // chốt trạng thái ẩn trước khi quan sát
+      txObserver = new IntersectionObserver((ents) => {
+        let k = 0;
+        ents.forEach((e) => {
+          if (!e.isIntersecting) return;
+          e.target.style.setProperty("--tx-delay", Math.min(k++, 7) * 110 + "ms");
+          e.target.classList.add("tx-in");
+          txObserver.unobserve(e.target);
+        });
+      }, { rootMargin: "0px 0px -8% 0px", threshold: 0 });
+      // chờ bìa hé ra một chút rồi mới chạy phần đầu thiệp
+      setTimeout(() => { if (txObserver) els.forEach((el) => txObserver.observe(el)); }, 280);
+      window.addEventListener("scroll", txSweep, { passive: true });
+    }
+    // Dự phòng: lướt quá nhanh / cuối trang → hiện nốt mọi khối đã tới hoặc đã đi qua
+    let txSweepT = 0;
+    function txSweep() {
+      if (!txObserver || txSweepT) return;
+      txSweepT = setTimeout(() => {
+        txSweepT = 0;
+        const H = innerHeight, atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+        document.querySelectorAll("#main-page-frame .tx:not(.tx-in)").forEach((el) => {
+          if (atEnd || el.getBoundingClientRect().top < H * 0.96) {
+            el.classList.add("tx-in"); if (txObserver) txObserver.unobserve(el);
+          }
+        });
+      }, 160);
+    }
+    function resetTextReveal(clear) {
+      if (txObserver) { txObserver.disconnect(); txObserver = null; }
+      window.removeEventListener("scroll", txSweep);
+      document.querySelectorAll("#main-page-frame .tx").forEach((el) => {
+        el.classList.remove("tx-in");
+        if (clear) { el.classList.remove("tx", "tx-h"); el.style.removeProperty("--tx-delay"); }
+      });
+    }
 
     // ===== Hiệu ứng lá rơi nhẹ nhàng =====
     function startLeafFall() {
