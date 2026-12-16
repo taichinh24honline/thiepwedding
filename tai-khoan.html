@@ -150,6 +150,10 @@
     const fmtDate = (d) => { if (!d) return ""; const x = new Date(d); return `${String(x.getDate()).padStart(2, "0")}/${String(x.getMonth() + 1).padStart(2, "0")}/${x.getFullYear()}`; };
     const shortPair = (n) => { const s = String(n || "").trim().split(/\s+/); return s.length >= 2 ? s.slice(-2).join(" ") : (n || ""); };
     // Mở bảng chia sẻ của điện thoại (Zalo, Messenger...); máy không hỗ trợ thì sao chép link
+    function warmShareLink(url) {
+      try { fetch(url, { mode: "no-cors", credentials: "omit" }).catch(() => {}); } catch (_) {}
+      try { const w = url.replace("://thiepwedding.com/", "://www.thiepwedding.com/"); if (w !== url) fetch(w, { mode: "no-cors", credentials: "omit" }).catch(() => {}); } catch (_) {}
+    }
     async function shareLink(url) {
       if (navigator.share) {
         try { await navigator.share({ url }); return; }
@@ -236,6 +240,8 @@
         }));
         render();
       }
+      // Chuẩn bị sẵn khung xem trước cho các link gửi khách
+      (data.cards || []).forEach((c) => { if (c.status === "paid" && c.slug) warmShareLink(guestLink(c)); });
     }
 
     async function buyPlan(plan) {

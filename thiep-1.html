@@ -3336,6 +3336,7 @@
       if (!s) return;
       lastCreatedLink = s;
       const gl = document.getElementById("generated-link-url"); if (gl) gl.textContent = s;
+      warmShareLink(s);
     }
     // Bước 3: Studio / Trọn Đời → link tài khoản; Gói Lẻ → nút nâng cấp
     async function updateAccountBox() {
@@ -3405,6 +3406,11 @@
       if (!target) return;
       navigator.clipboard?.writeText(target);
       showToastBar("Đã sao chép link gửi khách");
+    }
+    // Mở trước link ngắn 1 lần để máy chủ chuẩn bị sẵn ảnh + tiêu đề — Zalo đọc là có ngay
+    function warmShareLink(url) {
+      try { fetch(url, { mode: "no-cors", credentials: "omit" }).catch(() => {}); } catch (_) {}
+      try { const w = url.replace("://thiepwedding.com/", "://www.thiepwedding.com/"); if (w !== url) fetch(w, { mode: "no-cors", credentials: "omit" }).catch(() => {}); } catch (_) {}
     }
     // Gửi qua bảng chia sẻ của điện thoại (Zalo, Messenger...) — chỉ gửi link nên hiện dạng thẻ ảnh gọn
     async function shareGuestLink() {
