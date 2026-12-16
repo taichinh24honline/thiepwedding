@@ -973,6 +973,7 @@
     .ck-credit { margin-top: 10px; padding: 12px; border-radius: 12px; background: #fff9ee; border: 1.5px solid #d6b977; text-align: center; }
     .ck-credit[hidden] { display: none; }
     .ck-credit-text { font-size: 13px; color: #55463c; line-height: 1.5; }
+    .ie-lock-note { margin: 2px 0 8px; padding: 8px 10px; border-radius: 10px; background: #fbf3e2; border: 1px solid rgba(201,162,87,.45); font-size: 12px; line-height: 1.45; color: #6e5a3f; }
     .ck-share-row { display: flex; gap: 8px; align-items: stretch; }
     .ck-share-row .ck-share-btn { flex: 1.25; display: inline-flex; align-items: center; justify-content: center; gap: 8px; margin: 0; }
     .ck-share-row .ck-share-btn svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -1475,6 +1476,7 @@
         <summary>Cô dâu &amp; chú rể</summary>
         <label>Tên chú rể<input id="ie-groom" type="text" maxlength="60" /></label>
         <label>Tên cô dâu<input id="ie-bride" type="text" maxlength="60" /></label>
+        <div id="ie-name-lock" class="ie-lock-note" hidden>🔒 Thiệp đã kích hoạt: tên cô dâu chú rể chỉ sửa được <b>lỗi nhỏ</b> (dấu, hoa/thường, 1–2 chữ cái). Cần đổi hẳn tên, hãy liên hệ hỗ trợ.</div>
         <label>Lời mời ở bìa<input id="ie-coverNote" type="text" maxlength="60" placeholder="Trân trọng kính mời" /></label>
       </details>
       <details class="info-sec">
@@ -3010,6 +3012,21 @@
       box.insertAdjacentHTML("beforeend", ieScheduleRowHtml());
       const last = box.lastElementChild; if (last) last.querySelector("input").focus();
     }
+    // So sánh tên (bỏ dấu, hoa/thường, khoảng trắng) — số chữ cái khác nhau
+    function normName(t) {
+      return String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[đĐ]/g, "d").toLowerCase().replace(/[^a-z0-9]/g, "");
+    }
+    function nameDiff(a, b) {
+      a = normName(a); b = normName(b);
+      if (!a || !b) return a === b ? 0 : 99;
+      let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+      for (let i = 1; i <= a.length; i++) {
+        const cur = [i];
+        for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        prev = cur;
+      }
+      return prev[b.length];
+    }
     function openInfoEditor() {
       if (isViewOnlyCard) return;
       IE_FIELDS.forEach((f) => {
@@ -3025,6 +3042,7 @@
         document.getElementById("ie-mom" + side).value = p.mom;
         document.getElementById("ie-addr" + side).value = p.addr;
       });
+      document.getElementById("ie-name-lock").hidden = cardStatus !== "paid";
       const sch = Array.isArray(currentCfg.schedule) && currentCfg.schedule.length ? currentCfg.schedule : [{ t: "", n: "" }];
       document.getElementById("ie-schedule").innerHTML = sch.map(ieScheduleRowHtml).join("");
       document.getElementById("info-modal").classList.add("open");
@@ -3039,6 +3057,10 @@
       IE_FIELDS.forEach((f) => { const el = document.getElementById("ie-" + f); if (el) v[f] = el.value.trim(); });
       if (!v.groom || !v.bride) return showToastBar("Vui lòng nhập tên cô dâu và chú rể");
       if (!v.date) return showToastBar("Vui lòng chọn ngày cưới");
+      // Thiệp đã kích hoạt: không cho đổi sang tên cặp đôi khác (máy chủ cũng chặn)
+      if (cardStatus === "paid" && (nameDiff(currentCfg.groom, v.groom) > 2 || nameDiff(currentCfg.bride, v.bride) > 2)) {
+        return showToastBar("Thiệp đã kích hoạt chỉ sửa được lỗi nhỏ trong tên. Cần đổi tên, hãy liên hệ hỗ trợ.");
+      }
       if (v.map && !/^https?:\/\//i.test(v.map)) return showToastBar("Link bản đồ phải bắt đầu bằng https://");
       const schedule = Array.from(document.querySelectorAll("#ie-schedule .ie-row")).map((row) => {
         const [t, n] = row.querySelectorAll("input");

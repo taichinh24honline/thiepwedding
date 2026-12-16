@@ -267,6 +267,7 @@
     const { error } = await need().rpc("save_card", { p_id: lean.cardId, p_payload: lean, p_edit_key: editKey });
     if (error) {
       if (/forbidden/i.test(error.message)) throw new Error("Không có quyền sửa thiệp này (sai khóa chỉnh sửa).");
+      if (/names_locked/i.test(error.message)) throw new Error("Thiệp đã kích hoạt: không đổi được tên cô dâu chú rể (chỉ sửa lỗi nhỏ). Cần đổi tên, hãy liên hệ hỗ trợ.");
       throw new Error("Lưu thiệp thất bại: " + error.message);
     }
     return lean;

@@ -396,7 +396,9 @@
       const nm = [c.groom, c.bride].filter(Boolean).map(esc).join(" &amp; ") || "(chưa nhập tên)";
       const ex = expiryText(c);
       return `<li><div><div class="nm">${nm}</div><div class="ex${ex.off ? " off" : ""}">${esc(PLAN_NAME[c.plan] || "—")} · ${esc(ex.t)}</div></div>
-        ${withBtn ? `<button class="mini-btn" type="button" data-act="card-plan" data-id="${esc(c.id)}">Đổi gói</button>` : ""}</li>`;
+        <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
+          ${c.status === "paid" ? `<button class="mini-btn" type="button" data-act="unlock-names" data-id="${esc(c.id)}">Mở sửa tên</button>` : ""}
+          ${withBtn ? `<button class="mini-btn" type="button" data-act="card-plan" data-id="${esc(c.id)}">Đổi gói</button>` : ""}</div></li>`;
     }
     function renderAccounts(flashId) {
       const list = document.getElementById("list");
@@ -565,6 +567,11 @@
       if (act === "acc-plan") return openPlanSheet("acc", id);
       if (act === "card-plan") return openPlanSheet("card", id);
       if (act === "acc-cancel") return openCancelSheet(id);
+      if (act === "unlock-names") {
+        try { await call("admin_unlock_names", { p_card: id }); toast("✓ Khách được đổi tên cô dâu chú rể 1 lần"); }
+        catch (e) { if (e.message !== "BAD_KEY") toast(e.message); }
+        return;
+      }
 
       if (act === "copy-id" || act === "copy-link") {
         const text = act === "copy-id" ? id : guestLink(id);
