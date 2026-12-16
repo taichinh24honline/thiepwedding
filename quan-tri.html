@@ -96,6 +96,7 @@
     .plan-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; }
     .plan-le { background: #efe7dc; color: var(--dark); }
     .plan-studio { background: #e6eef7; color: #2f5b86; }
+    .plan-caocap { background: #f3e6cf; color: #85622f; }
     .plan-vip { background: linear-gradient(135deg, #e7c77f, #b48a3e); color: #fff; text-shadow: 0 1px 1px rgba(80,55,20,.3); }
     .acc-stats { font-size: 12.5px; color: var(--muted); }
     .acc-stats b { color: var(--dark); }
@@ -189,9 +190,9 @@
       <h2 id="ps-title">Đổi gói</h2>
       <p class="hint" id="ps-sub"></p>
       <div class="plan-pick" id="ps-pick">
-        <button type="button" data-plan="le">Gói Lẻ<small>lưu 6 tháng</small></button>
-        <button type="button" data-plan="studio">Studio<small>lưu 1 năm</small></button>
-        <button type="button" data-plan="vip">Trọn Đời<small>vĩnh viễn</small></button>
+        <button type="button" data-plan="le">Cơ Bản<small>hiện 1 năm</small></button>
+        <button type="button" data-plan="caocap">Cao Cấp<small>vĩnh viễn</small></button>
+        <button type="button" data-plan="vip">Trọn Gói<small>vĩnh viễn</small></button>
       </div>
       <div class="sheet-row" id="ps-credits-row">
         <span>Số lượt tạo thiệp miễn phí</span>
@@ -211,7 +212,7 @@
     <div class="sheet-box">
       <h2>Huỷ gói của khách</h2>
       <p class="hint" id="cs-sub"></p>
-      <p style="font-size:13.5px;margin-top:12px;line-height:1.5">Tài khoản về <b>Gói Lẻ</b> và <b>mất hết lượt</b> tạo thiệp miễn phí. Thiệp tạo sau phải thanh toán như khách quen (41.790đ).</p>
+      <p style="font-size:13.5px;margin-top:12px;line-height:1.5">Tài khoản về <b>Gói Cơ Bản</b>, mất quyền lợi gói (lượt cũ, thiệp miễn phí). Thiệp tạo sau phải thanh toán như thiệp mới.</p>
       <label class="check"><input id="cs-lock" type="checkbox" />
         <span><b>Khoá luôn các thiệp</b> của tài khoản này: khách mời không mở được nữa (thiệp chuyển sang <i>Chờ duyệt</i>, duyệt lại được).</span></label>
       <div class="sheet-btns">
@@ -439,7 +440,7 @@
 
     /* ---------- Gói & tài khoản khách ---------- */
     let accErr = "";
-    const PLAN_NAME = { le: "Gói Lẻ", studio: "Gói Studio", vip: "Gói Trọn Đời" };
+    const PLAN_NAME = { le: "Gói Cơ Bản", caocap: "Gói Cao Cấp", vip: "Gói Trọn Gói", studio: "Gói Studio (cũ)" };
     const vnd = (n) => Number(n || 0).toLocaleString("vi-VN") + "đ";
     function expiryText(c) {
       if (c.status !== "paid") return { t: "đã khoá", off: true };
@@ -484,16 +485,18 @@
             <button class="btn btn-danger btn-sm" type="button" data-act="acc-delete" data-id="${esc(a.id)}">🗑 Xoá hẳn</button>
           </div></div>`;
         }
-        const cr = a.plan === "vip" ? "∞ lượt" : `${Number(a.credits || 0)} lượt`;
+        const cr = a.plan === "studio" ? `${Number(a.credits || 0)} lượt · ` : "";
+        const RK = { le: 1, studio: 1, caocap: 2, vip: 3 };
+        const bp = (a.cards || []).reduce((m, c) => (RK[c.plan] || 0) > (RK[m] || 0) ? c.plan : m, a.plan === "studio" || a.plan === "vip" ? a.plan : "le");
         const cards = (a.cards || []).length ? `<ul class="acc-cards">${a.cards.map((c) => cardLine(c, false)).join("")}</ul>` : "";
         return `<div class="acc${a.id === flashId ? " flash" : ""}">
-          <div class="acc-head"><span class="plan-badge plan-${esc(a.plan)}">${a.plan === "vip" ? "👑 " : ""}${esc(PLAN_NAME[a.plan] || a.plan)}</span>
-            <span class="acc-stats"><b>${esc(cr)}</b> · ${Number(a.paid_cards || 0)} thiệp · đã trả <b>${esc(vnd(a.paid_total))}</b></span></div>
+          <div class="acc-head"><span class="plan-badge plan-${esc(bp)}">${bp === "vip" ? "👑 " : ""}${esc(PLAN_NAME[bp] || bp)}</span>
+            <span class="acc-stats"><b>${esc(cr)}</b>${Number(a.paid_cards || 0)} thiệp · đã trả <b>${esc(vnd(a.paid_total))}</b></span></div>
           <div class="meta" style="margin-top:6px">Mã đơn: ${(a.orders || []).map(esc).join(", ") || "—"} · cập nhật ${esc(ago(a.updated_at))}</div>
           <div class="meta"><span class="id">${esc(a.id)}</span></div>
           ${cards}
           <div class="acc-actions">
-            <button class="btn btn-ghost btn-sm" type="button" data-act="acc-plan" data-id="${esc(a.id)}">Đổi gói / tặng lượt</button>
+            <button class="btn btn-ghost btn-sm" type="button" data-act="acc-plan" data-id="${esc(a.id)}">Đổi gói</button>
             <button class="btn btn-ghost btn-sm" type="button" data-act="acc-devices" data-id="${esc(a.id)}">📱 Máy</button>
             <button class="btn btn-danger btn-sm" type="button" data-act="acc-cancel" data-id="${esc(a.id)}">Huỷ gói</button>
           </div></div>`;
@@ -546,7 +549,7 @@
     function pickPlan(plan) {
       document.querySelectorAll("#ps-pick button").forEach((b) => b.classList.toggle("on", b.dataset.plan === plan));
       sheetCtx.plan = plan;
-      document.getElementById("ps-credits-row").style.display = plan === "vip" || sheetCtx.kind === "card" ? "none" : "";
+      document.getElementById("ps-credits-row").style.display = plan !== "studio" || sheetCtx.kind === "card" ? "none" : "";
     }
     document.getElementById("ps-pick").addEventListener("click", (e) => { const b = e.target.closest("button[data-plan]"); if (b) pickPlan(b.dataset.plan); });
     function openPlanSheet(kind, id) {
@@ -559,7 +562,7 @@
         ? "Mở lại <b>các thiệp đã bị khoá</b> và áp hạn lưu trữ của gói (tính từ hôm nay)."
         : "Áp dụng hạn lưu trữ của gói mới cho <b>các thiệp đã kích hoạt</b> (tính từ ngày thanh toán; thiệp quá hạn theo gói mới vẫn còn ít nhất 7 ngày).";
       document.getElementById("ps-sub").textContent = a && a.cancelled ? `Đã huỷ gói · ${(a.cards || []).length} thiệp` : kind === "acc"
-        ? `Đang dùng ${PLAN_NAME[a.plan] || a.plan}${a.plan === "vip" ? "" : ` · còn ${Number(a.credits || 0)} lượt`} · ${(a.cards || []).length} thiệp`
+        ? `Đang dùng ${PLAN_NAME[a.plan] || a.plan}${a.plan === "studio" ? ` · còn ${Number(a.credits || 0)} lượt` : ""} · ${(a.cards || []).length} thiệp`
         : `${[c.groom, c.bride].filter(Boolean).join(" & ")} · ${PLAN_NAME[c.plan] || "—"} · ${expiryText(c).t}`;
       document.getElementById("ps-credits").value = a && a.plan !== "vip" ? Number(a.credits || 0) : (a ? 0 : 0);
       document.getElementById("ps-apply-row").style.display = kind === "acc" && (a.cards || []).length ? "" : "none";

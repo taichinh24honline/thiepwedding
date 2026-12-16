@@ -13,18 +13,27 @@
 
     SITE_DOMAIN: "thiepwedding.com",          // tên miền hiển thị trên trang
     SITE_URL: "https://thiepwedding.com",     // địa chỉ chính: mọi link gửi khách đều bắt đầu bằng địa chỉ này
-    PRICE_TEXT: "199.000đ",                   // giá hiển thị cho khách
+    PRICE_TEXT: "149.000đ",                   // giá thấp nhất hiển thị cho khách
     VALID_TEXT: "Thiệp hoạt động 12 tháng",   // (cũ, không dùng nữa — xem PLANS)
 
-    // 3 GÓI CƯỚC — đổi giá ở đây VÀ trong supabase-goi-cuoc.sql (hàm tw_plan_price)
+    // 3 GÓI — đổi giá ở đây VÀ trong supabase-3-goi.sql (hàm tw_plan_price)
+    TRIAL_DAYS: 3, TRIAL_GUESTS: 5,
     PLANS: {
-      le:     { name: "Gói Lẻ",       price: 199000, returning: 41790, cards: "1 thiệp",              store: "Lưu trữ 6 tháng",
-                perks: ["1 thiệp cưới đầy đủ tính năng", "Thiệp thêm cho cùng cô dâu chú rể (nhà trai / nhà gái) chỉ 41.790đ", "Lưu trữ thiệp 6 tháng"] },
-      studio: { name: "Gói Studio",   price: 399000, cards: "59 thiệp",             store: "Lưu trữ 1 năm",
-                perks: ["59 thiệp cho nhiều cặp đôi khác nhau", "Lưu trữ mỗi thiệp 1 năm", "Dành cho studio, dịch vụ cưới"] },
-      vip:    { name: "Gói Trọn Đời", price: 599000, cards: "Không giới hạn thiệp cho 1 cặp đôi", store: "Lưu trữ vĩnh viễn",
-                perks: ["Không giới hạn thiệp cho cô dâu chú rể (nhà trai, nhà gái, báo hỷ…)", "Hỗ trợ theo yêu cầu", "Lưu trữ thiệp vĩnh viễn"] }
+      le:     { name: "Gói Cơ Bản",  price: 149000, list: 199000, returning: 49000, store: "Hiện 1 năm",
+                cards: "1 thiệp · hiện 1 năm",
+                perks: ["1 thiệp, hiện 1 năm", "Không giới hạn khách mời (link riêng từng người)", "Tất cả mẫu, nhạc, hiệu ứng, bản đồ, QR mừng cưới",
+                        "Xác nhận tham dự, sổ lưu bút, xuất danh sách Excel"] },
+      caocap: { name: "Gói Cao Cấp", price: 299000, list: 399000, store: "Lưu trữ vĩnh viễn", popular: true,
+                cards: "Kèm thiệp nhà trai + nhà gái · lưu vĩnh viễn",
+                perks: ["Tất cả của Gói Cơ Bản", "Lưu vĩnh viễn — thiệp không bao giờ hết hạn", "Kèm 2 thiệp: nhà trai + nhà gái",
+                        "Bỏ dòng thương hiệu cuối thiệp", "Sắp có: album nhiều ảnh, video, nhạc riêng, tự đặt tên link"] },
+      vip:    { name: "Gói Trọn Gói", price: 499000, list: 599000, store: "Lưu trữ vĩnh viễn",
+                cards: "Làm hộ 100% · không giới hạn thiệp cùng cặp đôi",
+                perks: ["Tất cả của Gói Cao Cấp", "Bên mình dựng thiệp giúp 100% — gửi ảnh & thông tin qua Zalo",
+                        "Không giới hạn thiệp cùng cặp đôi: ăn hỏi, vu quy, thành hôn, báo hỷ…", "Hỗ trợ ưu tiên"] },
+      studio: { name: "Gói Studio (cũ)", price: 399000, store: "Lưu trữ 1 năm", cards: "Gói cũ", perks: [], hidden: true }
     },
+    PLAN_ORDER: ["le", "caocap", "vip"],
 
     // Tài khoản NHẬN TIỀN của bạn (khách chuyển khoản vào đây)
     PAY_BANK_ID: "VPB",                       // mã ngân hàng theo VietQR (VPB = VPBank)
@@ -32,7 +41,7 @@
     PAY_ACC: "123999994444",                  // số tài khoản (đã liên kết SePay để tự kích hoạt)
     PAY_HOLDER: "TRAN MANH HUNG",             // tên chủ tài khoản (IN HOA, không dấu)
 
-    ZALO_PHONE: "CHƯA_CẤU_HÌNH",              // số Zalo hỗ trợ (VD: 0901234567)
+    ZALO_PHONE: "0878665588",                 // số Zalo hỗ trợ
 
     // Nút "Xem mẫu" sẽ mở THIỆP THẬT này (phải là thiệp đã kích hoạt, status='paid').
     // Dán id đầy đủ của thiệp vào đây, ví dụ: "thiep-1a2b3c4d5e6f7a8b9c0d". Để trống = dùng thiệp mẫu có sẵn.
@@ -483,6 +492,43 @@
     }
     return data;
   }
+  // Thiệp này được miễn phí theo gói đã mua cho cùng cặp đôi? / giá thiệp thêm?
+  async function cardOffer(cardId, cardKey) {
+    const acc = getAccount();
+    if (!acc || !cardId || !cardKey) return null;
+    const { data, error } = await need().rpc("card_offer", { p_acc_id: acc.id, p_acc_key: acc.key, p_card_id: cardId, p_card_key: cardKey });
+    return error ? null : data;
+  }
+  // ===== DÙNG THỬ 3 NGÀY =====
+  async function publishTrial(cardId, cardKey) {
+    const { data, error } = await need().rpc("publish_trial", { p_id: cardId, p_edit_key: cardKey });
+    if (error) throw new Error(/names_locked/.test(error.message) ? NAMES_LOCKED_MSG : (error.message || "Không xuất bản được"));
+    if (data && data.error === "bad_names") throw new Error(BAD_NAMES_MSG);
+    return data;
+  }
+  // ===== LINK RIÊNG CHO KHÁCH MỜI =====
+  async function guestList(cardId, cardKey) {
+    const { data, error } = await need().rpc("guest_list", { p_card: cardId, p_key: cardKey });
+    if (error) throw new Error(error.message || "Không tải được danh sách khách");
+    return data;
+  }
+  async function guestAdd(cardId, cardKey, names) {
+    const { data, error } = await need().rpc("guest_add", { p_card: cardId, p_key: cardKey, p_names: names });
+    if (error) throw new Error(error.message || "Không thêm được khách");
+    return data;
+  }
+  async function guestDelete(cardId, cardKey, code) {
+    const { data, error } = await need().rpc("guest_delete", { p_card: cardId, p_key: cardKey, p_code: code });
+    if (error) throw new Error(error.message || "Không xoá được");
+    return data;
+  }
+  async function getGuest(cardId, code) {
+    if (!cardId || !code) return "";
+    try {
+      const { data, error } = await need().rpc("get_guest", { p_card: cardId, p_code: code });
+      return error ? "" : (data || "");
+    } catch (_) { return ""; }
+  }
   async function activateWithCredits(cardId, cardKey) {
     const acc = getAccount();
     if (!acc) return { ok: false, error: "no_account" };
@@ -602,6 +648,6 @@
     siteBase,
     parseMapLink, isShortMapLink,
     countImages, deviceId, shortLink, slugBase, CONFIG, esc, safeSrc, newId, newKey, orderCode, getKey, setKey, withTimeout,
-    lunarText: LUNAR, normName, badName, sameCouple, NAMES_LOCKED_MSG, BAD_NAMES_MSG, saveCard, loadPublic, loadForEditor, submitRsvp, listRsvps, listWishes, hideWish, getShowcase, paymentQrUrl, paymentConfigured, zaloConfigured, cardStatus
+    cardOffer, publishTrial, guestList, guestAdd, guestDelete, getGuest, lunarText: LUNAR, normName, badName, sameCouple, NAMES_LOCKED_MSG, BAD_NAMES_MSG, saveCard, loadPublic, loadForEditor, submitRsvp, listRsvps, listWishes, hideWish, getShowcase, paymentQrUrl, paymentConfigured, zaloConfigured, cardStatus
   };
 })();

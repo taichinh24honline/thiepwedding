@@ -92,7 +92,7 @@
 
     <div id="acc" class="hidden">
       <div class="card plan-card">
-        <div class="plan-kicker">Gói đang dùng</div>
+        <div class="plan-kicker">Tài khoản của bạn</div>
         <div class="plan-name serif" id="plan-name"></div>
         <div class="muted" id="plan-perks"></div>
         <div class="plan-stat">
@@ -169,31 +169,20 @@
     const editLink = (c) => `${TW.siteBase()}/thiep-1.html?id=${encodeURIComponent(c.id)}&key=${encodeURIComponent(c.edit_key)}`;
 
     function render() {
-      const plan = P[data.plan] || P.le;
-      document.getElementById("sub").textContent = "Quản lý gói và các thiệp của bạn.";
-      document.getElementById("plan-name").textContent = plan.name;
-      document.getElementById("plan-perks").textContent = `${plan.cards} · ${plan.store}`;
+      document.getElementById("sub").textContent = "Quản lý các thiệp của bạn.";
+      const paidCards = (data.cards || []).filter((c) => c.status === "paid");
+      const best = paidCards.reduce((m, c) => Math.max(m, { le: 1, studio: 1, caocap: 2, vip: 3 }[c.plan] || 1), 0);
+      document.getElementById("plan-name").textContent = paidCards.length ? `${paidCards.length} thiệp đã kích hoạt` : "Chưa có thiệp";
+      document.getElementById("plan-perks").textContent = "Mỗi thiệp một gói: Cơ Bản · Cao Cấp · Trọn Gói";
       const cr = document.getElementById("st-credits"), crl = document.getElementById("st-credits-label");
-      if (data.plan === "vip") { cr.textContent = "∞"; crl.textContent = "Thiệp cho cô dâu chú rể"; }
-      else if (data.plan === "studio") { cr.textContent = String(data.credits || 0); crl.textContent = "Lượt tạo thiệp còn lại"; }
-      else if (data.paid_cards > 0) { cr.textContent = f(P.le.returning); crl.textContent = "Thiệp thêm cùng cặp đôi"; }
-      else { cr.textContent = f(P.le.price); crl.textContent = "Giá mỗi thiệp"; }
+      if (data.plan === "studio" && data.credits > 0) { cr.textContent = String(data.credits); crl.textContent = "Lượt gói cũ còn lại"; }
+      else { cr.textContent = f(P.le.returning); crl.textContent = "Thiệp thêm cùng cặp đôi"; }
       document.getElementById("st-cards").textContent = String(data.paid_cards || 0);
       document.getElementById("plan-note").innerHTML =
-        data.plan === "vip" ? "Thiệp cho <b>cô dâu chú rể của bạn</b> (nhà trai, nhà gái, báo hỷ…): tạo mới và bấm <b>Kích hoạt bằng 1 lượt</b> — miễn phí, không giới hạn. Mỗi tài khoản dùng tối đa 2 máy."
-        : data.plan === "studio" && data.credits > 0 ? "Tạo thiệp mới rồi bấm <b>Kích hoạt bằng 1 lượt</b> — không cần chuyển khoản."
-        : data.paid_cards > 0 ? `Thiệp thêm cho <b>cùng cô dâu chú rể</b> (VD thiệp nhà trai / nhà gái) chỉ <b>${f(P.le.returning)}</b>. Thiệp cho cặp đôi khác: ${f(P.le.price)} — tạo nhiều thiệp nên dùng <b>Gói Studio</b>.` : "";
-
-      // Nâng cấp
-      const ups = [];
-      if (data.plan !== "vip") {
-        if (data.plan !== "studio" || (data.credits || 0) < 5)
-          ups.push(["studio", P.studio, data.plan === "studio" ? "Mua thêm 59 lượt" : ""]);
-        ups.push(["vip", P.vip, ""]);
-      }
-      document.getElementById("upgrade").classList.toggle("hidden", !ups.length);
-      document.getElementById("up-grid").innerHTML = ups.map(([id, p, label]) =>
-        `<button class="up" type="button" onclick="buyPlan('${id}')"><span><b>${esc(label || p.name)}</b><small>${esc(p.cards)} · ${esc(p.store)}</small></span><span class="price">${f(p.price)}</span></button>`).join("");
+        `Thiệp thêm cho <b>cùng cô dâu chú rể</b> (nhà trai / nhà gái): Gói Cơ Bản chỉ <b>${f(P.le.returning)}</b>, Gói Cao Cấp kèm sẵn 2 thiệp, Gói Trọn Gói không giới hạn — mở thiệp mới rồi bấm <b>Kích hoạt miễn phí</b> nếu có.`
+        + `<br />Muốn <b>nâng cấp</b> 1 thiệp: bấm <b>Sửa thiệp → Lấy link gửi khách → Nâng cấp gói</b> (chỉ trả phần chênh lệch).`
+        + (best >= 3 && TW.zaloConfigured() ? `<br />Gói Trọn Gói: <a href="https://zalo.me/${encodeURIComponent(TW.CONFIG.ZALO_PHONE)}" target="_blank" rel="noopener"><b>nhắn Zalo ${esc(TW.CONFIG.ZALO_PHONE)}</b></a> để bên mình dựng thiệp giúp.` : "");
+      document.getElementById("upgrade").classList.add("hidden");
 
       // Danh sách thiệp
       const cards = data.cards || [];
@@ -203,7 +192,7 @@
         const days = c.expires_at ? Math.ceil((new Date(c.expires_at) - Date.now()) / 864e5) : null;
         const badge = !paid ? `<span class="badge draft">Bản nháp</span>`
           : days !== null && days <= 14 ? `<span class="badge soon">Còn ${Math.max(days, 0)} ngày</span>` : `<span class="badge">Đang hoạt động</span>`;
-        const store = !paid ? "" : c.expires_at ? `Lưu trữ đến ${fmtDate(c.expires_at)}` : "Lưu trữ vĩnh viễn";
+        const store = !paid ? "" : (P[c.plan] || P.le).name + " · " + (c.expires_at ? `hiện đến ${fmtDate(c.expires_at)}` : "lưu vĩnh viễn");
         return `<div class="card item"><div class="item-top"><div><div class="item-name">${esc(shortPair(c.groom))} &amp; ${esc(shortPair(c.bride))}</div>`
           + `<div class="item-sub">${c.date ? "Cưới " + esc(c.date.split("-").reverse().join("/")) : ""}${store ? " · " + esc(store) : ""}</div></div>${badge}</div>`
           + `<div class="item-actions"><a class="btn btn-sm" href="${esc(editLink(c))}">✏️ Sửa thiệp</a>`

@@ -434,6 +434,14 @@
     .lp-plan-tag { position: absolute; top: -11px; right: 16px; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; color: #fff; background: linear-gradient(135deg, #c9a257, #8f6c3c); }
     .lp-plan-name { font-family: 'Cormorant Garamond', serif; font-size: 25px; font-weight: 700; color: var(--taupe-dark); }
     .lp-plan-price { font-family: 'Cormorant Garamond', serif; font-size: 38px; font-weight: 700; color: var(--wine); line-height: 1.1; }
+    .lp-plan-list { font-family: 'Be Vietnam Pro', system-ui, sans-serif; font-size: 14px; font-weight: 500; color: #a3958a; margin-left: 8px; vertical-align: middle; }
+    .lp-trial-box { margin-top: 18px; padding: 16px 18px; border-radius: 18px; background: #fff; border: 1.5px dashed rgba(201,166,107,.7); text-align: left; }
+    .lp-trial-box b.t { display: block; font-family: 'Cormorant Garamond', serif; font-size: 22px; color: var(--taupe-dark); margin-bottom: 6px; }
+    .lp-trial-box p { font-size: 13.5px; color: var(--ink); line-height: 1.6; margin: 0; }
+    .lp-cmp { width: 100%; margin-top: 16px; border-collapse: collapse; font-size: 13px; text-align: left; background: #fffdf8; border-radius: 16px; overflow: hidden; }
+    .lp-cmp th, .lp-cmp td { padding: 10px 10px; border-bottom: 1px solid rgba(201,166,107,.3); vertical-align: top; }
+    .lp-cmp th { font-weight: 700; color: var(--taupe-dark); background: #f6ecdc; }
+    .lp-cmp td:first-child { color: #6e5e53; }
     .lp-plan-extra { font-size: 12.5px; font-weight: 700; color: #2f7a46; margin-top: 2px; }
     .lp-plan ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 7px; }
     .lp-plan li { position: relative; padding-left: 24px; font-size: 13.5px; color: var(--ink); }
@@ -772,8 +780,20 @@
 
       <div id="price-box" class="lp-plans">
         <div class="lp-kicker"><span>Bảng giá</span></div>
-        <p class="lp-plans-sub">Làm thiệp và xem thử miễn phí. Chỉ trả phí khi muốn gửi cho khách.</p>
+        <p class="lp-plans-sub">Làm thiệp miễn phí, dùng thử 3 ngày. Chỉ trả phí khi ưng ý.</p>
         <div class="lp-plan-grid" id="plan-grid"></div>
+        <div class="lp-trial-box">
+          <b class="t">🎁 Dùng thử miễn phí 3 ngày — mọi gói</b>
+          <p>Làm thiệp, xuất bản và <b>gửi link thật cho khách xem trong 3 ngày</b> (tối đa 5 link riêng). Ưng thì thanh toán — <b>giữ nguyên link đã gửi</b>.</p>
+        </div>
+        <table class="lp-cmp">
+          <tr><th>Tính năng</th><th>Dùng thử miễn phí</th><th>Đã kích hoạt</th></tr>
+          <tr><td>Tạo &amp; chỉnh sửa thiệp</td><td>Có</td><td>Có</td></tr>
+          <tr><td>Thời gian hiển thị</td><td>3 ngày sau xuất bản</td><td>1 năm (Cơ Bản) · vĩnh viễn (Cao Cấp, Trọn Gói)</td></tr>
+          <tr><td>Link riêng cho khách mời</td><td>Tối đa 5</td><td>Không giới hạn</td></tr>
+          <tr><td>Xác nhận tham dự, lời chúc</td><td>Trải nghiệm</td><td>Theo dõi đầy đủ, tải Excel</td></tr>
+          <tr><td>Sửa sau khi gửi link</td><td>Có</td><td>Có</td></tr>
+        </table>
         <ul class="lp-price-list lp-plan-common">
           <li>Mọi gói đều đủ ảnh, album 3D, nhạc nền, bản đồ</li>
           <li>Mã QR mừng cưới, danh sách khách xác nhận &amp; lời chúc</li>
@@ -1261,11 +1281,12 @@
       const C = TW.CONFIG;
       document.getElementById("brand-domain").textContent = C.SITE_DOMAIN;
       const P = C.PLANS, f = TW.fmtVnd;
-      const plans = [["le", "", `Thiệp thứ 2 cùng cặp đôi: ${f(P.le.returning)}`], ["studio", "Phổ biến cho studio", ""], ["vip", "Tiết kiệm nhất", ""]];
+      const plans = [["le", "", `Thiệp thêm cùng cặp đôi: ${f(P.le.returning)}`], ["caocap", "Phổ biến nhất", "Lưu vĩnh viễn"], ["vip", "Làm hộ 100%", "Nhắn Zalo, bên mình làm giúp"]];
       document.getElementById("plan-grid").innerHTML = plans.map(([id, tag, extra]) => {
         const p = P[id];
-        return `<div class="lp-plan${id === "studio" ? " hot" : ""}">${tag ? `<div class="lp-plan-tag">${TW.esc(tag)}</div>` : ""}`
-          + `<div class="lp-plan-name">${TW.esc(p.name)}</div><div class="lp-plan-price">${f(p.price)}</div>`
+        return `<div class="lp-plan${p.popular ? " hot" : ""}">${tag ? `<div class="lp-plan-tag">${TW.esc(tag)}</div>` : ""}`
+          + `<div class="lp-plan-name">${TW.esc(p.name)}</div>`
+          + `<div class="lp-plan-price">${f(p.price)}${p.list ? `<s class="lp-plan-list">${f(p.list)}</s>` : ""}</div>`
           + (extra ? `<div class="lp-plan-extra">${TW.esc(extra)}</div>` : "")
           + `<ul>${p.perks.map((x) => `<li>${TW.esc(x)}</li>`).join("")}</ul></div>`;
       }).join("");
