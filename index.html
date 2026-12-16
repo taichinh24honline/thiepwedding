@@ -1716,6 +1716,9 @@
       if (!document.getElementById("f-groom").value.trim() || !document.getElementById("f-bride").value.trim()) {
         return setStatus("Vui lòng nhập tên chú rể và cô dâu.");
       }
+      if (TW.badName && (TW.badName(document.getElementById("f-groom").value) || TW.badName(document.getElementById("f-bride").value))) {
+        return setStatus(TW.BAD_NAMES_MSG);
+      }
       if (btn) btn.disabled = true;
       showCreateProgress();
       setCreateStep(1, "Đang kiểm tra thông tin…", 4, 10);
@@ -1842,6 +1845,21 @@
       d.addEventListener("change", () => fill(true));
       d.addEventListener("input", () => fill(true));
       setTimeout(() => fill(false), 0);
+    })();
+  </script>
+  <script>
+    // Đến từ thiệp đã khoá tên ("Tạo thiệp mới cho cặp đôi này") → mở form, điền sẵn tên mới
+    (function () {
+      const q = new URLSearchParams(location.search), cr = (q.get("cr") || "").trim(), cd = (q.get("cd") || "").trim();
+      if (!cr && !cd) return;
+      setTimeout(() => {
+        try {
+          if (typeof openEditorFor === "function") openEditorFor(0);
+          if (cr) document.getElementById("f-groom").value = cr.slice(0, 60);
+          if (cd) document.getElementById("f-bride").value = cd.slice(0, 60);
+          history.replaceState(null, "", location.pathname);
+        } catch (_) {}
+      }, 300);
     })();
   </script>
 </body>

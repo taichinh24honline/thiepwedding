@@ -267,7 +267,8 @@
     const { error } = await need().rpc("save_card", { p_id: lean.cardId, p_payload: lean, p_edit_key: editKey });
     if (error) {
       if (/forbidden/i.test(error.message)) throw new Error("Không có quyền sửa thiệp này (sai khóa chỉnh sửa).");
-      if (/names_locked/i.test(error.message)) throw new Error("Thiệp đã kích hoạt: không đổi được tên cô dâu chú rể (chỉ sửa lỗi nhỏ). Cần đổi tên, hãy liên hệ hỗ trợ.");
+      if (/names_locked/i.test(error.message)) throw new Error(NAMES_LOCKED_MSG);
+      if (/bad_names/i.test(error.message)) throw new Error(BAD_NAMES_MSG);
       throw new Error("Lưu thiệp thất bại: " + error.message);
     }
     return lean;
@@ -309,6 +310,26 @@
     const { data, error } = await need().rpc("list_rsvps", { p_card_id: cardId, p_edit_key: editKey });
     if (error) throw new Error(error.message);
     return data || [];
+  }
+
+  /* ---------- Tên cô dâu chú rể: khoá sau kích hoạt, chặn tên giả ---------- */
+  const NAMES_LOCKED_MSG = "Thiệp đã kích hoạt nên không đổi được tên cô dâu chú rể (chỉ sửa được dấu). Thiệp cho cặp đôi khác cần tạo thiệp mới.";
+  const BAD_NAMES_MSG = "Vui lòng nhập đúng tên thật của cô dâu và chú rể (không dùng \"Cô Dâu\", \"Chú Rể\"...).";
+  const BAD_NAME_LIST = ["codau","chure","nhatrai","nhagai","groom","bride","tencodau","tenchure","ten","name","hoten",
+    "codauchure","churecodau","chong","khach","khachmoi",
+    "abc","abcd","xyz","test","demo","thiepmau","sample","none","null"];
+  function normName(t) {
+    return String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[đĐ]/g, "d").toLowerCase().replace(/[^a-z0-9]/g, "");
+  }
+  function badName(t) {
+    const n = normName(t);
+    return n.length < 2 || /^[0-9]+$/.test(n) || /^(.)\1+$/.test(n) || BAD_NAME_LIST.includes(n);
+  }
+  // Cùng cặp đôi = trùng cả 2 tên (bỏ dấu; cho phép đảo thứ tự) — giống máy chủ
+  function sameCouple(g1, b1, g2, b2) {
+    const a = normName(g1), b = normName(b1), c = normName(g2), d = normName(b2);
+    if (!a || !b) return false;
+    return (a === c && b === d) || (a === d && b === c);
   }
 
   /* ---------- Thiệp mẫu quảng bá (admin chọn) ---------- */
@@ -455,6 +476,7 @@
       p_plan: plan, p_card_id: cardId || null, p_card_key: cardKey || null, p_acc_id: acc.id, p_acc_key: acc.key, p_device: deviceId()
     });
     if (data && data.error === "device_limit") throw new Error(DEVICE_MSG);
+    if (data && data.error === "bad_names") throw new Error(BAD_NAMES_MSG);
     if (error) {
       if (/function .*create_order|could not find the function/i.test(error.message || "")) return { ok: false, error: "no_plans" };
       throw new Error(/forbidden/i.test(error.message || "") ? "Tài khoản trên máy này không khớp, hãy mở lại link quản lý tài khoản" : (error.message || "Không tạo được đơn"));
@@ -467,6 +489,7 @@
     const { data, error } = await need().rpc("account_activate_card", { p_acc_id: acc.id, p_acc_key: acc.key, p_card_id: cardId, p_card_key: cardKey, p_device: deviceId() });
     if (error) throw new Error(error.message || "Không kích hoạt được");
     if (data && data.error === "device_limit") throw new Error(DEVICE_MSG);
+    if (data && data.error === "bad_names") throw new Error(BAD_NAMES_MSG);
     return data;
   }
   // ===== LINK NGẮN: www.thiepwedding.com/hung-hien-7k2p =====
@@ -579,6 +602,6 @@
     siteBase,
     parseMapLink, isShortMapLink,
     countImages, deviceId, shortLink, slugBase, CONFIG, esc, safeSrc, newId, newKey, orderCode, getKey, setKey, withTimeout,
-    lunarText: LUNAR, saveCard, loadPublic, loadForEditor, submitRsvp, listRsvps, listWishes, hideWish, getShowcase, paymentQrUrl, paymentConfigured, zaloConfigured, cardStatus
+    lunarText: LUNAR, normName, badName, sameCouple, NAMES_LOCKED_MSG, BAD_NAMES_MSG, saveCard, loadPublic, loadForEditor, submitRsvp, listRsvps, listWishes, hideWish, getShowcase, paymentQrUrl, paymentConfigured, zaloConfigured, cardStatus
   };
 })();

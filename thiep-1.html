@@ -960,6 +960,16 @@
       padding: 5px 12px; border-radius: 999px; background: rgba(60, 46, 36, .72); color: #f6ead2; font-size: 11px; letter-spacing: .5px; white-space: nowrap; pointer-events: none;
     }
     .preview-mode .page-frame { padding-bottom: 120px; }
+    /* Thiệp chưa thanh toán: chữ chìm "BẢN XEM TRƯỚC" khắp thiệp → không chụp/quay màn hình đem gửi khách được */
+    .preview-wm { display: none; }
+    .preview-mode.card-unpaid .preview-wm {
+      display: block; position: fixed; inset: 0; z-index: 75; pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='200'%3E%3Ctext x='130' y='105' text-anchor='middle' transform='rotate(-28 130 100)' font-family='Arial,sans-serif' font-size='17' font-weight='700' letter-spacing='3' fill='rgba(120,90,60,0.16)'%3EB%E1%BA%A2N XEM TR%C6%AF%E1%BB%9AC%3C/text%3E%3Ctext x='130' y='128' text-anchor='middle' transform='rotate(-28 130 100)' font-family='Arial,sans-serif' font-size='10' letter-spacing='2' fill='rgba(120,90,60,0.16)'%3ECH%C6%AFA THANH TO%C3%81N%3C/text%3E%3C/svg%3E");
+    }
+    #namelock-modal { z-index: 400; }
+    .name-lock-sheet .nl-names { display: flex; gap: 8px; align-items: center; justify-content: center; margin: 12px 0 4px; font-size: 14px; flex-wrap: wrap; }
+    .name-lock-sheet .nl-names s { color: #a33b2f; }
+    .name-lock-sheet .nl-names b { color: #2f6b45; }
     .preview-mode .floating-controls { bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
     /* Album: không cắt bóng đổ phía dưới (bỏ vệt kẻ ngang) */
     #main-page-frame .deck-viewport { overflow: visible; overflow-x: clip; overflow-y: visible; }
@@ -1960,6 +1970,21 @@
 
   <!-- Chế độ XEM TRƯỚC: thiệp hiện y như khách sẽ thấy, kèm nút thanh toán -->
   <div class="preview-ribbon" aria-hidden="true">Bản xem trước · chưa gửi cho khách được</div>
+  <div class="preview-wm" aria-hidden="true"></div>
+  <!-- Thiệp đã kích hoạt: muốn đổi tên cô dâu chú rể -->
+  <div id="namelock-modal" class="modal-bg" onclick="if (event.target === this) closeNameLockSheet()">
+    <div class="modal-box name-lock-sheet">
+      <div class="serif" style="font-size:24px;text-align:center">Tên đã được khoá</div>
+      <p class="info-sub" style="text-align:center;margin-top:8px">Thiệp đã kích hoạt nên <b>không đổi được tên cô dâu chú rể</b> — áp dụng cho mọi gói. Bạn vẫn sửa được ngày giờ, địa điểm, ảnh, nhạc… và sửa dấu trong tên.</p>
+      <div class="nl-names" id="nl-names"></div>
+      <p class="info-sub" style="text-align:center">Làm thiệp cho <b>cặp đôi khác</b>? Hãy tạo thiệp mới — thanh toán như thiệp mới (Gói Lẻ 199.000đ, hoặc dùng lượt Gói Studio nếu có).</p>
+      <p class="info-sub" style="text-align:center;font-size:12px">Gõ nhầm chữ trong tên lúc thanh toán? Nhắn hỗ trợ để được mở sửa 1 lần.</p>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:14px">
+        <button class="rsvp-pill-btn" type="button" onclick="nameLockNewCard()">＋ Tạo thiệp mới cho cặp đôi này</button>
+        <button class="copy-btn" type="button" onclick="nameLockKeep()">Giữ tên cũ</button>
+      </div>
+    </div>
+  </div>
   <div id="preview-bar" class="preview-bar">
     <button class="save-draft-btn" type="button" onclick="exitPreview()">‹ Sửa tiếp</button>
     <button id="btn-pay-now" class="pay-link-btn" type="button" onclick="openCheckoutModal()">💳 Thanh toán để nhận link</button>
@@ -2219,6 +2244,7 @@
     const esc = TW.esc;
     let currentEditKey = "";     // khóa chỉnh sửa (chỉ chủ thiệp mới có)
     let cardStatus = "draft";    // draft | paid
+    let cardNameLock = null;     // { groom, bride, unlocked } — tên chốt lúc kích hoạt
     let isDemoView = false;      // đang xem thiệp mẫu (không có id, hoặc thiệp quảng bá)
     let isShowcaseView = false;  // thiệp thật admin chọn làm mẫu quảng bá
 
@@ -3657,6 +3683,29 @@
       }
       return prev[b.length];
     }
+    let nameLockWant = null;
+    function openNameLockSheet(v, lk) {
+      nameLockWant = { groom: v.groom, bride: v.bride };
+      document.getElementById("nl-names").innerHTML =
+        `<s>${esc(lk.groom)} &amp; ${esc(lk.bride)}</s><span>→</span><b>${esc(v.groom)} &amp; ${esc(v.bride)}</b>`;
+      document.getElementById("namelock-modal").classList.add("open");
+    }
+    function closeNameLockSheet() { document.getElementById("namelock-modal").classList.remove("open"); }
+    function nameLockKeep() {
+      const lk = cardNameLock || currentCfg;
+      document.getElementById("ie-groom").value = lk.groom || currentCfg.groom || "";
+      document.getElementById("ie-bride").value = lk.bride || currentCfg.bride || "";
+      closeNameLockSheet();
+    }
+    function nameLockNewCard() {
+      // Sang trang tạo thiệp, điền sẵn tên mới — thiệp mới tính giá như thiệp mới
+      const w = nameLockWant || {};
+      const u = new URL("./", location.href);
+      if (w.groom) u.searchParams.set("cr", w.groom);
+      if (w.bride) u.searchParams.set("cd", w.bride);
+      u.hash = "tao-thiep";
+      location.href = u.toString();
+    }
     function openInfoEditor() {
       if (isViewOnlyCard) return;
       IE_FIELDS.forEach((f) => {
@@ -3698,10 +3747,14 @@
       IE_FIELDS.forEach((f) => { const el = document.getElementById("ie-" + f); if (el) v[f] = el.value.trim(); });
       if (!v.groom || !v.bride) return showToastBar("Vui lòng nhập tên cô dâu và chú rể");
       if (!v.date) return showToastBar("Vui lòng chọn ngày cưới");
-      // Thiệp đã kích hoạt: không cho đổi sang tên cặp đôi khác (máy chủ cũng chặn)
-      if (cardStatus === "paid" && (nameDiff(currentCfg.groom, v.groom) > 2 || nameDiff(currentCfg.bride, v.bride) > 2)) {
-        return showToastBar("Thiệp đã kích hoạt chỉ sửa được lỗi nhỏ trong tên. Cần đổi tên, hãy liên hệ hỗ trợ.");
+      // Thiệp đã kích hoạt (mọi gói): không đổi được tên cô dâu chú rể — chỉ sửa dấu (máy chủ cũng chặn)
+      if (cardStatus === "paid") {
+        const lk = cardNameLock || { groom: currentCfg.groom, bride: currentCfg.bride, unlocked: false };
+        if (!lk.unlocked && (TW.normName(v.groom) !== TW.normName(lk.groom) || TW.normName(v.bride) !== TW.normName(lk.bride))) {
+          return openNameLockSheet(v, lk);
+        }
       }
+      if (TW.badName(v.groom) || TW.badName(v.bride)) return showToastBar(TW.BAD_NAMES_MSG);
       if (v.map && !/^https?:\/\//i.test(v.map)) return showToastBar("Link bản đồ phải bắt đầu bằng https://");
       const schedule = Array.from(document.querySelectorAll("#ie-schedule .ie-row")).map((row) => {
         const [t, n] = row.querySelectorAll("input");
@@ -3775,6 +3828,9 @@
     }
     function enterPreview() {
       if (isViewOnlyCard) return;
+      const rb = document.querySelector(".preview-ribbon");
+      if (rb) rb.textContent = cardStatus === "paid" ? "Bản xem trước · thiệp đã kích hoạt" : "Bản xem trước · chưa gửi cho khách được";
+      document.body.classList.toggle("card-unpaid", cardStatus !== "paid");
       persistStateNow(currentCfg);
       if (currentEditKey) syncCardToServer(currentCfg);      // lưu ngầm, không làm khách phải chờ
       isPreviewing = true;
@@ -3789,7 +3845,7 @@
       clearTimeout(splashTimers[0]); clearTimeout(splashTimers[1]); clearTimeout(splashTimers[2]);
       isOpeningSplash = false;
       closeCheckoutModal();
-      document.body.classList.remove("view-only-mode", "preview-mode");
+      document.body.classList.remove("view-only-mode", "preview-mode", "card-unpaid");
       const sp = document.getElementById("cover-splash");
       if (sp) sp.classList.add("hidden");
       document.documentElement.classList.remove("cover-lock");
@@ -3798,6 +3854,10 @@
 
     function openCheckoutModal() {
       if (isViewOnlyCard) return;
+      if (cardStatus !== "paid" && (TW.badName(currentCfg.groom) || TW.badName(currentCfg.bride))) {
+        showToastBar(TW.BAD_NAMES_MSG);
+        return openInfoEditor();
+      }
       const track = resolveTrackByIdOrFile(currentCfg.musicId, currentCfg.musicFile);
       const [yy, mm, dd] = String(currentCfg.date || "").split("-");
       document.getElementById("checkout-summary").innerHTML =
@@ -3845,9 +3905,9 @@
     let ckPlan = "le", ckAccount = null, ckOrder = null;
     function renderPlanChoices(acc) {
       const P = TW.CONFIG.PLANS, f = TW.fmtVnd;
-      // Giá khách quen chỉ khi thiệp này cùng chú rể hoặc cô dâu với 1 thiệp đã mua (máy chủ cũng tính như vậy)
+      // Giá khách quen chỉ khi thiệp này trùng CẢ tên chú rể và cô dâu với 1 thiệp đã mua (máy chủ cũng tính như vậy)
       const returning = !!(acc && (acc.cards || []).some((c) => c.id !== currentCfg.cardId && c.status === "paid"
-        && (nameDiff(c.groom, currentCfg.groom) <= 2 || nameDiff(c.bride, currentCfg.bride) <= 2)));
+        && TW.sameCouple(currentCfg.groom, currentCfg.bride, c.groom, c.bride)));
       const rows = [
         ["le", P.le.name, returning ? `<s>${f(P.le.price)}</s>${f(P.le.returning)}` : f(P.le.price),
           returning ? `Thiệp thêm cho cùng cặp đôi (giảm 79%) · ${P.le.store}` : `1 thiệp · ${P.le.store} · thiệp thứ 2 cùng cặp đôi chỉ ${f(P.le.returning)}`,
@@ -3897,7 +3957,7 @@
     // Gói Trọn Đời miễn phí cho cùng cô dâu chú rể (máy chủ kiểm tra lại)
     function vipCoversThisCard(acc) {
       const others = (acc.cards || []).filter((c) => c.id !== currentCfg.cardId && c.status === "paid");
-      return !others.length || others.some((c) => nameDiff(c.groom, currentCfg.groom) <= 2 || nameDiff(c.bride, currentCfg.bride) <= 2);
+      return !others.length || others.some((c) => TW.sameCouple(currentCfg.groom, currentCfg.bride, c.groom, c.bride));
     }
     async function saveCardBeforeActivate(btn, label) {
       btn.disabled = true; btn.textContent = "Đang lưu thiệp...";
@@ -4754,6 +4814,9 @@
             if (cloud && cloud.payload) {
               applyDraftToState(state, cloud.payload);
               cardStatus = cloud.status || "draft";
+              if (cardStatus === "paid") cardNameLock = {
+                groom: cloud.paid_groom || cloud.payload.groom || "", bride: cloud.paid_bride || cloud.payload.bride || "",
+                unlocked: !!cloud.names_unlocked };
               persistStateNow(state);
             }
           } catch (_) {}
@@ -4766,7 +4829,7 @@
       if (qs.get("mau") && (!cardIdFromUrl || qs.get("demo") === "1" || !state.templateId)) state.templateId = qs.get("mau").trim();
       if (qs.get("theme")) state.theme = qs.get("theme").trim();
       // Thông tin trên link chỉ dùng cho thiệp mẫu; thiệp thật luôn lấy theo dữ liệu đã lưu
-      if (!cardIdFromUrl) {
+      if (!cardIdFromUrl && !viewOnly) {   // thiệp xem (view=1) không nhận tên/ngày/địa điểm trên link → không tự chế thiệp miễn phí
         if (qs.get("cr")) state.groom = qs.get("cr").trim();
         if (qs.get("cd")) state.bride = qs.get("cd").trim();
         if (qs.get("ngay")) state.date = qs.get("ngay").trim();
