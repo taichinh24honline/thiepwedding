@@ -74,6 +74,53 @@ async function fetchWithTimeout(url, opts, ms) {
   finally { clearTimeout(t); }
 }
 
+// ftid "0xAAA:0xBBB" → cid (số thập phân) = mã riêng của đúng địa điểm trên Google Maps
+function cidFromFtid(ftid) {
+  const m = String(ftid || "").match(/^0x[0-9a-f]+:0x([0-9a-f]+)$/i);
+  if (!m) return "";
+  try { return BigInt("0x" + m[1]).toString(); } catch (_) { return ""; }
+}
+// Khung nhìn mặc định khi Google không nhận ra (máy chủ ở Mỹ) → không tin toạ độ này
+const looksDefaultUS = (p) => p && p.lat > 24 && p.lat < 50 && p.lng > -125 && p.lng < -66;
+function centerFromHtml(html) {
+  const h = String(html || "");
+  let m;
+  if ((m = h.match(/center=(-?\d+\.\d+)(?:%2C|,)(-?\d+\.\d+)/))) { const r = okLatLng(m[1], m[2]); if (r) return r; }
+  // window.APP_INITIALIZATION_STATE=[[[độ cao, KINH ĐỘ, VĨ ĐỘ], ...
+  if ((m = h.match(/APP_INITIALIZATION_STATE=\[\[\[(-?\d+(?:\.\d+)?),(-?\d+\.\d+),(-?\d+\.\d+)\]/))) { const r = okLatLng(m[3], m[2]); if (r) return r; }
+  return null;
+}
+// Mở trang địa điểm theo cid để lấy đúng toạ độ ghim (link chia sẻ từ app Google Maps trên iPhone)
+async function locateByCid(cid) {
+  let url = `https://www.google.com/maps?cid=${cid}&hl=vi&gl=vn`;
+  for (let i = 0; i < 4; i++) {
+    const direct = fromUrl(url);
+    if (direct) return direct;
+    const r = await fetchWithTimeout(url, {
+      redirect: "manual",
+      headers: { "User-Agent": UA, "Accept-Language": "vi,en;q=0.8", Accept: "text/html" }
+    }, 7000);
+    const loc = r.headers.get("location");
+    if (r.status >= 300 && r.status < 400 && loc) {
+      url = new URL(loc, url).toString();
+      try {
+        const nu = new URL(url);
+        if (/^consent\./i.test(nu.hostname) && nu.searchParams.get("continue")) url = nu.searchParams.get("continue");
+      } catch (_) {}
+      const vp = viewportFromUrl(url);
+      if (vp && !fromUrl(url) && /\/maps\/place\//.test(url) && !looksDefaultUS(vp)) return vp;
+      continue;
+    }
+    const html = r.ok ? (await r.text()).slice(0, 2000000) : "";
+    const pin = fromHtml(html);
+    if (pin) return pin;
+    const c = centerFromHtml(html);
+    if (c && !looksDefaultUS(c)) return c;
+    return null;
+  }
+  return null;
+}
+
 async function resolve(input) {
   let url = String(input || "").trim();
   if (!/^https?:\/\//i.test(url)) url = "https://" + url;
@@ -92,7 +139,15 @@ async function resolve(input) {
     const isPlace = /\/maps\/place\//i.test(u.pathname);
     const name0 = nameFromUrl(url);
     if (name0 && !isPlace && !/goo\.gl$|^g\.co$/i.test(u.hostname)) {
-      return { ok: true, via: "name", q: name0, ftid: ftidFromUrl(url), finalUrl: url };
+      // Link chia sẻ từ app (có ftid) → tra đúng địa điểm theo mã cid, không tìm theo tên (dễ ra cả thị xã)
+      const cid = cidFromFtid(ftidFromUrl(url));
+      if (cid) {
+        try {
+          const p = await locateByCid(cid);
+          if (p) return Object.assign({ ok: true, via: "cid", q: name0, cid, finalUrl: url }, p);
+        } catch (_) {}
+      }
+      return { ok: true, via: "name", q: name0, ftid: ftidFromUrl(url), cid, finalUrl: url };
     }
 
     const r = await fetchWithTimeout(withVN(url), {
@@ -118,7 +173,16 @@ async function resolve(input) {
       if (vp) return Object.assign({ ok: true, via: "viewport", finalUrl: url }, vp);
     }
     const q = nameFromUrl(url);
-    if (q) return { ok: true, via: "name", q, ftid: ftidFromUrl(url), finalUrl: url };
+    if (q) {
+      const cid = cidFromFtid(ftidFromUrl(url));
+      if (cid) {
+        try {
+          const p = await locateByCid(cid);
+          if (p) return Object.assign({ ok: true, via: "cid", q, cid, finalUrl: url }, p);
+        } catch (_) {}
+      }
+      return { ok: true, via: "name", q, ftid: ftidFromUrl(url), cid, finalUrl: url };
+    }
     return { ok: false, error: "Không tìm thấy vị trí trong link", finalUrl: url };
   }
   return { ok: false, error: "Link chuyển tiếp quá nhiều lần", hops };
@@ -144,4 +208,4 @@ module.exports = async function handler(req, res) {
 };
 
 // Dùng cho kiểm thử
-module.exports._internal = { resolve, fromUrl, fromHtml, nameFromUrl };
+module.exports._internal = { resolve, fromUrl, fromHtml, nameFromUrl, cidFromFtid, centerFromHtml, locateByCid };
