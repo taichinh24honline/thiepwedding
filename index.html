@@ -9,7 +9,7 @@
   <meta name="description" content="Tạo thiệp cưới online đẹp trong vài phút: ảnh cưới, nhạc nền, bản đồ, mã QR mừng cưới, xác nhận tham dự. Gửi khách bằng một đường link." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Be+Vietnam+Pro:wght@400;500;600;700&family=Great+Vibes&family=Dancing+Script:wght@500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Be+Vietnam+Pro:wght@400;500;600;700&family=Great+Vibes&family=Dancing+Script:wght@500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Montserrat:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #f6f0e6;
@@ -443,6 +443,56 @@
     .acc-btn { margin-left: auto; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(201, 166, 107, .7); background: #fffaf0; color: #85622f; font-size: 12px; font-weight: 700; text-decoration: none; white-space: nowrap; }
     .acc-btn[hidden] { display: none; }
     .back-btn.show ~ .acc-btn { display: none; }
+  
+    /* Ảnh xem trước từng mẫu — vẽ bằng HTML để luôn khớp mẫu thật */
+    .mini { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; }
+    .mini .mb { position: absolute; display: block; background: center / contain no-repeat; pointer-events: none; }
+    .mini .mc { position: relative; z-index: 1; width: 62%; max-width: 230px; padding: 20px 10px 18px; text-align: center; }
+    .mini .mc-k { font-size: 7.5px; letter-spacing: 2.4px; text-transform: uppercase; font-weight: 600; margin-bottom: 4px; }
+    .mini .mc-n { font-family: 'Great Vibes', cursive; font-size: 30px; line-height: 1.1; }
+    .mini .mc-a { font-family: 'Great Vibes', cursive; font-size: 20px; line-height: 1; }
+    .mini .mc-d { font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 13px; margin-top: 6px; letter-spacing: .5px; }
+    .mini .mc-seal { display: none; }
+    .mini-mau-1 { background: linear-gradient(160deg, #eee1c8, #c9a878); }
+    .mini-mau-1 .mc { background: linear-gradient(rgba(255,253,249,.3), rgba(255,253,249,.3)), url("nen-da.webp") center / cover; border-radius: 10px; box-shadow: 0 14px 28px rgba(92,66,36,.3); color: #8f6c3c; }
+    .mini-mau-1 .mc-k { color: #6b5a4b; }
+    .mini-mau-1 .mb1 { width: 70px; height: 80px; left: calc(19% - 14px); top: 18px; background-image: url("canh-la-2.webp"); transform: scaleY(-1); z-index: 2; }
+    .mini-mau-1 .mb2 { width: 64px; height: 100px; right: calc(19% - 12px); bottom: 14px; background-image: url("canh-la-1.webp"); z-index: 2; }
+    .mini-mau-2 { background: url("mau/do-hoa-van.svg") 0 0 / 90px, radial-gradient(120% 80% at 50% 28%, #c3292b, #8d1418 60%, #5e0b0e); }
+    .mini-mau-2 .mc { background: linear-gradient(170deg, #b82226, #8f161a); border: 2px solid #e2b85c; border-radius: 4px; color: #f6d58a; box-shadow: 0 0 0 4px rgba(226,184,92,.2), 0 14px 28px rgba(40,0,0,.5); }
+    .mini-mau-2 .mc-seal { display: grid; place-items: center; width: 40px; height: 40px; margin: 0 auto 4px; border: 1.5px solid #e8c26a; border-radius: 50%; font-size: 24px; color: #f6d58a; }
+    .mini-mau-2 .mc-seal::before { content: "囍"; }
+    .mini-mau-2 .mc-k { color: #f6dfae; }
+    .mini-mau-2 .mc-n { font-family: 'Playfair Display', serif; font-style: italic; font-size: 21px; }
+    .mini-mau-2 .mc-a { color: #f0c766; }
+    .mini-mau-2 .mc-d { color: #fbe9c4; }
+    .mini-mau-2 .mb1, .mini-mau-2 .mb2 { width: 30px; height: 74px; top: -8px; background-image: url("mau/do-den-long.svg"); }
+    .mini-mau-2 .mb1 { left: 10%; } .mini-mau-2 .mb2 { right: 10%; }
+    .mini-mau-3 { background: radial-gradient(60% 40% at 12% 14%, rgba(159,180,154,.5), transparent 70%), radial-gradient(55% 40% at 90% 88%, rgba(183,199,174,.6), transparent 70%), linear-gradient(180deg, #f2f4ee, #e1e8dc); }
+    .mini-mau-3 .mc { background: #fbfcf8; border: 1px solid #b9c8b1; border-radius: 120px 120px 12px 12px; color: #4f6b55; box-shadow: 0 14px 28px rgba(63,80,63,.2); padding-top: 16px; }
+    .mini-mau-3 .mc-seal { display: block; width: 62px; height: 74px; margin: 0 auto 6px; border-radius: 31px 31px 6px 6px; border: 3px solid #fff; background: linear-gradient(160deg, #c6d3bd, #8aa58a); box-shadow: 0 0 0 1px #c6d3bd; }
+    .mini-mau-3 .mc-k { color: #6f7d6c; }
+    .mini-mau-3 .mc-a { color: #8fa58b; }
+    .mini-mau-3 .mc-d { color: #3f4a3f; }
+    .mini-mau-3 .mb1 { width: 74px; height: 90px; left: 6%; top: 6px; background-image: url("mau/sage-la-2.svg"); transform: scaleY(-1); z-index: 2; }
+    .mini-mau-3 .mb2 { width: 66px; height: 110px; right: 6%; bottom: 4px; background-image: url("mau/sage-la-1.svg"); z-index: 2; }
+    .mini-mau-4 { background: radial-gradient(circle, rgba(255,255,255,.6) 0 2px, transparent 2.5px) 0 0 / 22px 22px, linear-gradient(165deg, #fdeef1, #f9d5dc 55%, #f3bcc8); }
+    .mini-mau-4 .mc { background: #fffafb; border-radius: 22px; color: #c25a72; box-shadow: 0 14px 28px rgba(194,90,114,.22); outline: 1.5px dashed rgba(231,149,164,.7); outline-offset: -7px; }
+    .mini-mau-4 .mc-seal { display: block; width: 56px; height: 56px; margin: 6px auto 6px; border-radius: 50%; border: 3px solid #fff; background: linear-gradient(160deg, #fbd9de, #efa6b2); box-shadow: 0 0 0 1.5px #f4b9c2; position: relative; }
+    .mini-mau-4 .mc-seal::before { content: ""; position: absolute; left: 50%; top: -14px; width: 46px; height: 30px; transform: translateX(-50%); background: url("mau/hong-no.svg") center / contain no-repeat; }
+    .mini-mau-4 .mc-k { color: #b14a63; }
+    .mini-mau-4 .mc-n, .mini-mau-4 .mc-a { font-family: 'Dancing Script', cursive; font-weight: 600; }
+    .mini-mau-4 .mc-n { font-size: 25px; }
+    .mini-mau-4 .mc-a { color: #e795a4; }
+    .mini-mau-4 .mc-d { color: #6d4650; }
+    .mini-mau-4 .mb1 { width: 70px; height: 84px; left: 6%; top: 8px; background-image: url("mau/hong-hoa-2.svg"); transform: scaleY(-1); z-index: 2; }
+    .mini-mau-4 .mb2 { width: 64px; height: 104px; right: 6%; bottom: 6px; background-image: url("mau/hong-hoa-1.svg"); z-index: 2; }
+    .mini-mau-5 { background: linear-gradient(180deg, rgba(0,0,0,.05), rgba(0,0,0,.72)), url("https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=700&q=80") center / cover; place-items: end start; }
+    .mini-mau-5 .mc { text-align: left; color: #fff; width: auto; padding: 0 0 20px 22px; }
+    .mini-mau-5 .mc-k { color: rgba(255,255,255,.85); letter-spacing: 3px; }
+    .mini-mau-5 .mc-n { font-family: 'Playfair Display', serif; text-transform: uppercase; letter-spacing: 2px; font-size: 21px; }
+    .mini-mau-5 .mc-a { font-family: 'Playfair Display', serif; font-style: italic; font-size: 15px; opacity: .85; }
+    .mini-mau-5 .mc-d { font-family: 'Montserrat', sans-serif; font-weight: 500; font-size: 10px; letter-spacing: 3px; margin-top: 10px; }
   </style>
 </head>
 <body>
@@ -988,14 +1038,16 @@
   <script src="cloud.js"></script>
   <script>
     const TEMPLATE_LIST = [
-      {
-        id: "m1",
-        target: "thiep-1.html",
-        badge: "Mẫu 01 • Kem Ngà Editorial",
-        title: "Giấy Kem & Hoa Khô",
-        desc: "Nền giấy kem nhã nhặn, ảnh polaroid kèm dấu sáp, album 10 ảnh trượt xếp lớp, lịch ngày cưới, bản đồ chỉ đường, dress code & lịch trình.",
-        cover: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=700&q=80"
-      }
+      { id: "m1", templateId: "mau-1", target: "thiep-1.html", badge: "Mẫu 01 • Kem Ngà Cẩm Thạch", title: "Đá Cẩm Thạch & Cành Vàng",
+        desc: "Nền đá cẩm thạch vân vàng, cành lá vàng đung đưa, ảnh polaroid kèm dấu sáp — sang trọng, ấm áp." },
+      { id: "m2", templateId: "mau-2", target: "thiep-1.html", badge: "Mẫu 02 • Truyền Thống", title: "Đỏ Song Hỷ",
+        desc: "Đỏ thắm và vàng kim, chữ Hỷ, mây lành, đèn lồng đung đưa — trang trọng cho lễ vu quy, lễ thành hôn." },
+      { id: "m3", templateId: "mau-3", target: "thiep-1.html", badge: "Mẫu 03 • Thiên Nhiên", title: "Sage Hoa Lá",
+        desc: "Xanh sage dịu mắt, lá bạch đàn màu nước, khung ảnh vòm — nhẹ nhàng kiểu tiệc sân vườn." },
+      { id: "m4", templateId: "mau-4", target: "thiep-1.html", badge: "Mẫu 04 • Lãng Mạn", title: "Hồng Pastel",
+        desc: "Hồng phấn, hoa hồng, nơ ruy băng, ảnh tròn — ngọt ngào, trẻ trung." },
+      { id: "m5", templateId: "mau-5", target: "thiep-1.html", badge: "Mẫu 05 • Hiện Đại", title: "Trắng Tối Giản",
+        desc: "Ảnh cưới tràn màn hình, chữ in thanh lịch, đen trắng kiểu tạp chí — hiện đại, tinh tế." }
     ];
 
     const MUSIC_LIBRARY = [
@@ -1198,6 +1250,7 @@
       const id = String((TW.CONFIG && TW.CONFIG.SAMPLE_CARD_ID) || "").trim();
       const q = new URLSearchParams({ view: "1" });
       if (id) q.set("id", id);
+      q.set("mau", tpl.templateId); q.set("demo", "1");
       return `${tpl.target}?${q.toString()}`;
     }
 
@@ -1304,7 +1357,11 @@
       box.innerHTML = TEMPLATE_LIST.map((tpl, idx) => `
         <article class="tpl-card">
           <div class="tpl-thumb">
-            <img src="${tpl.cover}" alt="${tpl.title}" />
+            <div class="mini mini-${tpl.templateId}" aria-hidden="true">
+              <i class="mb mb1"></i><i class="mb mb2"></i>
+              <div class="mc"><div class="mc-seal"></div><div class="mc-k">Thiệp mời đám cưới</div>
+                <div class="mc-n">Hoàng Nam</div><div class="mc-a">&amp;</div><div class="mc-n">Thảo Vy</div><div class="mc-d">03 · 01 · 2026</div></div>
+            </div>
             <span class="tpl-badge">${tpl.badge}</span>
           </div>
           <div class="tpl-body">
@@ -1578,6 +1635,7 @@
       const baseHref = window.location.href.split("#")[0];
       const nextUrl = new URL(targetFile, baseHref);
       if (payload.cardId) nextUrl.searchParams.set("id", payload.cardId);
+      if (payload.templateId) nextUrl.searchParams.set("mau", payload.templateId);
       if (payload.musicId) nextUrl.searchParams.set("nhac", payload.musicId);
       if (payload.openSfxId) nextUrl.searchParams.set("amthanh", payload.openSfxId);
       return nextUrl.toString();
@@ -1706,6 +1764,7 @@
         accBride: document.getElementById("f-acc-bride").value.trim(),
         holderBride: document.getElementById("f-holder-bride").value.trim(),
         qrBride: qrBrideData,
+        templateId: (activeTpl && activeTpl.templateId) || "mau-1",
         musicId: chosenMusic.id,
         musicFile: chosenMusic.file,
         musicTitle: chosenMusic.title,

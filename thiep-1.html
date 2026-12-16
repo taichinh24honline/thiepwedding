@@ -6,9 +6,19 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Wedding Invitation — Thiệp Cưới</title>
+  <script>
+    // Chọn mẫu thiệp NGAY khi mở (trước khi vẽ trang): nhớ trên máy → tham số ?mau= → mặc định
+    (function () {
+      var q = new URLSearchParams(location.search), id = (q.get("id") || "").trim(), ok = /^mau-[1-5]$/, t = "";
+      try { t = localStorage.getItem("tw_tpl_" + id) || ""; } catch (e) {}
+      var m = (q.get("mau") || "").trim();
+      if (!id || q.get("demo") === "1" || !ok.test(t)) t = ok.test(m) ? m : t;
+      document.documentElement.setAttribute("data-tpl", ok.test(t) ? t : "mau-1");
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Be+Vietnam+Pro:wght@400;500;600;700&family=Great+Vibes&family=Dancing+Script:wght@500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Be+Vietnam+Pro:wght@400;500;600;700&family=Great+Vibes&family=Dancing+Script:wght@500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-outer: #efe8de;
@@ -1018,6 +1028,322 @@
     .ck-vip-btn:active { background: linear-gradient(135deg, #c9a55a, #8f6a2c); }
     .ck-vip-btn svg .fill { fill: currentColor; stroke: currentColor; }
     .ck-outline-btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  
+    /* =====================================================================
+       MẪU THIỆP — mỗi mẫu đổi màu, kiểu chữ, hoạ tiết, bìa và thứ tự các phần
+       (mau-1 = Kem Ngà Cẩm Thạch: giữ nguyên giao diện ở trên)
+       ===================================================================== */
+    .splash-photo, .tpl-hang, .tpl-corners, .tpl-seal { display: none; }
+    html:not([data-tpl="mau-1"]) #main-page-frame { display: flex; flex-direction: column; }
+    html:not([data-tpl="mau-1"]) #main-page-frame > [data-sec] { order: 50; }
+    html:not([data-tpl="mau-1"]) #main-page-frame > [data-sec="hero"] { order: 0; }
+    html:not([data-tpl="mau-1"]) #main-page-frame > [data-sec="credit"] { order: 99; align-self: center; }
+    html:not([data-tpl="mau-1"]) #main-page-frame > [data-sec="guestbook"] { order: 90; }
+    html:not([data-tpl="mau-1"]) #main-page-frame > [data-sec="gift"] { order: 80; }
+
+    /* ---------- MẪU 2 · ĐỎ SONG HỶ ---------- */
+    html[data-tpl="mau-2"], html[data-tpl="mau-2"] body { background: #6f0f12; }
+    html[data-tpl="mau-2"] #cover-splash {
+      background: url("mau/do-hoa-van.svg") 0 0 / 120px 120px,
+        radial-gradient(120% 80% at 50% 28%, #c3292b 0%, #8d1418 58%, #5e0b0e 100%);
+    }
+    html[data-tpl="mau-2"] #cover-splash .cover-card-shell {
+      background: url("mau/do-hoa-van.svg") 0 0 / 110px 110px, linear-gradient(170deg, #b82226, #8f161a);
+      border: 2px solid #e2b85c; border-radius: 6px; max-width: 330px; padding: 46px 24px 46px;
+      box-shadow: 0 30px 60px rgba(40, 0, 0, .55), 0 0 0 6px rgba(226, 184, 92, .18);
+    }
+    html[data-tpl="mau-2"] #cover-splash .cover-card-shell::before { display: block; inset: 7px; border-radius: 3px; border: 1px solid rgba(246, 214, 138, .75); }
+    html[data-tpl="mau-2"] #cover-splash .cover-branch,
+    html[data-tpl="mau-2"] #cover-splash .cover-heart-ring,
+    html[data-tpl="mau-2"] #cover-splash .cover-ornament-line { display: none; }
+    html[data-tpl="mau-2"] .tpl-corners { display: block; position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+    html[data-tpl="mau-2"] .tpl-corners span { position: absolute; width: 92px; height: 82px; background: url("mau/do-may.svg") center / contain no-repeat; opacity: .95; }
+    html[data-tpl="mau-2"] .tpl-corners .c1 { top: 10px; left: 8px; transform: scale(-1, -1); }
+    html[data-tpl="mau-2"] .tpl-corners .c2 { top: 10px; right: 8px; transform: scaleY(-1); }
+    html[data-tpl="mau-2"] .tpl-corners .c3 { bottom: 10px; left: 8px; transform: scaleX(-1); }
+    html[data-tpl="mau-2"] .tpl-corners .c4 { bottom: 10px; right: 8px; }
+    html[data-tpl="mau-2"] .tpl-seal { display: block; margin: 0 auto 2px; }
+    html[data-tpl="mau-2"] .tpl-seal span { display: grid; place-items: center; width: 84px; height: 84px; margin: 0 auto; border-radius: 50%;
+      border: 2px solid #e8c26a; box-shadow: inset 0 0 0 4px rgba(246, 214, 138, .25);
+      font-family: "Noto Serif SC", "PingFang SC", "Songti SC", serif; font-size: 50px; line-height: 1; color: #f6d58a; text-shadow: 0 2px 6px rgba(60, 0, 0, .5); }
+    html[data-tpl="mau-2"] .tpl-seal span::before { content: "囍"; }
+    html[data-tpl="mau-2"] #cover-splash .cover-kicker { color: #f6dfae; }
+    html[data-tpl="mau-2"] #cover-splash .cover-names-serif { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 500;
+      font-size: clamp(30px, 9.4vw, 38px); color: #f6d58a; text-shadow: 0 2px 8px rgba(60, 0, 0, .45); }
+    html[data-tpl="mau-2"] #cover-splash .cover-amp-small { color: #f0c766; }
+    html[data-tpl="mau-2"] #cover-splash .cover-date-row,
+    html[data-tpl="mau-2"] #cover-splash .cover-date-label { color: #fbe9c4; }
+    html[data-tpl="mau-2"] #cover-splash .cover-invite-label { color: #f6d58a; text-shadow: none; }
+    html[data-tpl="mau-2"] .cover-guest-name { color: #ffe6a6; }
+    html[data-tpl="mau-2"] #cover-splash .open-card-cta { background: linear-gradient(135deg, #f8dc8e, #d6a84a 55%, #b9873a); color: #7a1014; text-shadow: none;
+      box-shadow: 0 12px 24px rgba(40, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .5); }
+    html[data-tpl="mau-2"] .tpl-hang { display: block; position: absolute; top: 0; left: 0; right: 0; height: 0; z-index: 2; pointer-events: none; }
+    html[data-tpl="mau-2"] .tpl-hang span { position: absolute; top: -20px; width: 46px; height: 110px; background: url("mau/do-den-long.svg") top center / contain no-repeat;
+      transform-origin: 50% 0; animation: lanternSway 4.6s ease-in-out infinite; }
+    html[data-tpl="mau-2"] .tpl-hang .h1 { left: 6%; }
+    html[data-tpl="mau-2"] .tpl-hang .h2 { right: 6%; animation-delay: -2.1s; animation-duration: 5.2s; }
+    @keyframes lanternSway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+    html[data-tpl="mau-2"] .tpl-hang-hero span { top: -26px; width: 40px; height: 96px; }
+    html[data-tpl="mau-2"] .tpl-hang-hero .h1 { left: -6px; }
+    html[data-tpl="mau-2"] .tpl-hang-hero .h2 { right: -6px; }
+    html[data-tpl="mau-2"] #main-page-frame {
+      --gold-ink: #a3201f; --gold-deep: #8e1b1b; --brown-ink: #5a2a20; --brown-soft: #8a5a48;
+      background: url("mau/do-hoa-van.svg") 0 0 / 120px 120px, linear-gradient(180deg, #a81e23 0%, #8a1519 100%);
+    }
+    html[data-tpl="mau-2"] #main-page-frame .hero-section { padding-top: 64px; }
+    html[data-tpl="mau-2"] #main-page-frame .hero-kicker span { color: #f6dfae; }
+    html[data-tpl="mau-2"] #main-page-frame .couple-title { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 500; color: #f6d58a;
+      font-size: clamp(32px, 10vw, 42px); text-shadow: 0 2px 8px rgba(50, 0, 0, .45); }
+    html[data-tpl="mau-2"] #main-page-frame .couple-title .amp-gold { color: #f0c766; }
+    html[data-tpl="mau-2"] #main-page-frame .hero-date-row,
+    html[data-tpl="mau-2"] #main-page-frame .hero-section .cover-sub-line { color: #fbe9c4; }
+    html[data-tpl="mau-2"] #main-page-frame .hero-invite { color: #f6d58a; text-shadow: none; }
+    html[data-tpl="mau-2"] #main-page-frame .guest-tag { color: #ffe6a6; text-shadow: 0 2px 8px rgba(50, 0, 0, .4); }
+    html[data-tpl="mau-2"] #main-page-frame .polaroid-card { transform: none; padding: 6px; background: linear-gradient(135deg, #f8dc8e, #c9973f); box-shadow: 0 18px 34px rgba(40, 0, 0, .45); }
+    html[data-tpl="mau-2"] #main-page-frame .washi-tape { display: none; }
+    html[data-tpl="mau-2"] #main-page-frame .wax-seal-btn { background: radial-gradient(circle at 35% 30%, #e23b35, #8e1418); border: 2px solid #f0c766; color: #f6d58a; }
+    html[data-tpl="mau-2"] #main-page-frame .cream-card { background: #fff8ea; border: 2px solid #d9ae55; border-radius: 10px; padding: 30px 16px 22px;
+      box-shadow: 0 0 0 4px #fff8ea, 0 0 0 5px rgba(217, 174, 85, .7), 0 14px 30px rgba(40, 0, 0, .35); margin-top: 26px; }
+    html[data-tpl="mau-2"] #main-page-frame .card-heading { font-family: 'Playfair Display', serif; font-weight: 600; color: #a3201f; font-size: 20px; letter-spacing: 1.6px; text-shadow: none; }
+    html[data-tpl="mau-2"] #main-page-frame .card-heading::before { content: "囍"; display: block; margin: 0 auto 4px; font-family: "Noto Serif SC", "PingFang SC", serif;
+      font-size: 22px; letter-spacing: 0; color: #c9973f; }
+    html[data-tpl="mau-2"] #main-page-frame .card-heading::after { background:
+        radial-gradient(circle, #c9973f 0 2.4px, transparent 2.8px) center / 10px 10px no-repeat,
+        linear-gradient(90deg, transparent, #c9973f) left center / 44px 1px no-repeat,
+        linear-gradient(270deg, transparent, #c9973f) right center / 44px 1px no-repeat; }
+    html[data-tpl="mau-2"] #main-page-frame .big-couple-name { font-family: 'Playfair Display', serif; font-style: italic; font-size: clamp(28px, 8.4vw, 34px); color: #a3201f; text-shadow: none; }
+    html[data-tpl="mau-2"] #main-page-frame .rsvp-pill-btn,
+    html[data-tpl="mau-2"] #main-page-frame .qr-view-btn { background: linear-gradient(135deg, #c8282c, #8e1418); color: #fbe9c4; box-shadow: 0 6px 16px rgba(142, 20, 24, .3); }
+    html[data-tpl="mau-2"] #main-page-frame .cal-cell.heart-day { background: linear-gradient(135deg, #d6352f, #8e1418); }
+    html[data-tpl="mau-2"] #main-page-frame .calendar-panel { background: #fffdf6; }
+    html[data-tpl="mau-2"] #main-page-frame .gb-form, html[data-tpl="mau-2"] #main-page-frame .gb-item { background: #fffdf6; }
+    html[data-tpl="mau-2"] #main-page-frame .gb-sub, html[data-tpl="mau-2"] #main-page-frame .gb-name { color: #a3201f; }
+    html[data-tpl="mau-2"] #main-page-frame .site-credit { color: #f6dfae; }
+    html[data-tpl="mau-2"] .fab-btn { background: linear-gradient(135deg, #c8282c, #8e1418) !important; box-shadow: 0 0 0 2px #e2b85c, 0 8px 18px rgba(40, 0, 0, .35) !important; }
+    html[data-tpl="mau-2"] #main-page-frame > [data-sec="family"] { order: 10; }
+    html[data-tpl="mau-2"] #main-page-frame > [data-sec="party"] { order: 20; }
+    html[data-tpl="mau-2"] #main-page-frame > [data-sec="venue"] { order: 30; }
+    html[data-tpl="mau-2"] #main-page-frame > [data-sec="album"] { order: 40; }
+    html[data-tpl="mau-2"] .petal-leaf { background: rgba(246, 213, 138, .75) !important; }
+
+    /* ---------- MẪU 3 · SAGE HOA LÁ ---------- */
+    html[data-tpl="mau-3"], html[data-tpl="mau-3"] body { background: #e9eee4; }
+    html[data-tpl="mau-3"] #cover-splash {
+      background:
+        radial-gradient(60% 40% at 12% 14%, rgba(159, 180, 154, .45), transparent 70%),
+        radial-gradient(55% 40% at 90% 88%, rgba(183, 199, 174, .55), transparent 70%),
+        radial-gradient(40% 30% at 85% 10%, rgba(227, 214, 186, .5), transparent 70%),
+        linear-gradient(180deg, #f2f4ee, #e1e8dc);
+    }
+    html[data-tpl="mau-3"] #cover-splash .cover-card-shell {
+      background: radial-gradient(120% 60% at 50% 0%, #ffffff, #f7f9f4 70%, #eef2ea);
+      border: 1px solid #b9c8b1; border-radius: 170px 170px 20px 20px; max-width: 320px; padding: 34px 22px 44px;
+      box-shadow: 0 26px 54px rgba(63, 80, 63, .22);
+    }
+    html[data-tpl="mau-3"] #cover-splash .cover-card-shell::before { display: block; inset: 8px; border-radius: 162px 162px 14px 14px; border: 1px solid rgba(143, 165, 139, .55); }
+    html[data-tpl="mau-3"] #cover-splash .cover-heart-ring,
+    html[data-tpl="mau-3"] #cover-splash .cover-ornament-line { display: none; }
+    html[data-tpl="mau-3"] .tpl-seal { display: block; }
+    html[data-tpl="mau-3"] .tpl-seal span { display: block; width: 150px; height: 186px; margin: 0 auto 10px; border-radius: 75px 75px 10px 10px; border: 5px solid #fff;
+      background: var(--cover-photo, none) center / cover no-repeat, linear-gradient(160deg, #c6d3bd, #8aa58a);
+      box-shadow: 0 10px 24px rgba(63, 80, 63, .25), 0 0 0 1px #c6d3bd; }
+    html[data-tpl="mau-3"] #cover-splash .cover-kicker { color: #6f7d6c; }
+    html[data-tpl="mau-3"] #cover-splash .cover-kicker::before, html[data-tpl="mau-3"] #cover-splash .cover-kicker::after,
+    html[data-tpl="mau-3"] #cover-splash .cover-amp-small::before, html[data-tpl="mau-3"] #cover-splash .cover-amp-small::after { background: linear-gradient(90deg, transparent, #8fa58b); }
+    html[data-tpl="mau-3"] #cover-splash .cover-names-serif { color: #4f6b55; font-size: clamp(34px, 10.6vw, 42px); text-shadow: none; }
+    html[data-tpl="mau-3"] #cover-splash .cover-amp-small { color: #8fa58b; }
+    html[data-tpl="mau-3"] #cover-splash .cover-date-row, html[data-tpl="mau-3"] #cover-splash .cover-date-label { color: #3f4a3f; }
+    html[data-tpl="mau-3"] #cover-splash .cover-invite-label, html[data-tpl="mau-3"] .cover-guest-name { color: #5f7d63; text-shadow: none; }
+    html[data-tpl="mau-3"] #cover-splash .open-card-cta { background: linear-gradient(135deg, #8fa58b, #5f7d63); color: #fbfcf8; box-shadow: 0 12px 22px rgba(63, 80, 63, .28); }
+    html[data-tpl="mau-3"] #main-page-frame {
+      --gold-ink: #5f7d63; --gold-deep: #4f6b55; --brown-ink: #3f4a3f; --brown-soft: #6f7d6c;
+      background:
+        radial-gradient(70% 22% at 0% 6%, rgba(159, 180, 154, .30), transparent 70%),
+        radial-gradient(60% 18% at 100% 30%, rgba(183, 199, 174, .30), transparent 70%),
+        radial-gradient(70% 20% at 0% 62%, rgba(227, 214, 186, .35), transparent 70%),
+        radial-gradient(60% 20% at 100% 90%, rgba(159, 180, 154, .28), transparent 70%),
+        #f6f8f2;
+    }
+    html[data-tpl="mau-3"] #main-page-frame .couple-title { color: #4f6b55; text-shadow: none; }
+    html[data-tpl="mau-3"] #main-page-frame .couple-title .amp-gold { color: #8fa58b; }
+    html[data-tpl="mau-3"] #main-page-frame .couple-title .amp-gold::before, html[data-tpl="mau-3"] #main-page-frame .couple-title .amp-gold::after,
+    html[data-tpl="mau-3"] #main-page-frame .hero-kicker::before, html[data-tpl="mau-3"] #main-page-frame .hero-kicker::after { background: linear-gradient(90deg, transparent, #8fa58b); }
+    html[data-tpl="mau-3"] #main-page-frame .polaroid-card { transform: none; padding: 7px; border-radius: 140px 140px 14px 14px; box-shadow: 0 16px 30px rgba(63, 80, 63, .2); }
+    html[data-tpl="mau-3"] #main-page-frame .polaroid-frame-crop { border-radius: 133px 133px 9px 9px; }
+    html[data-tpl="mau-3"] #main-page-frame .washi-tape { display: none; }
+    html[data-tpl="mau-3"] #main-page-frame .wax-seal-btn { background: radial-gradient(circle at 35% 30%, #a9bfa3, #5f7d63); color: #fff; }
+    html[data-tpl="mau-3"] #main-page-frame .card-heading { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 600; text-transform: none;
+      letter-spacing: .6px; font-size: 30px; color: #4f6b55; text-shadow: none; }
+    html[data-tpl="mau-3"] #main-page-frame .card-heading::after { width: 120px; height: 18px; background: url("mau/sage-la-2.svg") center / contain no-repeat; transform: rotate(90deg) scale(.32, 2.6); }
+    html[data-tpl="mau-3"] #main-page-frame .cal-cell.heart-day { background: linear-gradient(135deg, #8fa58b, #5f7d63); }
+    html[data-tpl="mau-3"] #main-page-frame .rsvp-pill-btn, html[data-tpl="mau-3"] #main-page-frame .qr-view-btn { background: linear-gradient(135deg, #8fa58b, #5f7d63); box-shadow: 0 6px 16px rgba(63, 80, 63, .25); }
+    html[data-tpl="mau-3"] #main-page-frame .guest-tag { color: #4f6b55; background: linear-gradient(90deg, transparent, rgba(143,165,139,.9) 22%, rgba(143,165,139,.9) 78%, transparent) center bottom / 100% 1px no-repeat; }
+    html[data-tpl="mau-3"] #main-page-frame .guest-tag::after { background: #8fa58b; }
+    html[data-tpl="mau-3"] #main-page-frame .gb-sub, html[data-tpl="mau-3"] #main-page-frame .gb-name { color: #5f7d63; }
+    html[data-tpl="mau-3"] #main-page-frame .gb-item::before { color: #8fa58b; }
+    html[data-tpl="mau-3"] .fab-btn { background: linear-gradient(135deg, #8fa58b, #5f7d63) !important; }
+    html[data-tpl="mau-3"] #main-page-frame > [data-sec="album"] { order: 10; }
+    html[data-tpl="mau-3"] #main-page-frame > [data-sec="family"] { order: 20; }
+    html[data-tpl="mau-3"] #main-page-frame > [data-sec="party"] { order: 30; }
+    html[data-tpl="mau-3"] #main-page-frame > [data-sec="venue"] { order: 40; }
+    html[data-tpl="mau-3"] .petal-leaf { background: rgba(143, 165, 139, .6) !important; }
+
+    /* ---------- MẪU 4 · HỒNG PASTEL ---------- */
+    html[data-tpl="mau-4"], html[data-tpl="mau-4"] body { background: #fbe4e9; }
+    html[data-tpl="mau-4"] #cover-splash {
+      background: radial-gradient(circle, rgba(255, 255, 255, .55) 0 2px, transparent 2.5px) 0 0 / 26px 26px,
+        linear-gradient(165deg, #fdeef1 0%, #f9d5dc 55%, #f3bcc8 100%);
+    }
+    html[data-tpl="mau-4"] #cover-splash .cover-card-shell {
+      background: #fffafb; border: 0; border-radius: 30px; max-width: 322px; padding: 40px 22px 44px;
+      box-shadow: 0 24px 50px rgba(194, 90, 114, .22), 0 0 0 8px rgba(255, 255, 255, .5);
+    }
+    html[data-tpl="mau-4"] #cover-splash .cover-card-shell::before { display: block; inset: 10px; border-radius: 22px; border: 1.5px dashed rgba(231, 149, 164, .7); }
+    html[data-tpl="mau-4"] #cover-splash .cover-heart-ring,
+    html[data-tpl="mau-4"] #cover-splash .cover-ornament-line { display: none; }
+    html[data-tpl="mau-4"] .tpl-seal { display: block; position: relative; }
+    html[data-tpl="mau-4"] .tpl-seal span { display: block; width: 142px; height: 142px; margin: 14px auto 12px; border-radius: 50%; border: 5px solid #fff;
+      background: var(--cover-photo, none) center / cover no-repeat, linear-gradient(160deg, #fbd9de, #efa6b2);
+      box-shadow: 0 10px 24px rgba(194, 90, 114, .28), 0 0 0 2px #f4b9c2; }
+    html[data-tpl="mau-4"] .tpl-seal::after { content: ""; position: absolute; left: 50%; top: -6px; width: 86px; height: 58px; transform: translateX(-50%);
+      background: url("mau/hong-no.svg") center / contain no-repeat; }
+    html[data-tpl="mau-4"] #cover-splash .cover-kicker { color: #b14a63; }
+    html[data-tpl="mau-4"] #cover-splash .cover-kicker::before, html[data-tpl="mau-4"] #cover-splash .cover-kicker::after,
+    html[data-tpl="mau-4"] #cover-splash .cover-amp-small::before, html[data-tpl="mau-4"] #cover-splash .cover-amp-small::after { background: linear-gradient(90deg, transparent, #e795a4); }
+    html[data-tpl="mau-4"] #cover-splash .cover-names-serif { font-family: 'Dancing Script', cursive; font-weight: 600; color: #c25a72; font-size: clamp(34px, 10.4vw, 42px); text-shadow: none; }
+    html[data-tpl="mau-4"] #cover-splash .cover-amp-small { font-family: 'Dancing Script', cursive; color: #e795a4; }
+    html[data-tpl="mau-4"] #cover-splash .cover-date-row, html[data-tpl="mau-4"] #cover-splash .cover-date-label { color: #6d4650; }
+    html[data-tpl="mau-4"] #cover-splash .cover-invite-label, html[data-tpl="mau-4"] .cover-guest-name { font-family: 'Dancing Script', cursive; color: #c25a72; text-shadow: none; }
+    html[data-tpl="mau-4"] #cover-splash .open-card-cta { background: linear-gradient(135deg, #f4a3b3, #d9708a); color: #fff; font-family: 'Dancing Script', cursive; font-style: normal;
+      box-shadow: 0 12px 22px rgba(194, 90, 114, .3), inset 0 1px 0 rgba(255, 255, 255, .4); }
+    html[data-tpl="mau-4"] #main-page-frame {
+      --gold-ink: #c25a72; --gold-deep: #b14a63; --brown-ink: #5a3a42; --brown-soft: #8a6670;
+      background: radial-gradient(circle, rgba(244, 185, 194, .35) 0 2px, transparent 2.5px) 0 0 / 28px 28px, linear-gradient(180deg, #fff6f8, #fdeef1);
+    }
+    html[data-tpl="mau-4"] #main-page-frame .couple-title { font-family: 'Dancing Script', cursive; font-weight: 600; color: #c25a72; text-shadow: none; }
+    html[data-tpl="mau-4"] #main-page-frame .couple-title .amp-gold { color: #e795a4; }
+    html[data-tpl="mau-4"] #main-page-frame .couple-title .amp-gold::before, html[data-tpl="mau-4"] #main-page-frame .couple-title .amp-gold::after,
+    html[data-tpl="mau-4"] #main-page-frame .hero-kicker::before, html[data-tpl="mau-4"] #main-page-frame .hero-kicker::after { background: linear-gradient(90deg, transparent, #e795a4); }
+    html[data-tpl="mau-4"] #main-page-frame .hero-invite { font-family: 'Dancing Script', cursive; }
+    html[data-tpl="mau-4"] #main-page-frame .polaroid-box { width: 232px; }
+    html[data-tpl="mau-4"] #main-page-frame .polaroid-card { transform: none; padding: 7px; border-radius: 50%; box-shadow: 0 16px 34px rgba(194, 90, 114, .25), 0 0 0 2px #f4b9c2; }
+    html[data-tpl="mau-4"] #main-page-frame .polaroid-frame-crop { aspect-ratio: 1 / 1; border-radius: 50%; }
+    html[data-tpl="mau-4"] #main-page-frame .washi-tape { top: -30px; left: 50%; width: 104px; height: 70px; transform: translateX(-50%); background: url("mau/hong-no.svg") center / contain no-repeat; opacity: 1; z-index: 4; }
+    html[data-tpl="mau-4"] #main-page-frame .wax-seal-btn { background: radial-gradient(circle at 35% 30%, #f7c2cc, #d9708a); color: #fff; }
+    html[data-tpl="mau-4"] #main-page-frame .cream-card { background: rgba(255, 255, 255, .88); border-radius: 26px; padding: 26px 16px 22px; margin-top: 22px;
+      box-shadow: 0 12px 30px rgba(194, 90, 114, .12); border: 1px solid #f7d3da; }
+    html[data-tpl="mau-4"] #main-page-frame .card-heading { display: table; margin: -42px auto 16px; padding: 8px 20px; border-radius: 999px; font-family: 'Playfair Display', serif;
+      font-style: italic; font-weight: 500; text-transform: none; letter-spacing: .4px; font-size: 19px; color: #fff; text-shadow: none;
+      background: linear-gradient(135deg, #f4a3b3, #d9708a); box-shadow: 0 8px 18px rgba(194, 90, 114, .28); }
+    html[data-tpl="mau-4"] #main-page-frame .card-heading::after { display: none; }
+    html[data-tpl="mau-4"] #main-page-frame .cream-card { margin-top: 44px; }
+    html[data-tpl="mau-4"] #main-page-frame .big-couple-name, html[data-tpl="mau-4"] #main-page-frame .amp-symbol { font-family: 'Dancing Script', cursive; font-weight: 600; color: #c25a72; }
+    html[data-tpl="mau-4"] #main-page-frame .cal-cell.heart-day { background: linear-gradient(135deg, #f4a3b3, #d9708a); }
+    html[data-tpl="mau-4"] #main-page-frame .rsvp-pill-btn, html[data-tpl="mau-4"] #main-page-frame .qr-view-btn { background: linear-gradient(135deg, #f4a3b3, #d9708a); box-shadow: 0 6px 16px rgba(194, 90, 114, .3); }
+    html[data-tpl="mau-4"] #main-page-frame .guest-tag { font-family: 'Dancing Script', cursive; font-weight: 600; color: #c25a72;
+      background: linear-gradient(90deg, transparent, rgba(231,149,164,.9) 22%, rgba(231,149,164,.9) 78%, transparent) center bottom / 100% 1px no-repeat; }
+    html[data-tpl="mau-4"] #main-page-frame .guest-tag::after { background: #e795a4; border-radius: 50%; transform: translateX(-50%); }
+    html[data-tpl="mau-4"] #main-page-frame .gb-sub, html[data-tpl="mau-4"] #main-page-frame .gb-name { font-family: 'Dancing Script', cursive; color: #c25a72; }
+    html[data-tpl="mau-4"] #main-page-frame .gb-item::before { color: #e795a4; }
+    html[data-tpl="mau-4"] .fab-btn { background: linear-gradient(135deg, #f4a3b3, #d9708a) !important; }
+    html[data-tpl="mau-4"] #main-page-frame > [data-sec="party"] { order: 10; }
+    html[data-tpl="mau-4"] #main-page-frame > [data-sec="family"] { order: 20; }
+    html[data-tpl="mau-4"] #main-page-frame > [data-sec="album"] { order: 30; }
+    html[data-tpl="mau-4"] #main-page-frame > [data-sec="venue"] { order: 40; }
+    html[data-tpl="mau-4"] .petal-leaf { background: rgba(244, 163, 179, .7) !important; border-radius: 60% 0 60% 0; }
+
+    /* ---------- MẪU 5 · TRẮNG TỐI GIẢN ---------- */
+    html[data-tpl="mau-5"], html[data-tpl="mau-5"] body { background: #efedea; }
+    html[data-tpl="mau-5"] #cover-splash { background: #1a1a1a; padding: 0; align-items: flex-end; }
+    html[data-tpl="mau-5"] .splash-photo { display: block; position: absolute; inset: 0; background: var(--cover-photo, none) center / cover no-repeat, linear-gradient(160deg, #3a3a3a, #121212); }
+    html[data-tpl="mau-5"] .splash-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.08) 0%, rgba(0,0,0,.15) 40%, rgba(0,0,0,.78) 100%); }
+    html[data-tpl="mau-5"] #cover-splash .cover-card-shell { background: none; border: 0; box-shadow: none; border-radius: 0; max-width: 480px; width: 100%;
+      padding: 0 28px calc(46px + env(safe-area-inset-bottom, 0px)); text-align: left; }
+    html[data-tpl="mau-5"] #cover-splash .cover-card-shell::before,
+    html[data-tpl="mau-5"] #cover-splash .cover-branch,
+    html[data-tpl="mau-5"] #cover-splash .cover-heart-ring,
+    html[data-tpl="mau-5"] #cover-splash .cover-ornament-line,
+    html[data-tpl="mau-5"] #floating-petals { display: none; }
+    html[data-tpl="mau-5"] #cover-splash .cover-kicker { justify-content: flex-start; font-family: 'Montserrat', sans-serif; font-weight: 500; letter-spacing: 5px; color: rgba(255,255,255,.8); margin: 0 0 16px; }
+    html[data-tpl="mau-5"] #cover-splash .cover-kicker::before { display: none; }
+    html[data-tpl="mau-5"] #cover-splash .cover-kicker::after { flex: 0 0 40px; background: rgba(255,255,255,.7); }
+    html[data-tpl="mau-5"] #cover-splash .cover-names-serif { font-family: 'Playfair Display', serif; font-weight: 400; text-transform: uppercase; letter-spacing: 3px;
+      font-size: clamp(30px, 9vw, 40px); line-height: 1.12; color: #fff; text-shadow: 0 2px 16px rgba(0,0,0,.35); }
+    html[data-tpl="mau-5"] #cover-splash .cover-amp-small { justify-content: flex-start; font-family: 'Playfair Display', serif; font-style: italic; font-size: 26px; color: rgba(255,255,255,.85); margin: 2px 0; }
+    html[data-tpl="mau-5"] #cover-splash .cover-amp-small::before { display: none; }
+    html[data-tpl="mau-5"] #cover-splash .cover-amp-small::after { width: 60px; background: rgba(255,255,255,.6); }
+    html[data-tpl="mau-5"] #cover-splash .cover-date-row { justify-content: flex-start; margin-top: 18px; color: #fff; }
+    html[data-tpl="mau-5"] #cover-splash .cover-date-row svg { display: none; }
+    html[data-tpl="mau-5"] #cover-splash .cover-date-label { font-family: 'Montserrat', sans-serif; font-weight: 400; font-size: 14px; letter-spacing: 4px; text-transform: uppercase; color: #fff; }
+    html[data-tpl="mau-5"] #cover-splash .cover-invite-label { font-family: 'Montserrat', sans-serif; font-size: 13px; letter-spacing: 1.5px; color: rgba(255,255,255,.85); text-shadow: none; margin-top: 10px; }
+    html[data-tpl="mau-5"] .cover-guest-name { font-family: 'Playfair Display', serif; font-style: italic; font-size: 24px; letter-spacing: 0; color: #fff; margin-top: 4px; }
+    html[data-tpl="mau-5"] #cover-splash .open-card-cta { margin-top: 26px; padding: 13px 30px; border-radius: 0; background: transparent; border: 1px solid #fff; color: #fff; box-shadow: none;
+      font-family: 'Montserrat', sans-serif; font-style: normal; font-weight: 500; font-size: 13px; letter-spacing: 4px; text-transform: uppercase; }
+    html[data-tpl="mau-5"] #main-page-frame {
+      --gold-ink: #1d1d1d; --gold-deep: #111; --brown-ink: #2b2b2b; --brown-soft: #6b6b6b;
+      background: #fbfaf8; counter-reset: sec; font-family: 'Montserrat', sans-serif;
+    }
+    html[data-tpl="mau-5"] #main-page-frame .hero-section { text-align: left; padding-top: 18px; }
+    html[data-tpl="mau-5"] #main-page-frame .hero-kicker { justify-content: flex-start; font-family: 'Montserrat', sans-serif; letter-spacing: 5px; }
+    html[data-tpl="mau-5"] #main-page-frame .hero-kicker::before { display: none; }
+    html[data-tpl="mau-5"] #main-page-frame .hero-kicker::after { flex: 0 0 40px; background: #1d1d1d; }
+    html[data-tpl="mau-5"] #main-page-frame .couple-title { font-family: 'Playfair Display', serif; font-weight: 400; text-transform: uppercase; letter-spacing: 2.5px;
+      font-size: clamp(30px, 9.4vw, 42px); line-height: 1.1; color: #111; text-shadow: none; margin-top: 10px; }
+    html[data-tpl="mau-5"] #main-page-frame .couple-title .amp-gold { justify-content: flex-start; font-style: italic; text-transform: none; color: #8a8a8a; margin: 4px 0; }
+    html[data-tpl="mau-5"] #main-page-frame .couple-title .amp-gold::before { display: none; }
+    html[data-tpl="mau-5"] #main-page-frame .couple-title .amp-gold::after { background: #c9c9c9; }
+    html[data-tpl="mau-5"] #main-page-frame .hero-date-row { justify-content: flex-start; }
+    html[data-tpl="mau-5"] #main-page-frame .hero-date-row svg { display: none; }
+    html[data-tpl="mau-5"] #main-page-frame .hero-section .cover-sub-line { font-family: 'Montserrat', sans-serif; font-weight: 500; font-size: 14px; letter-spacing: 4px; text-transform: uppercase; color: #111; }
+    html[data-tpl="mau-5"] #main-page-frame .hero-invite { font-family: 'Playfair Display', serif; font-style: italic; font-size: 20px; color: #555; text-shadow: none; }
+    html[data-tpl="mau-5"] #main-page-frame .guest-tag { margin: 0; padding: 2px 0 8px; font-family: 'Playfair Display', serif; font-style: italic; font-size: 30px; color: #111; text-shadow: none;
+      background: linear-gradient(#111, #111) left bottom / 60px 1px no-repeat; }
+    html[data-tpl="mau-5"] #main-page-frame .guest-tag::after { display: none; }
+    html[data-tpl="mau-5"] #main-page-frame .polaroid-box { width: 100%; max-width: none; margin: 22px 0 14px; }
+    html[data-tpl="mau-5"] #main-page-frame .polaroid-card { transform: none; padding: 0; box-shadow: none; background: none; }
+    html[data-tpl="mau-5"] #main-page-frame .polaroid-frame-crop { aspect-ratio: 4 / 5; }
+    html[data-tpl="mau-5"] #main-page-frame .washi-tape { display: none; }
+    html[data-tpl="mau-5"] #main-page-frame .wax-seal-btn { right: 10px; bottom: 10px; width: 52px; height: 52px; background: #111; border: 0; color: #fff; box-shadow: none; }
+    html[data-tpl="mau-5"] #main-page-frame .cream-card { counter-increment: sec; background: none; box-shadow: none; border-radius: 0; border-top: 1px solid #1d1d1d; padding: 26px 2px 10px; margin-top: 34px; }
+    html[data-tpl="mau-5"] #main-page-frame .card-heading { text-align: left; font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 4px; color: #111; text-shadow: none; margin-bottom: 20px; }
+    html[data-tpl="mau-5"] #main-page-frame .card-heading::before { content: counter(sec, decimal-leading-zero); display: block; font-family: 'Playfair Display', serif; font-weight: 400;
+      font-size: 44px; letter-spacing: 0; line-height: 1; margin-bottom: 8px; color: #111; }
+    html[data-tpl="mau-5"] #main-page-frame .card-heading::after { display: none; }
+    html[data-tpl="mau-5"] #main-page-frame .card-heading[style]::before { display: none; }
+    html[data-tpl="mau-5"] #main-page-frame .big-couple-name, html[data-tpl="mau-5"] #main-page-frame .amp-symbol { font-family: 'Playfair Display', serif; font-weight: 400; color: #111; text-shadow: none; }
+    html[data-tpl="mau-5"] #main-page-frame .big-couple-name { font-size: clamp(24px, 7vw, 30px); text-transform: uppercase; letter-spacing: 2px; }
+    html[data-tpl="mau-5"] #main-page-frame .amp-symbol { font-style: italic; font-size: 24px; color: #8a8a8a; }
+    html[data-tpl="mau-5"] #main-page-frame .family-divider { background: #c9c9c9; }
+    html[data-tpl="mau-5"] #main-page-frame .date-row .bar { background: #111; }
+    html[data-tpl="mau-5"] #main-page-frame .calendar-panel { background: #fff; border-color: #1d1d1d; border-radius: 0; }
+    html[data-tpl="mau-5"] #main-page-frame .cal-cell.heart-day { background: #111; color: #fff; border-radius: 0; }
+    html[data-tpl="mau-5"] #main-page-frame .rsvp-pill-btn, html[data-tpl="mau-5"] #main-page-frame .qr-view-btn { background: #111; color: #fff; border-radius: 0; box-shadow: none; letter-spacing: 3px; }
+    html[data-tpl="mau-5"] #main-page-frame .add-cal-btn, html[data-tpl="mau-5"] #main-page-frame .map-links a, html[data-tpl="mau-5"] #main-page-frame .copy-btn { border-radius: 0; border-color: #111; color: #111; }
+    html[data-tpl="mau-5"] #main-page-frame .map-box, html[data-tpl="mau-5"] #main-page-frame .gift-card-item { border-radius: 0; border-color: #1d1d1d; background: #fff; }
+    html[data-tpl="mau-5"] #main-page-frame .gb-form { border-radius: 0; border-color: #1d1d1d; background: #fff; box-shadow: none; }
+    html[data-tpl="mau-5"] #main-page-frame .gb-form input, html[data-tpl="mau-5"] #main-page-frame .gb-form textarea { border-radius: 0; }
+    html[data-tpl="mau-5"] #main-page-frame .gb-item { border-radius: 0; background: #fff; border-color: #ddd; box-shadow: none; }
+    html[data-tpl="mau-5"] #main-page-frame .gb-item::before { color: #111; }
+    html[data-tpl="mau-5"] #main-page-frame .gb-sub { font-family: 'Playfair Display', serif; font-style: italic; font-size: 18px; color: #555; text-align: left; }
+    html[data-tpl="mau-5"] #main-page-frame .gb-name { font-family: 'Playfair Display', serif; font-style: italic; font-size: 20px; color: #111; }
+    html[data-tpl="mau-5"] #main-page-frame .gb-text { font-family: 'Montserrat', sans-serif; font-style: normal; font-size: 14px; }
+    html[data-tpl="mau-5"] #main-page-frame .site-credit { color: #8a8a8a; }
+    html[data-tpl="mau-5"] .fab-btn { background: #111 !important; border-radius: 0 !important; }
+    html[data-tpl="mau-5"] #leaf-fall { display: none; }
+    html[data-tpl="mau-5"] #main-page-frame > [data-sec="family"] { order: 10; }
+    html[data-tpl="mau-5"] #main-page-frame > [data-sec="album"] { order: 20; }
+    html[data-tpl="mau-5"] #main-page-frame > [data-sec="party"] { order: 30; }
+    html[data-tpl="mau-5"] #main-page-frame > [data-sec="venue"] { order: 40; }
+
+    .tpl-pick-list { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+    .tpl-pick { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; border-radius: 14px; border: 1.5px solid rgba(122,102,88,.25); background: #fff;
+      font: inherit; font-size: 15px; font-weight: 600; color: #4a3d35; text-align: left; }
+    .tpl-pick .sw { width: 34px; height: 34px; border-radius: 10px; flex: none; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
+    .tpl-pick b { margin-left: auto; color: #2f7a46; }
+    .tpl-pick.on { border-color: #b8893d; background: #fbf3e2; }
+    html[data-tpl="mau-5"] #main-page-frame .family-names, html[data-tpl="mau-5"] #main-page-frame .time-center-big, html[data-tpl="mau-5"] #main-page-frame .date-row,
+    html[data-tpl="mau-5"] #main-page-frame .year-text, html[data-tpl="mau-5"] #main-page-frame .calendar-header, html[data-tpl="mau-5"] #main-page-frame .schedule-time,
+    html[data-tpl="mau-5"] #main-page-frame .schedule-title, html[data-tpl="mau-5"] #main-page-frame .slot-time { font-family: 'Playfair Display', serif; }
   </style>
 
 </head>
@@ -1201,11 +1527,15 @@
   <div id="golden-leaves-burst" class="golden-leaves-burst"></div>
   <div id="cover-splash" class="cover-splash cover-pending" role="dialog" aria-label="Bìa thiệp cưới">
     <div id="floating-petals" class="floating-petals"></div>
+    <div class="splash-photo" aria-hidden="true"></div>
+    <div class="tpl-hang" aria-hidden="true"><span class="h1"></span><span class="h2"></span></div>
 
     <div class="cover-card-shell">
       <div class="cover-branch cb-tl" aria-hidden="true"><img src="canh-la-2.webp" alt="" decoding="async" draggable="false"></div>
       <div class="cover-branch cb-br" aria-hidden="true"><img src="canh-la-1.webp" alt="" decoding="async" draggable="false"></div>
 
+      <div class="tpl-corners" aria-hidden="true"><span class="c1"></span><span class="c2"></span><span class="c3"></span><span class="c4"></span></div>
+      <div class="tpl-seal" aria-hidden="true"><span></span></div>
       <div id="splash-heart" class="cover-heart-ring" onclick="openWeddingCard()" style="cursor:pointer;"><span class="heart-glyph"><svg viewBox="0 0 44 30" aria-hidden="true">
         <path d="M13 26 C5 19.5 2 15.5 2 11 C2 7.2 4.7 4.6 8 4.6 C10.2 4.6 12 5.8 13 7.8 C14 5.8 15.8 4.6 18 4.6 C21.3 4.6 24 7.2 24 11 C24 15.5 21 19.5 13 26Z" fill="none" stroke="url(#gGold)" stroke-width="1.7" stroke-linejoin="round"/>
         <path d="M29 24 C21.5 18 18.6 14.2 18.6 10 C18.6 6.6 21.1 4.2 24.2 4.2 C26.3 4.2 28 5.3 29 7.1 C30 5.3 31.7 4.2 33.8 4.2 C36.9 4.2 39.4 6.6 39.4 10 C39.4 14.2 36.5 18 29 24Z" fill="none" stroke="url(#gGold)" stroke-width="1.7" stroke-linejoin="round" transform="translate(0 1.4)"/>
@@ -1263,6 +1593,8 @@
         setText("splash-groom", shortName(c.groom) || "Hoàng Nam");
         setText("splash-bride", shortName(c.bride) || "Thảo Vy");
         setText("splash-date", (D < 10 ? "0" : "") + D + " tháng " + (M < 10 ? "0" : "") + M + ", " + Y);
+        if (c.coverPhoto && /^https?:/.test(c.coverPhoto)) document.documentElement.style.setProperty("--cover-photo", 'url("' + String(c.coverPhoto).replace(/"/g, "%22") + '")');
+        if (c.templateId && /^mau-[1-5]$/.test(c.templateId)) document.documentElement.setAttribute("data-tpl", c.templateId);
         var sg = document.getElementById("splash-guest");
         if (sg) { sg.textContent = note; if (guest) { var gs = document.createElement("span"); gs.className = "cover-guest-name"; gs.textContent = guest; sg.appendChild(gs); } }
         sp.classList.remove("cover-pending");
@@ -1302,7 +1634,8 @@
       <ellipse cx="64" cy="160" rx="15" ry="7" transform="rotate(28 64 160)" fill="#8c9a7e"/>
     </svg>
 
-    <header class="hero-section">
+    <header class="hero-section" data-sec="hero">
+      <div class="tpl-hang tpl-hang-hero" aria-hidden="true"><span class="h1"></span><span class="h2"></span></div>
       <div class="hero-kicker"><span>Thiệp mời đám cưới</span></div>
       <h1 id="top-couple-title" class="couple-title">Hoàng Nam &amp; Thảo Vy</h1>
       <div class="hero-date-row">
@@ -1325,6 +1658,7 @@
         <button class="edit-photo-chip" type="button" onclick="triggerPhotoUpload('cover')">Thay ảnh mới</button>
         <button id="edit-music-chip" class="edit-photo-chip" type="button" onclick="openMusicModal()">♪ Nhạc: 50 Năm Về Sau</button>
         <button class="edit-photo-chip edit-info-chip" type="button" onclick="openInfoEditor()">✏️ Sửa thông tin</button>
+        <button class="edit-photo-chip" type="button" onclick="openTplModal()">🎨 Đổi mẫu thiệp</button>
       </div>
       <div class="photo-guide-banner edit-only">
         <strong>Hướng dẫn sửa ảnh:</strong> Bấm <strong>Thay ảnh mới</strong> để đổi ảnh • <strong>Kéo 1 ngón</strong> để dịch ảnh • <strong>Chụm 2 ngón</strong> để phóng to/thu nhỏ.
@@ -1332,7 +1666,7 @@
       <input id="cover-photo-file-inp" type="file" accept="image/*" style="display:none;" onchange="handlePhotoFileSelected(event, 'cover')" />
     </header>
 
-    <section class="cream-card">
+    <section class="cream-card" data-sec="family">
       <h2 class="card-heading">THÔNG TIN LỄ CƯỚI</h2>
 
       <div class="family-grid">
@@ -1372,7 +1706,7 @@
       </div>
     </section>
 
-    <section class="cream-card">
+    <section class="cream-card" data-sec="album">
       <h2 class="card-heading">ALBUM ẢNH</h2>
       <div class="deck-wrap">
         <div id="deck-viewport" class="deck-viewport"></div>
@@ -1392,7 +1726,7 @@
       </div>
     </section>
 
-    <section id="rsvp-anchor" class="cream-card">
+    <section id="rsvp-anchor" class="cream-card" data-sec="party">
       <h2 class="card-heading">THÔNG TIN TIỆC CƯỚI</h2>
       <div style="text-align:center;font-family:'Cormorant Garamond',serif;font-size:12px;letter-spacing:1.3px;color:#6e5e53;">
         TIỆC CƯỚI SẼ DIỄN RA VÀO LÚC:
@@ -1431,7 +1765,7 @@
       </div>
     </section>
 
-    <section class="cream-card">
+    <section class="cream-card" data-sec="venue">
       <h2 class="card-heading">TIỆC CƯỚI SẼ TỔ CHỨC TẠI</h2>
       <p id="venue-line" class="venue-text"></p>
       <div class="map-box">
@@ -1447,7 +1781,7 @@
       </div>
     </section>
 
-    <section class="cream-card">
+    <section class="cream-card" data-sec="dress">
       <h2 class="card-heading">DRESS CODE</h2>
       <div class="dress-sub">Trang phục dự tiệc</div>
       <div class="color-dots">
@@ -1461,12 +1795,12 @@
       <div id="schedule-rows" class="schedule-list"></div>
     </section>
 
-    <section class="cream-card">
+    <section class="cream-card" data-sec="gift">
       <h2 class="card-heading">HỘP QUÀ MỪNG CƯỚI</h2>
       <div id="gift-cards"></div>
     </section>
 
-    <section id="guestbook" class="cream-card guestbook">
+    <section id="guestbook" class="cream-card guestbook" data-sec="guestbook">
       <h2 class="card-heading">SỔ LƯU BÚT</h2>
       <div class="gb-sub">Gửi đôi lời chúc phúc đến cô dâu &amp; chú rể</div>
       <form class="gb-form" onsubmit="event.preventDefault(); postWish();">
@@ -1479,7 +1813,7 @@
       <button id="gb-more" class="gb-more" type="button" hidden onclick="loadWishes(true)">Xem thêm lời chúc</button>
     </section>
 
-    <a class="site-credit" href="https://www.thiepwedding.com" target="_blank" rel="noopener">www.thiepwedding.com</a>
+    <a class="site-credit" data-sec="credit" href="https://www.thiepwedding.com" target="_blank" rel="noopener">www.thiepwedding.com</a>
   </div>
 
   <svg class="dried-flower-bottom-left" viewBox="0 0 120 210" fill="none">
@@ -1600,6 +1934,15 @@
       <div class="serif" style="font-size:24px;font-weight:700;text-align:center;color:#55463c;">Chọn Nhạc Nền Thiệp</div>
       <div id="music-modal-list" class="music-modal-list"></div>
       <button class="rsvp-pill-btn" style="width:100%;margin-top:14px;" type="button" onclick="closeMusicModal()">Xong</button>
+    </div>
+  </div>
+
+  <div id="tpl-modal" class="modal-bg" onclick="closeTplModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="serif" style="font-size:24px;font-weight:700;text-align:center;color:#55463c;">Chọn Mẫu Thiệp</div>
+      <div style="text-align:center;font-size:12.5px;color:#8c7b70;margin-top:4px;">Đổi mẫu không mất ảnh hay thông tin đã nhập</div>
+      <div id="tpl-modal-list" class="tpl-pick-list"></div>
+      <button class="rsvp-pill-btn" style="width:100%;margin-top:14px;" type="button" onclick="closeTplModal()">Xong</button>
     </div>
   </div>
 
@@ -2034,6 +2377,35 @@
       }
     }
 
+    const TPL_NAMES = [
+      ["mau-1", "Đá Cẩm Thạch & Cành Vàng", "linear-gradient(135deg,#f3ece0,#d8bf91)"],
+      ["mau-2", "Đỏ Song Hỷ", "linear-gradient(135deg,#c3292b,#7a0f12)"],
+      ["mau-3", "Sage Hoa Lá", "linear-gradient(135deg,#eef2ea,#9fb49a)"],
+      ["mau-4", "Hồng Pastel", "linear-gradient(135deg,#fdeef1,#efa6b2)"],
+      ["mau-5", "Trắng Tối Giản", "linear-gradient(135deg,#fbfaf8,#1d1d1d)"]
+    ];
+    function openTplModal() {
+      if (isViewOnlyCard) return;
+      const cur = currentCfg.templateId || "mau-1";
+      document.getElementById("tpl-modal-list").innerHTML = TPL_NAMES.map(([id, name, sw]) =>
+        `<button type="button" class="tpl-pick${id === cur ? " on" : ""}" onclick="chooseTemplate('${id}')"><span class="sw" style="background:${sw}"></span><span>${esc(name)}</span>${id === cur ? "<b>✓</b>" : ""}</button>`).join("");
+      document.getElementById("tpl-modal").classList.add("open");
+    }
+    function closeTplModal() { document.getElementById("tpl-modal").classList.remove("open"); }
+    function chooseTemplate(id) {
+      currentCfg.templateId = id;
+      applyTemplate(id, currentCfg);
+      persistStateNow(currentCfg);
+      syncCardToServer(currentCfg, { silent: true });
+      if (lastCreatedLink) {
+        lastCreatedLink = buildFreshCardLink(currentCfg.cardId);
+        const gl = document.getElementById("generated-link-url"); if (gl) gl.textContent = lastCreatedLink;
+        upgradeGuestLink();
+      }
+      openTplModal();
+      showToastBar("Đã đổi mẫu thiệp");
+    }
+
     function openMusicModal() {
       if (isViewOnlyCard) return;
       renderMusicModalList();
@@ -2364,8 +2736,39 @@
       }
     }
 
+    // ===== MẪU THIỆP: hoạ tiết riêng từng mẫu (thay ảnh: chỉ cần đổi đường dẫn ở đây) =====
+    const TPL_DEFS = {
+      "mau-1": { branches: { r: "canh-la-1.webp", l: "canh-la-2.webp", rw: 138, rh: 1.653, lw: 122, lh: 1.106 }, cover: { tl: "canh-la-2.webp", br: "canh-la-1.webp", flipTl: true },
+                 leaves: ["#c9a66b", "#b59a6a", "#a9a97c", "#8f9a6b", "#d8bf90", "#c4a484"] },
+      "mau-2": { branches: null, cover: null, leaves: ["#f6d58a", "#e9b44c", "#ffd98a", "#d9342b", "#c9973f"] },
+      "mau-3": { branches: { r: "mau/sage-la-1.svg", l: "mau/sage-la-2.svg", rw: 120, rh: 230 / 140, lw: 120, lh: 150 / 130 }, cover: { tl: "mau/sage-la-2.svg", br: "mau/sage-la-1.svg", flipTl: true },
+                 leaves: ["#9fb49a", "#b7c7ae", "#8aa58a", "#c6d3bd", "#a9bfa3"] },
+      "mau-4": { branches: { r: "mau/hong-hoa-1.svg", l: "mau/hong-hoa-2.svg", rw: 120, rh: 230 / 140, lw: 120, lh: 150 / 130 }, cover: { tl: "mau/hong-hoa-2.svg", br: "mau/hong-hoa-1.svg", flipTl: true },
+                 leaves: ["#f4b9c2", "#f7c9cf", "#efa6b2", "#fde6e9", "#e795a4"] },
+      "mau-5": { branches: null, cover: null, leaves: null }
+    };
+    function tplId() { const t = document.documentElement.getAttribute("data-tpl"); return TPL_DEFS[t] ? t : "mau-1"; }
+    function tplDef() { return TPL_DEFS[tplId()]; }
+    function applyTemplate(id, cfg) {
+      id = TPL_DEFS[id] ? id : "mau-1";
+      const changed = document.documentElement.getAttribute("data-tpl") !== id;
+      document.documentElement.setAttribute("data-tpl", id);
+      const d = TPL_DEFS[id];
+      const tl = document.querySelector("#cover-splash .cb-tl img"), br = document.querySelector("#cover-splash .cb-br img");
+      if (d.cover && tl && br) {
+        if (!tl.src.endsWith(d.cover.tl)) tl.src = d.cover.tl;
+        if (!br.src.endsWith(d.cover.br)) br.src = d.cover.br;
+        tl.style.transform = d.cover.flipTl ? "scaleY(-1)" : "none";
+      }
+      const photo = cfg && typeof cfg.coverPhoto === "string" && cfg.coverPhoto ? cfg.coverPhoto : "";
+      if (photo) document.documentElement.style.setProperty("--cover-photo", `url("${photo.replace(/"/g, "%22")}")`);
+      try { if (cfg && cfg.cardId) localStorage.setItem("tw_tpl_" + cfg.cardId, id); } catch (_) {}
+      if (changed && window.__relayoutBranches) window.__relayoutBranches();
+    }
+
     function renderAll(CFG, GUEST_NAME) {
       currentCfg = CFG;
+      applyTemplate(CFG.templateId || "mau-1", CFG);
       document.getElementById("main-page-frame").dataset.theme = CFG.theme || "warm";
       document.title = formatCoupleHeading(CFG.groom, CFG.bride);
 
@@ -3132,7 +3535,7 @@
         persistStateNow(currentCfg);
         try {
           localStorage.setItem("tw_cover_" + currentCfg.cardId, JSON.stringify({
-            groom: currentCfg.groom, bride: currentCfg.bride, date: currentCfg.date, coverNote: currentCfg.coverNote, guest: currentCfg.guest
+            groom: currentCfg.groom, bride: currentCfg.bride, date: currentCfg.date, coverNote: currentCfg.coverNote, guest: currentCfg.guest, templateId: currentCfg.templateId || "", coverPhoto: /^https?:/.test(currentCfg.coverPhoto || "") ? currentCfg.coverPhoto : ""
           }));
         } catch (_) {}
         if (lastCreatedLink) {
@@ -3920,7 +4323,7 @@
       resize();
       window.addEventListener("resize", resize);
 
-      const COLORS = ["#c9a66b", "#b59a6a", "#a9a97c", "#8f9a6b", "#d8bf90", "#c4a484"];
+      const COLORS = (tplDef().leaves || ["#c9a66b", "#b59a6a", "#a9a97c", "#8f9a6b", "#d8bf90", "#c4a484"]).slice();
       const COUNT = W < 500 ? 14 : 22;
       function makeLeaf(initial) {
         return {
@@ -4063,7 +4466,8 @@
       }
       if (!state.cardId) state.cardId = cardIdFromUrl || mintFreshCardId();
 
-      if (qs.get("mau")) state.templateId = qs.get("mau").trim();
+      // Mẫu trên link chỉ áp cho thiệp mẫu / xem thử mẫu; thiệp thật dùng mẫu đã lưu
+      if (qs.get("mau") && (!cardIdFromUrl || qs.get("demo") === "1" || !state.templateId)) state.templateId = qs.get("mau").trim();
       if (qs.get("theme")) state.theme = qs.get("theme").trim();
       // Thông tin trên link chỉ dùng cho thiệp mẫu; thiệp thật luôn lấy theo dữ liệu đã lưu
       if (!cardIdFromUrl) {
@@ -4099,7 +4503,7 @@
       if (cardIdFromUrl) {
         try {
           localStorage.setItem("tw_cover_" + cardIdFromUrl, JSON.stringify({
-            groom: state.groom, bride: state.bride, date: state.date, coverNote: state.coverNote, guest: state.guest
+            groom: state.groom, bride: state.bride, date: state.date, coverNote: state.coverNote, guest: state.guest, templateId: state.templateId || "", coverPhoto: /^https?:/.test(state.coverPhoto || "") ? state.coverPhoto : ""
           }));
         } catch (_) {}
       }
@@ -4113,7 +4517,7 @@
       let branches = [], lastH = 0;
       // Những khối "đặc" (bản đồ, album, lịch, ảnh, hộp quà…) — cành lá phải tránh, không nằm bên dưới
       const OBSTACLES = ".map-box, .map-links, .deck-viewport, .deck-wrap, .calendar-panel, .polaroid-box, .gift-card-item, .color-dots, .family-grid, .gb-form, .gb-list, iframe";
-      const SIZE = { r: { w: 138, h: 138 * 1.653 }, l: { w: 122, h: 122 * 1.106 } };
+      let SIZE = { r: { w: 138, h: 138 * 1.653 }, l: { w: 122, h: 122 * 1.106 } };
       function busyRanges(side) {
         const fr = frame.getBoundingClientRect();
         const zone = side === "r" ? [fr.width - 100, fr.width] : [0, 85];
@@ -4141,6 +4545,9 @@
         lastH = H;
         branches.forEach((b) => b.remove());
         branches = [];
+        const T = tplDef().branches;                        // mẫu không có cành lá (Đỏ Song Hỷ, Tối giản)
+        if (!T) return;
+        SIZE = { r: { w: T.rw, h: T.rw * T.rh }, l: { w: T.lw, h: T.lw * T.lh } };
         const busy = { r: busyRanges("r"), l: busyRanges("l") };
         const next = { r: 20, l: 380 };                       // vị trí mong muốn kế tiếp của mỗi bên
         const GAP = 720;
@@ -4153,7 +4560,8 @@
             d.className = "gold-branch gb-" + side;
             d.setAttribute("aria-hidden", "true");
             d.style.top = fy + "px";
-            d.innerHTML = `<img src="${side === "r" ? "canh-la-1.webp" : "canh-la-2.webp"}" alt="" decoding="async" loading="lazy" draggable="false">`;
+            d.innerHTML = `<img src="${side === "r" ? T.r : T.l}" alt="" decoding="async" loading="lazy" draggable="false">`;
+            d.style.width = SIZE[side].w + "px";
             frame.insertBefore(d, frame.firstChild);
             branches.push(d);
             y = fy + GAP;
@@ -4162,6 +4570,7 @@
       }
       let lt = 0;
       const relayout = () => { clearTimeout(lt); lt = setTimeout(() => layout(true), 300); };
+      window.__relayoutBranches = relayout;
       if (window.ResizeObserver) new ResizeObserver(relayout).observe(frame);
       window.addEventListener("load", relayout);
       window.addEventListener("resize", relayout);
