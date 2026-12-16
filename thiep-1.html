@@ -2056,6 +2056,7 @@
     }
 
     let isOpeningSplash = false;
+    const splashTimers = [0, 0];     // hẹn giờ mở bìa — huỷ khi cần hiện lại bìa (Xem thiệp)
     function openWeddingCard() {
       const splash = document.getElementById("cover-splash");
       const heart = document.getElementById("splash-heart");
@@ -2072,11 +2073,12 @@
       const track = resolveTrackByIdOrFile(currentCfg.musicId, currentCfg.musicFile);
       if (track.file) syncMusicSource(track, true);
 
-      setTimeout(() => {
+      clearTimeout(splashTimers[0]); clearTimeout(splashTimers[1]);
+      splashTimers[0] = setTimeout(() => {
         splash.classList.add("opening");
       }, 850);
 
-      setTimeout(() => {
+      splashTimers[1] = setTimeout(() => {
         splash.classList.add("hidden");
         document.documentElement.classList.remove("cover-lock");
         if (heart) heart.classList.remove("twinkle-on-open");
@@ -3077,8 +3079,11 @@
     function showSplashAgain() {
       const sp = document.getElementById("cover-splash");
       if (!sp) return;
+      // Bìa đang trong lúc mở dở (bấm Xem thiệp ngay sau khi mở bìa) → huỷ hẹn giờ ẩn bìa
+      clearTimeout(splashTimers[0]); clearTimeout(splashTimers[1]);
       isOpeningSplash = false;
-      sp.classList.remove("opening", "hidden");
+      sp.classList.remove("opening", "hidden", "cover-pending");
+      const hh = document.getElementById("splash-heart"); if (hh) hh.classList.remove("twinkle-on-open");
       document.documentElement.classList.add("cover-lock");
     }
     function enterPreview() {
