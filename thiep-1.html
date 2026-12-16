@@ -432,6 +432,21 @@
     .deck-card.hidden-right { transform: translate3d(160px, 14px, 0) scale(0.7) rotate(10deg); opacity: 0; pointer-events: none; z-index: 0; }
     @media (prefers-reduced-motion: reduce) { .deck-card { transition-duration: 0.01s; } }
 
+    .album-tools { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 8px; flex-wrap: wrap; font-size: 12px; color: #8c7b70; }
+    .album-tools .edit-photo-chip { margin-top: 0; }
+    .view-only-mode .album-tools { display: none; }
+    .album-video { margin-top: 18px; }
+    .album-video[hidden] { display: none; }
+    .album-video .vid-frame { position: relative; width: 100%; padding-top: 56.25%; border-radius: 14px; overflow: hidden; background: #1d1712; box-shadow: 0 10px 26px rgba(60,40,20,.18); }
+    .album-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .album-video .vid-title { text-align: center; font-family: 'Cormorant Garamond', serif; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: #8c7b70; margin-bottom: 8px; }
+    .pro-badge { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; font-size: 10px; font-weight: 700; color: #fff; background: #b8892f; vertical-align: 1px; letter-spacing: .3px; }
+    .music-upload-btn { width: 100%; margin-top: 10px; }
+    .memorial-line { margin: 10px auto 0; padding: 6px 14px; border-radius: 999px; background: rgba(184,137,47,.12); color: #85622f; font-size: 13px; font-weight: 600; text-align: center; width: fit-content; }
+    html.memorial #main-page-frame .card-footer-actions .rsvp-pill-btn,
+    html.memorial #main-page-frame .card-footer-actions .add-cal-btn { display: none; }
+    .ck-plan-warn { font-size: 12px; color: #a33b2f; background: #fbeeec; border-radius: 10px; padding: 8px 10px; margin-top: 8px; line-height: 1.5; }
+    .ck-plan-warn[hidden] { display: none; }
     .deck-controls { display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 10px; flex-wrap: wrap; }
     .deck-arrow { width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(122, 102, 88, 0.25); background: #fbf8f3; color: #5d4d42; font-size: 18px; cursor: pointer; }
     .deck-count { font-size: 13px; color: #6e5e53; font-weight: 500; }
@@ -1888,6 +1903,16 @@
           <strong>Hướng dẫn sửa ảnh album:</strong> Bấm <strong>Thay ảnh mới</strong> cho ảnh đang chọn • <strong>Kéo 1 ngón</strong> dịch trái/phải/lên/xuống • <strong>Chụm 2 ngón</strong> thu phóng.
         </div>
         <input id="album-photo-file-inp" type="file" accept="image/*" style="display:none;" onchange="handlePhotoFileSelected(event, 'album')" />
+        <div class="album-tools edit-only">
+          <button class="edit-photo-chip" type="button" onclick="triggerAlbumAdd()">＋ Thêm ảnh</button>
+          <button class="edit-photo-chip" type="button" onclick="removeAlbumPhoto()">🗑 Xoá ảnh này</button>
+          <span id="album-count"></span>
+        </div>
+        <input id="album-add-file-inp" type="file" accept="image/*" multiple style="display:none;" onchange="handleAlbumAdd(event)" />
+      </div>
+      <div id="album-video" class="album-video" hidden>
+        <div class="vid-title">Video cưới</div>
+        <div class="vid-frame"><iframe id="album-video-frame" title="Video cưới" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
       </div>
     </section>
 
@@ -2069,6 +2094,11 @@
         <label>Link Google Maps<input id="ie-map" type="url" placeholder="Dán link Google Maps" /></label>
       </details>
       <details class="info-sec">
+        <summary>Video cưới<span class="pro-badge">Cao Cấp</span></summary>
+        <label>Link video YouTube<input id="ie-videoUrl" type="url" placeholder="VD: https://youtu.be/abc123" /></label>
+        <p class="info-note">Video hiện dưới album ảnh. Đăng video lên YouTube (để chế độ Công khai hoặc Không công khai) rồi dán link vào đây.</p>
+      </details>
+      <details class="info-sec">
         <summary>Tài khoản nhận quà mừng</summary>
         <div class="info-group">Nhà trai</div>
         <label>Ngân hàng<input id="ie-bankGroom" type="text" maxlength="40" /></label>
@@ -2113,6 +2143,8 @@
     <div class="modal-box" onclick="event.stopPropagation()">
       <div class="serif" style="font-size:24px;font-weight:700;text-align:center;color:#55463c;">Chọn Nhạc Nền Thiệp</div>
       <div id="music-modal-list" class="music-modal-list"></div>
+      <button class="copy-btn music-upload-btn" type="button" id="music-upload-btn" onclick="triggerMusicUpload()">⬆ Tải bài nhạc của bạn (MP3)<span class="pro-badge">Cao Cấp</span></button>
+      <input id="music-file-inp" type="file" accept="audio/*,.mp3,.m4a" style="display:none;" onchange="handleMusicFile(event)" />
       <button class="rsvp-pill-btn" style="width:100%;margin-top:14px;" type="button" onclick="closeMusicModal()">Xong</button>
     </div>
   </div>
@@ -2174,6 +2206,7 @@
         <div id="ck-plans-wrap">
           <div class="ck-plans-label">Chọn gói</div>
           <div id="ck-plans" class="ck-plans" role="radiogroup" aria-label="Chọn gói"></div>
+          <div id="ck-plan-warn" class="ck-plan-warn" hidden></div>
           <p class="ck-note">Chuyển khoản xong, thiệp <strong>tự kích hoạt sau khoảng 1 phút</strong> — giữ nguyên link đã gửi.</p>
           <button id="btn-submit-order" class="rsvp-pill-btn ck-main-btn" type="button" onclick="submitOrder()">Lưu thiệp &amp; nhận mã QR</button>
         </div>
@@ -2216,6 +2249,7 @@
             <button class="ck-outline-btn ck-copy-btn" type="button" onclick="copyGeneratedLink()">Sao chép link</button>
           </div>
           <button class="ck-outline-btn ck-guest-btn" type="button" onclick="openGuestList()">👥 Tạo link riêng cho từng khách mời</button>
+          <button class="ck-outline-btn ck-guest-btn" type="button" id="btn-set-slug" onclick="editCardSlug()" hidden>✏️ Tự đặt tên link</button>
         </div>
         <div class="summary-box ck-edit-box">
           <div><strong>Link chỉnh sửa của riêng bạn</strong> — giữ kín, dùng để sửa thiệp trên máy khác. Không gửi cho khách.</div>
@@ -2521,6 +2555,12 @@
       if (musicFile) {
         const byFile = MUSIC_LIBRARY.find((m) => m.file === musicFile || m.old === musicFile);
         if (byFile) return byFile;
+        // Nhạc khách tự tải lên (Gói Cao Cấp / Trọn Gói)
+        if (/^https?:\/\//.test(musicFile)) {
+          let title = "Nhạc riêng";
+          try { if (currentCfg && currentCfg.musicFile === musicFile && currentCfg.musicTitle) title = currentCfg.musicTitle; } catch (_) {}
+          return { id: musicId || "custom", title, file: musicFile };
+        }
         // Bài trong thư mục "nhac" (danh sách chưa tải xong / bài đã đổi tên) → vẫn phát đúng file đã chọn
         if (/^nhac\//.test(musicFile)) {
           const t = decodeURIComponent(musicFile.slice(5)).replace(/\.[a-z0-9]+$/i, "").replace(/_+/g, " ");
@@ -2629,7 +2669,9 @@
       const box = document.getElementById("music-modal-list");
       if (!box) return;
       const activeId = currentCfg.musicId || "50-nam";
-      box.innerHTML = MUSIC_LIBRARY.map((m) => `
+      const custom = /^https?:\/\//.test(currentCfg.musicFile || "") && currentCfg.musicId === "custom"
+        ? `<div class="music-modal-item active"><span>♪ ${esc(currentCfg.musicTitle || "Nhạc riêng")} <span class="pro-badge">Nhạc của bạn</span></span><span>✓ Đang chọn</span></div>` : "";
+      box.innerHTML = custom + MUSIC_LIBRARY.map((m) => `
         <div class="music-modal-item ${m.id === activeId ? "active" : ""}" onclick="chooseMusicInCard('${m.id}')">
           <span>${m.file ? "♪ " : ""}${m.title}</span>
           <span>${m.id === activeId ? "✓ Đang chọn" : "Chọn"}</span>
@@ -2876,9 +2918,9 @@
           }
         } else if (k === "albumPhotos") {
           if (Array.isArray(draft.albumPhotos) && draft.albumPhotos.length) {
-            state.albumPhotos = draft.albumPhotos.slice(0, 10);
+            state.albumPhotos = draft.albumPhotos.slice(0, 60);
           } else if (Array.isArray(draft.photos) && draft.photos.length) {
-            state.albumPhotos = draft.photos.slice(0, 10);
+            state.albumPhotos = draft.photos.slice(0, 60);
           }
         } else if (k === "coverCrop" && draft.coverCrop) {
           state.coverCrop = { ...BASE_INFO.coverCrop, ...draft.coverCrop };
@@ -2887,7 +2929,7 @@
         } else if (k === "qrBrideCrop" && draft.qrBrideCrop) {
           state.qrBrideCrop = { ...BASE_INFO.qrBrideCrop, ...draft.qrBrideCrop };
         } else if (k === "albumCrops" && Array.isArray(draft.albumCrops)) {
-          state.albumCrops = draft.albumCrops.slice(0, 10);
+          state.albumCrops = draft.albumCrops.slice(0, 60);
         } else if (k === "schedule" && Array.isArray(draft.schedule) && draft.schedule.length) {
           state.schedule = draft.schedule.map((item) => ({
             t: (item.t || "").trim() || "18:00",
@@ -2900,7 +2942,7 @@
         }
       }
       // Các ô bố / mẹ / địa chỉ riêng và vị trí ghim bản đồ (không có trong mẫu gốc)
-      ["mapPin", "dadGroom", "momGroom", "addrGroom", "dadBride", "momBride", "addrBride"].forEach((k) => {
+      ["mapPin", "dadGroom", "momGroom", "addrGroom", "dadBride", "momBride", "addrBride", "videoUrl"].forEach((k) => {
         if (draft[k] !== undefined) state[k] = draft[k];
       });
       // Thiệp mới (có ô riêng): bỏ trống bố mẹ thì giữ trống, không hiện tên mẫu
@@ -3088,6 +3130,8 @@
 
       activeSlide = 0;
       renderDeck(CFG);
+      renderAlbumVideo(CFG);
+      updateAlbumCount();
       startAlbumAutoSlide();
       renderCalGrid(YY, MM, DD, mmLabel);
       initMapBox(CFG);
@@ -3258,6 +3302,148 @@
         hint.classList.add("fade-out");
         setTimeout(() => hint.remove(), 650);
       }, 12000);
+    }
+
+    // ===== ĐỢT 2: tính năng theo gói =====
+    // Gói đang dùng khi SỬA thiệp: đã mua → theo gói; nháp / dùng thử → cho thử đủ tính năng
+    function editPlanKey() { return cardStatus === "paid" ? (cardPlan || "le") : "draft"; }
+    function isProPlan(pl) { return pl === "caocap" || pl === "vip" || pl === "draft"; }
+    function albumMax() { const M = TW.CONFIG.ALBUM_MAX || {}; return M[editPlanKey()] || 10; }
+    function askUpgrade(feature) {
+      if (!window.confirm(`${feature} dành cho Gói Cao Cấp / Trọn Gói.\n\nNâng cấp thiệp này? (chỉ trả phần chênh lệch)`)) return;
+      openCheckoutModal();
+      setTimeout(() => openUpgrade(), 300);
+    }
+    function isSampleAlbum() {
+      const L = currentCfg.albumPhotos;
+      return !Array.isArray(L) || !L.length || L.every((u) => SAMPLE_PHOTOS.includes(u));
+    }
+    function updateAlbumCount() {
+      const el = document.getElementById("album-count");
+      if (!el || isViewOnlyCard) return;
+      const n = isSampleAlbum() ? 0 : currentCfg.albumPhotos.length;
+      const pl = editPlanKey();
+      el.textContent = `${n} / ${albumMax()} ảnh` + (pl === "draft" ? " · Cơ Bản hiện 10 ảnh đầu" : "");
+    }
+    function triggerAlbumAdd() {
+      if (isViewOnlyCard) return;
+      const cur = isSampleAlbum() ? 0 : currentCfg.albumPhotos.length;
+      if (cur >= albumMax()) {
+        if (editPlanKey() === "le" || editPlanKey() === "studio") return askUpgrade("Album hơn 10 ảnh");
+        return showToastBar(`Album tối đa ${albumMax()} ảnh`);
+      }
+      const inp = document.getElementById("album-add-file-inp");
+      inp.value = ""; inp.click();
+    }
+    async function handleAlbumAdd(event) {
+      const files = Array.from(event?.target?.files || []);
+      if (!files.length) return;
+      if (isSampleAlbum()) { currentCfg.albumPhotos = []; currentCfg.albumCrops = []; }
+      if (!Array.isArray(currentCfg.albumCrops)) currentCfg.albumCrops = [];
+      const room = albumMax() - currentCfg.albumPhotos.length;
+      const take = files.slice(0, Math.max(room, 0));
+      showToastBar(`Đang thêm ${take.length} ảnh...`);
+      for (const f of take) {
+        const raw = await new Promise((res) => { const r = new FileReader(); r.onload = () => res(String(r.result || "")); r.onerror = () => res(""); r.readAsDataURL(f); });
+        if (!raw) continue;
+        currentCfg.albumPhotos.push(await compressImageDataUrl(raw, 1280, 0.78));
+        currentCfg.albumCrops.push({ scale: 1, x: 0, y: 0 });
+      }
+      activeSlide = currentCfg.albumPhotos.length - 1;
+      renderDeck(currentCfg); updateAlbumCount();
+      persistStateNow(currentCfg);
+      syncCardToServer(currentCfg, { silent: true });
+      showToastBar(files.length > take.length ? `Đã thêm ${take.length} ảnh (tối đa ${albumMax()} ảnh)` : `Đã thêm ${take.length} ảnh vào album`);
+    }
+    function removeAlbumPhoto() {
+      if (isViewOnlyCard) return;
+      if (isSampleAlbum()) return showToastBar("Đây là ảnh mẫu — bấm Thêm ảnh hoặc Thay ảnh mới");
+      if (currentCfg.albumPhotos.length <= 1) return showToastBar("Album cần ít nhất 1 ảnh");
+      if (!window.confirm(`Xoá ảnh số ${activeSlide + 1} khỏi album?`)) return;
+      currentCfg.albumPhotos.splice(activeSlide, 1);
+      if (Array.isArray(currentCfg.albumCrops)) currentCfg.albumCrops.splice(activeSlide, 1);
+      activeSlide = Math.min(activeSlide, currentCfg.albumPhotos.length - 1);
+      renderDeck(currentCfg); updateAlbumCount();
+      persistStateNow(currentCfg);
+      syncCardToServer(currentCfg, { silent: true });
+    }
+    // Video YouTube dưới album
+    function youtubeId(url) {
+      const u = String(url || "").trim();
+      const m = u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/))([A-Za-z0-9_-]{11})/);
+      return m ? m[1] : "";
+    }
+    function renderAlbumVideo(CFG) {
+      const box = document.getElementById("album-video"), fr = document.getElementById("album-video-frame");
+      if (!box || !fr) return;
+      const id = youtubeId(CFG.videoUrl);
+      if (!id) { box.hidden = true; fr.removeAttribute("src"); return; }
+      const src = `https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1&modestbranding=1`;
+      if (fr.getAttribute("src") !== src) fr.setAttribute("src", src);
+      box.hidden = false;
+    }
+    // Bấm vào video → tạm dừng nhạc nền
+    window.addEventListener("blur", () => {
+      setTimeout(() => {
+        if (document.activeElement && document.activeElement.id === "album-video-frame") {
+          const a = document.getElementById("bg-music-player");
+          if (a && !a.paused) { a.pause(); updateMusicButtonUI(false); }
+        }
+      }, 0);
+    });
+    // Tải nhạc riêng
+    function triggerMusicUpload() {
+      if (isViewOnlyCard) return;
+      if (!isProPlan(editPlanKey())) return askUpgrade("Tải nhạc riêng");
+      if (!currentEditKey || !currentCfg.cardId) return showToastBar("Hãy lưu thiệp trước rồi tải nhạc");
+      const inp = document.getElementById("music-file-inp"); inp.value = ""; inp.click();
+    }
+    async function handleMusicFile(event) {
+      const file = event?.target?.files?.[0];
+      if (!file) return;
+      const btn = document.getElementById("music-upload-btn");
+      btn.disabled = true; btn.textContent = "Đang tải nhạc lên...";
+      try {
+        const url = await TW.withTimeout(TW.uploadMusic(currentCfg.cardId, file), 120000, "Tải nhạc");
+        currentCfg.musicId = "custom";
+        currentCfg.musicFile = url;
+        currentCfg.musicTitle = file.name.replace(/\.[a-z0-9]+$/i, "").replace(/[_-]+/g, " ").slice(0, 60) || "Nhạc riêng";
+        syncMusicSource(resolveTrackByIdOrFile("custom", url), true);
+        renderMusicModalList();
+        persistStateNow(currentCfg);
+        syncCardToServer(currentCfg);
+        showToastBar("Đã dùng nhạc của bạn: " + currentCfg.musicTitle);
+      } catch (err) {
+        showToastBar(err.message || "Không tải được nhạc");
+      } finally {
+        btn.disabled = false; btn.innerHTML = '⬆ Tải bài nhạc của bạn (MP3)<span class="pro-badge">Cao Cấp</span>';
+      }
+    }
+    // Tự đặt tên link
+    async function editCardSlug() {
+      const cur = (lastCreatedLink.match(/\/([a-z0-9]+(?:-[a-z0-9]+)+)$/) || [])[1] || "";
+      const v = window.prompt("Đặt tên link (chữ không dấu, nối bằng dấu gạch ngang)\nVD: hung-hien, nam-vy-2027\n\nLưu ý: link cũ sẽ không mở được nữa.", cur);
+      if (v == null) return;
+      const slug = TW.normName ? String(v).trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") : v;
+      if (slug === cur) return;
+      try {
+        const link = await TW.withTimeout(TW.setCardSlug(currentCfg.cardId, currentEditKey, slug), 12000, "Đặt tên link");
+        lastCreatedLink = link;
+        document.getElementById("generated-link-url").textContent = link;
+        warmShareLink(link);
+        showToastBar("Đã đổi tên link: " + link.replace(/^https?:\/\//, ""));
+      } catch (err) { showToastBar(err.message || "Không đổi được tên link"); }
+    }
+    // Cảnh báo khi chọn Gói Cơ Bản mà thiệp đang dùng tính năng Cao Cấp
+    function updatePlanWarn() {
+      const w = document.getElementById("ck-plan-warn");
+      if (!w) return;
+      const miss = [];
+      if (!isSampleAlbum() && (currentCfg.albumPhotos || []).length > 10) miss.push(`ảnh thứ 11 trở đi (album đang có ${currentCfg.albumPhotos.length} ảnh)`);
+      if (youtubeId(currentCfg.videoUrl)) miss.push("video");
+      if (currentCfg.musicId === "custom") miss.push("nhạc riêng");
+      w.hidden = !(ckPlan === "le" && !ckUpgrade && miss.length);
+      w.innerHTML = `Gói Cơ Bản sẽ <b>không hiện</b>: ${miss.join(", ")}. Chọn <b>Gói Cao Cấp</b> để giữ đủ.`;
     }
 
     function triggerPhotoUpload(target) {
@@ -3704,7 +3890,7 @@
 
     // ===== SỬA THÔNG TIN THIỆP (tên, ngày giờ, gia đình, lịch trình, địa điểm, tài khoản) =====
     const IE_FIELDS = ["groom", "bride", "coverNote", "date", "time", "welcomeTime", "lunar",
-      "venue", "map", "bankGroom", "accGroom", "holderGroom", "bankBride", "accBride", "holderBride"];
+      "venue", "map", "videoUrl", "bankGroom", "accGroom", "holderGroom", "bankBride", "accBride", "holderBride"];
     // "Bố — Mẹ • Địa chỉ"  <->  3 ô riêng
     function splitParent(raw) {
       const clean = String(raw || "").replace(/^ông\s*bà\s*/i, "").trim();
@@ -3813,6 +3999,8 @@
         }
       }
       if (TW.badName(v.groom) || TW.badName(v.bride)) return showToastBar(TW.BAD_NAMES_MSG);
+      if (v.videoUrl && !youtubeId(v.videoUrl)) return showToastBar("Link video phải là link YouTube (VD: https://youtu.be/...)");
+      if (v.videoUrl && v.videoUrl !== (currentCfg.videoUrl || "") && !isProPlan(editPlanKey())) { askUpgrade("Video cưới"); return; }
       if (v.map && !/^https?:\/\//i.test(v.map)) return showToastBar("Link bản đồ phải bắt đầu bằng https://");
       const schedule = Array.from(document.querySelectorAll("#ie-schedule .ie-row")).map((row) => {
         const [t, n] = row.querySelectorAll("input");
@@ -3985,13 +4173,14 @@
         else if (id === "le" && returning) { price = `<s>${f(p.price)}</s>${f(p.returning)}`; tag = "Thiệp thêm cùng cặp"; }
         else { price = (p.list ? `<s>${f(p.list)}</s>` : "") + f(p.price); }
         if (!tag && p.popular) tag = "Phổ biến nhất";
-        return `<label class="ck-plan"><input type="radio" name="ck-plan" value="${id}"${id === ckPlan ? " checked" : ""} onchange="ckPlan=this.value" />`
+        return `<label class="ck-plan"><input type="radio" name="ck-plan" value="${id}"${id === ckPlan ? " checked" : ""} onchange="ckPlan=this.value; updatePlanWarn()" />`
           + `<span class="ck-plan-body"><span class="ck-plan-top"><span class="ck-plan-name">${esc(p.name)}${tag ? `<span class="ck-plan-tag${p.popular ? " pop" : ""}">${esc(tag)}</span>` : ""}</span>`
           + `<span class="ck-plan-price">${price}</span></span><span class="ck-plan-desc">${esc(p.cards)}</span>`
           + `<span class="ck-plan-perks">${p.perks.map((x) => `<span>${esc(x)}</span>`).join("")}</span></span></label>`;
       }).join("");
       document.querySelector("#ck-plans-wrap .ck-plans-label").textContent = ckUpgrade ? "Nâng cấp lên (chỉ trả phần chênh lệch)" : "Chọn gói";
       document.getElementById("btn-submit-order").textContent = ckUpgrade ? "Nâng cấp & nhận mã QR" : "Lưu thiệp & nhận mã QR";
+      updatePlanWarn();
       // Dùng thử: chỉ khi chưa dùng thử lần nào
       document.getElementById("ck-trial-box").hidden = ckUpgrade || cardStatus === "paid" || !!cardTrialUntil;
       document.getElementById("ck-trial-expired").hidden = ckUpgrade || cardStatus === "paid" || !cardTrialUntil || trialActive();
@@ -4070,6 +4259,7 @@
       upgradeGuestLink();
       stopPaymentWatch();
       document.getElementById("ck-acc-box").hidden = true;
+      document.getElementById("btn-set-slug").hidden = true;
       document.getElementById("order-status-line").textContent = "";
       showCheckoutStep(3);
       document.getElementById("ck-title").textContent = "Thiệp dùng thử";
@@ -4237,6 +4427,7 @@
         ? "Nhắn Zalo để bên mình dựng thiệp giúp"
         : cardPlan === "caocap" ? "Lưu vĩnh viễn · kèm 2 thiệp cùng cặp đôi" : "Hiện 1 năm · nâng cấp để lưu vĩnh viễn");
       document.getElementById("btn-upgrade").hidden = rank >= 3;
+      document.getElementById("btn-set-slug").hidden = rank < 2;
       const z = document.getElementById("btn-zalo-help");
       z.hidden = !(cardPlan === "vip" && TW.zaloConfigured());
       if (!z.hidden) z.href = `https://zalo.me/${encodeURIComponent(TW.CONFIG.ZALO_PHONE)}`;
@@ -4731,6 +4922,28 @@
       } finally { gbBusy = false; }
     }
     // Chỉ tải khi khách kéo gần tới sổ lưu bút
+    function setupMemorial(CFG) {
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(CFG.date || ""));
+      if (!m) return;
+      const wed = new Date(+m[1], +m[2] - 1, +m[3]);
+      const days = Math.floor((Date.now() - wed.getTime()) / 864e5);
+      if (days < 1) return;
+      document.documentElement.classList.add("memorial");
+      const k = document.querySelector("#main-page-frame .hero-kicker span");
+      if (k) k.textContent = "Kỷ niệm ngày cưới";
+      const row = document.querySelector("#main-page-frame .hero-date-row");
+      if (row && !document.getElementById("memorial-line")) {
+        const d = document.createElement("div");
+        d.id = "memorial-line"; d.className = "memorial-line";
+        const y = Math.floor(days / 365);
+        d.textContent = `💞 Đã về chung một nhà ${days.toLocaleString("vi-VN")} ngày` + (y >= 1 ? ` (${y} năm)` : "");
+        row.insertAdjacentElement("afterend", d);
+      }
+      const sk = document.getElementById("splash-kicker") || document.querySelector("#cover-splash .cover-kicker");
+      if (sk) sk.textContent = "Kỷ niệm ngày cưới";
+      const inv = document.getElementById("top-invite");
+      if (inv) inv.textContent = "Cảm ơn mọi người đã chung vui";
+    }
     function setupGuestbook(guestName) {
       const nm = document.getElementById("gb-name");
       if (nm && guestName && !nm.value) nm.value = guestName;
@@ -4988,6 +5201,7 @@
       // Có id mà không có khóa => chỉ được xem, không được sửa
       const viewOnly = wantsView || (!!cardIdFromUrl && !editKey);
       let viewGuest = null;   // tên khách khi khách xem thiệp (null = trang chủ thiệp đang sửa)
+      let viewPlan = "";
       applyViewModeState(viewOnly);
       // Thiệp mẫu quảng bá (thiệp thật admin chọn, mở từ nút "Xem mẫu" trên trang chủ: có id + demo=1)
       const isShowcase = viewOnly && !!cardIdFromUrl && qs.get("demo") === "1";
@@ -5020,6 +5234,14 @@
           if (gk) { try { viewGuest = await TW.withTimeout(TW.getGuest(cardIdFromUrl, gk), 5000, "Tên khách"); } catch (_) { viewGuest = ""; } }
           if (!viewGuest && !pubTrial) viewGuest = (qs.get("khach") || "").trim();
           if (pubPlan === "caocap" || pubPlan === "vip") document.documentElement.classList.add("no-brand");
+          // Gói Cơ Bản: chỉ hiện 10 ảnh đầu, không video, không nhạc riêng
+          if (pubPlan === "le" || pubPlan === "studio") {
+            if (Array.isArray(state.albumPhotos)) state.albumPhotos = state.albumPhotos.slice(0, 10);
+            if (Array.isArray(state.albumCrops)) state.albumCrops = state.albumCrops.slice(0, 10);
+            state.videoUrl = "";
+            if (/^https?:\/\//.test(state.musicFile || "") && !/\/nhac\//.test(state.musicFile || "")) { state.musicId = "50-nam"; state.musicFile = ""; }
+          }
+          viewPlan = pubPlan;
           if (pubTrial) {
             const tg = document.createElement("div");
             tg.className = "trial-tag"; tg.textContent = "Bản dùng thử · thiepwedding.com";
@@ -5089,6 +5311,8 @@
       renderAll(state, guestFromUrl);
       let gbName = guestFromUrl; try { gbName = gbName || localStorage.getItem("tw_gb_name") || ""; } catch (_) {}
       setupGuestbook(gbName);
+      // Trang kỷ niệm: thiệp Cao Cấp / Trọn Gói sau ngày cưới
+      if (viewPlan === "caocap" || viewPlan === "vip") setupMemorial(state);
       document.getElementById("cover-splash").classList.remove("cover-pending");
       updateEditBar();
       if (cardIdFromUrl && !isShowcase) {

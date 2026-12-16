@@ -21,19 +21,20 @@
     PLANS: {
       le:     { name: "Gói Cơ Bản",  price: 149000, list: 199000, returning: 49000, store: "Hiện 1 năm",
                 cards: "1 thiệp · hiện 1 năm",
-                perks: ["1 thiệp, hiện 1 năm", "Không giới hạn khách mời (link riêng từng người)", "Tất cả mẫu, nhạc, hiệu ứng, bản đồ, QR mừng cưới",
+                perks: ["1 thiệp, hiện 1 năm, album 10 ảnh", "Không giới hạn khách mời (link riêng từng người)", "Tất cả mẫu, nhạc, hiệu ứng, bản đồ, QR mừng cưới",
                         "Xác nhận tham dự, sổ lưu bút, xuất danh sách Excel"] },
       caocap: { name: "Gói Cao Cấp", price: 299000, list: 399000, store: "Lưu trữ vĩnh viễn", popular: true,
                 cards: "Kèm thiệp nhà trai + nhà gái · lưu vĩnh viễn",
                 perks: ["Tất cả của Gói Cơ Bản", "Lưu vĩnh viễn — thiệp không bao giờ hết hạn", "Kèm 2 thiệp: nhà trai + nhà gái",
-                        "Bỏ dòng thương hiệu cuối thiệp", "Sắp có: album nhiều ảnh, video, nhạc riêng, tự đặt tên link"] },
+                        "Album 30 ảnh, video YouTube, tự tải nhạc riêng", "Tự đặt tên link, bỏ dòng thương hiệu"] },
       vip:    { name: "Gói Trọn Gói", price: 499000, list: 599000, store: "Lưu trữ vĩnh viễn",
                 cards: "Làm hộ 100% · không giới hạn thiệp cùng cặp đôi",
-                perks: ["Tất cả của Gói Cao Cấp", "Bên mình dựng thiệp giúp 100% — gửi ảnh & thông tin qua Zalo",
+                perks: ["Tất cả của Gói Cao Cấp", "Album 60 ảnh", "Bên mình dựng thiệp giúp 100% — gửi ảnh & thông tin qua Zalo",
                         "Không giới hạn thiệp cùng cặp đôi: ăn hỏi, vu quy, thành hôn, báo hỷ…", "Hỗ trợ ưu tiên"] },
       studio: { name: "Gói Studio (cũ)", price: 399000, store: "Lưu trữ 1 năm", cards: "Gói cũ", perks: [], hidden: true }
     },
     PLAN_ORDER: ["le", "caocap", "vip"],
+    ALBUM_MAX: { le: 10, studio: 10, caocap: 30, vip: 60, draft: 60 },
 
     // Tài khoản NHẬN TIỀN của bạn (khách chuyển khoản vào đây)
     PAY_BANK_ID: "VPB",                       // mã ngân hàng theo VietQR (VPB = VPBank)
@@ -529,6 +530,33 @@
       return error ? "" : (data || "");
     } catch (_) { return ""; }
   }
+  // ===== NHẠC RIÊNG (MP3 / M4A ≤ 10MB) — lưu cùng thư mục ảnh của thiệp =====
+  async function uploadMusic(cardId, file) {
+    if (!cardId || !file) throw new Error("Thiếu thiệp hoặc file nhạc");
+    if (file.size > 10 * 1024 * 1024) throw new Error("File nhạc tối đa 10MB");
+    const ext = /\.m4a$/i.test(file.name) ? "m4a" : /\.aac$/i.test(file.name) ? "aac" : "mp3";
+    const type = file.type && /^audio\//.test(file.type) ? file.type : (ext === "mp3" ? "audio/mpeg" : "audio/mp4");
+    const buf = await file.arrayBuffer();
+    const hash = await crypto.subtle.digest("SHA-256", buf);
+    const hex = Array.from(new Uint8Array(hash)).map((x) => x.toString(16).padStart(2, "0")).join("").slice(0, 20);
+    const path = `${cardId}/music-${hex}.${ext}`;
+    const { error } = await need().storage.from(CONFIG.BUCKET).upload(path, new Blob([buf], { type }), {
+      contentType: type, cacheControl: "31536000", upsert: false
+    });
+    if (error && !/exist|duplicate|409/i.test(String(error.message || "") + String(error.statusCode || ""))) {
+      throw new Error(/mime|type|size|large/i.test(String(error.message)) ? "Máy chủ chưa cho tải nhạc (chạy SQL đợt 2) hoặc file quá lớn" : (error.message || "Không tải được nhạc"));
+    }
+    return need().storage.from(CONFIG.BUCKET).getPublicUrl(path).data.publicUrl;
+  }
+  // ===== TỰ ĐẶT TÊN LINK (Cao Cấp / Trọn Gói) =====
+  async function setCardSlug(cardId, cardKey, slug) {
+    const { data, error } = await need().rpc("set_card_slug", { p_id: cardId, p_edit_key: cardKey, p_slug: slug });
+    if (error) throw new Error(error.message || "Không đổi được tên link");
+    if (data && data.ok) { shortCache[cardId] = `${siteBase()}/${data.slug}`; return shortCache[cardId]; }
+    throw new Error(data && data.error === "taken" ? "Tên link này đã có người dùng, hãy chọn tên khác"
+      : data && data.error === "plan" ? "Tự đặt tên link dành cho Gói Cao Cấp / Trọn Gói"
+      : "Tên link chỉ gồm chữ không dấu, số và dấu gạch ngang, ít nhất 2 từ (VD: hung-hien)");
+  }
   async function activateWithCredits(cardId, cardKey) {
     const acc = getAccount();
     if (!acc) return { ok: false, error: "no_account" };
@@ -648,6 +676,6 @@
     siteBase,
     parseMapLink, isShortMapLink,
     countImages, deviceId, shortLink, slugBase, CONFIG, esc, safeSrc, newId, newKey, orderCode, getKey, setKey, withTimeout,
-    cardOffer, publishTrial, guestList, guestAdd, guestDelete, getGuest, lunarText: LUNAR, normName, badName, sameCouple, NAMES_LOCKED_MSG, BAD_NAMES_MSG, saveCard, loadPublic, loadForEditor, submitRsvp, listRsvps, listWishes, hideWish, getShowcase, paymentQrUrl, paymentConfigured, zaloConfigured, cardStatus
+    uploadMusic, setCardSlug, cardOffer, publishTrial, guestList, guestAdd, guestDelete, getGuest, lunarText: LUNAR, normName, badName, sameCouple, NAMES_LOCKED_MSG, BAD_NAMES_MSG, saveCard, loadPublic, loadForEditor, submitRsvp, listRsvps, listWishes, hideWish, getShowcase, paymentQrUrl, paymentConfigured, zaloConfigured, cardStatus
   };
 })();
