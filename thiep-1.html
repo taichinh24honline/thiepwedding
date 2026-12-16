@@ -3250,7 +3250,12 @@
         ["studio", P.studio.name, f(P.studio.price), `${P.studio.cards} · ${P.studio.store} mỗi thiệp`, ""],
         ["vip", P.vip.name, f(P.vip.price), `${P.vip.cards} · ${P.vip.store} · hỗ trợ theo yêu cầu`, ""]
       ];
-      document.getElementById("ck-plans").innerHTML = rows.map(([id, name, price, desc, tag]) =>
+      const vipOther = acc && acc.plan === "vip";
+      const shown = vipOther ? rows.filter((r) => r[0] === "le") : rows;
+      if (vipOther) ckPlan = "le";
+      document.getElementById("ck-plans").innerHTML = (vipOther
+        ? `<div class="ie-lock-note" style="margin:0 0 8px">Gói Trọn Đời của bạn dùng cho <b>cùng cô dâu chú rể</b>. Thiệp cho cặp đôi khác tính như Gói Lẻ — làm dịch vụ cho nhiều cặp, hãy dùng <b>Gói Studio</b>.</div>` : "")
+        + shown.map(([id, name, price, desc, tag]) =>
         `<label class="ck-plan"><input type="radio" name="ck-plan" value="${id}"${id === ckPlan ? " checked" : ""} onchange="ckPlan=this.value" />`
         + `<span class="ck-plan-body"><span class="ck-plan-top"><span class="ck-plan-name">${esc(name)}${tag ? `<span class="ck-plan-tag">${esc(tag)}</span>` : ""}</span>`
         + `<span class="ck-plan-price">${price}</span></span><span class="ck-plan-desc">${esc(desc)}</span></span></label>`
@@ -3266,14 +3271,28 @@
       try { ckAccount = await TW.withTimeout(TW.accountGet(), 10000, "Tải tài khoản"); } catch (_) { ckAccount = null; }
       ld.hidden = true; wrap.style.display = "";
       if (!ckAccount) return;
+      if (ckAccount.blocked) {
+        // Tài khoản đã dùng trên 2 máy → máy này chưa được duyệt
+        document.getElementById("ck-credit-text").innerHTML = "Tài khoản trên máy này <b>chưa được duyệt</b> (mỗi tài khoản dùng tối đa 2 máy). Hãy nhắn hỗ trợ để thêm máy, hoặc mở trên máy bạn đã dùng trước đó.";
+        document.getElementById("btn-use-credit").hidden = true;
+        box.hidden = false; wrap.style.display = "none";
+        return;
+      }
+      document.getElementById("btn-use-credit").hidden = false;
       renderPlanChoices(ckAccount);
       const P = TW.CONFIG.PLANS;
-      if (ckAccount.plan === "vip" || (ckAccount.credits || 0) > 0) {
-        document.getElementById("ck-credit-text").innerHTML = ckAccount.plan === "vip"
-          ? `Bạn đang dùng <b>${esc(P.vip.name)}</b> — tạo thiệp <b>không giới hạn</b>.`
+      const vipFree = ckAccount.plan === "vip" && vipCoversThisCard(ckAccount);
+      if (vipFree || (ckAccount.plan !== "vip" && (ckAccount.credits || 0) > 0)) {
+        document.getElementById("ck-credit-text").innerHTML = vipFree
+          ? `Bạn đang dùng <b>${esc(P.vip.name)}</b> — thiệp cho cô dâu chú rể của bạn <b>không giới hạn</b>.`
           : `Bạn đang dùng <b>${esc(P.studio.name)}</b> — còn <b>${ckAccount.credits}</b> lượt tạo thiệp.`;
         box.hidden = false; wrap.style.display = "none";
       }
+    }
+    // Gói Trọn Đời miễn phí cho cùng cô dâu chú rể (máy chủ kiểm tra lại)
+    function vipCoversThisCard(acc) {
+      const others = (acc.cards || []).filter((c) => c.id !== currentCfg.cardId && c.status === "paid");
+      return !others.length || others.some((c) => nameDiff(c.groom, currentCfg.groom) <= 2 || nameDiff(c.bride, currentCfg.bride) <= 2);
     }
     async function saveCardBeforeActivate(btn, label) {
       btn.disabled = true; btn.textContent = "Đang lưu thiệp...";
@@ -3299,7 +3318,9 @@
       try {
         const r = await TW.withTimeout(TW.activateWithCredits(currentCfg.cardId, currentEditKey), 15000, "Kích hoạt");
         if (!r || !r.ok) {
-          showToastBar(r && r.error === "no_credits" ? "Gói đã hết lượt, hãy chọn gói để thanh toán" : "Không kích hoạt được, hãy thử lại");
+          showToastBar(r && r.error === "no_credits" ? "Gói đã hết lượt, hãy chọn gói để thanh toán"
+            : r && r.error === "vip_other_couple" ? "Gói Trọn Đời chỉ dùng cho cùng cô dâu chú rể — thiệp cặp đôi khác tính như Gói Lẻ"
+            : "Không kích hoạt được, hãy thử lại");
           return refreshAccountForCheckout();
         }
         lastCreatedLink = buildFreshCardLink(currentCfg.cardId);
@@ -3422,7 +3443,7 @@
       if (!TW.getAccount()) return;
       let a = null;
       try { a = await TW.withTimeout(TW.accountGet(), 10000, "Tải tài khoản"); } catch (_) {}
-      if (!a) return;
+      if (!a || a.blocked) return;
       const P = TW.CONFIG.PLANS, big = a.plan === "vip" || a.plan === "studio";
       document.getElementById("ck-acc-txt").innerHTML = big
         ? `<b>${esc((P[a.plan] || P.le).name)}</b>${a.plan === "vip" ? "Không giới hạn thiệp" : `Còn ${Number(a.credits || 0)} lượt tạo thiệp`}`

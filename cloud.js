@@ -21,9 +21,9 @@
       le:     { name: "Gói Lẻ",       price: 199000, returning: 41790, cards: "1 thiệp",              store: "Lưu trữ 6 tháng",
                 perks: ["1 thiệp cưới đầy đủ tính năng", "Thiệp thêm cho cùng cô dâu chú rể (nhà trai / nhà gái) chỉ 41.790đ", "Lưu trữ thiệp 6 tháng"] },
       studio: { name: "Gói Studio",   price: 399000, cards: "59 thiệp",             store: "Lưu trữ 1 năm",
-                perks: ["Tạo 59 thiệp miễn phí", "Lưu trữ mỗi thiệp 1 năm", "Hợp cho studio, dịch vụ cưới"] },
-      vip:    { name: "Gói Trọn Đời", price: 599000, cards: "Không giới hạn thiệp", store: "Lưu trữ vĩnh viễn",
-                perks: ["Tạo thiệp không giới hạn", "Hỗ trợ theo yêu cầu", "Lưu trữ thiệp vĩnh viễn"] }
+                perks: ["59 thiệp cho nhiều cặp đôi khác nhau", "Lưu trữ mỗi thiệp 1 năm", "Dành cho studio, dịch vụ cưới"] },
+      vip:    { name: "Gói Trọn Đời", price: 599000, cards: "Không giới hạn thiệp cho 1 cặp đôi", store: "Lưu trữ vĩnh viễn",
+                perks: ["Không giới hạn thiệp cho cô dâu chú rể (nhà trai, nhà gái, báo hỷ…)", "Hỗ trợ theo yêu cầu", "Lưu trữ thiệp vĩnh viễn"] }
     },
 
     // Tài khoản NHẬN TIỀN của bạn (khách chuyển khoản vào đây)
@@ -420,6 +420,15 @@
     if (!a) { a = { id: "tk-" + hex(10), key: hex(16) }; setAccount(a); }
     return a;
   }
+  // Mã riêng của máy này (mỗi tài khoản dùng tối đa 2 máy)
+  function deviceId() {
+    try {
+      let d = localStorage.getItem("tw_device");
+      if (!/^d-[a-f0-9]{20}$/.test(d || "")) { d = "d-" + hex(10); localStorage.setItem("tw_device", d); }
+      return d;
+    } catch (_) { return "d-" + hex(10); }
+  }
+  const DEVICE_MSG = "Tài khoản này đã dùng trên 2 máy. Máy này cần được duyệt — hãy nhắn hỗ trợ thiepwedding.com kèm mã đơn để thêm máy.";
   function accountLink(acc) {
     acc = acc || getAccount();
     return acc ? `${siteBase()}/tai-khoan.html#tk=${acc.id}&k=${acc.key}` : "";
@@ -427,15 +436,17 @@
   async function accountGet(acc) {
     acc = acc || getAccount();
     if (!acc) return null;
-    const { data, error } = await need().rpc("account_get", { p_acc_id: acc.id, p_acc_key: acc.key });
+    const { data, error } = await need().rpc("account_get", { p_acc_id: acc.id, p_acc_key: acc.key, p_device: deviceId() });
     if (error) throw new Error(error.message || "Không tải được tài khoản");
+    if (data && data.error === "device_limit") return { blocked: true };   // máy thứ 3 chưa được duyệt
     return data || null;
   }
   async function createOrder(plan, cardId, cardKey) {
     const acc = ensureAccount();
     const { data, error } = await need().rpc("create_order", {
-      p_plan: plan, p_card_id: cardId || null, p_card_key: cardKey || null, p_acc_id: acc.id, p_acc_key: acc.key
+      p_plan: plan, p_card_id: cardId || null, p_card_key: cardKey || null, p_acc_id: acc.id, p_acc_key: acc.key, p_device: deviceId()
     });
+    if (data && data.error === "device_limit") throw new Error(DEVICE_MSG);
     if (error) {
       if (/function .*create_order|could not find the function/i.test(error.message || "")) return { ok: false, error: "no_plans" };
       throw new Error(/forbidden/i.test(error.message || "") ? "Tài khoản trên máy này không khớp, hãy mở lại link quản lý tài khoản" : (error.message || "Không tạo được đơn"));
@@ -445,8 +456,9 @@
   async function activateWithCredits(cardId, cardKey) {
     const acc = getAccount();
     if (!acc) return { ok: false, error: "no_account" };
-    const { data, error } = await need().rpc("account_activate_card", { p_acc_id: acc.id, p_acc_key: acc.key, p_card_id: cardId, p_card_key: cardKey });
+    const { data, error } = await need().rpc("account_activate_card", { p_acc_id: acc.id, p_acc_key: acc.key, p_card_id: cardId, p_card_key: cardKey, p_device: deviceId() });
     if (error) throw new Error(error.message || "Không kích hoạt được");
+    if (data && data.error === "device_limit") throw new Error(DEVICE_MSG);
     return data;
   }
   // ===== LINK NGẮN: www.thiepwedding.com/hung-hien-7k2p =====
@@ -476,7 +488,7 @@
     resolveMapLink, validPin,
     siteBase,
     parseMapLink, isShortMapLink,
-    countImages, shortLink, slugBase, CONFIG, esc, safeSrc, newId, newKey, orderCode, getKey, setKey, withTimeout,
+    countImages, deviceId, shortLink, slugBase, CONFIG, esc, safeSrc, newId, newKey, orderCode, getKey, setKey, withTimeout,
     saveCard, loadPublic, loadForEditor, submitRsvp, listRsvps, listWishes, hideWish, paymentQrUrl, paymentConfigured, zaloConfigured, cardStatus
   };
 })();

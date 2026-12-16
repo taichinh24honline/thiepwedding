@@ -87,6 +87,9 @@
     .acc { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 14px; }
     .acc.flash { animation: flash 1.2s ease; }
     .acc-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .badge { display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .badge.paid { background: #e3f1e7; color: #2f7a46; }
+    .badge.draft { background: #fbecd6; color: #a8691f; }
     .plan-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; }
     .plan-le { background: #efe7dc; color: var(--dark); }
     .plan-studio { background: #e6eef7; color: #2f5b86; }
@@ -207,6 +210,19 @@
       <div class="sheet-btns">
         <button class="btn btn-ghost" type="button" onclick="closeSheets()">Đóng</button>
         <button class="btn btn-red" id="cs-save" type="button" onclick="cancelPlan()">Huỷ gói</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Máy của tài khoản -->
+  <div id="dev-sheet" class="sheet" onclick="if (event.target === this) closeSheets()">
+    <div class="sheet-box">
+      <h2>Máy dùng tài khoản</h2>
+      <p class="hint">Mỗi tài khoản tự nhận tối đa <b>2 máy</b>. Máy thứ 3 trở đi chờ bạn duyệt (khách đổi điện thoại, dùng thêm máy tính…).</p>
+      <div id="dev-list" style="margin-top:12px;display:flex;flex-direction:column;gap:8px"></div>
+      <div class="sheet-btns">
+        <button class="btn btn-ghost" type="button" onclick="closeSheets()">Đóng</button>
+        <button class="btn btn-danger" type="button" onclick="devAction('', 'reset')">Xoá hết máy</button>
       </div>
     </div>
   </div>
@@ -426,6 +442,7 @@
           ${cards}
           <div class="acc-actions">
             <button class="btn btn-ghost btn-sm" type="button" data-act="acc-plan" data-id="${esc(a.id)}">Đổi gói / tặng lượt</button>
+            <button class="btn btn-ghost btn-sm" type="button" data-act="acc-devices" data-id="${esc(a.id)}">📱 Máy</button>
             <button class="btn btn-danger btn-sm" type="button" data-act="acc-cancel" data-id="${esc(a.id)}">Huỷ gói</button>
           </div></div>`;
       }).join("");
@@ -435,6 +452,36 @@
       }
       list.innerHTML = html;
     }
+
+    let devAcc = "";
+    async function openDevices(acc) {
+      devAcc = acc;
+      document.getElementById("dev-list").innerHTML = `<div class="meta">Đang tải…</div>`;
+      document.getElementById("dev-sheet").classList.add("open");
+      try {
+        const list = await call("admin_devices", { p_acc: acc });
+        document.getElementById("dev-list").innerHTML = list.length ? list.map((d, i) => `<div class="acc" style="padding:10px 12px">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+              <div><b>Máy ${i + 1}</b> ${d.approved ? `<span class="badge paid">Đã duyệt</span>` : `<span class="badge draft">Chờ duyệt</span>`}
+                <div class="meta">Lần đầu ${esc(ago(d.first_seen))} · gần nhất ${esc(ago(d.last_seen))}</div></div>
+              <div style="display:flex;gap:6px">
+                ${d.approved ? "" : `<button class="mini-btn" type="button" onclick="devAction('${esc(d.device)}','approve')">Duyệt</button>`}
+                <button class="mini-btn" type="button" onclick="devAction('${esc(d.device)}','remove')">Xoá</button></div></div></div>`).join("")
+          : `<div class="meta">Chưa có máy nào.</div>`;
+      } catch (e) {
+        document.getElementById("dev-list").innerHTML = `<div class="meta">${/does not exist|PGRST202|chưa có chức năng/i.test(e.message) ? "Hãy chạy đoạn SQL giới hạn máy trên Supabase." : esc(e.message)}</div>`;
+      }
+    }
+    async function devAction(device, action) {
+      if (action === "reset" && !confirmArm("dev-reset")) return toast("Bấm lần nữa để xoá hết máy của tài khoản này");
+      try {
+        await call("admin_device_set", { p_acc: devAcc, p_device: device, p_action: action });
+        toast(action === "approve" ? "✓ Đã duyệt máy" : action === "remove" ? "Đã xoá máy" : "Đã xoá hết — 2 máy kế tiếp được tự nhận");
+        openDevices(devAcc);
+      } catch (e) { if (e.message !== "BAD_KEY") toast(e.message); }
+    }
+    let armKey = "", armAt = 0;
+    function confirmArm(k) { const ok = armKey === k && Date.now() - armAt < 4000; armKey = k; armAt = Date.now(); return ok; }
 
     let sheetCtx = null;
     function pickPlan(plan) {
@@ -567,6 +614,7 @@
       if (act === "acc-plan") return openPlanSheet("acc", id);
       if (act === "card-plan") return openPlanSheet("card", id);
       if (act === "acc-cancel") return openCancelSheet(id);
+      if (act === "acc-devices") return openDevices(id);
       if (act === "unlock-names") {
         try { await call("admin_unlock_names", { p_card: id }); toast("✓ Khách được đổi tên cô dâu chú rể 1 lần"); }
         catch (e) { if (e.message !== "BAD_KEY") toast(e.message); }

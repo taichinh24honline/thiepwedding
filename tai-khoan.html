@@ -174,13 +174,13 @@
       document.getElementById("plan-name").textContent = plan.name;
       document.getElementById("plan-perks").textContent = `${plan.cards} · ${plan.store}`;
       const cr = document.getElementById("st-credits"), crl = document.getElementById("st-credits-label");
-      if (data.plan === "vip") { cr.textContent = "∞"; crl.textContent = "Không giới hạn thiệp"; }
+      if (data.plan === "vip") { cr.textContent = "∞"; crl.textContent = "Thiệp cho cô dâu chú rể"; }
       else if (data.plan === "studio") { cr.textContent = String(data.credits || 0); crl.textContent = "Lượt tạo thiệp còn lại"; }
       else if (data.paid_cards > 0) { cr.textContent = f(P.le.returning); crl.textContent = "Thiệp thêm cùng cặp đôi"; }
       else { cr.textContent = f(P.le.price); crl.textContent = "Giá mỗi thiệp"; }
       document.getElementById("st-cards").textContent = String(data.paid_cards || 0);
       document.getElementById("plan-note").innerHTML =
-        data.plan === "vip" ? "Tạo thiệp mới và bấm <b>Kích hoạt bằng 1 lượt</b> — miễn phí. Cần hỗ trợ gì cứ nhắn cho chúng tôi."
+        data.plan === "vip" ? "Thiệp cho <b>cô dâu chú rể của bạn</b> (nhà trai, nhà gái, báo hỷ…): tạo mới và bấm <b>Kích hoạt bằng 1 lượt</b> — miễn phí, không giới hạn. Mỗi tài khoản dùng tối đa 2 máy."
         : data.plan === "studio" && data.credits > 0 ? "Tạo thiệp mới rồi bấm <b>Kích hoạt bằng 1 lượt</b> — không cần chuyển khoản."
         : data.paid_cards > 0 ? `Thiệp thêm cho <b>cùng cô dâu chú rể</b> (VD thiệp nhà trai / nhà gái) chỉ <b>${f(P.le.returning)}</b>. Thiệp cho cặp đôi khác: ${f(P.le.price)} — tạo nhiều thiệp nên dùng <b>Gói Studio</b>.` : "";
 
@@ -216,6 +216,15 @@
     async function load() {
       try { data = await TW.withTimeout(TW.accountGet(acc), 15000, "Tải tài khoản"); }
       catch (e) { document.getElementById("sub").textContent = "Không tải được tài khoản: " + e.message; return; }
+      if (data && data.blocked) {
+        document.getElementById("sub").textContent = "";
+        const box = document.getElementById("no-acc");
+        box.innerHTML = '🔒 <b>Máy này chưa được duyệt.</b><br />Mỗi tài khoản dùng được trên <b>tối đa 2 máy</b> để tránh bị người khác dùng chung. '
+          + 'Hãy mở trên máy bạn đã dùng trước đó, hoặc nhắn hỗ trợ thiepwedding.com (kèm mã đơn) để thêm máy này.'
+          + '<div style="margin-top:14px;"><button class="btn" type="button" onclick="location.reload()">↻ Kiểm tra lại</button></div>';
+        box.classList.remove("hidden");
+        return;
+      }
       if (!data) {
         // Máy đã có mã tài khoản (vừa tạo đơn) nhưng chưa có khoản thanh toán nào khớp
         document.getElementById("sub").textContent = "";
@@ -264,7 +273,7 @@
         if (document.hidden) return;
         try {
           const d = await TW.accountGet(acc);
-          if (d && `${d.plan}|${d.credits}` !== payBefore) {
+          if (d && !d.blocked && `${d.plan}|${d.credits}` !== payBefore) {
             clearInterval(payTimer); data = d; render(); closePay();
             toast(`Đã kích hoạt ${P[d.plan].name}!`);
           }
