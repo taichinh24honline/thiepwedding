@@ -5,7 +5,7 @@
   <link rel="icon" href="favicon.png" type="image/png" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Wedding Of — Thiệp Cưới</title>
+  <title>Wedding Invitation — Thiệp Cưới</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Be+Vietnam+Pro:wght@400;500;600;700&family=Great+Vibes&family=Dancing+Script:wght@500;600&display=swap" rel="stylesheet" />
@@ -809,6 +809,14 @@
     #main-page-frame .year-text,
     #main-page-frame .date-row .big-day,
     #main-page-frame .guest-tag { color: var(--gold-deep); }
+    /* Tên khách mời: chữ viết tay mạ vàng + đường kẻ có hạt kim cương */
+    #main-page-frame .guest-tag {
+      position: relative; font-family: 'Great Vibes', 'Dancing Script', cursive; font-weight: 400; font-size: 42px; line-height: 1.15;
+      letter-spacing: 0; padding: 2px 26px 12px; margin-top: 0; border-bottom: 0; box-shadow: none;
+      background: linear-gradient(90deg, transparent, rgba(201,162,87,.9) 22%, rgba(201,162,87,.9) 78%, transparent) center bottom / 100% 1px no-repeat;
+      color: #8a6630; text-shadow: 0 1px 0 rgba(255,255,255,.7), 0 2px 10px rgba(201,162,87,.25); }
+    #main-page-frame .guest-tag::after { content: ""; position: absolute; left: 50%; bottom: -3px; width: 7px; height: 7px;
+      transform: translateX(-50%) rotate(45deg); background: linear-gradient(135deg, #e7c77f, #a87a32); }
     #main-page-frame .family-role { color: var(--brown-ink); font-size: 14px; letter-spacing: .5px; }
     #main-page-frame .family-names { color: var(--gold-ink); font-size: 16.5px; }
     #main-page-frame .family-addr,
@@ -856,6 +864,7 @@
     #cover-splash .cover-kicker { color: #6b5a4b; }
     #cover-splash .cover-names-serif,
     #cover-splash .cover-invite-label { color: #8f6c3c; text-shadow: 0 1px 0 rgba(255, 255, 255, .8); }
+    .cover-guest-name { display: block; font-size: 1.45em; line-height: 1.15; margin-top: 2px; color: #85622f; }
     #cover-splash .cover-date-row,
     #cover-splash .cover-date-label { color: #5e4c3c; }
     #cover-splash .cover-amp-small { color: #b08d57; }
@@ -1226,7 +1235,8 @@
         setText("splash-groom", shortName(c.groom) || "Hoàng Nam");
         setText("splash-bride", shortName(c.bride) || "Thảo Vy");
         setText("splash-date", (D < 10 ? "0" : "") + D + " tháng " + (M < 10 ? "0" : "") + M + ", " + Y);
-        setText("splash-guest", guest ? note + ": " + guest : note);
+        var sg = document.getElementById("splash-guest");
+        if (sg) { sg.textContent = note; if (guest) { var gs = document.createElement("span"); gs.className = "cover-guest-name"; gs.textContent = guest; sg.appendChild(gs); } }
         sp.classList.remove("cover-pending");
         return true;
       }
@@ -2248,7 +2258,7 @@
     }
 
     function formatCoupleHeading(groom, bride) {
-      return `The Wedding Of — ${(groom || "Nguyễn Hoàng Nam").trim()} & ${(bride || "Trần Thảo Vy").trim()}`;
+      return `Wedding Invitation — ${(groom || "Nguyễn Hoàng Nam").trim()} & ${(bride || "Trần Thảo Vy").trim()}`;
     }
 
     // ===== Giữ ảnh luôn lấp đầy khung (không lộ góc trống) =====
@@ -2341,7 +2351,9 @@
       document.getElementById("splash-groom").textContent = shortPair(CFG.groom) || "Hoàng Nam";
       document.getElementById("splash-bride").textContent = shortPair(CFG.bride) || "Thảo Vy";
       document.getElementById("splash-date").textContent = `${ddLabel} tháng ${mmLabel}, ${YY}`;
-      document.getElementById("splash-guest").textContent = GUEST_NAME ? `${noteText}: ${GUEST_NAME}` : noteText;
+      const sgEl = document.getElementById("splash-guest");
+      sgEl.textContent = noteText;
+      if (GUEST_NAME) { const gs = document.createElement("span"); gs.className = "cover-guest-name"; gs.textContent = GUEST_NAME; sgEl.appendChild(gs); }
 
       document.getElementById("top-couple-title").innerHTML =
         `<span class="nm">${esc(shortPair(CFG.groom))}</span><span class="amp-gold">&amp;</span><span class="nm">${esc(shortPair(CFG.bride))}</span>`;
