@@ -1961,7 +1961,7 @@
           <label>Giờ khai tiệc<input id="ie-time" type="time" /></label>
         </div>
         <label>Giờ đón khách<input id="ie-welcomeTime" type="time" /></label>
-        <label>Ngày âm lịch<input id="ie-lunar" type="text" maxlength="80" placeholder="Tức ngày 15 tháng 11 năm Ất Tỵ" /></label>
+        <label>Ngày âm lịch<input id="ie-lunar" type="text" maxlength="80" placeholder="Tự điền khi chọn ngày cưới" /></label>
       </details>
       <details class="info-sec">
         <summary>Gia đình hai bên</summary>
@@ -2962,14 +2962,14 @@
       document.getElementById("ceremony-d").textContent = ddLabel;
       document.getElementById("ceremony-m").textContent = `THÁNG ${mmLabel}`;
       document.getElementById("ceremony-y").textContent = String(YY);
-      document.getElementById("ceremony-lunar").textContent = CFG.lunar ? `(TỨC ${CFG.lunar.toUpperCase()})` : "";
+      document.getElementById("ceremony-lunar").textContent = lunarLine(CFG.lunar);
 
       document.getElementById("party-hour-big").textContent = CFG.time || "18:00";
       document.getElementById("party-wd").textContent = wdLabel;
       document.getElementById("party-d").textContent = ddLabel;
       document.getElementById("party-m").textContent = `THÁNG ${mmLabel}`;
       document.getElementById("party-y").textContent = String(YY);
-      document.getElementById("party-lunar").textContent = CFG.lunar ? `(TỨC ${CFG.lunar.toUpperCase()})` : "";
+      document.getElementById("party-lunar").textContent = lunarLine(CFG.lunar);
       document.getElementById("slot-welcome").textContent = CFG.welcomeTime || "17:30";
       document.getElementById("slot-party").textContent = CFG.time || "18:00";
 
@@ -3649,6 +3649,17 @@
       document.getElementById("info-modal").classList.add("open");
       const box = document.querySelector("#info-modal .modal-box"); if (box) box.scrollTop = 0;
     }
+    // Hiện "(TỨC NGÀY … )" — không lặp chữ "Tức" nếu khách đã gõ sẵn
+    function lunarLine(v) {
+      const t = String(v || "").trim().replace(/^\(?\s*tức\s*/i, "").replace(/\)\s*$/, "");
+      return t ? `(TỨC ${t.toUpperCase()})` : "";
+    }
+    // Chọn ngày cưới trong khung sửa → tự điền ngày âm lịch
+    document.addEventListener("change", (e) => {
+      if (!e.target || e.target.id !== "ie-date" || !window.TW || !TW.lunarText) return;
+      const t = TW.lunarText(e.target.value), l = document.getElementById("ie-lunar");
+      if (t && l) l.value = t;
+    });
     function closeInfoEditor() {
       document.getElementById("info-modal").classList.remove("open");
     }

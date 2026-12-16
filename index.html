@@ -815,7 +815,7 @@
         </div>
         <div class="field">
           <label>Ngày âm lịch</label>
-          <input id="f-lunar" type="text" placeholder="VD: Tức ngày 15/11 năm Ất Tỵ" />
+          <input id="f-lunar" type="text" placeholder="Tự điền khi chọn ngày cưới" />
         </div>
         <div class="field span-all">
           <label>Dòng chữ lời mời trên bìa thiệp</label>
@@ -1827,6 +1827,22 @@
     }
 
     renderTemplateCards();
+  </script>
+  <script>
+    // Chọn ngày cưới → tự điền ngày âm lịch (vẫn sửa tay được)
+    (function () {
+      const d = document.getElementById("f-date"), l = document.getElementById("f-lunar");
+      if (!d || !l || !window.TW || !TW.lunarText) return;
+      const fill = (force) => {
+        const t = TW.lunarText(d.value);
+        if (!t || (!force && l.value.trim())) return;
+        l.value = t;
+        l.dispatchEvent(new Event("input", { bubbles: true }));
+      };
+      d.addEventListener("change", () => fill(true));
+      d.addEventListener("input", () => fill(true));
+      setTimeout(() => fill(false), 0);
+    })();
   </script>
 </body>
 </html>
