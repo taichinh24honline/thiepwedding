@@ -429,10 +429,10 @@
     try {
       const ctl = typeof AbortController !== "undefined" ? new AbortController() : null;
       const t = setTimeout(() => ctl && ctl.abort(), 15000);
-      const r = await fetch("/api/resolve-map?v=2&url=" + encodeURIComponent(s), { signal: ctl && ctl.signal });
+      const r = await fetch("/api/resolve-map?v=3&url=" + encodeURIComponent(s), { signal: ctl && ctl.signal });
       clearTimeout(t);
       const j = await r.json();
-      if (j && j.ok) out = j.lat != null ? { lat: j.lat, lng: j.lng } : (j.q ? { q: j.q } : out);
+      if (j && j.ok) out = j.lat != null ? { lat: j.lat, lng: j.lng } : (j.q ? Object.assign({ q: j.q }, j.cid ? { cid: String(j.cid) } : {}) : out);
     } catch (_) {}
     mapCache.set(s, out);
     return out;
@@ -440,7 +440,7 @@
   function validPin(p) {
     if (!p || typeof p !== "object") return null;
     if (p.lat != null && isFinite(p.lat) && isFinite(p.lng) && Math.abs(p.lat) <= 90 && Math.abs(p.lng) <= 180) return { lat: +p.lat, lng: +p.lng };
-    if (typeof p.q === "string" && p.q.trim()) return { q: p.q.trim() };
+    if (typeof p.q === "string" && p.q.trim()) return Object.assign({ q: p.q.trim() }, /^\d{5,25}$/.test(String(p.cid || "")) ? { cid: String(p.cid) } : {});
     return null;
   }
 
