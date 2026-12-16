@@ -106,6 +106,10 @@
     .acc-cards li .ex.off { color: var(--err); }
     .acc-actions { display: flex; gap: 8px; margin-top: 12px; }
     .acc-actions > * { flex: 1; }
+    .plan-cancel { background: #f3e4e2 !important; color: #a33b2f !important; }
+    .acc.off { opacity: .92; background: #fbf8f5; }
+    .acc.off .acc-stats { color: var(--muted); }
+    .fold-btn { width: 100%; margin-top: 16px; background: transparent; border: 1px dashed var(--line); border-radius: 14px; padding: 12px; font-size: 14px; font-weight: 700; color: var(--muted); }
     .sec-title { font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .6px; margin: 18px 2px 4px; }
     .mini-btn { border: 1px solid var(--line); background: #fff; color: var(--dark); border-radius: 8px; padding: 5px 9px; font-size: 12px; font-weight: 600; white-space: nowrap; }
 
@@ -194,7 +198,7 @@
         <input id="ps-credits" class="field" type="number" inputmode="numeric" min="0" max="9999" value="0" />
       </div>
       <label class="check" id="ps-apply-row"><input id="ps-apply" type="checkbox" checked />
-        <span>Áp dụng hạn lưu trữ của gói mới cho <b>các thiệp đã kích hoạt</b> (tính từ ngày thanh toán; thiệp quá hạn theo gói mới vẫn còn ít nhất 7 ngày).</span></label>
+        <span id="ps-apply-txt"></span></label>
       <div class="sheet-btns">
         <button class="btn btn-ghost" type="button" onclick="closeSheets()">Đóng</button>
         <button class="btn btn-main" id="ps-save" type="button" onclick="savePlan()">Lưu thay đổi</button>
@@ -213,6 +217,21 @@
       <div class="sheet-btns">
         <button class="btn btn-ghost" type="button" onclick="closeSheets()">Đóng</button>
         <button class="btn btn-red" id="cs-save" type="button" onclick="cancelPlan()">Huỷ gói</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Xoá hẳn tài khoản -->
+  <div id="delete-sheet" class="sheet" onclick="if (event.target === this) closeSheets()">
+    <div class="sheet-box">
+      <h2>Xoá hẳn tài khoản</h2>
+      <p class="hint" id="ds-sub"></p>
+      <p style="font-size:13.5px;margin-top:12px;line-height:1.5">Tài khoản biến mất khỏi danh sách. Khách <b>không đăng nhập lại được</b> bằng link tài khoản cũ. Lịch sử đơn thanh toán vẫn được giữ.</p>
+      <label class="check"><input id="ds-cards" type="checkbox" checked />
+        <span><b>Xoá luôn <span id="ds-cards-n">0</span> thiệp</b> của tài khoản này (cả ảnh — ảnh được dọn tự động trong đêm). Không khôi phục được.</span></label>
+      <div class="sheet-btns">
+        <button class="btn btn-ghost" type="button" onclick="closeSheets()">Đóng</button>
+        <button class="btn btn-red" id="ds-save" type="button" onclick="deleteAccount()">Xoá hẳn</button>
       </div>
     </div>
   </div>
@@ -380,10 +399,10 @@
       document.getElementById("count-draft").textContent = cache.draft.length;
       document.getElementById("count-draft").classList.toggle("has", cache.draft.length > 0);
       document.getElementById("count-paid").textContent = cache.paid.length;
-      document.getElementById("count-acc").textContent = cache.acc.length;
-      if (tab === "acc") return renderAccounts(flashId);
+      document.getElementById("count-acc").textContent = cache.acc.filter((a) => !a.cancelled).length;
       document.getElementById("sub-line").textContent = cache.draft.length
         ? `${cache.draft.length} đơn đang chờ duyệt` : "Không có đơn chờ duyệt";
+      if (tab === "acc") return renderAccounts(flashId);
 
       const q = parseRef(document.getElementById("ref").value).toUpperCase();
       const rows = cache[tab].filter((r) => !q || [r.ma_don, r.id, r.chu_re, r.co_dau].some((x) => String(x || "").toUpperCase().includes(q)));
@@ -436,6 +455,7 @@
           ${c.status === "paid" ? `<button class="mini-btn" type="button" data-act="unlock-names" data-id="${esc(c.id)}">Mở sửa tên</button>` : ""}
           ${withBtn ? `<button class="mini-btn" type="button" data-act="card-plan" data-id="${esc(c.id)}">Đổi gói</button>` : ""}</div></li>`;
     }
+    let showOff = false;
     function renderAccounts(flashId) {
       const list = document.getElementById("list");
       if (accErr) {
@@ -451,7 +471,19 @@
         list.innerHTML = `<div class="empty">${q ? "Không có tài khoản khớp với nội dung đã nhập." : "Chưa có tài khoản khách nào."}</div>`;
         return;
       }
-      let html = accs.map((a) => {
+      const accHtml = (a) => {
+        if (a.cancelled) {
+          const n = (a.cards || []).length;
+          return `<div class="acc off${a.id === flashId ? " flash" : ""}">
+          <div class="acc-head"><span class="plan-badge plan-cancel">✕ Đã huỷ gói</span>
+            <span class="acc-stats">${n} thiệp · đã trả <b>${esc(vnd(a.paid_total))}</b></span></div>
+          <div class="meta" style="margin-top:6px">Huỷ ${esc(ago(a.cancelled_at))} · mã đơn: ${(a.orders || []).map(esc).join(", ") || "—"}</div>
+          <div class="meta"><span class="id">${esc(a.id)}</span></div>
+          <div class="acc-actions">
+            <button class="btn btn-ghost btn-sm" type="button" data-act="acc-plan" data-id="${esc(a.id)}">↺ Khôi phục gói</button>
+            <button class="btn btn-danger btn-sm" type="button" data-act="acc-delete" data-id="${esc(a.id)}">🗑 Xoá hẳn</button>
+          </div></div>`;
+        }
         const cr = a.plan === "vip" ? "∞ lượt" : `${Number(a.credits || 0)} lượt`;
         const cards = (a.cards || []).length ? `<ul class="acc-cards">${a.cards.map((c) => cardLine(c, false)).join("")}</ul>` : "";
         return `<div class="acc${a.id === flashId ? " flash" : ""}">
@@ -465,7 +497,14 @@
             <button class="btn btn-ghost btn-sm" type="button" data-act="acc-devices" data-id="${esc(a.id)}">📱 Máy</button>
             <button class="btn btn-danger btn-sm" type="button" data-act="acc-cancel" data-id="${esc(a.id)}">Huỷ gói</button>
           </div></div>`;
-      }).join("");
+      };
+      const live = accs.filter((a) => !a.cancelled), off = accs.filter((a) => a.cancelled);
+      let html = live.length ? live.map(accHtml).join("") : (off.length ? `<div class="empty">Không có tài khoản nào đang dùng gói.</div>` : "");
+      if (off.length) {
+        const open = showOff || !!q || off.some((a) => a.id === flashId);
+        html += `<button class="fold-btn" type="button" data-act="toggle-off">${open ? "▾" : "▸"} Tài khoản đã huỷ gói (${off.length})</button>`
+          + (open ? off.map(accHtml).join("") : "");
+      }
       if (loose.length) {
         html += `<div class="sec-title">Thiệp không có tài khoản (duyệt tay)</div>
           <div class="acc"><ul class="acc-cards" style="margin:0">${loose.map((c) => cardLine(c, true)).join("")}</ul></div>`;
@@ -515,8 +554,11 @@
       const c = kind === "card" ? cache.loose.find((x) => x.id === id) : null;
       if (!a && !c) return;
       sheetCtx = { kind, id };
-      document.getElementById("ps-title").textContent = kind === "acc" ? "Đổi gói cho khách" : "Đổi gói cho thiệp";
-      document.getElementById("ps-sub").textContent = kind === "acc"
+      document.getElementById("ps-title").textContent = kind === "acc" ? (a.cancelled ? "Khôi phục gói cho khách" : "Đổi gói cho khách") : "Đổi gói cho thiệp";
+      document.getElementById("ps-apply-txt").innerHTML = a && a.cancelled
+        ? "Mở lại <b>các thiệp đã bị khoá</b> và áp hạn lưu trữ của gói (tính từ hôm nay)."
+        : "Áp dụng hạn lưu trữ của gói mới cho <b>các thiệp đã kích hoạt</b> (tính từ ngày thanh toán; thiệp quá hạn theo gói mới vẫn còn ít nhất 7 ngày).";
+      document.getElementById("ps-sub").textContent = a && a.cancelled ? `Đã huỷ gói · ${(a.cards || []).length} thiệp` : kind === "acc"
         ? `Đang dùng ${PLAN_NAME[a.plan] || a.plan}${a.plan === "vip" ? "" : ` · còn ${Number(a.credits || 0)} lượt`} · ${(a.cards || []).length} thiệp`
         : `${[c.groom, c.bride].filter(Boolean).join(" & ")} · ${PLAN_NAME[c.plan] || "—"} · ${expiryText(c).t}`;
       document.getElementById("ps-credits").value = a && a.plan !== "vip" ? Number(a.credits || 0) : (a ? 0 : 0);
@@ -571,6 +613,35 @@
         btn.disabled = false; btn.textContent = "Huỷ gói";
       }
     }
+    function openDeleteSheet(id) {
+      const a = cache.acc.find((x) => x.id === id);
+      if (!a) return;
+      sheetCtx = { kind: "delete", id };
+      const n = (a.cards || []).length;
+      document.getElementById("ds-sub").textContent = `${n} thiệp · đã trả ${vnd(a.paid_total)} · mã đơn ${(a.orders || []).join(", ") || "—"}`;
+      document.getElementById("ds-cards-n").textContent = n;
+      document.getElementById("ds-cards").checked = true;
+      document.getElementById("delete-sheet").classList.add("open");
+    }
+    async function deleteAccount() {
+      const btn = document.getElementById("ds-save");
+      if (!btn.classList.contains("armed")) {
+        btn.classList.add("armed"); btn.textContent = "Bấm lần nữa để xoá";
+        setTimeout(() => { btn.classList.remove("armed"); btn.textContent = "Xoá hẳn"; }, 3000);
+        return;
+      }
+      btn.disabled = true; btn.textContent = "Đang xoá...";
+      try {
+        const r = await call("admin_delete_account", { p_acc: sheetCtx.id, p_cards: document.getElementById("ds-cards").checked });
+        toast(`Đã xoá tài khoản${r && r.cards ? ` và ${r.cards} thiệp` : ""}`);
+        closeSheets();
+        await load();
+      } catch (e) {
+        if (e.message !== "BAD_KEY") toast(/chưa có chức năng/i.test(e.message) ? "Hãy chạy SQL huỷ gói trên Supabase trước." : e.message);
+      } finally {
+        btn.disabled = false; btn.classList.remove("armed"); btn.textContent = "Xoá hẳn";
+      }
+    }
     /* ---------- tải danh sách ---------- */
     async function load(manual = false, flashId = "") {
       if (!adminKey) return showGate("", "");
@@ -584,9 +655,11 @@
           call("admin_list_cards", { p_status: "paid" }),
           call("admin_list_accounts", {}).catch((e) => { if (e.message === "BAD_KEY") throw e; accErr = e.message; return null; })
         ]);
-        cache.draft = d; cache.paid = p;
-        await loadShowcase();
         if (a) { accErr = ""; cache.acc = a.accounts || []; cache.loose = a.cards || []; }
+        // Thiệp bị khoá do huỷ gói không tính là "chờ duyệt"
+        const offCards = new Set(cache.acc.filter((x) => x.cancelled).flatMap((x) => (x.cards || []).map((c) => c.id)));
+        cache.draft = d.filter((r) => !offCards.has(r.id)); cache.paid = p;
+        await loadShowcase();
         showApp();
         render(flashId);
         if (manual === true) toast("Đã tải lại danh sách");
@@ -629,12 +702,15 @@
 
     const armed = new Map();
     document.getElementById("list").addEventListener("click", async (ev) => {
+      const fb = ev.target.closest("button[data-act=toggle-off]");
+      if (fb) { showOff = !showOff; return render(); }
       const b = ev.target.closest("button[data-act]");
       if (!b) return;
       const id = b.dataset.id, act = b.dataset.act;
       if (act === "acc-plan") return openPlanSheet("acc", id);
       if (act === "card-plan") return openPlanSheet("card", id);
       if (act === "acc-cancel") return openCancelSheet(id);
+      if (act === "acc-delete") return openDeleteSheet(id);
       if (act === "acc-devices") return openDevices(id);
       if (act === "showcase-on" || act === "showcase-off") {
         const on = act === "showcase-on";
