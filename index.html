@@ -1247,8 +1247,10 @@
       if (chosen) setStatus(`Đã phát thử hiệu ứng mở thiệp: ${chosen.title}`);
     }
 
+    let SHOWCASE = {};   // thiệp đẹp admin chọn làm mẫu: { "mau-1": "thiep-…" }
     function sampleLink(tpl) {
-      const id = String((TW.CONFIG && TW.CONFIG.SAMPLE_CARD_ID) || "").trim();
+      const id = String(SHOWCASE[tpl.templateId] ||
+        (tpl.templateId === "mau-1" && TW.CONFIG && TW.CONFIG.SAMPLE_CARD_ID) || "").trim();
       const q = new URLSearchParams({ view: "1" });
       if (id) q.set("id", id);
       q.set("mau", tpl.templateId); q.set("demo", "1");
@@ -1271,6 +1273,15 @@
       if (TW.getAccount()) TW.accountGet().then((d) => { if (d && !d.blocked) document.getElementById("btn-account").hidden = false; }).catch(() => {});
       const hs = document.getElementById("hero-sample");
       if (hs && TEMPLATE_LIST[0]) hs.href = sampleLink(TEMPLATE_LIST[0]);
+      // Thay link "Xem mẫu" bằng thiệp thật admin đã chọn (nếu có)
+      if (TW.getShowcase) TW.getShowcase().then((m) => {
+        SHOWCASE = m || {};
+        document.querySelectorAll("a[data-sample]").forEach((a) => {
+          const t = TEMPLATE_LIST.find((x) => x.templateId === a.dataset.sample);
+          if (t) a.href = sampleLink(t);
+        });
+        if (hs && TEMPLATE_LIST[0]) hs.href = sampleLink(TEMPLATE_LIST[0]);
+      });
       document.getElementById("footer-year").textContent = new Date().getFullYear();
       if (!/CHƯA/i.test(C.ZALO_PHONE)) {
         document.getElementById("footer-contact").innerHTML = 'Hỗ trợ Zalo: <a href="https://zalo.me/' + encodeURIComponent(C.ZALO_PHONE) + '">' + TW.esc(C.ZALO_PHONE) + '</a>';
@@ -1372,7 +1383,7 @@
             </div>
             <div class="btn-group">
               <button class="btn-primary" type="button" onclick="openEditorFor(${idx})">Chọn mẫu này</button>
-              <a class="btn-secondary" href="${sampleLink(tpl)}">Xem mẫu</a>
+              <a class="btn-secondary" data-sample="${TW.esc(tpl.templateId)}" href="${sampleLink(tpl)}">Xem mẫu</a>
             </div>
           </div>
         </article>

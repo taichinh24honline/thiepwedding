@@ -311,6 +311,14 @@
     return data || [];
   }
 
+  /* ---------- Thiệp mẫu quảng bá (admin chọn) ---------- */
+  async function getShowcase() {
+    try {
+      const { data, error } = await need().rpc("get_showcase");
+      return (!error && data && typeof data === "object") ? data : {};
+    } catch (_) { return {}; }
+  }
+
   /* ---------- Sổ lưu bút ---------- */
   async function listWishes(cardId, before) {
     const { data, error } = await need().rpc("list_wishes", { p_card_id: cardId, p_limit: 30, p_before: before || null });
@@ -489,6 +497,6 @@
     siteBase,
     parseMapLink, isShortMapLink,
     countImages, deviceId, shortLink, slugBase, CONFIG, esc, safeSrc, newId, newKey, orderCode, getKey, setKey, withTimeout,
-    saveCard, loadPublic, loadForEditor, submitRsvp, listRsvps, listWishes, hideWish, paymentQrUrl, paymentConfigured, zaloConfigured, cardStatus
+    saveCard, loadPublic, loadForEditor, submitRsvp, listRsvps, listWishes, hideWish, getShowcase, paymentQrUrl, paymentConfigured, zaloConfigured, cardStatus
   };
 })();

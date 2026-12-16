@@ -48,6 +48,9 @@
     .btn-danger { background: #fff; color: var(--err); border: 1px solid rgba(179, 38, 30, 0.35); font-weight: 600; }
     .btn-danger.armed { background: var(--err); color: #fff; border-color: var(--err); }
     .btn-sm { padding: 9px 12px; font-size: 13px; border-radius: 10px; }
+    .btn-star { background: #fff8e6; color: #8a6a1f; border: 1px solid #e6c97a; font-weight: 700; }
+    .btn-star.on { background: linear-gradient(135deg,#d9b25a,#b8892f); color: #fff; border-color: #b8892f; box-shadow: 0 2px 8px rgba(184,137,47,.35); }
+    .show-tag { display: inline-block; margin-top: 6px; padding: 2px 8px; border-radius: 99px; background: #fff3d1; color: #8a6a1f; font-size: 11px; font-weight: 700; vertical-align: middle; }
 
     .result { margin-top: 10px; font-size: 13.5px; border-radius: 10px; padding: 0 12px; max-height: 0; overflow: hidden; transition: max-height 0.25s ease, padding 0.25s ease; }
     .result.show { padding: 10px 12px; max-height: 120px; }
@@ -125,7 +128,7 @@
     @media (max-width: 440px) {
       .approve-row { flex-direction: column; }
       .item { grid-template-columns: 1fr; }
-      .actions { flex-direction: row; }
+      .actions { flex-direction: row; flex-wrap: wrap; }
       .actions > * { flex: 1; }
     }
   </style>
@@ -358,6 +361,21 @@
       render();
     }
 
+    /* ---------- Thiệp mẫu quảng bá trên trang chủ ---------- */
+    let showcase = {};                       // { "mau-1": "thiep-…" }
+    const TPL_TITLE = { "mau-1": "Cẩm Thạch", "mau-2": "Đỏ Song Hỷ", "mau-3": "Sage Hoa Lá", "mau-4": "Hồng Pastel", "mau-5": "Trắng Tối Giản" };
+    const tplLabel = (t) => (String(t).replace("mau-", "Mẫu ")) + (TPL_TITLE[t] ? " · " + TPL_TITLE[t] : "");
+    function showOf(id) { return Object.keys(showcase).find((t) => showcase[t] === id) || ""; }
+    function showBtn(id) {
+      const t = showOf(id);
+      return t
+        ? `<button class="btn btn-star on btn-sm" type="button" data-act="showcase-off" data-id="${esc(id)}">★ Đang là mẫu</button>`
+        : `<button class="btn btn-star btn-sm" type="button" data-act="showcase-on" data-id="${esc(id)}">☆ Đặt làm mẫu</button>`;
+    }
+    async function loadShowcase() {
+      try { const { data, error } = await sb.rpc("get_showcase"); if (!error && data) showcase = data; } catch (_) {}
+    }
+
     function render(flashId) {
       document.getElementById("count-draft").textContent = cache.draft.length;
       document.getElementById("count-draft").classList.toggle("has", cache.draft.length > 0);
@@ -382,12 +400,14 @@
         const actions = tab === "draft"
           ? `<button class="btn btn-main btn-sm" type="button" data-act="approve" data-id="${esc(r.id)}">Duyệt</button>
              <button class="btn btn-ghost btn-sm" type="button" data-act="copy-id" data-id="${esc(r.id)}">Copy ID</button>`
-          : `<a class="btn btn-ghost btn-sm" href="${esc(guestLink(r.id))}" target="_blank" rel="noopener">Xem thiệp</a>
+          : `${showBtn(r.id)}
+             <a class="btn btn-ghost btn-sm" href="${esc(guestLink(r.id))}" target="_blank" rel="noopener">Xem thiệp</a>
              <button class="btn btn-ghost btn-sm" type="button" data-act="copy-link" data-id="${esc(r.id)}">Copy link</button>
              <button class="btn btn-danger btn-sm" type="button" data-act="unapprove" data-id="${esc(r.id)}">Huỷ duyệt</button>`;
         return `<div class="item${r.id === flashId ? " flash" : ""}">
           <div>
             <div class="code">${esc(r.ma_don)}</div>
+            ${tab === "paid" && showOf(r.id) ? `<div class="show-tag">★ Đang quảng bá · ${esc(tplLabel(showOf(r.id)))}</div>` : ""}
             <div class="names">${names}</div>
             <div class="meta">Cưới ${esc(fmtDate(r.ngay_cuoi))} • ${esc(when)}</div>
             <div class="meta"><span class="id">${esc(r.id)}</span></div>
@@ -565,6 +585,7 @@
           call("admin_list_accounts", {}).catch((e) => { if (e.message === "BAD_KEY") throw e; accErr = e.message; return null; })
         ]);
         cache.draft = d; cache.paid = p;
+        await loadShowcase();
         if (a) { accErr = ""; cache.acc = a.accounts || []; cache.loose = a.cards || []; }
         showApp();
         render(flashId);
@@ -615,6 +636,19 @@
       if (act === "card-plan") return openPlanSheet("card", id);
       if (act === "acc-cancel") return openCancelSheet(id);
       if (act === "acc-devices") return openDevices(id);
+      if (act === "showcase-on" || act === "showcase-off") {
+        const on = act === "showcase-on";
+        b.disabled = true;
+        try {
+          const r = await call("admin_set_showcase", { p_card: id, p_on: on });
+          await loadShowcase(); render();
+          toast(on ? `★ Đã đặt làm thiệp mẫu cho ${tplLabel(r && r.template)}` : "Đã bỏ khỏi thiệp mẫu");
+        } catch (e) {
+          b.disabled = false;
+          if (e.message !== "BAD_KEY") toast(/chưa có chức năng/i.test(e.message) ? "Hãy chạy SQL thiệp mẫu trên Supabase trước." : e.message);
+        }
+        return;
+      }
       if (act === "unlock-names") {
         try { await call("admin_unlock_names", { p_card: id }); toast("✓ Khách được đổi tên cô dâu chú rể 1 lần"); }
         catch (e) { if (e.message !== "BAD_KEY") toast(e.message); }
