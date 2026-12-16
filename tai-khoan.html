@@ -154,12 +154,9 @@
       try { fetch(url, { mode: "no-cors", credentials: "omit" }).catch(() => {}); } catch (_) {}
       try { const w = url.replace("://thiepwedding.com/", "://www.thiepwedding.com/"); if (w !== url) fetch(w, { mode: "no-cors", credentials: "omit" }).catch(() => {}); } catch (_) {}
     }
-    async function shareLink(url) {
-      if (navigator.share) {
-        try { await navigator.share({ url }); return; }
-        catch (e) { if (e && e.name === "AbortError") return; }
-      }
-      copyText(url, "Đã sao chép link gửi khách");
+    function shareLink(url) {
+      if (window.openShareHelp) openShareHelp(url);   // Zalo chỉ hiện ảnh khi dán link → sao chép + hướng dẫn
+      else copyText(url, "Đã sao chép link gửi khách");
     }
     function guestLink(c) {
       if (c.slug) return `${TW.siteBase()}/${c.slug}`;      // link ngắn
@@ -289,6 +286,56 @@
         return;
       }
       load();
+    })();
+  </script>
+  <!-- Hướng dẫn gửi thiệp qua Zalo (Zalo chỉ hiện ảnh khi DÁN link vào ô chat) -->
+  <style>
+    .sh-bg { position: fixed; inset: 0; z-index: 9999; background: rgba(40,30,24,.5); display: none; align-items: flex-end; justify-content: center; font-family: 'Be Vietnam Pro', system-ui, sans-serif; }
+    .sh-bg.open { display: flex; }
+    .sh-box { width: 100%; max-width: 460px; background: #fbf7f0; border-radius: 22px 22px 0 0; padding: 20px 18px calc(18px + env(safe-area-inset-bottom, 0px)); color: #4a3d35; box-shadow: 0 -10px 30px rgba(0,0,0,.18); animation: shUp .22s ease; }
+    @keyframes shUp { from { transform: translateY(30px); opacity: .4; } to { transform: none; opacity: 1; } }
+    .sh-ok { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; color: #2f7a46; }
+    .sh-ok i { width: 28px; height: 28px; border-radius: 50%; background: #2f7a46; color: #fff; display: grid; place-items: center; font-style: normal; font-size: 15px; }
+    .sh-link { margin-top: 10px; padding: 9px 12px; border-radius: 10px; background: #f1e9dc; font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+    .sh-steps { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+    .sh-steps li { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.45; }
+    .sh-steps b.n { flex: none; width: 22px; height: 22px; border-radius: 50%; background: #0068ff; color: #fff; font-size: 12px; display: grid; place-items: center; margin-top: 1px; }
+    .sh-note { margin-top: 12px; font-size: 12px; color: #8c7b70; }
+    .sh-btns { display: flex; gap: 8px; margin-top: 16px; }
+    .sh-btns button { flex: 1; border-radius: 999px; padding: 12px 10px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .sh-other { background: #fff; color: #55463c; border: 1px solid rgba(122,102,88,.3); }
+    .sh-done { background: #7c685a; color: #fff; border: 0; }
+  </style>
+  <div id="sh-bg" class="sh-bg" onclick="if (event.target === this) this.classList.remove('open')">
+    <div class="sh-box" role="dialog" aria-label="Gửi thiệp qua Zalo">
+      <div class="sh-ok"><i>✓</i>Đã sao chép link thiệp</div>
+      <div class="sh-link" id="sh-link"></div>
+      <ul class="sh-steps">
+        <li><b class="n">1</b><span>Mở <b>Zalo</b>, vào cuộc trò chuyện với khách mời.</span></li>
+        <li><b class="n">2</b><span><b>Dán link</b> vào ô chat, đợi 2–3 giây cho <b>ảnh thiệp</b> hiện ra.</span></li>
+        <li><b class="n">3</b><span>Bấm <b>Gửi</b>. Muốn gọn hơn: thử xoá dòng chữ link trước, nếu ảnh vẫn còn thì gửi.</span></li>
+      </ul>
+      <div class="sh-note">Messenger, Facebook, Instagram… bấm “Ứng dụng khác”.</div>
+      <div class="sh-btns">
+        <button class="sh-other" id="sh-other" type="button">Ứng dụng khác</button>
+        <button class="sh-done" type="button" onclick="document.getElementById('sh-bg').classList.remove('open')">Đã hiểu</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      let cur = "";
+      window.openShareHelp = function (url) {
+        if (!url) return;
+        cur = url;
+        try { navigator.clipboard && navigator.clipboard.writeText(url).catch(() => {}); } catch (_) {}
+        document.getElementById("sh-link").textContent = url;
+        document.getElementById("sh-other").style.display = navigator.share ? "" : "none";
+        document.getElementById("sh-bg").classList.add("open");
+      };
+      document.getElementById("sh-other").addEventListener("click", async () => {
+        try { await navigator.share({ url: cur }); document.getElementById("sh-bg").classList.remove("open"); } catch (_) {}
+      });
     })();
   </script>
 </body>
