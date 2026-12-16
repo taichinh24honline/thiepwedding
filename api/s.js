@@ -84,7 +84,19 @@ module.exports = async function handler(req, res) {
   const pair = [cr, cd].filter(Boolean).join(" & ");
   const d = String(p.date || "").split("-");
   const dateTxt = d.length === 3 ? `${d[2]}/${d[1]}/${d[0]}` : "";
-  const guest = String(q.khach || p.guest || "").trim();   // tên khách trên link, hoặc tên khách đã ghi trên thiệp
+  // Link riêng từng khách (?k=mã) → tên lấy từ máy chủ; ?khach= chỉ nhận với thiệp đã mua
+  let kName = "";
+  if (q.k) {
+    try {
+      const r = await fetch(SUPABASE_URL + "/rest/v1/rpc/get_guest", {
+        method: "POST",
+        headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY, "Content-Type": "application/json" },
+        body: JSON.stringify({ p_card: data.id, p_code: String(q.k) })
+      });
+      if (r.ok) kName = String((await r.json()) || "");
+    } catch (_) { kName = ""; }
+  }
+  const guest = String(kName || (!p._trialUntil && q.khach) || p.guest || "").trim();
   const note = String(p.coverNote || "Trân trọng kính mời").trim();
   const image = p.ogImage || (/^https?:/.test(p.coverPhoto || "") ? p.coverPhoto : "");
   page(res, target, {
@@ -92,6 +104,7 @@ module.exports = async function handler(req, res) {
     desc: [guest ? `${note}: ${guest}` : note + " quý khách đến dự lễ cưới", dateTxt, p.venue].filter(Boolean).join(" · "),
     image,
     jpg: !!p.ogImage,
-    url: "https://" + (req.headers && req.headers.host ? req.headers.host : "thiepwedding.com") + "/" + slug + (q.khach ? "?khach=" + encodeURIComponent(String(q.khach)) : "")
-  }, !q.khach);
+    url: "https://" + (req.headers && req.headers.host ? req.headers.host : "thiepwedding.com") + "/" + slug
+      + (q.k ? "?k=" + encodeURIComponent(String(q.k)) : q.khach ? "?khach=" + encodeURIComponent(String(q.khach)) : "")
+  }, !q.khach && !q.k && !p._trialUntil);
 };
