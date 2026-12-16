@@ -44,7 +44,8 @@ ${meta.jpg ? `<meta property="og:image:type" content="image/jpeg">
 </head><body><a href="${esc(target)}" style="color:#7a6658">Mở thiệp cưới…</a></body></html>`;
   res.statusCode = 200;
   res.setHeader("Content-Type", "text/html; charset=utf-8");
-  res.setHeader("Cache-Control", cache ? "public, max-age=0, s-maxage=120, stale-while-revalidate=600" : "no-store");
+  // Lưu sẵn ở máy chủ Vercel 10 phút (còn dùng bản cũ trong lúc làm mới) → Zalo / Facebook đọc được ngay
+  res.setHeader("Cache-Control", cache ? "public, max-age=0, s-maxage=600, stale-while-revalidate=86400" : "no-store");
   res.end(html);
 }
 
