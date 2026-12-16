@@ -80,8 +80,9 @@ function cidFromFtid(ftid) {
   if (!m) return "";
   try { return BigInt("0x" + m[1]).toString(); } catch (_) { return ""; }
 }
-// Khung nhìn mặc định khi Google không nhận ra (máy chủ ở Mỹ) → không tin toạ độ này
-const looksDefaultUS = (p) => p && p.lat > 24 && p.lat < 50 && p.lng > -125 && p.lng < -66;
+// Khung nhìn mặc định theo nơi đặt máy chủ (Singapore / Mỹ) — KHÔNG phải vị trí thật → bỏ
+const looksDefaultUS = (p) => !!p && ((p.lat > 24 && p.lat < 50 && p.lng > -125 && p.lng < -66)
+  || (p.lat > 1.1 && p.lat < 1.5 && p.lng > 103.5 && p.lng < 104.2));
 function centerFromHtml(html) {
   const h = String(html || "");
   let m;
@@ -95,7 +96,7 @@ async function locateByCid(cid) {
   let url = `https://www.google.com/maps?cid=${cid}&hl=vi&gl=vn`;
   for (let i = 0; i < 4; i++) {
     const direct = fromUrl(url);
-    if (direct) return direct;
+    if (direct && !looksDefaultUS(direct)) return direct;
     const r = await fetchWithTimeout(url, {
       redirect: "manual",
       headers: { "User-Agent": UA, "Accept-Language": "vi,en;q=0.8", Accept: "text/html" }
@@ -107,15 +108,12 @@ async function locateByCid(cid) {
         const nu = new URL(url);
         if (/^consent\./i.test(nu.hostname) && nu.searchParams.get("continue")) url = nu.searchParams.get("continue");
       } catch (_) {}
-      const vp = viewportFromUrl(url);
-      if (vp && !fromUrl(url) && /\/maps\/place\//.test(url) && !looksDefaultUS(vp)) return vp;
       continue;
     }
+    // Chỉ nhận điểm ghim thật (markers / !3d!4d), không lấy tâm khung nhìn (là vị trí máy chủ)
     const html = r.ok ? (await r.text()).slice(0, 2000000) : "";
     const pin = fromHtml(html);
-    if (pin) return pin;
-    const c = centerFromHtml(html);
-    if (c && !looksDefaultUS(c)) return c;
+    if (pin && !looksDefaultUS(pin)) return pin;
     return null;
   }
   return null;
