@@ -16,6 +16,35 @@ function go(res, url, cache) {
   res.setHeader("Cache-Control", cache ? "public, max-age=0, s-maxage=120, stale-while-revalidate=600" : "no-store");
   res.end();
 }
+const esc = (t) => String(t || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+// Trang trung gian: Zalo / Facebook / Messenger đọc ảnh + tiêu đề; người thật được chuyển ngay vào thiệp
+function page(res, target, meta, cache) {
+  const html = `<!doctype html><html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(meta.title)}</title>
+<meta name="description" content="${esc(meta.desc)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="thiepwedding.com">
+<meta property="og:url" content="${esc(meta.url)}">
+<meta property="og:title" content="${esc(meta.title)}">
+<meta property="og:description" content="${esc(meta.desc)}">
+${meta.image ? `<meta property="og:image" content="${esc(meta.image)}">
+<meta property="og:image:secure_url" content="${esc(meta.image)}">
+${meta.jpg ? `<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">` : ""}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${esc(meta.image)}">` : ""}
+<meta name="twitter:title" content="${esc(meta.title)}">
+<script>location.replace(${JSON.stringify(target).replace(/</g, "\\u003c")});</script>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f6efe4;font:16px system-ui,sans-serif;color:#7a6658}</style>
+</head><body><a href="${esc(target)}" style="color:#7a6658">Mở thiệp cưới…</a></body></html>`;
+  res.statusCode = 200;
+  res.setHeader("Content-Type", "text/html; charset=utf-8");
+  res.setHeader("Cache-Control", cache ? "public, max-age=0, s-maxage=120, stale-while-revalidate=600" : "no-store");
+  res.end(html);
+}
 
 module.exports = async function handler(req, res) {
   const q = req.query || {};
@@ -46,5 +75,20 @@ module.exports = async function handler(req, res) {
   if (p.coverNote) u.set("loi", String(p.coverNote).trim());
   // Giữ tham số người gửi thêm vào (vd. ?khach=Anh Ba)
   for (const k of Object.keys(q)) if (k !== "slug" && !u.has(k)) u.set(k, String(q[k]));
-  go(res, "/thiep-1.html?" + u.toString(), !q.khach);
+  const target = "/thiep-1.html?" + u.toString();
+
+  // Tiêu đề + ảnh hiện khi dán link vào Zalo / Facebook / Messenger
+  const pair = [cr, cd].filter(Boolean).join(" & ");
+  const d = String(p.date || "").split("-");
+  const dateTxt = d.length === 3 ? `${d[2]}/${d[1]}/${d[0]}` : "";
+  const guest = String(q.khach || "").trim();
+  const note = String(p.coverNote || "Trân trọng kính mời").trim();
+  const image = p.ogImage || (/^https?:/.test(p.coverPhoto || "") ? p.coverPhoto : "");
+  page(res, target, {
+    title: "The Wedding Of — " + (pair || "Thiệp Cưới"),
+    desc: [guest ? `${note}: ${guest}` : note + " bạn đến dự lễ cưới", dateTxt, p.venue].filter(Boolean).join(" · "),
+    image,
+    jpg: !!p.ogImage,
+    url: "https://" + (req.headers && req.headers.host ? req.headers.host : "thiepwedding.com") + "/" + slug + (guest ? "?khach=" + encodeURIComponent(guest) : "")
+  }, !guest);
 };
