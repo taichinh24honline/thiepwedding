@@ -84,14 +84,14 @@ module.exports = async function handler(req, res) {
   const pair = [cr, cd].filter(Boolean).join(" & ");
   const d = String(p.date || "").split("-");
   const dateTxt = d.length === 3 ? `${d[2]}/${d[1]}/${d[0]}` : "";
-  const guest = String(q.khach || "").trim();
+  const guest = String(q.khach || p.guest || "").trim();   // tên khách trên link, hoặc tên khách đã ghi trên thiệp
   const note = String(p.coverNote || "Trân trọng kính mời").trim();
   const image = p.ogImage || (/^https?:/.test(p.coverPhoto || "") ? p.coverPhoto : "");
   page(res, target, {
-    title: "The Wedding Of — " + (pair || "Thiệp Cưới"),
-    desc: [guest ? `${note}: ${guest}` : note + " bạn đến dự lễ cưới", dateTxt, p.venue].filter(Boolean).join(" · "),
+    title: "Wedding Invitation — " + (pair || "Thiệp Cưới"),
+    desc: [guest ? `${note}: ${guest}` : note + " quý khách đến dự lễ cưới", dateTxt, p.venue].filter(Boolean).join(" · "),
     image,
     jpg: !!p.ogImage,
-    url: "https://" + (req.headers && req.headers.host ? req.headers.host : "thiepwedding.com") + "/" + slug + (guest ? "?khach=" + encodeURIComponent(guest) : "")
-  }, !guest);
+    url: "https://" + (req.headers && req.headers.host ? req.headers.host : "thiepwedding.com") + "/" + slug + (q.khach ? "?khach=" + encodeURIComponent(String(q.khach)) : "")
+  }, !q.khach);
 };
