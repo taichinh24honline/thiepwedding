@@ -200,6 +200,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="cloud.js"></script>
+  <script src="zalo.js" defer></script>
   <script>
     const esc = TW.esc, f = TW.fmtVnd, P = TW.CONFIG.PLANS;
     let acc = null, data = null, payTimer = null, payBefore = "";
@@ -380,9 +381,21 @@
       } catch (e) { toast(e.message); }
       finally { b.disabled = false; b.textContent = "Đăng nhập"; }
     }
+    // Đăng nhập từ trang tạo thiệp → quay lại đúng chỗ
+    function goAfterLogin() {
+      let next = "";
+      try {
+        const o = JSON.parse(localStorage.getItem("tw_after_login") || "null");
+        localStorage.removeItem("tw_after_login");
+        if (o && Date.now() - o.t < 30 * 60 * 1000) next = String(o.u || "");   // chỉ nhận trong 30 phút
+      } catch (_) {}
+      if (next && next.charAt(0) === "/" && next.charAt(1) !== "/") { location.replace(next); return true; }
+      return false;
+    }
     async function afterLogin() {
       try { await TW.withTimeout(TW.syncAuthAccount(), 15000, "Đăng nhập"); }
       catch (e) { toast(e.message); }
+      if (goAfterLogin()) return;
       toast("Đã đăng nhập — thiệp của bạn đã được lưu vào tài khoản");
       start();
     }
@@ -490,7 +503,10 @@
       const err = h.get("error_description") || new URLSearchParams(location.search).get("error_description");
       if (err) { toast("Đăng nhập chưa thành công: " + err.replace(/\+/g, " ")); try { history.replaceState(null, "", location.pathname); } catch (_) {} }
       // Vừa đăng nhập Google / Facebook / link email quay về → gắn tài khoản thiệp
-      if (await TW.authUser()) { try { await TW.withTimeout(TW.syncAuthAccount(), 15000, "Đăng nhập"); } catch (e) { toast(e.message); } }
+      if (await TW.authUser()) {
+        try { await TW.withTimeout(TW.syncAuthAccount(), 15000, "Đăng nhập"); } catch (e) { toast(e.message); }
+        if (goAfterLogin()) return;
+      }
       if (/access_token|refresh_token/.test(location.hash)) { try { history.replaceState(null, "", location.pathname); } catch (_) {} }
       start();
     })();

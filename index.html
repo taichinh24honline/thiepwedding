@@ -591,6 +591,19 @@
     .tw-sprig.l { left: 0; } .tw-sprig.r { right: 0; }
 
     /* ----- Mẫu thiệp ----- */
+    /* Nhắc đăng nhập */
+    .la-wrap { position: fixed; inset: 0; z-index: 9000; background: rgba(40, 18, 26, .45); display: none; align-items: flex-end; justify-content: center; }
+    .la-wrap.open { display: flex; }
+    .la-box { width: 100%; max-width: 420px; background: #fffaf8; border-radius: 22px 22px 0 0; padding: 22px 20px calc(18px + env(safe-area-inset-bottom)); text-align: center; box-shadow: 0 -10px 40px rgba(0,0,0,.18); animation: laUp .28s ease; }
+    @media (min-width: 640px) { .la-wrap { align-items: center; } .la-box { border-radius: 22px; } }
+    @keyframes laUp { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+    .la-ico { font-size: 30px; }
+    .la-box h3 { margin: 4px 0 6px; font-size: 19px; color: #6e1531; }
+    .la-box p { margin: 0 0 12px; font-size: 13.5px; line-height: 1.5; color: #7a6a6f; }
+    .la-btn { width: 100%; display: flex; align-items: center; justify-content: center; gap: 9px; padding: 12px; margin-top: 8px; border-radius: 999px; border: 1px solid #e6d6d9; background: #fff; font: inherit; font-size: 14.5px; font-weight: 600; color: #3d2a31; cursor: pointer; }
+    .la-btn svg { width: 19px; height: 19px; }
+    .la-fb { background: #1877f2; border-color: #1877f2; color: #fff; }
+    .la-skip { margin-top: 12px; border: 0; background: none; font: inherit; font-size: 13.5px; color: #8a7a7f; text-decoration: underline; cursor: pointer; padding: 6px; }
     .tw-tpl-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
     .tw-tpl { background: #fffaf9; border-radius: 16px; overflow: hidden; box-shadow: 0 12px 28px rgba(110, 21, 49, .1); display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s; }
     .tw-tpl:hover { transform: translateY(-3px); box-shadow: 0 18px 36px rgba(110, 21, 49, .16); }
@@ -733,6 +746,18 @@
   </style>
 </head>
 <body>
+  <!-- Nhắc đăng nhập trước khi tạo thiệp -->
+  <div id="login-ask" class="la-wrap" role="dialog" aria-modal="true" aria-labelledby="la-title" onclick="if(event.target===this)loginAskSkip()">
+    <div class="la-box">
+      <div class="la-ico">🔐</div>
+      <h3 id="la-title">Đăng nhập để không mất thiệp</h3>
+      <p>Thiệp sẽ được lưu vào tài khoản của bạn — đổi điện thoại, xoá trình duyệt vẫn mở lại được. Không bắt buộc.</p>
+      <button type="button" class="la-btn la-google" id="la-google" hidden onclick="loginAskGo('google')"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Tiếp tục với Google</button>
+      <button type="button" class="la-btn la-fb" id="la-facebook" hidden onclick="loginAskGo('facebook')">Tiếp tục với Facebook</button>
+      <button type="button" class="la-btn" id="la-email" onclick="loginAskGo('')">✉️ Đăng nhập bằng Email</button>
+      <button type="button" class="la-skip" onclick="loginAskSkip()">Bỏ qua, tạo thiệp luôn</button>
+    </div>
+  </div>
   <div id="create-progress" class="cp-overlay" role="dialog" aria-modal="true" aria-label="Đang tạo thiệp">
     <div class="cp-box" id="cp-box">
       <div class="cp-ring">
@@ -1293,6 +1318,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="cloud.js"></script>
+  <script src="zalo.js" defer></script>
   <script>
     const TEMPLATE_LIST = [
       { id: "m1", templateId: "mau-1", target: "thiep-1.html", badge: "Mẫu 01 • Kem Ngà Cẩm Thạch", title: "Đá Cẩm Thạch & Cành Vàng",
@@ -1546,6 +1572,13 @@
         if (hs && TEMPLATE_LIST[0]) hs.href = sampleLink(TEMPLATE_LIST[0]);
       });
       document.getElementById("footer-year").textContent = new Date().getFullYear();
+      // Quay lại sau khi đăng nhập: mở luôn mẫu đã chọn
+      const backTpl = new URLSearchParams(location.search).get("mau");
+      if (backTpl) {
+        const i = TEMPLATE_LIST.findIndex((x) => x.templateId === backTpl);
+        try { history.replaceState(null, "", location.pathname); } catch (_) {}
+        if (i >= 0) setTimeout(() => openEditorFor(i), 50);
+      }
       if (!/CHƯA/i.test(C.ZALO_PHONE)) {
         document.getElementById("footer-contact").innerHTML = 'Hỗ trợ Zalo: <a href="https://zalo.me/' + encodeURIComponent(C.ZALO_PHONE) + '">' + TW.esc(C.ZALO_PHONE) + '</a>';
       }
@@ -1741,7 +1774,36 @@
       renderMusicPicker();
     }
 
+    // Nhắc đăng nhập (không bắt buộc) khi bắt đầu tạo thiệp — chỉ hỏi 1 lần mỗi phiên
+    let loginAskTpl = 0;
+    async function maybeAskLogin(idx) {
+      try { if (sessionStorage.getItem("tw_login_ask") === "1") return false; } catch (_) {}
+      let user = null;
+      try { user = await TW.authUser(); } catch (_) {}
+      if (user) return false;
+      loginAskTpl = idx;
+      try {
+        const pv = await TW.authProviders();
+        document.getElementById("la-google").hidden = !pv.google;
+        document.getElementById("la-facebook").hidden = !pv.facebook;
+        document.getElementById("la-email").textContent = pv.phone ? "✉️ Đăng nhập bằng Email / SĐT" : "✉️ Đăng nhập bằng Email";
+      } catch (_) {}
+      document.getElementById("login-ask").classList.add("open");
+      return true;
+    }
+    function loginAskSkip() {
+      try { sessionStorage.setItem("tw_login_ask", "1"); } catch (_) {}
+      document.getElementById("login-ask").classList.remove("open");
+    }
+    async function loginAskGo(provider) {
+      // Đăng nhập xong quay lại đúng mẫu đang chọn
+      try { localStorage.setItem("tw_after_login", JSON.stringify({ u: location.pathname + "?mau=" + encodeURIComponent((TEMPLATE_LIST[loginAskTpl] || {}).templateId || "") + "#mau-thiep", t: Date.now() })); } catch (_) {}
+      if (!provider) { location.href = "tai-khoan.html"; return; }
+      try { await TW.signInWith(provider); } catch (e) { setStatus(e.message); loginAskSkip(); }
+    }
+
     function openEditorFor(idx) {
+      maybeAskLogin(idx);
       activeTpl = TEMPLATE_LIST[idx] || TEMPLATE_LIST[0];
       document.getElementById("active-badge").textContent = activeTpl.badge;
       document.getElementById("active-heading").textContent = `Nhập thông tin & tải ảnh — ${activeTpl.title}`;
