@@ -9,7 +9,7 @@
   <meta name="description" content="Tạo thiệp cưới online đẹp trong vài phút: ảnh cưới, nhạc nền, bản đồ, mã QR mừng cưới, xác nhận tham dự. Gửi khách bằng một đường link." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Be+Vietnam+Pro:wght@400;500;600;700&family=Great+Vibes&family=Dancing+Script:wght@500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Montserrat:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Be+Vietnam+Pro:wght@400;500;600;700&family=Great+Vibes&family=Dancing+Script:wght@500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #f6f0e6;
@@ -502,6 +502,234 @@
     .mini-mau-5 .mc-n { font-family: 'Playfair Display', serif; text-transform: uppercase; letter-spacing: 2px; font-size: 21px; }
     .mini-mau-5 .mc-a { font-family: 'Playfair Display', serif; font-style: italic; font-size: 15px; opacity: .85; }
     .mini-mau-5 .mc-d { font-family: 'Montserrat', sans-serif; font-weight: 500; font-size: 10px; letter-spacing: 3px; margin-top: 10px; }
+
+    /* =====================================================================
+       GIAO DIỆN MỚI — tông đỏ rượu & hồng phấn (theo mẫu ThiepWedding)
+       ===================================================================== */
+    :root {
+      --bg: #fbf3f1; --card: #fffaf9; --card-alt: #f7e8e5; --ink: #43303a; --muted: #8c727a;
+      --border: rgba(138, 29, 62, .16); --taupe: #8a1d3e; --taupe-dark: #6e1531; --gold: #c9a36a;
+      --w: #8a1d3e; --w-d: #6e1531; --blush: #fbefec; --blush-2: #f5e1dd; --gold2: #c9a36a;
+      --wine: #8a1d3e; --wine-d: #6e1531;
+    }
+    body { background: linear-gradient(180deg, #fdf6f4 0%, #fbf1ee 40%, #fcf5f3 100%); color: var(--ink); }
+    .container { max-width: 1140px; }
+    #editor-view { max-width: 960px; margin: 0 auto; }
+
+    /* ----- Thanh trên cùng ----- */
+    .topbar.tw-top { background: rgba(255, 251, 250, .93); border-bottom: 1px solid rgba(138, 29, 62, .1);
+      padding: 10px max(16px, calc((100vw - 1120px) / 2)); gap: 14px; min-height: 62px; }
+    .tw-brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--w);
+      font-family: 'Playfair Display', serif; font-weight: 600; font-size: 22px; letter-spacing: -.2px; white-space: nowrap; }
+    .tw-heart { width: 28px; height: 26px; color: var(--w); flex: none; }
+    .tw-nav { display: flex; gap: 30px; margin: 0 auto; }
+    .tw-nav a { color: #4a3940; text-decoration: none; font-size: 14.5px; font-weight: 500; padding: 6px 0; border-bottom: 2px solid transparent; }
+    .tw-nav a:hover { color: var(--w); border-bottom-color: var(--w); }
+    .tw-actions { display: flex; align-items: center; gap: 10px; }
+    .tw-ghost, .acc-btn.tw-ghost { margin: 0; padding: 9px 16px; border-radius: 10px; border: 1.5px solid var(--w); background: #fff; color: var(--w); font-size: 13.5px; font-weight: 600; }
+    .tw-cta-top { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 10px; background: var(--w);
+      color: #fff; font-size: 13.5px; font-weight: 600; text-decoration: none; white-space: nowrap; box-shadow: 0 6px 16px rgba(138, 29, 62, .25); }
+    .tw-cta-top svg { width: 16px; height: 16px; }
+    .tw-burger { display: none; width: 42px; height: 42px; border: 0; background: transparent; padding: 9px 8px; cursor: pointer; flex-direction: column; justify-content: space-between; }
+    .tw-burger span { display: block; height: 2.5px; border-radius: 2px; background: var(--w); transition: transform .25s, opacity .2s; }
+    .tw-top.menu-open .tw-burger span:nth-child(1) { transform: translateY(9.5px) rotate(45deg); }
+    .tw-top.menu-open .tw-burger span:nth-child(2) { opacity: 0; }
+    .tw-top.menu-open .tw-burger span:nth-child(3) { transform: translateY(-9.5px) rotate(-45deg); }
+    .back-btn { border-color: var(--w); color: var(--w); padding: 8px 14px; font-size: 13px; }
+    /* Đang sửa thiệp: chỉ còn logo + nút quay lại */
+    .tw-top:has(.back-btn.show) .tw-nav, .tw-top:has(.back-btn.show) .tw-cta-top,
+    .tw-top:has(.back-btn.show) .tw-burger, .tw-top:has(.back-btn.show) #btn-account { display: none !important; }
+
+    /* ----- Hero ----- */
+    #showcase-view { margin-top: -20px; }
+    .tw-hero { position: relative; margin: 0 calc(50% - 50vw); padding: 0 max(16px, calc((100vw - 1120px) / 2));
+      display: grid; grid-template-columns: 1fr 1.05fr; align-items: center; min-height: 360px; overflow: hidden;
+      background: radial-gradient(90% 120% at 15% 0%, #fdf3f1 0%, #f8e6e2 55%, #f3dcd8 100%); }
+    .tw-hero-flower { position: absolute; left: 0; top: 0; width: 120px; z-index: 1; pointer-events: none; mix-blend-mode: multiply;
+      -webkit-mask-image: radial-gradient(100% 100% at 0 0, #000 40%, transparent 78%); mask-image: radial-gradient(100% 100% at 0 0, #000 40%, transparent 78%); }
+    .tw-hero-text { position: relative; z-index: 2; padding: 40px 0 34px; text-align: center; }
+    .tw-script { font-family: 'Great Vibes', 'Dancing Script', cursive; font-weight: 400; color: var(--w); font-size: clamp(46px, 6.2vw, 76px); line-height: 1.05; margin: 0; letter-spacing: .5px; }
+    .tw-hero-sub { font-family: 'Playfair Display', serif; font-size: clamp(18px, 2vw, 26px); color: var(--w); margin: 6px 0 14px; font-weight: 500; }
+    .tw-hero-desc { font-size: 15px; color: #4c3a41; line-height: 1.65; margin: 0 0 22px; }
+    .tw-hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .tw-btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 13px 24px; border-radius: 12px;
+      font-size: 15.5px; font-weight: 600; text-decoration: none; transition: transform .15s, box-shadow .2s; }
+    .tw-btn svg { width: 19px; height: 19px; flex: none; }
+    .tw-btn:active { transform: translateY(1px); }
+    .tw-btn-main { background: linear-gradient(180deg, #9b2448, var(--w-d)); color: #fff; box-shadow: 0 10px 22px rgba(138, 29, 62, .28); }
+    .tw-btn-line { background: rgba(255, 255, 255, .7); color: var(--w); border: 1.5px solid var(--w); }
+    .tw-hero-photo { position: relative; align-self: stretch; z-index: 1; margin-right: calc(-1 * max(16px, (100vw - 1120px) / 2)); }
+    .tw-hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 30%;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%); mask-image: linear-gradient(90deg, transparent 0%, #000 22%); }
+
+    /* ----- Số liệu ----- */
+    .tw-stats { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 760px; margin: 18px auto 0; text-align: center; }
+    .tw-stats > div { display: grid; grid-template-columns: auto auto; justify-content: center; align-items: center; column-gap: 8px; padding: 6px 4px; }
+    .tw-stats > div + div { border-left: 1px solid rgba(138, 29, 62, .15); }
+    .tw-stats svg { width: 22px; height: 22px; color: var(--w); }
+    .tw-stats b { font-size: 19px; color: #3d2a31; }
+    .tw-stats span { grid-column: 1 / -1; font-size: 13px; color: #6d5a61; }
+
+    /* ----- 4 điểm nổi bật ----- */
+    .tw-feats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 22px 0 8px; }
+    .tw-feat { background: #fffaf9; border: 1px solid rgba(138, 29, 62, .08); border-radius: 16px; padding: 20px 14px; text-align: center;
+      box-shadow: 0 10px 26px rgba(110, 21, 49, .06); display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .tw-feat svg { width: 36px; height: 36px; color: var(--w); margin-bottom: 4px; }
+    .tw-feat b { font-size: 15.5px; color: #3d2a31; }
+    .tw-feat span { font-size: 13px; color: #6d5a61; line-height: 1.5; }
+
+    /* ----- Tiêu đề mục ----- */
+    .tw-head { position: relative; text-align: center; margin: 44px auto 20px; }
+    .tw-head h2, .tw-price-h { font-family: 'Playfair Display', serif; font-weight: 600; color: var(--w); font-size: clamp(26px, 3.2vw, 36px); line-height: 1.2; margin: 0; }
+    .tw-head p { font-size: 14.5px; color: #4c3a41; margin-top: 6px; }
+    .tw-orn { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 6px auto 0; color: var(--w); }
+    .tw-orn i { width: 60px; height: 1px; background: linear-gradient(90deg, transparent, rgba(138, 29, 62, .5)); }
+    .tw-orn i:last-child { transform: scaleX(-1); }
+    .tw-orn .tw-heart { width: 18px; height: 16px; }
+    .tw-sprig { position: absolute; top: 50%; transform: translateY(-50%); width: 130px; pointer-events: none; mix-blend-mode: multiply;
+      -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent); mask-image: radial-gradient(closest-side, #000 55%, transparent); }
+    .tw-sprig.l { left: 0; } .tw-sprig.r { right: 0; }
+
+    /* ----- Mẫu thiệp ----- */
+    .tw-tpl-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+    .tw-tpl { background: #fffaf9; border-radius: 16px; overflow: hidden; box-shadow: 0 12px 28px rgba(110, 21, 49, .1); display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s; }
+    .tw-tpl:hover { transform: translateY(-3px); box-shadow: 0 18px 36px rgba(110, 21, 49, .16); }
+    .tw-tpl-img { display: block; aspect-ratio: 3 / 4; overflow: hidden; background: var(--blush-2); }
+    .tw-tpl-img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; display: block; }
+    .tw-tpl-body { padding: 10px 10px 12px; text-align: center; display: flex; flex-direction: column; gap: 2px; flex: 1; }
+    .tw-tpl-body b { font-size: 16px; color: #3d2a31; }
+    .tw-tpl-body small { font-size: 11.5px; color: var(--muted); min-height: 2.6em; line-height: 1.3; }
+    .tw-tpl-btns { display: flex; gap: 6px; justify-content: center; margin-top: 6px; }
+    .tw-pill { flex: 1; max-width: 110px; padding: 6px 8px; border-radius: 999px; border: 1.5px solid var(--w); background: var(--w); color: #fff;
+      font: inherit; font-size: 12.5px; font-weight: 600; text-decoration: none; cursor: pointer; text-align: center; }
+    .tw-pill.line { background: #fff; color: var(--w); }
+
+    /* ----- 3 bước ----- */
+    .tw-steps { list-style: none; padding: 0; margin: 0 auto; display: flex; align-items: center; justify-content: center; gap: 18px; max-width: 980px; }
+    .tw-steps li { display: flex; align-items: center; gap: 14px; }
+    .tw-step-ic { width: 68px; height: 68px; border-radius: 50%; display: grid; place-items: center; background: #f6e3df; color: var(--w); flex: none; }
+    .tw-step-ic svg { width: 32px; height: 32px; }
+    .tw-steps b { display: block; font-size: 16px; color: #3d2a31; }
+    .tw-steps span:not(.tw-step-ic) { display: block; font-size: 13px; color: #6d5a61; line-height: 1.45; }
+    .tw-step-arrow { color: var(--w); font-size: 26px; opacity: .7; }
+
+    /* ----- Băng rôn bảng giá ----- */
+    .tw-banner { position: relative; display: flex; align-items: center; gap: 18px; margin: 40px 0 10px; padding: 18px 24px 18px 150px;
+      border-radius: 16px; text-decoration: none; color: #fff; background: linear-gradient(100deg, #8f1f42 0%, #7a1836 60%, #8a1d3e 100%);
+      box-shadow: 0 14px 30px rgba(110, 21, 49, .25); overflow: visible; }
+    .tw-banner img { position: absolute; left: 14px; bottom: 0; width: 124px; border-radius: 0 0 0 16px; }
+    .tw-banner b { display: block; font-family: 'Playfair Display', serif; font-weight: 500; font-size: 26px; color: #fbe9d0; }
+    .tw-banner > div span { display: block; font-size: 13.5px; color: #f3d9d9; line-height: 1.45; }
+    .tw-banner > div { flex: 1; }
+    .tw-banner-btn { display: inline-flex !important; align-items: center; gap: 8px; padding: 11px 28px; border-radius: 12px; background: #fbeedc; color: var(--w) !important;
+      font-size: 15px !important; font-weight: 700; white-space: nowrap; }
+    .tw-banner-btn svg { width: 20px; height: 20px; color: #b8892f; fill: rgba(201, 163, 106, .35); }
+
+    /* ----- Bảng giá (tông mới) ----- */
+    .lp-plans { margin: 46px auto 8px; max-width: 1040px; }
+    .lp-plans-sub { font-size: 14px; color: #6d5a61; }
+    .lp-plan { background: #fffaf9; border: 1.5px solid rgba(138, 29, 62, .15); box-shadow: 0 12px 28px rgba(110, 21, 49, .08); }
+    .lp-plan.hot { background: radial-gradient(120% 90% at 50% 0%, #fff7f5 0%, #f8e4e0 100%); border-color: var(--w); box-shadow: 0 20px 44px rgba(110, 21, 49, .18); }
+    .lp-plan-tag { background: linear-gradient(135deg, #a8284f, var(--w-d)); }
+    .lp-plan-name { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 600; color: #3d2a31; }
+    .lp-plan-price { font-family: 'Playfair Display', serif; font-size: 34px; color: var(--w); }
+    .lp-plan li::before, .lp-price-list li::before { background: var(--w); }
+    .lp-trial-box { border-color: rgba(138, 29, 62, .35); background: #fffaf9; }
+    .lp-trial-box b.t { font-family: 'Playfair Display', serif; color: var(--w); font-size: 20px; }
+    .lp-cmp { background: #fffaf9; box-shadow: 0 8px 20px rgba(110, 21, 49, .06); }
+    .lp-cmp th { background: #f6e3df; color: var(--w-d); }
+    .lp-cmp th, .lp-cmp td { border-bottom-color: rgba(138, 29, 62, .12); }
+    .lp-btn-main { background: linear-gradient(180deg, #9b2448, var(--w-d)); border: 0; color: #fff; }
+
+    /* ----- Cảm nhận ----- */
+    .tw-reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .tw-review { margin: 0; display: flex; gap: 12px; align-items: flex-start; background: #fffaf9; border-radius: 16px; padding: 16px; box-shadow: 0 10px 24px rgba(110, 21, 49, .07); }
+    .tw-review img, .tw-review-av { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; flex: none; display: grid; place-items: center; background: #f6e3df; color: var(--w); font-weight: 700; font-size: 20px; }
+    .tw-review figcaption b { display: block; font-size: 14px; color: #3d2a31; }
+    .tw-stars { color: #e8b13f; font-size: 14px; letter-spacing: 2px; }
+    .tw-review blockquote { margin: 6px 0 0; font-size: 13.5px; color: #4c3a41; line-height: 1.55; }
+
+    /* ----- Kêu gọi cuối trang ----- */
+    .tw-final { position: relative; display: flex; justify-content: center; align-items: center; padding: 44px 0 30px; margin-top: 20px; }
+    .tw-btn-big { font-size: 17px; padding: 15px 34px; border-radius: 999px; }
+    .tw-final-fl { position: absolute; bottom: 0; width: 150px; pointer-events: none; mix-blend-mode: multiply;
+      -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent); mask-image: radial-gradient(closest-side, #000 72%, transparent); }
+    .tw-final-fl.l { left: -10px; } .tw-final-fl.r { right: -10px; }
+
+    .lp-footer { border-top: 1px solid rgba(138, 29, 62, .12); }
+    .lp-footer-brand { color: var(--w); font-family: 'Playfair Display', serif; font-weight: 600; }
+    .lp-footer a { color: var(--w); }
+
+    /* ===== Máy tính bảng & điện thoại ===== */
+    @media (max-width: 900px) {
+      .tw-nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; margin: 0;
+        background: #fffaf9; border-bottom: 1px solid rgba(138, 29, 62, .12); box-shadow: 0 14px 26px rgba(110, 21, 49, .12); padding: 6px 18px 12px; }
+      .tw-nav a { padding: 12px 2px; border-bottom: 1px solid rgba(138, 29, 62, .08); font-size: 15.5px; }
+      .tw-top.menu-open .tw-nav { display: flex; }
+      .tw-burger { display: flex; }
+      .tw-cta-top { display: none; }
+      .tw-feats { grid-template-columns: repeat(4, 1fr); gap: 0; background: #fffaf9; border-radius: 16px; padding: 12px 4px; box-shadow: 0 10px 26px rgba(110, 21, 49, .07); }
+      .tw-feat { background: transparent; border: 0; box-shadow: none; padding: 6px 4px; gap: 4px; }
+      .tw-feat + .tw-feat { border-left: 1px solid rgba(138, 29, 62, .1); border-radius: 0; }
+      .tw-feat span { display: none; }
+      .tw-feat svg { width: 30px; height: 30px; }
+      .tw-feat b { font-size: 13px; line-height: 1.3; }
+      .tw-tpl-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+      .tw-reviews { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding-bottom: 6px; }
+      .tw-review { flex: 0 0 86%; scroll-snap-align: center; }
+    }
+    @media (max-width: 640px) {
+      .topbar.tw-top { min-height: 56px; }
+      .tw-brand { font-size: 20px; }
+      .tw-heart { width: 25px; height: 23px; }
+      .tw-ghost, .acc-btn.tw-ghost { padding: 7px 11px; font-size: 12.5px; }
+      .tw-hero { grid-template-columns: 1fr; min-height: 0; }
+      .tw-hero-photo { position: absolute; right: 0; top: 0; bottom: 0; width: 56%; margin: 0; }
+      .tw-hero-photo img { object-position: 62% 30%; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 34%); mask-image: linear-gradient(90deg, transparent 0%, #000 34%); }
+      .tw-hero-flower { width: 72px; }
+      .tw-hero-text { padding: 24px 0 20px; width: 64%; text-align: left; }
+      .tw-hero-desc { max-width: 92%; text-shadow: 0 0 10px #fbeeea, 0 0 4px #fbeeea; }
+      .tw-script { font-size: clamp(34px, 10vw, 44px); white-space: nowrap; }
+      .tw-hero-sub { font-size: 16px; margin: 4px 0 8px; }
+      .tw-hero-desc { font-size: 12px; margin-bottom: 14px; line-height: 1.55; }
+      .tw-hero-desc br { display: none; }
+      .tw-hero-btns { justify-content: flex-start; gap: 8px; flex-wrap: nowrap; }
+      .tw-btn { padding: 10px 12px; font-size: 13px; border-radius: 10px; gap: 6px; white-space: nowrap; }
+      .tw-btn svg { width: 16px; height: 16px; }
+      .tw-stats > div { padding: 2px; }
+      .tw-stats b { font-size: 16px; }
+      .tw-stats span { font-size: 11.5px; }
+      .tw-stats svg { width: 18px; height: 18px; }
+      .tw-head { margin: 32px auto 16px; }
+      .tw-head p { font-size: 13px; }
+      .tw-sprig { width: 74px; }
+      .tw-tpl-grid { gap: 9px; }
+      .tw-tpl { border-radius: 12px; }
+      .tw-tpl-body { padding: 7px 5px 9px; }
+      .tw-tpl-body b { font-size: 13.5px; }
+      .tw-tpl-body small { display: none; }
+      .tw-tpl-btns { flex-direction: column; align-items: center; gap: 5px; }
+      .tw-pill { width: 100%; max-width: 96px; font-size: 11.5px; padding: 5px 4px; }
+      .tw-steps { gap: 4px; align-items: flex-start; }
+      .tw-steps li { flex-direction: column; text-align: center; gap: 6px; flex: 1; }
+      .tw-steps li.tw-step-arrow { flex: none; padding-top: 18px; font-size: 20px; }
+      .tw-step-ic { width: 52px; height: 52px; }
+      .tw-step-ic svg { width: 26px; height: 26px; }
+      .tw-steps b { font-size: 13.5px; }
+      .tw-steps span { font-size: 11.5px; }
+      .tw-banner { padding: 12px 10px 12px 78px; gap: 8px; margin-top: 30px; }
+      .tw-banner img { width: 70px; left: 4px; }
+      .tw-banner b { font-size: 16.5px; line-height: 1.25; }
+      .tw-banner > div span { font-size: 10.5px; line-height: 1.4; margin-top: 2px; }
+      .tw-banner-btn { padding: 8px 10px; font-size: 12px !important; gap: 5px; border-radius: 10px; }
+      .tw-banner-btn svg { width: 16px; height: 16px; }
+      .tw-btn-big { font-size: 15px; padding: 13px 24px; }
+      .tw-final-fl { width: 96px; }
+    }
+    @media (max-width: 360px) {
+      .tw-hero-btns { flex-wrap: wrap; }
+      .tw-banner-btn { display: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -701,85 +929,81 @@
 <path d="M0 -2 C4.4 -2.4 6 2.4 2.4 4.6 C-2 6.6 -6 2.4 -4.2 -2.4 C-2.4 -6.2 3.6 -6 5.4 -2" stroke="#5e2429" stroke-opacity=".75" stroke-width=".8" fill="none" stroke-linecap="round"/>
 </g>
   </defs></svg>
-  <header class="topbar">
-    <a class="brand lp-brand" href="./" aria-label="thiepwedding.com"><svg class="lp-logo" viewBox="0 0 44 30" aria-hidden="true"><path d="M13 26 C5 19.5 2 15.5 2 11 C2 7.2 4.7 4.6 8 4.6 C10.2 4.6 12 5.8 13 7.8 C14 5.8 15.8 4.6 18 4.6 C21.3 4.6 24 7.2 24 11 C24 15.5 21 19.5 13 26Z" fill="none" stroke="url(#gGold)" stroke-width="2" stroke-linejoin="round"/><path d="M29 25.4 C21.5 19.4 18.6 15.6 18.6 11.4 C18.6 8 21.1 5.6 24.2 5.6 C26.3 5.6 28 6.7 29 8.5 C30 6.7 31.7 5.6 33.8 5.6 C36.9 5.6 39.4 8 39.4 11.4 C39.4 15.6 36.5 19.4 29 25.4Z" fill="none" stroke="url(#gGold)" stroke-width="2" stroke-linejoin="round"/></svg><span id="brand-domain">thiepwedding.com</span></a>
-    <button id="btn-back" class="back-btn" type="button" onclick="returnToTemplates()">← Đổi mẫu khác</button>
-    <a id="btn-account" class="acc-btn" href="tai-khoan.html" hidden>👤 Tài khoản</a>
+  <header class="topbar tw-top">
+    <a class="brand tw-brand" href="./" aria-label="ThiepWedding — trang chủ"><svg class="tw-heart" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 20.5C5.3 15.2 2 11.7 2 7.6 2 4.5 4.4 2 7.4 2c1.9 0 3.6 1 4.6 2.6C13 3 14.7 2 16.6 2 19.6 2 22 4.5 22 7.6c0 4.1-3.3 7.6-10 12.9z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><span>ThiepWedding</span><span id="brand-domain" hidden>thiepwedding.com</span></a>
+    <nav class="tw-nav" id="tw-nav" aria-label="Menu">
+      <a href="#top" onclick="twMenu(false)">Trang chủ</a>
+      <a href="#mau-thiep" onclick="twMenu(false)">Mẫu thiệp</a>
+      <a href="#price-box" onclick="twMenu(false)">Bảng giá</a>
+      <a href="#huong-dan" onclick="twMenu(false)">Hướng dẫn</a>
+      <a href="dieu-khoan.html">Điều khoản</a>
+    </nav>
+    <div class="tw-actions">
+      <button id="btn-back" class="back-btn" type="button" onclick="returnToTemplates()">← Đổi mẫu khác</button>
+      <a id="btn-account" class="acc-btn tw-ghost" href="tai-khoan.html" hidden>Thiệp của tôi</a>
+      <a class="tw-cta-top" href="#mau-thiep">Tạo thiệp ngay <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8-8-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></a>
+      <button class="tw-burger" type="button" aria-label="Mở menu" aria-controls="tw-nav" onclick="twMenu()"><span></span><span></span><span></span></button>
+    </div>
   </header>
 
   <main class="container">
     <section id="showcase-view">
-      <div class="lp-hero">
-        <svg class="lp-flora lp-flora-tl" viewBox="0 0 190 176" aria-hidden="true"><path d="M158 -8 C122 22 78 12 50 52 C30 82 46 112 24 156" fill="none" stroke="url(#gGold)" stroke-width="3.4" stroke-linecap="round"/>
-<path d="M158 -8 C122 22 78 12 50 52 C30 82 46 112 24 156" fill="none" stroke="#fff6d8" stroke-opacity=".6" stroke-width=".8" stroke-linecap="round" transform="translate(-1 -.8)"/>
-<path d="M118 -8 C104 12 76 6 60 34 C46 58 56 80 40 108" fill="none" stroke="url(#gWine)" stroke-width="2.8" stroke-linecap="round" opacity=".92"/>
-<use href="#dfPlume" transform="translate(4 2) rotate(116) scale(1.08) translate(0 -100)"/>
-<use href="#dfPlume" transform="translate(2 6) rotate(154) scale(1.0) translate(0 -100)"/>
-<use href="#dfPlume" transform="translate(4 4) rotate(134) scale(0.78) translate(0 -100)"/>
-<use href="#dfWheat" transform="translate(0 22) rotate(100) scale(1.0) translate(0 -110)"/>
-<use href="#dfWheat" transform="translate(20 0) rotate(170) scale(0.96) translate(0 -110)"/>
-<use href="#dfEuca" transform="translate(2 14) rotate(110) scale(1.0) translate(0 -98)"/>
-<use href="#dfEuca" transform="translate(10 2) rotate(160) scale(0.92) translate(0 -98)"/>
-<use href="#dfBaby" transform="translate(6 6) rotate(128) scale(1.2) translate(0 -90)"/>
-<use href="#dfBaby" transform="translate(6 6) rotate(148) scale(1.05) translate(0 -90)"/>
-<use href="#dfBaby" transform="translate(0 12) rotate(112) scale(0.95) translate(0 -90)"/>
-<use href="#dfRoseA" transform="translate(40 38) scale(.92)"/>
-<use href="#dfRoseB" transform="translate(16 68) rotate(20) scale(.64)"/>
-<use href="#dfRoseC" transform="translate(72 24) rotate(-24) scale(.5)"/></svg>
-        <svg class="lp-flora lp-flora-br" viewBox="0 0 190 176" aria-hidden="true"><path d="M158 -8 C122 22 78 12 50 52 C30 82 46 112 24 156" fill="none" stroke="url(#gGold)" stroke-width="3.4" stroke-linecap="round"/>
-<path d="M158 -8 C122 22 78 12 50 52 C30 82 46 112 24 156" fill="none" stroke="#fff6d8" stroke-opacity=".6" stroke-width=".8" stroke-linecap="round" transform="translate(-1 -.8)"/>
-<path d="M118 -8 C104 12 76 6 60 34 C46 58 56 80 40 108" fill="none" stroke="url(#gWine)" stroke-width="2.8" stroke-linecap="round" opacity=".92"/>
-<use href="#dfPlume" transform="translate(4 2) rotate(116) scale(1.08) translate(0 -100)"/>
-<use href="#dfPlume" transform="translate(2 6) rotate(154) scale(1.0) translate(0 -100)"/>
-<use href="#dfPlume" transform="translate(4 4) rotate(134) scale(0.78) translate(0 -100)"/>
-<use href="#dfWheat" transform="translate(0 22) rotate(100) scale(1.0) translate(0 -110)"/>
-<use href="#dfWheat" transform="translate(20 0) rotate(170) scale(0.96) translate(0 -110)"/>
-<use href="#dfEuca" transform="translate(2 14) rotate(110) scale(1.0) translate(0 -98)"/>
-<use href="#dfEuca" transform="translate(10 2) rotate(160) scale(0.92) translate(0 -98)"/>
-<use href="#dfBaby" transform="translate(6 6) rotate(128) scale(1.2) translate(0 -90)"/>
-<use href="#dfBaby" transform="translate(6 6) rotate(148) scale(1.05) translate(0 -90)"/>
-<use href="#dfBaby" transform="translate(0 12) rotate(112) scale(0.95) translate(0 -90)"/>
-<use href="#dfRoseA" transform="translate(40 38) scale(.92)"/>
-<use href="#dfRoseB" transform="translate(16 68) rotate(20) scale(.64)"/>
-<use href="#dfRoseC" transform="translate(72 24) rotate(-24) scale(.5)"/></svg>
-        <div class="lp-kicker"><span>Thiệp cưới online</span></div>
-        <h1 class="lp-title">Gửi lời mời<br />trọn vẹn yêu thương</h1>
-        <div class="lp-orn" aria-hidden="true"><span></span><svg class="lp-logo" viewBox="0 0 44 30" aria-hidden="true"><path d="M13 26 C5 19.5 2 15.5 2 11 C2 7.2 4.7 4.6 8 4.6 C10.2 4.6 12 5.8 13 7.8 C14 5.8 15.8 4.6 18 4.6 C21.3 4.6 24 7.2 24 11 C24 15.5 21 19.5 13 26Z" fill="none" stroke="url(#gGold)" stroke-width="2" stroke-linejoin="round"/><path d="M29 25.4 C21.5 19.4 18.6 15.6 18.6 11.4 C18.6 8 21.1 5.6 24.2 5.6 C26.3 5.6 28 6.7 29 8.5 C30 6.7 31.7 5.6 33.8 5.6 C36.9 5.6 39.4 8 39.4 11.4 C39.4 15.6 36.5 19.4 29 25.4Z" fill="none" stroke="url(#gGold)" stroke-width="2" stroke-linejoin="round"/></svg><span></span></div>
-        <p class="lp-sub">Tạo thiệp cưới online đẹp chỉ trong vài phút. Ảnh cưới, nhạc nền, bản đồ, mã QR mừng cưới và xác nhận tham dự, gửi khách bằng một đường link.</p>
-        <div class="lp-cta">
-          <a class="lp-btn lp-btn-main" href="#mau-thiep">Chọn mẫu ngay <span aria-hidden="true">→</span></a>
-          <a id="hero-sample" class="lp-btn lp-btn-ghost" href="thiep-1.html?view=1">Xem thiệp mẫu</a>
+      <div class="tw-hero" id="top">
+        <img class="tw-hero-flower" src="mau/tc-hoa-tl.webp" alt="" aria-hidden="true" />
+        <div class="tw-hero-text">
+          <h1 class="tw-script">Thiệp cưới Online</h1>
+          <p class="tw-hero-sub">Đẹp – Hiện đại – Dễ sử dụng</p>
+          <p class="tw-hero-desc">Tạo thiệp cưới cá nhân hoá chỉ trong 5 phút,<br />chia sẻ dễ dàng qua Zalo, Facebook, Messenger…</p>
+          <div class="tw-hero-btns">
+            <a class="tw-btn tw-btn-main" href="#mau-thiep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4V2M15 16v-2M8 9h2M20 9h2M17.8 11.8L19 13M17.8 6.2L19 5M3 21l9-9M12.2 6.2L11 5"/></svg>Tạo thiệp ngay</a>
+            <a id="hero-sample" class="tw-btn tw-btn-line" href="thiep-1.html?view=1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Xem mẫu thiệp</a>
+          </div>
         </div>
-        <div class="lp-trust"><span>✓ Làm & xem thử miễn phí</span><span>✓ Chỉ trả phí khi gửi khách</span></div>
+        <div class="tw-hero-photo"><img src="mau/tc-hero.webp" alt="Cô dâu chú rể" width="494" height="350" fetchpriority="high" /></div>
+      </div>
+      <div class="tw-stats">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M8 7h8M8 11h8M8 15h5"/></svg><b id="tw-stat-tpl">5 mẫu</b><span>Mẫu thiệp đẹp</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H8a2.5 2.5 0 1 1 0-5c3 0 4 5 4 5zM12 7h4a2.5 2.5 0 1 0 0-5c-3 0-4 5-4 5z"/></svg><b>3 ngày</b><span>Dùng thử miễn phí</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.5"/></svg><b id="tw-stat-price">149k</b><span>Giá chỉ từ</span></div>
       </div>
 
-      <div class="lp-features">
-          <div class="lp-feat"><div class="lp-feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="10.5" r="1.8"/><path d="M21 16l-5-5-8 8"/></svg></div><div><div class="lp-feat-t">Ảnh cưới & album</div><div class="lp-feat-d">Ảnh bìa polaroid, album 10 ảnh vuốt tay</div></div></div>
-          <div class="lp-feat"><div class="lp-feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></div><div><div class="lp-feat-t">Nhạc nền</div><div class="lp-feat-d">Phát nhạc khi khách mở thiệp</div></div></div>
-          <div class="lp-feat"><div class="lp-feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><div><div class="lp-feat-t">Lịch & bản đồ</div><div class="lp-feat-d">Ngày âm dương, chỉ đường tới tiệc</div></div></div>
-          <div class="lp-feat"><div class="lp-feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg></div><div><div class="lp-feat-t">QR mừng cưới</div><div class="lp-feat-d">Tài khoản nhà trai & nhà gái</div></div></div>
-          <div class="lp-feat"><div class="lp-feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></div><div><div class="lp-feat-t">Xác nhận tham dự</div><div class="lp-feat-d">Khách gửi lời chúc, bạn xem danh sách</div></div></div>
-          <div class="lp-feat"><div class="lp-feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></div><div><div class="lp-feat-t">Gửi bằng một link</div><div class="lp-feat-d">Qua Zalo, Messenger, có tên từng khách</div></div></div>
+      <div class="tw-feats">
+        <div class="tw-feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><b>Tạo nhanh 5 phút</b><span>Dễ dàng, không cần kiến thức thiết kế</span></div>
+        <div class="tw-feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg><b>Gửi mọi nơi</b><span>Chia sẻ qua Zalo, Facebook, Messenger…</span></div>
+        <div class="tw-feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><b>Tuỳ chỉnh linh hoạt</b><span>Tên, ngày cưới, ảnh, nhạc theo ý bạn</span></div>
+        <div class="tw-feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg><b>Bảo mật & ổn định</b><span>Dữ liệu an toàn, thiệp mở nhanh</span></div>
       </div>
 
-      <div class="lp-section-head" id="mau-thiep">
-        <div class="lp-kicker"><span>Bộ sưu tập</span></div>
-        <h2 class="lp-h2">Mẫu thiệp cưới</h2>
+      <div class="tw-head" id="mau-thiep">
+        <img class="tw-sprig l" src="mau/tc-nhanh-l.webp" alt="" aria-hidden="true" />
+        <h2>Mẫu thiệp nổi bật</h2>
+        <div class="tw-orn" aria-hidden="true"><i></i><svg class="tw-heart" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 20.5C5.3 15.2 2 11.7 2 7.6 2 4.5 4.4 2 7.4 2c1.9 0 3.6 1 4.6 2.6C13 3 14.7 2 16.6 2 19.6 2 22 4.5 22 7.6c0 4.1-3.3 7.6-10 12.9z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><i></i></div>
+        <p>Đa dạng phong cách – Phù hợp với mọi cặp đôi</p>
+        <img class="tw-sprig r" src="mau/tc-nhanh-r.webp" alt="" aria-hidden="true" />
       </div>
-      <div id="template-cards" class="tpl-grid"></div>
+      <div id="template-cards" class="tw-tpl-grid"></div>
 
-      <div class="lp-section-head">
-        <div class="lp-kicker"><span>Đơn giản</span></div>
-        <h2 class="lp-h2">3 bước có thiệp</h2>
+      <div class="tw-head" id="huong-dan">
+        <h2>Tạo thiệp chỉ với 3 bước</h2>
+        <div class="tw-orn" aria-hidden="true"><i></i><svg class="tw-heart" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 20.5C5.3 15.2 2 11.7 2 7.6 2 4.5 4.4 2 7.4 2c1.9 0 3.6 1 4.6 2.6C13 3 14.7 2 16.6 2 19.6 2 22 4.5 22 7.6c0 4.1-3.3 7.6-10 12.9z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><i></i></div>
       </div>
-      <ol class="lp-steps">
-        <li><span class="lp-step-n">1</span><div><strong>Chọn mẫu</strong><p>Xem thử mẫu thiệp, chọn mẫu bạn thích.</p></div></li>
-        <li><span class="lp-step-n">2</span><div><strong>Nhập thông tin & ảnh</strong><p>Tên cô dâu chú rể, ngày cưới, địa điểm, ảnh và nhạc.</p></div></li>
-        <li><span class="lp-step-n">3</span><div><strong>Kích hoạt & gửi link</strong><p>Chuyển khoản, thiệp được kích hoạt, gửi link cho khách.</p></div></li>
+      <ol class="tw-steps">
+        <li><span class="tw-step-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M21 16l-5-5-9 9"/></svg></span><div><b>1. Chọn mẫu</b><span>Chọn mẫu thiệp yêu thích</span></div></li>
+        <li class="tw-step-arrow" aria-hidden="true">»</li>
+        <li><span class="tw-step-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><div><b>2. Nhập thông tin</b><span>Điền tên, ngày cưới, ảnh…</span></div></li>
+        <li class="tw-step-arrow" aria-hidden="true">»</li>
+        <li><span class="tw-step-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></span><div><b>3. Chia sẻ ngay</b><span>Nhận link và gửi đến khách mời</span></div></li>
       </ol>
 
+      <a class="tw-banner" href="#price-box">
+        <img src="mau/tc-qua.webp" alt="" aria-hidden="true" />
+        <div><b>Gói sử dụng linh hoạt</b><span>Dùng thử miễn phí 3 ngày • Nâng cấp để mở nhiều tính năng hơn</span></div>
+        <span class="tw-banner-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.2l4.3 3.4L12 5l4.2 6.6 4.3-3.4-1.7 9.3H5.2z"/></svg>Xem bảng giá</span>
+      </a>
+
       <div id="price-box" class="lp-plans">
-        <div class="lp-kicker"><span>Bảng giá</span></div>
+        <h2 class="tw-price-h">Bảng giá</h2>
+        <div class="tw-orn" aria-hidden="true"><i></i><svg class="tw-heart" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 20.5C5.3 15.2 2 11.7 2 7.6 2 4.5 4.4 2 7.4 2c1.9 0 3.6 1 4.6 2.6C13 3 14.7 2 16.6 2 19.6 2 22 4.5 22 7.6c0 4.1-3.3 7.6-10 12.9z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><i></i></div>
         <p class="lp-plans-sub">Làm thiệp miễn phí, dùng thử 3 ngày. Chỉ trả phí khi ưng ý.</p>
         <div class="lp-plan-grid" id="plan-grid"></div>
         <div class="lp-trial-box">
@@ -799,7 +1023,18 @@
           <li>Mã QR mừng cưới, danh sách khách xác nhận &amp; lời chúc</li>
           <li>Thanh toán bằng QR, thiệp tự kích hoạt sau ~1 phút</li>
         </ul>
-        <a class="lp-btn lp-btn-main" href="#mau-thiep">Bắt đầu tạo thiệp</a>
+      </div>
+
+      <!-- Cảm nhận khách hàng: chỉ hiện khi có đánh giá thật trong cloud.js (CONFIG.REVIEWS) -->
+      <div id="tw-reviews-wrap" hidden>
+        <div class="tw-head"><h2>Khách hàng nói gì về chúng tôi</h2><div class="tw-orn" aria-hidden="true"><i></i><svg class="tw-heart" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 20.5C5.3 15.2 2 11.7 2 7.6 2 4.5 4.4 2 7.4 2c1.9 0 3.6 1 4.6 2.6C13 3 14.7 2 16.6 2 19.6 2 22 4.5 22 7.6c0 4.1-3.3 7.6-10 12.9z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><i></i></div></div>
+        <div class="tw-reviews" id="tw-reviews"></div>
+      </div>
+
+      <div class="tw-final">
+        <img class="tw-final-fl l" src="mau/tc-hoa-bl.webp" alt="" aria-hidden="true" />
+        <a class="tw-btn tw-btn-main tw-btn-big" href="#mau-thiep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4V2M15 16v-2M8 9h2M20 9h2M17.8 11.8L19 13M17.8 6.2L19 5M3 21l9-9M12.2 6.2L11 5"/></svg>Bắt đầu tạo thiệp cưới ngay</a>
+        <img class="tw-final-fl r" src="mau/tc-hoa-br.webp" alt="" aria-hidden="true" />
       </div>
     </section>
 
@@ -1047,7 +1282,7 @@
     </section>
   </main>
   <footer class="lp-footer">
-    <div class="lp-footer-brand"><svg class="lp-logo" viewBox="0 0 44 30" aria-hidden="true"><path d="M13 26 C5 19.5 2 15.5 2 11 C2 7.2 4.7 4.6 8 4.6 C10.2 4.6 12 5.8 13 7.8 C14 5.8 15.8 4.6 18 4.6 C21.3 4.6 24 7.2 24 11 C24 15.5 21 19.5 13 26Z" fill="none" stroke="url(#gGold)" stroke-width="2" stroke-linejoin="round"/><path d="M29 25.4 C21.5 19.4 18.6 15.6 18.6 11.4 C18.6 8 21.1 5.6 24.2 5.6 C26.3 5.6 28 6.7 29 8.5 C30 6.7 31.7 5.6 33.8 5.6 C36.9 5.6 39.4 8 39.4 11.4 C39.4 15.6 36.5 19.4 29 25.4Z" fill="none" stroke="url(#gGold)" stroke-width="2" stroke-linejoin="round"/></svg><span>thiepwedding.com</span></div>
+    <div class="lp-footer-brand"><svg class="tw-heart" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 20.5C5.3 15.2 2 11.7 2 7.6 2 4.5 4.4 2 7.4 2c1.9 0 3.6 1 4.6 2.6C13 3 14.7 2 16.6 2 19.6 2 22 4.5 22 7.6c0 4.1-3.3 7.6-10 12.9z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><span>ThiepWedding</span></div>
     <div class="lp-footer-links">
       <a href="dieu-khoan.html">Điều khoản &amp; Chính sách dữ liệu</a>
       <span id="footer-contact"></span>
@@ -1292,6 +1527,9 @@
       }).join("");
       // Chỉ hiện nút Tài khoản khi tài khoản đã thanh toán (tồn tại trên máy chủ)
       if (TW.getAccount()) TW.accountGet().then((d) => { if (d && !d.blocked) document.getElementById("btn-account").hidden = false; }).catch(() => {});
+      renderReviews();
+      const sp = document.getElementById("tw-stat-price");
+      if (sp && P && P.le) sp.textContent = Math.round(P.le.price / 1000) + "k";
       const hs = document.getElementById("hero-sample");
       if (hs && TEMPLATE_LIST[0]) hs.href = sampleLink(TEMPLATE_LIST[0]);
       // Thay link "Xem mẫu" bằng thiệp thật admin đã chọn (nếu có)
@@ -1385,30 +1623,48 @@
       });
     }
 
+    const TPL_SHORT = { "mau-1": "Thanh Lịch", "mau-2": "Truyền Thống", "mau-3": "Tự Nhiên", "mau-4": "Lãng Mạn", "mau-5": "Tối Giản" };
+    const TPL_ORDER = ["mau-2", "mau-1", "mau-4", "mau-3", "mau-5"];
     function renderTemplateCards() {
       const box = document.getElementById("template-cards");
-      box.innerHTML = TEMPLATE_LIST.map((tpl, idx) => `
-        <article class="tpl-card">
-          <div class="tpl-thumb">
-            <div class="mini mini-${tpl.templateId}" aria-hidden="true">
-              <i class="mb mb1"></i><i class="mb mb2"></i>
-              <div class="mc"><div class="mc-seal"></div><div class="mc-k">Thiệp mời đám cưới</div>
-                <div class="mc-n">Hoàng Nam</div><div class="mc-a">&amp;</div><div class="mc-n">Thảo Vy</div><div class="mc-d">03 · 01 · 2026</div></div>
-            </div>
-            <span class="tpl-badge">${tpl.badge}</span>
-          </div>
-          <div class="tpl-body">
-            <div>
-              <h2 class="serif">${tpl.title}</h2>
-              <p>${tpl.desc}</p>
-            </div>
-            <div class="btn-group">
-              <button class="btn-primary" type="button" onclick="openEditorFor(${idx})">Chọn mẫu này</button>
-              <a class="btn-secondary" data-sample="${TW.esc(tpl.templateId)}" href="${sampleLink(tpl)}">Xem mẫu</a>
+      const order = TEMPLATE_LIST.map((tpl, idx) => ({ tpl, idx }))
+        .sort((a, b) => (TPL_ORDER.indexOf(a.tpl.templateId) + 99) % 99 - (TPL_ORDER.indexOf(b.tpl.templateId) + 99) % 99);
+      box.innerHTML = order.map(({ tpl, idx }) => `
+        <article class="tw-tpl">
+          <a class="tw-tpl-img" data-sample="${TW.esc(tpl.templateId)}" href="${sampleLink(tpl)}" aria-label="Xem mẫu ${TW.esc(tpl.title)}">
+            <img src="mau/tc-${TW.esc(tpl.templateId)}.webp" alt="Mẫu thiệp ${TW.esc(tpl.title)}" loading="lazy" width="360" height="600" />
+          </a>
+          <div class="tw-tpl-body">
+            <b>${TW.esc(TPL_SHORT[tpl.templateId] || tpl.title)}</b>
+            <small>${TW.esc(tpl.title)}</small>
+            <div class="tw-tpl-btns">
+              <a class="tw-pill line" data-sample="${TW.esc(tpl.templateId)}" href="${sampleLink(tpl)}">Xem mẫu</a>
+              <button class="tw-pill" type="button" onclick="openEditorFor(${idx})">Chọn mẫu</button>
             </div>
           </div>
         </article>
       `).join("");
+      const st = document.getElementById("tw-stat-tpl");
+      if (st) st.textContent = TEMPLATE_LIST.length + " mẫu";
+    }
+    // Menu điện thoại
+    function twMenu(open) {
+      const top = document.querySelector(".tw-top");
+      if (!top) return;
+      top.classList.toggle("menu-open", open === undefined ? !top.classList.contains("menu-open") : !!open);
+    }
+    // Cảm nhận khách hàng — CHỈ dùng đánh giá thật (thêm vào cloud.js: REVIEWS)
+    function renderReviews() {
+      const list = (TW.CONFIG && Array.isArray(TW.CONFIG.REVIEWS)) ? TW.CONFIG.REVIEWS.filter((r) => r && r.name && r.text) : [];
+      const wrap = document.getElementById("tw-reviews-wrap");
+      if (!wrap || !list.length) return;
+      document.getElementById("tw-reviews").innerHTML = list.map((r) => `
+        <figure class="tw-review">
+          ${r.photo ? `<img src="${TW.esc(r.photo)}" alt="" loading="lazy" />` : `<span class="tw-review-av">${TW.esc(String(r.name).trim().charAt(0))}</span>`}
+          <div><figcaption><b>${TW.esc(r.name)}</b><span class="tw-stars" aria-label="${Number(r.stars || 5)} sao">${"★".repeat(Math.max(1, Math.min(5, Number(r.stars || 5))))}</span></figcaption>
+          <blockquote>“${TW.esc(r.text)}”</blockquote></div>
+        </figure>`).join("");
+      wrap.hidden = false;
     }
 
     function renderMusicPicker() {
