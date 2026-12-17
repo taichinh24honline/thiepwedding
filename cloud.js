@@ -461,6 +461,89 @@
     if (!a) { a = { id: "tk-" + hex(10), key: hex(16) }; setAccount(a); }
     return a;
   }
+  // ===== ĐĂNG NHẬP (Google / Facebook / Số điện thoại / Email) =====
+  // Phương thức nào đã bật trên Supabase thì mới hiện nút
+  let authSettingsP = null;
+  function authProviders() {
+    if (!authSettingsP) {
+      authSettingsP = fetch(CONFIG.SUPABASE_URL + "/auth/v1/settings", { headers: { apikey: CONFIG.SUPABASE_ANON_KEY } })
+        .then((r) => (r.ok ? r.json() : {})).then((j) => {
+          const e = (j && j.external) || {};
+          return { google: !!e.google, facebook: !!e.facebook, phone: !!e.phone, email: e.email !== false };
+        }).catch(() => ({ google: false, facebook: false, phone: false, email: true }));
+    }
+    return authSettingsP;
+  }
+  async function authUser() {
+    try { const { data } = await need().auth.getSession(); return (data && data.session && data.session.user) || null; }
+    catch (_) { return null; }
+  }
+  function authLabel(u) {
+    if (!u) return "";
+    const m = u.user_metadata || {};
+    return m.full_name || m.name || u.email || (u.phone ? "+" + String(u.phone).replace(/^\+/, "") : "") || "Tài khoản";
+  }
+  function backUrl() { return location.origin + location.pathname.replace(/[^/]*$/, "") + "tai-khoan.html"; }
+  async function signInWith(provider) {
+    const { error } = await need().auth.signInWithOAuth({ provider, options: { redirectTo: backUrl() } });
+    if (error) throw new Error(/not enabled|unsupported/i.test(error.message) ? "Cách đăng nhập này chưa được bật" : error.message);
+  }
+  // Số VN 0xxxxxxxxx → +84xxxxxxxxx
+  function normPhone(v) {
+    let s = String(v || "").replace(/[^\d+]/g, "");
+    if (/^0\d{9}$/.test(s)) s = "+84" + s.slice(1);
+    else if (/^84\d{9}$/.test(s)) s = "+" + s;
+    return /^\+\d{9,15}$/.test(s) ? s : "";
+  }
+  async function sendLoginCode(kind, value) {
+    const opts = kind === "phone" ? { phone: normPhone(value) } : { email: String(value || "").trim(), options: { emailRedirectTo: backUrl() } };
+    if (kind === "phone" && !opts.phone) throw new Error("Số điện thoại chưa đúng");
+    if (kind === "email" && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(opts.email)) throw new Error("Email chưa đúng");
+    const { error } = await need().auth.signInWithOtp(opts);
+    if (error) throw new Error(/rate|seconds/i.test(error.message) ? "Gửi mã quá nhanh, chờ 1 phút rồi thử lại"
+      : /provider|not enabled|unsupported/i.test(error.message) ? "Đăng nhập bằng " + (kind === "phone" ? "số điện thoại" : "email") + " chưa được bật" : error.message);
+  }
+  async function verifyLoginCode(kind, value, code) {
+    const token = String(code || "").replace(/\D/g, "");
+    const args = kind === "phone" ? { phone: normPhone(value), token, type: "sms" } : { email: String(value || "").trim(), token, type: "email" };
+    const { error } = await need().auth.verifyOtp(args);
+    if (error) throw new Error(/expired|invalid/i.test(error.message) ? "Mã không đúng hoặc đã hết hạn" : error.message);
+  }
+  async function signOut() { try { await need().auth.signOut(); } catch (_) {} }
+  // Sau khi đăng nhập: lấy / gắn tài khoản thiệp, gộp thiệp trên máy này vào
+  async function syncAuthAccount() {
+    const u = await authUser();
+    if (!u) return null;
+    const local = getAccount();
+    let acc = null;
+    if (local) {
+      const { data, error } = await need().rpc("auth_link_account", { p_acc_id: local.id, p_acc_key: local.key, p_device: deviceId() });
+      if (!error && data && data.id) acc = data;
+    }
+    if (!acc) {
+      const r = await need().rpc("auth_account", { p_device: deviceId() });
+      if (!r.error && r.data && r.data.id) acc = r.data;
+    }
+    if (!acc) {
+      const fresh = { id: "tk-" + hex(10), key: hex(16) };
+      const { data, error } = await need().rpc("auth_link_account", { p_acc_id: fresh.id, p_acc_key: fresh.key, p_device: deviceId() });
+      if (error) throw new Error(/function|schema/i.test(error.message) ? "Máy chủ chưa bật đăng nhập (chạy SQL đăng nhập)" : error.message);
+      acc = data;
+    }
+    setAccount(acc);
+    return acc;
+  }
+  // Lưu thiệp đang làm vào tài khoản (chỉ khi đã đăng nhập) → không mất khi đổi máy
+  async function attachCardToAccount(cardId, cardKey) {
+    try {
+      if (!cardId || !cardKey || !(await authUser())) return false;
+      const acc = getAccount() || await syncAuthAccount();
+      if (!acc) return false;
+      const { data } = await need().rpc("account_attach_card", { p_acc_id: acc.id, p_acc_key: acc.key, p_card_id: cardId, p_card_key: cardKey });
+      return !!(data && data.ok);
+    } catch (_) { return false; }
+  }
+
   // Mã riêng của máy này (mỗi tài khoản dùng tối đa 2 máy)
   function deviceId() {
     try {
@@ -678,6 +761,6 @@
     siteBase,
     parseMapLink, isShortMapLink,
     countImages, deviceId, shortLink, slugBase, CONFIG, esc, safeSrc, newId, newKey, orderCode, getKey, setKey, withTimeout,
-    uploadMusic, setCardSlug, cardOffer, publishTrial, guestList, guestAdd, guestDelete, getGuest, lunarText: LUNAR, normName, badName, sameCouple, NAMES_LOCKED_MSG, BAD_NAMES_MSG, saveCard, loadPublic, loadForEditor, submitRsvp, listRsvps, listWishes, hideWish, getShowcase, paymentQrUrl, paymentConfigured, zaloConfigured, cardStatus
+    authProviders, authUser, authLabel, signInWith, sendLoginCode, verifyLoginCode, signOut, syncAuthAccount, attachCardToAccount, normPhone, uploadMusic, setCardSlug, cardOffer, publishTrial, guestList, guestAdd, guestDelete, getGuest, lunarText: LUNAR, normName, badName, sameCouple, NAMES_LOCKED_MSG, BAD_NAMES_MSG, saveCard, loadPublic, loadForEditor, submitRsvp, listRsvps, listWishes, hideWish, getShowcase, paymentQrUrl, paymentConfigured, zaloConfigured, cardStatus
   };
 })();

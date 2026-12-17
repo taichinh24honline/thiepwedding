@@ -70,6 +70,33 @@
     @keyframes sp { to { transform: rotate(360deg); } }
     .toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 80; background: rgba(60, 46, 36, .92); color: #fff; padding: 9px 16px; border-radius: 999px; font-size: 13px; opacity: 0; transition: opacity .25s; pointer-events: none; max-width: 90vw; text-align: center; }
     .toast.show { opacity: 1; }
+    /* Đăng nhập */
+    .login { text-align: center; }
+    .login h3 { font-size: 22px; color: var(--taupe-dark); }
+    .login .why { font-size: 12.5px; color: var(--muted); margin: 4px 0 12px; }
+    .lg-btn { width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 12px 14px; border-radius: 999px; border: 1px solid var(--border); background: #fff; font: inherit; font-size: 14.5px; font-weight: 600; color: #3f332b; cursor: pointer; margin-top: 8px; }
+    .lg-btn svg { width: 20px; height: 20px; flex: none; }
+    .lg-btn.fb { background: #1877f2; border-color: #1877f2; color: #fff; }
+    .lg-or { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--muted); margin: 14px 0 6px; }
+    .lg-or::before, .lg-or::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+    .lg-tabs { display: flex; gap: 6px; justify-content: center; margin-bottom: 8px; }
+    .lg-tabs button { border: 1px solid var(--border); background: #fffdf9; border-radius: 999px; padding: 6px 14px; font: inherit; font-size: 13px; color: var(--muted); cursor: pointer; }
+    .lg-tabs button.on { background: var(--wine); border-color: var(--wine); color: #fff; }
+    .lg-in { width: 100%; border: 1px solid rgba(122,102,88,.3); border-radius: 12px; padding: 12px 14px; font: inherit; font-size: 16px; background: #fff; text-align: center; }
+    .lg-in.code { letter-spacing: 6px; font-weight: 700; }
+    .lg-go { width: 100%; margin-top: 8px; }
+    .lg-msg { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
+    .who { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; padding: 10px 14px; border-radius: 14px; background: #eef6f0; border: 1px solid #cfe5d6; font-size: 13px; color: #2f5a3c; }
+    .who b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .who button { flex: none; border: 0; background: none; color: var(--muted); font: inherit; font-size: 12.5px; text-decoration: underline; cursor: pointer; }
+    /* Link khách mời */
+    .gl-in { width: 100%; border: 1px solid rgba(122,102,88,.3); border-radius: 12px; padding: 10px 12px; font: inherit; font-size: 15px; resize: vertical; background: #fff; text-align: left; }
+    .gl-list { margin-top: 10px; max-height: 44vh; overflow-y: auto; text-align: left; }
+    .gl-row { display: flex; align-items: center; gap: 6px; padding: 8px 0; border-top: 1px solid rgba(122,102,88,.15); font-size: 13.5px; }
+    .gl-row .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #3f332b; font-weight: 600; }
+    .gl-row button { border: 1px solid rgba(122,102,88,.3); background: #fff; border-radius: 999px; padding: 5px 10px; font: inherit; font-size: 12px; color: #6e5e53; cursor: pointer; }
+    .gl-row button.del { border-color: transparent; color: #a33b2f; padding: 5px 7px; }
+    .gl-empty { font-size: 12.5px; color: var(--muted); text-align: center; padding: 10px 0 2px; }
   </style>
 </head>
 <body>
@@ -84,9 +111,35 @@
     <h1 class="serif">Tài khoản của tôi</h1>
     <p class="muted" id="sub">Đang tải…</p>
 
+    <!-- Đã đăng nhập -->
+    <div id="who" class="who hidden"><span>✓ Đã đăng nhập: <b id="who-name"></b></span><button type="button" onclick="doSignOut()">Đăng xuất</button></div>
+
+    <!-- Đăng nhập -->
+    <div id="login" class="card login hidden">
+      <h3 class="serif">Đăng nhập để giữ thiệp</h3>
+      <div class="why">Đổi điện thoại, xoá trình duyệt vẫn không mất thiệp. Thiệp đang làm trên máy này sẽ tự lưu vào tài khoản.</div>
+      <button class="lg-btn hidden" id="lg-google" type="button" onclick="oauth('google')"><svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Tiếp tục với Google</button>
+      <button class="lg-btn fb hidden" id="lg-facebook" type="button" onclick="oauth('facebook')"><svg viewBox="0 0 24 24" fill="#fff"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg>Tiếp tục với Facebook</button>
+      <div class="lg-or" id="lg-or">hoặc nhận mã đăng nhập</div>
+      <div class="lg-tabs" id="lg-tabs">
+        <button type="button" id="tab-phone" class="hidden" onclick="lgTab('phone')">📱 Số điện thoại</button>
+        <button type="button" id="tab-email" onclick="lgTab('email')">✉️ Email</button>
+      </div>
+      <div id="lg-step1">
+        <input class="lg-in" id="lg-val" autocomplete="email" />
+        <button class="btn btn-main lg-go" id="lg-send" type="button" onclick="lgSend()">Gửi mã</button>
+      </div>
+      <div id="lg-step2" class="hidden">
+        <div class="lg-msg" id="lg-sent"></div>
+        <input class="lg-in code" id="lg-code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="Nhập mã" />
+        <button class="btn btn-main lg-go" id="lg-verify" type="button" onclick="lgVerify()">Đăng nhập</button>
+        <button class="btn btn-sm" style="margin-top:8px" type="button" onclick="lgBack()">← Đổi số / email</button>
+      </div>
+    </div>
+
     <!-- Không có tài khoản trên máy này -->
     <div id="no-acc" class="card empty hidden">
-      Máy này chưa có tài khoản.<br />Hãy mở <b>link quản lý tài khoản</b> bạn nhận được sau khi thanh toán.
+      Máy này chưa có thiệp nào.<br />Đã có thiệp trên máy khác? <b>Đăng nhập</b> ở trên bằng đúng cách bạn đã dùng, hoặc mở <b>link quản lý tài khoản</b> bạn nhận được sau khi thanh toán.
       <div style="margin-top:14px;"><a class="btn btn-main" href="./#mau-thiep">Tạo thiệp đầu tiên</a></div>
     </div>
 
@@ -105,7 +158,7 @@
         </div>
       </div>
 
-      <div class="keep">
+      <div class="keep" id="keep-box">
         🔐 <b>Lưu link này lại</b> (ghi chú, Zalo của chính bạn…). Ai có link này đều vào được tài khoản — không gửi cho người khác.
         <div><button class="btn btn-sm" type="button" onclick="copyText(TW.accountLink(), 'Đã sao chép link tài khoản')">Sao chép link tài khoản</button></div>
       </div>
@@ -129,6 +182,18 @@
       <div class="rows" id="pay-rows"></div>
       <div class="wait" id="pay-wait"><span class="spin"></span><span>Đang chờ thanh toán… gói tự kích hoạt khi nhận được tiền.</span></div>
       <button class="btn" style="width:100%;margin-top:14px;" type="button" onclick="closePay()">Đóng</button>
+    </div>
+  </div>
+  <div id="gl-modal" class="modal" onclick="closeGl()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="serif" style="font-size:23px;color:var(--taupe-dark);">Link riêng từng khách</div>
+      <div class="muted" id="gl-title"></div>
+      <div class="muted" id="gl-note" style="margin-top:6px;font-size:12.5px;"></div>
+      <textarea id="gl-names" class="gl-in" rows="3" style="margin-top:10px" placeholder="Nhập tên khách, mỗi dòng 1 người&#10;VD: Anh Tuấn&#10;Cô Bác nhà Hà"></textarea>
+      <button class="btn btn-main" id="gl-add" style="width:100%;margin-top:8px;" type="button" onclick="glAdd()">＋ Tạo link</button>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:12.5px;color:var(--muted);"><span id="gl-count"></span><button class="btn btn-sm" id="gl-export" type="button" onclick="glExport()" hidden>⬇ Tải danh sách (Excel)</button></div>
+      <div id="gl-list" class="gl-list"></div>
+      <button class="btn" style="width:100%;margin-top:14px;" type="button" onclick="closeGl()">Đóng</button>
     </div>
   </div>
   <div id="toast" class="toast"></div>
@@ -195,7 +260,8 @@
         const store = !paid ? "" : (P[c.plan] || P.le).name + " · " + (c.expires_at ? `hiện đến ${fmtDate(c.expires_at)}` : "lưu vĩnh viễn");
         return `<div class="card item"><div class="item-top"><div><div class="item-name">${esc(shortPair(c.groom))} &amp; ${esc(shortPair(c.bride))}</div>`
           + `<div class="item-sub">${c.date ? "Cưới " + esc(c.date.split("-").reverse().join("/")) : ""}${store ? " · " + esc(store) : ""}</div></div>${badge}</div>`
-          + `<div class="item-actions"><a class="btn btn-sm" href="${esc(editLink(c))}">✏️ Sửa thiệp</a>`
+          + `<div class="item-actions"><a class="btn btn-sm" href="${esc(editLink(c))}">✏️ ${paid ? "Sửa thiệp" : "Tiếp tục sửa"}</a>`
+          + (c.edit_key ? `<button class="btn btn-sm" type="button" onclick="openGl('${esc(c.id)}')">👥 Link khách mời</button>` : "")
           + (paid ? `<button class="btn btn-sm" type="button" data-link="${esc(guestLink(c))}" onclick="shareLink(this.dataset.link)">📤 Gửi thiệp</button>`
                   + `<a class="btn btn-sm" href="${esc(guestLink(c))}" target="_blank" rel="noopener">👁 Xem</a>` : "")
           + `</div></div>`;
@@ -271,20 +337,162 @@
     }
     function closePay() { clearInterval(payTimer); document.getElementById("pay-modal").classList.remove("open"); }
 
-    (function init() {
-      // Mở từ link quản lý: #tk=...&k=...  → cất vào máy rồi ẩn khỏi thanh địa chỉ
-      const h = new URLSearchParams(location.hash.slice(1));
-      if (h.get("tk") && h.get("k")) {
-        TW.setAccount({ id: h.get("tk"), key: h.get("k") });
-        try { history.replaceState(null, "", location.pathname); } catch (_) {}
-      }
+    // ===== ĐĂNG NHẬP =====
+    let lgKind = "email";
+    function lgTab(k) {
+      lgKind = k;
+      document.getElementById("tab-phone").classList.toggle("on", k === "phone");
+      document.getElementById("tab-email").classList.toggle("on", k === "email");
+      const v = document.getElementById("lg-val");
+      v.value = ""; v.type = k === "phone" ? "tel" : "email";
+      v.inputMode = k === "phone" ? "tel" : "email";
+      v.autocomplete = k === "phone" ? "tel" : "email";
+      v.placeholder = k === "phone" ? "Số điện thoại (VD: 0912 345 678)" : "Email của bạn";
+      lgBack();
+    }
+    function lgBack() {
+      document.getElementById("lg-step1").classList.remove("hidden");
+      document.getElementById("lg-step2").classList.add("hidden");
+    }
+    async function oauth(p) {
+      try { await TW.signInWith(p); } catch (e) { toast(e.message); }
+    }
+    async function lgSend() {
+      const v = document.getElementById("lg-val").value, b = document.getElementById("lg-send");
+      b.disabled = true; b.textContent = "Đang gửi…";
+      try {
+        await TW.sendLoginCode(lgKind, v);
+        document.getElementById("lg-sent").innerHTML = lgKind === "phone"
+          ? `Đã gửi mã SMS tới <b>${esc(v)}</b>.` : `Đã gửi mã tới <b>${esc(v.trim())}</b> — xem cả mục Thư rác / Quảng cáo.`;
+        document.getElementById("lg-step1").classList.add("hidden");
+        document.getElementById("lg-step2").classList.remove("hidden");
+        document.getElementById("lg-code").value = "";
+        document.getElementById("lg-code").focus();
+      } catch (e) { toast(e.message); }
+      finally { b.disabled = false; b.textContent = "Gửi mã"; }
+    }
+    async function lgVerify() {
+      const b = document.getElementById("lg-verify");
+      b.disabled = true; b.textContent = "Đang kiểm tra…";
+      try {
+        await TW.verifyLoginCode(lgKind, document.getElementById("lg-val").value, document.getElementById("lg-code").value);
+        await afterLogin();
+      } catch (e) { toast(e.message); }
+      finally { b.disabled = false; b.textContent = "Đăng nhập"; }
+    }
+    async function afterLogin() {
+      try { await TW.withTimeout(TW.syncAuthAccount(), 15000, "Đăng nhập"); }
+      catch (e) { toast(e.message); }
+      toast("Đã đăng nhập — thiệp của bạn đã được lưu vào tài khoản");
+      start();
+    }
+    async function doSignOut() {
+      if (!confirm("Đăng xuất khỏi máy này? Thiệp vẫn lưu trong tài khoản, đăng nhập lại là thấy.")) return;
+      await TW.signOut();
+      try { localStorage.removeItem("tw_account"); } catch (_) {}
+      location.reload();
+    }
+    async function showLogin(user) {
+      document.getElementById("who").classList.toggle("hidden", !user);
+      document.getElementById("login").classList.toggle("hidden", !!user);
+      document.getElementById("keep-box").classList.toggle("hidden", !!user);   // đã đăng nhập thì không cần giữ link
+      if (user) { document.getElementById("who-name").textContent = TW.authLabel(user); return; }
+      const pv = await TW.authProviders();
+      document.getElementById("lg-google").classList.toggle("hidden", !pv.google);
+      document.getElementById("lg-facebook").classList.toggle("hidden", !pv.facebook);
+      document.getElementById("tab-phone").classList.toggle("hidden", !pv.phone);
+      document.getElementById("tab-email").classList.toggle("hidden", !pv.email);
+      document.getElementById("lg-tabs").classList.toggle("hidden", !(pv.phone && pv.email));
+      const any = pv.phone || pv.email;
+      document.getElementById("lg-or").classList.toggle("hidden", !any || !(pv.google || pv.facebook));
+      document.getElementById("lg-step1").classList.toggle("hidden", !any);
+      lgTab(pv.phone ? "phone" : "email");
+    }
+
+    // ===== LINK RIÊNG TỪNG KHÁCH =====
+    let glCard = null, glGuests = [], glLimit = 5;
+    const glUrl = (g) => { const b = guestLink(glCard); return b + (b.includes("?") ? "&" : "?") + "k=" + encodeURIComponent(g.code); };
+    function glRender() {
+      const paid = glCard.status === "paid";
+      document.getElementById("gl-count").textContent = `${glGuests.length} / ${paid ? glLimit.toLocaleString("vi-VN") : glLimit} link`;
+      document.getElementById("gl-note").innerHTML = paid
+        ? "Mỗi khách một link — mở ra thiệp ghi đúng tên người đó."
+        : `Thiệp chưa thanh toán: tối đa <b>${glLimit} link</b>, và link chỉ mở được khi thiệp đang dùng thử. Thanh toán để tạo không giới hạn.`;
+      document.getElementById("gl-list").innerHTML = glGuests.length
+        ? glGuests.slice().reverse().map((g) => `<div class="gl-row"><span class="nm">${esc(g.name)}</span>`
+          + `<button type="button" onclick="glCopy('${esc(g.code)}')">Sao chép</button>`
+          + `<button type="button" onclick="glSend('${esc(g.code)}')">Gửi</button>`
+          + `<button type="button" class="del" aria-label="Xoá" onclick="glDel('${esc(g.code)}')">✕</button></div>`).join("")
+        : `<div class="gl-empty">Chưa có link riêng nào.</div>`;
+      document.getElementById("gl-export").hidden = !glGuests.length;
+    }
+    async function openGl(id) {
+      glCard = (data.cards || []).find((c) => c.id === id);
+      if (!glCard) return;
+      document.getElementById("gl-title").textContent = `${shortPair(glCard.groom)} & ${shortPair(glCard.bride)}`;
+      document.getElementById("gl-note").textContent = "";
+      document.getElementById("gl-count").textContent = "";
+      document.getElementById("gl-list").innerHTML = `<div class="gl-empty">Đang tải…</div>`;
+      document.getElementById("gl-modal").classList.add("open");
+      try { const d = await TW.guestList(glCard.id, glCard.edit_key); glGuests = d.guests || []; glLimit = d.limit || 5; glRender(); }
+      catch (_) { document.getElementById("gl-list").innerHTML = `<div class="gl-empty">Không tải được, hãy thử lại.</div>`; }
+    }
+    function closeGl() { document.getElementById("gl-modal").classList.remove("open"); }
+    async function glAdd() {
+      const ta = document.getElementById("gl-names"), b = document.getElementById("gl-add");
+      const names = ta.value.split(/\n|,|;/).map((x) => x.trim()).filter(Boolean);
+      if (!names.length) return toast("Nhập tên khách, mỗi dòng 1 người");
+      b.disabled = true; b.textContent = "Đang tạo…";
+      try {
+        const d = await TW.guestAdd(glCard.id, glCard.edit_key, names);
+        glGuests = d.guests || glGuests; glLimit = d.limit || glLimit; glRender();
+        if (d.error === "limit") toast(glCard.status === "paid" ? `Tối đa ${glLimit} khách` : `Chưa thanh toán chỉ tạo được ${glLimit} link`);
+        else { ta.value = ""; toast(d.added ? `Đã tạo ${d.added} link riêng` : "Các tên này đã có link rồi"); }
+      } catch (e) { toast(e.message || "Không tạo được link"); }
+      finally { b.disabled = false; b.textContent = "＋ Tạo link"; }
+    }
+    function glCopy(code) { const g = glGuests.find((x) => x.code === code); if (g) copyText(glUrl(g), "Đã sao chép link của " + g.name); }
+    function glSend(code) { const g = glGuests.find((x) => x.code === code); if (g) shareLink(glUrl(g)); }
+    async function glDel(code) {
+      const g = glGuests.find((x) => x.code === code); if (!g) return;
+      if (!confirm(`Xoá link của "${g.name}"? Link đã gửi sẽ không còn hiện tên.`)) return;
+      try { const d = await TW.guestDelete(glCard.id, glCard.edit_key, code); glGuests = d.guests || []; glRender(); }
+      catch (e) { toast(e.message || "Không xoá được"); }
+    }
+    function glExport() {
+      const rows = [["Tên khách", "Link thiệp"], ...glGuests.map((g) => [g.name, glUrl(g)])];
+      const csv = "\ufeff" + rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\r\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" })); a.download = "link-khach-moi.csv";
+      document.body.appendChild(a); a.click(); a.remove();
+    }
+
+    async function start() {
+      const user = await TW.authUser();
+      await showLogin(user);
       acc = TW.getAccount();
+      document.getElementById("no-acc").classList.add("hidden");
       if (!acc) {
         document.getElementById("sub").textContent = "";
         document.getElementById("no-acc").classList.remove("hidden");
         return;
       }
       load();
+    }
+
+    (async function init() {
+      // Mở từ link quản lý: #tk=...&k=...  → cất vào máy rồi ẩn khỏi thanh địa chỉ
+      const h = new URLSearchParams(location.hash.slice(1));
+      if (h.get("tk") && h.get("k")) {
+        TW.setAccount({ id: h.get("tk"), key: h.get("k") });
+        try { history.replaceState(null, "", location.pathname); } catch (_) {}
+      }
+      const err = h.get("error_description") || new URLSearchParams(location.search).get("error_description");
+      if (err) { toast("Đăng nhập chưa thành công: " + err.replace(/\+/g, " ")); try { history.replaceState(null, "", location.pathname); } catch (_) {} }
+      // Vừa đăng nhập Google / Facebook / link email quay về → gắn tài khoản thiệp
+      if (await TW.authUser()) { try { await TW.withTimeout(TW.syncAuthAccount(), 15000, "Đăng nhập"); } catch (e) { toast(e.message); } }
+      if (/access_token|refresh_token/.test(location.hash)) { try { history.replaceState(null, "", location.pathname); } catch (_) {} }
+      start();
     })();
   </script>
   <!-- Hướng dẫn gửi thiệp qua Zalo (Zalo chỉ hiện ảnh khi DÁN link vào ô chat) -->

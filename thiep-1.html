@@ -2057,6 +2057,8 @@
         <label>Tên cô dâu<input id="ie-bride" type="text" maxlength="60" /></label>
         <div id="ie-name-lock" class="ie-lock-note" hidden>🔒 Thiệp đã kích hoạt: tên cô dâu chú rể chỉ sửa được <b>lỗi nhỏ</b> (dấu, hoa/thường, 1–2 chữ cái). Cần đổi hẳn tên, hãy liên hệ hỗ trợ.</div>
         <label>Lời mời ở bìa<input id="ie-coverNote" type="text" maxlength="60" placeholder="Trân trọng kính mời" /></label>
+        <div class="ie-lock-note" style="margin-top:8px">👥 Muốn mỗi khách thấy <b>đúng tên mình</b> trên thiệp? Tạo <b>link riêng cho từng khách</b> — sửa thiệp sau này các link vẫn giữ nguyên tên.
+          <button type="button" class="copy-btn" style="display:block;width:100%;margin-top:8px;border-radius:999px;padding:8px" onclick="closeInfoEditor(); openGuestList();">👥 Tạo link riêng cho từng khách</button></div>
       </details>
       <details class="info-sec">
         <summary>Ngày giờ</summary>
@@ -2254,6 +2256,7 @@
         <div class="summary-box ck-edit-box">
           <div><strong>Link chỉnh sửa của riêng bạn</strong> — giữ kín, dùng để sửa thiệp trên máy khác. Không gửi cho khách.</div>
           <button class="rsvp-pill-btn ck-main-btn" type="button" onclick="copyEditLink()">Sao chép link chỉnh sửa</button>
+          <a id="ck-login-hint" href="tai-khoan.html" style="display:block;margin-top:10px;padding:10px 12px;border-radius:12px;background:#eef6f0;border:1px solid #cfe5d6;color:#2f5a3c;font-size:13px;text-decoration:none;line-height:1.45;">🔐 <b>Đăng nhập</b> bằng Google / Facebook / số điện thoại để <b>không bao giờ mất thiệp</b> khi đổi máy →</a>
         </div>
         <!-- Gói của thiệp: nâng cấp / Zalo làm hộ / link tài khoản -->
         <div id="ck-acc-box" class="ck-acc-box" hidden>
@@ -2380,6 +2383,14 @@
     let queuedSyncState = null;
 
     // Trả về true nếu lưu thành công. Khách xem (view-only) không bao giờ ghi.
+    // Đã đăng nhập → thiệp đang làm tự lưu vào "Thiệp của tôi" (đổi máy không mất)
+    let attachedCardId = "";
+    function attachCardOnce() {
+      const id = currentCfg && currentCfg.cardId;
+      if (!id || !currentEditKey || attachedCardId === id || isViewOnlyCard) return;
+      attachedCardId = id;
+      TW.attachCardToAccount(id, currentEditKey).then((ok) => { if (!ok) attachedCardId = ""; }).catch(() => { attachedCardId = ""; });
+    }
     async function syncCardToServer(stateObj, { silent = false } = {}) {
       if (isViewOnlyCard || !currentEditKey) return false;
       if (!stateObj || !stateObj.cardId) return false;
@@ -2393,6 +2404,7 @@
         const snapshot = JSON.parse(JSON.stringify(stateObj));
         await TW.withTimeout(TW.saveCard(snapshot, currentEditKey), 60000, "Lưu thiệp");
         ok = true;
+        attachCardOnce();
       } catch (err) {
         console.error(err);
         if (!silent) showToastBar(err.message || "Lỗi kết nối máy chủ");
@@ -4246,6 +4258,7 @@
       }
     }
     function setStep3Mode(trial) {
+      TW.authUser().then((u) => { const h = document.getElementById("ck-login-hint"); if (h) h.style.display = u ? "none" : "block"; if (u) attachCardOnce(); }).catch(() => {});
       document.getElementById("order-paid-box").classList.toggle("trial", trial);
       document.getElementById("ck-paid-tick").textContent = trial ? "🎁" : "✓";
       document.getElementById("ck-paid-title").textContent = trial ? "Đang dùng thử" : "Đã nhận thanh toán";
@@ -4272,6 +4285,7 @@
         await TW.withTimeout(TW.saveCard(JSON.parse(JSON.stringify(currentCfg)), currentEditKey, (d, t) => {
           btn.textContent = `Đang tải ảnh ${d}/${t}...`;
         }), 90000, "Lưu thiệp");
+        attachCardOnce();
         return true;
       } catch (err) {
         console.error(err);
@@ -5284,6 +5298,7 @@
                 groom: cloud.paid_groom || cloud.payload.groom || "", bride: cloud.paid_bride || cloud.payload.bride || "",
                 unlocked: !!cloud.names_unlocked };
               persistStateNow(state);
+              setTimeout(attachCardOnce, 1500);
             }
           } catch (_) {}
         }
