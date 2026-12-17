@@ -1490,6 +1490,14 @@
     html[data-tpl="mau-4"] #deck-viewport .deck-card { border: 5px solid #fff; border-radius: 26px; box-shadow: 0 14px 30px rgba(194, 90, 114, .25), 0 0 0 2px #f7d3da; }
     html[data-tpl="mau-5"] #deck-viewport .deck-card { border-radius: 0; box-shadow: none; }
     html[data-tpl="mau-5"] #deck-viewport { overflow: hidden; }
+    /* Thanh Lịch: album vòng 3D như mẫu */
+    html[data-tpl="mau-1"] #deck-viewport { height: 290px; perspective: 700px; perspective-origin: 50% 50%; }
+    html[data-tpl="mau-1"] #deck-viewport .deck-card { width: min(206px, 52vw); aspect-ratio: 5 / 6; border-radius: 14px; box-shadow: 0 16px 30px rgba(60, 40, 20, .28);
+      transition: transform .75s cubic-bezier(.33, .9, .3, 1), opacity .6s ease, filter .6s ease; }
+    html[data-tpl="mau-1"] #main-page-frame .deck-dots { display: flex; margin-top: 16px; gap: 7px; }
+    html[data-tpl="mau-1"] .deck-dot { width: 6px; height: 6px; background: rgba(156, 119, 66, .3); transition: width .4s ease, background .4s ease; }
+    html[data-tpl="mau-1"] .deck-dot.on { width: 20px; background: linear-gradient(90deg, #d8b46a, #b48a45); }
+    html[data-tpl="mau-1"] .deck-num { display: none; }
     html:not([data-tpl="mau-1"]) #deck-viewport .deck-card { transition: transform .7s cubic-bezier(.22, .9, .3, 1), opacity .5s ease, filter .5s ease; }
     html[data-tpl="mau-4"] #deck-viewport .deck-card { transition: transform .75s cubic-bezier(.34, 1.45, .5, 1), opacity .4s ease, filter .4s ease; }
 
@@ -3607,6 +3615,20 @@
         // Trượt phẳng kiểu tạp chí
         return { transform: `translate3d(${(o * (w + 16)).toFixed(1)}px, 0, 0)`, opacity: a > 1.6 ? "0" : "1", filter: "none", zIndex: String(100 - Math.round(a * 10)) };
       }
+      if (T === "mau-1") {
+        // Thanh Lịch: vòng ảnh 3D — ảnh giữa to, 2 ảnh kế bên nép sau, 2 ảnh ngoài cùng xoay nghiêng sát mép
+        const K = [ // [lệch ngang (theo bề rộng ảnh), độ sâu px, góc xoay, tỉ lệ, độ sáng]
+          [0, 0, 0, 1, 1], [0.37, -60, 16, 0.8, 0.93], [0.9, -150, 66, 0.72, 0.85], [1.05, -220, 80, 0.66, 0.8]
+        ];
+        const c = Math.min(a, 3), i = Math.min(Math.floor(c), 2), t = c - i, A = K[i], B = K[i + 1];
+        const L = (j) => A[j] + (B[j] - A[j]) * t;
+        return {
+          transform: `translate3d(${(sg * L(0) * w).toFixed(1)}px, 0, ${L(1).toFixed(1)}px) rotateY(${(-sg * L(2)).toFixed(2)}deg) scale(${L(3).toFixed(3)})`,
+          opacity: a > 2.6 ? Math.max(0, 1 - (a - 2.6) * 2.5).toFixed(2) : "1",
+          filter: `brightness(${L(4).toFixed(3)})`,
+          zIndex: String(100 - Math.round(a * 10))
+        };
+      }
       const x = sg * (near * w * 0.5 + Math.min(far, 3) * w * 0.17);
       const z = -(near * 150 + Math.min(far, 3) * 90);
       const ry = -sg * (near * 44 + Math.min(far, 3) * 6);
@@ -3781,9 +3803,10 @@
     let albumTimer = null;
     function startAlbumAutoSlide() {
       if (albumTimer) clearInterval(albumTimer);
+      const every = tplId() === "mau-1" ? 2600 : 3000;   // Thanh Lịch: tự xoay nhanh hơn chút, như mẫu
       albumTimer = setInterval(() => {
         if (!document.hidden && !document.querySelector(".modal-bg.open") && Date.now() - deckLastUserAt > 6000) stepDeck(1, true);
-      }, 3000);
+      }, every);
     }
 
     let autoScrollEnabled = true;
