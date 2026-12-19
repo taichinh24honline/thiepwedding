@@ -5452,19 +5452,29 @@
       // Dự phòng: dù tải chậm/lỗi cũng không để bìa trống quá lâu
       setTimeout(() => sp.classList.remove("cover-pending"), 15000);
     })();
-    (async function boot() {
-      try { startLeafFall(); } catch (_) {}
-      initFloatingPetals();
-      const qs = new URLSearchParams(window.location.search);
-      const cardIdFromUrl = (qs.get("id") || "").trim();
-
-      const state = {
+    function makeSampleState() {
+      return {
         ...BASE_INFO,
         schedule: DEFAULT_SCHEDULE.map((item) => ({ ...item })),
         coverPhoto: SAMPLE_PHOTOS[0],
         albumPhotos: [...SAMPLE_PHOTOS],
         albumCrops: [...BASE_INFO.albumCrops]
       };
+    }
+    // Ẩn thông tin riêng của cặp đôi khi thiệp thật được dùng làm thiệp mẫu quảng bá
+    function hideShowcasePrivate(st) {
+      st.guest = "";
+      Object.assign(st, { accGroom: "", accBride: "", qrGroom: "", qrBride: "",
+        holderGroom: "(ẩn trên thiệp mẫu)", holderBride: "(ẩn trên thiệp mẫu)" });
+    }
+
+    (async function boot() {
+      try { startLeafFall(); } catch (_) {}
+      initFloatingPetals();
+      const qs = new URLSearchParams(window.location.search);
+      const cardIdFromUrl = (qs.get("id") || "").trim();
+
+      const state = makeSampleState();
 
       // Khóa chỉnh sửa: từ link ?key=... (rồi cất vào máy và ẩn khỏi thanh địa chỉ)
       let editKey = (qs.get("key") || "").trim();
@@ -5528,12 +5538,7 @@
             tg.className = "trial-tag"; tg.textContent = "Bản dùng thử · thiepwedding.com";
             document.body.appendChild(tg);
           }
-          if (isShowcase) {
-            // Bảo vệ thông tin riêng của cặp đôi khi dùng làm thiệp mẫu
-            state.guest = "";
-            Object.assign(state, { accGroom: "", accBride: "", qrGroom: "", qrBride: "",
-              holderGroom: "(ẩn trên thiệp mẫu)", holderBride: "(ẩn trên thiệp mẫu)" });
-          }
+          if (isShowcase) hideShowcasePrivate(state);   // Bảo vệ thông tin riêng của cặp đôi khi dùng làm thiệp mẫu
         }
       } else {
         // CHỦ THIỆP: bản nháp trên máy, rồi đối chiếu với máy chủ
@@ -5615,19 +5620,37 @@
       window.addEventListener("message", (e) => {
         if (e.origin !== location.origin) return;
         const d = e.data || {};
-        if (d.tw === "play" && /^mau-([1-9]|1[0-5])$/.test(d.mau)) thumbPlay(d.mau);
+        if (d.tw === "play" && /^mau-([1-9]|1[0-5])$/.test(d.mau)) thumbPlay(d.mau, String(d.id || "").trim());
         if (d.tw === "stop") { clearTimeout(thumbTimer); if (autoScrollRaf) cancelAnimationFrame(autoScrollRaf); autoScrollRaf = null; }
       });
       try { parent.postMessage({ tw: "ready" }, location.origin); } catch (_) {}
     }
-    function thumbPlay(mau) {
+    // Mẫu nào admin đã chọn thiệp thật làm mẫu quảng bá thì chạy đúng thiệp đó (tải 1 lần rồi nhớ)
+    const thumbCards = {};
+    let thumbSeq = 0, thumbShown = "";
+    async function thumbPlay(mau, id) {
+      const seq = ++thumbSeq;
       clearTimeout(thumbTimer);
       if (autoScrollRaf) cancelAnimationFrame(autoScrollRaf);
       autoScrollRaf = null;
+      let pub = null;
+      if (id) {
+        if (!(id in thumbCards)) {
+          try { thumbCards[id] = await TW.withTimeout(TW.loadPublic(id), 8000, "Tải thiệp"); } catch (_) { thumbCards[id] = null; }
+        }
+        pub = thumbCards[id];
+        if (seq !== thumbSeq) return;
+      }
       window.scrollTo(0, 0);
       showSplashAgain();
-      currentCfg.templateId = mau;
-      applyTemplate(mau, currentCfg);
+      const key = (pub ? id : "mau") + "|" + mau;
+      if (key !== thumbShown) {
+        const st = makeSampleState();
+        if (pub) { applyDraftToState(st, pub); st.cardId = id; hideShowcasePrivate(st); }
+        st.templateId = mau;
+        renderAll(st, "");
+        thumbShown = key;
+      }
       thumbTimer = setTimeout(openWeddingCard, Number(new URLSearchParams(location.search).get("hold")) || 2200);
     }
   
