@@ -1617,3 +1617,17 @@ html[data-tpl="mau-21"] #main-page-frame .tx { opacity: 0; transform: translate3
 html[data-tpl="mau-16"] #main-page-frame .hero-section, html[data-tpl="mau-19"] #main-page-frame .hero-section { display: flex; flex-direction: column; }
 html[data-tpl="mau-16"] #main-page-frame .hero-section > .polaroid-box, html[data-tpl="mau-19"] #main-page-frame .hero-section > .polaroid-box,
 html[data-tpl="mau-16"] #main-page-frame .hero-section > .edit-only, html[data-tpl="mau-19"] #main-page-frame .hero-section > .edit-only { order: -1; }
+
+/* =====================================================================
+   TIÊU ĐỀ DỄ ĐỌC: tiêu đề mục là chữ IN HOA — chữ viết tay in hoa rất rối mắt,
+   nên các mẫu dùng chữ viết tay chuyển tiêu đề sang chữ có chân thanh lịch (tên cô dâu chú rể vẫn giữ chữ viết tay).
+   ===================================================================== */
+html[data-tpl="mau-8"] #main-page-frame .card-heading { font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 21px; letter-spacing: 3px; line-height: 1.3; }
+html[data-tpl="mau-12"] #main-page-frame .card-heading { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 500; font-size: 23px; letter-spacing: 1.2px; line-height: 1.3; }
+html[data-tpl="mau-14"] #main-page-frame .card-heading { font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 22px; letter-spacing: 4px; line-height: 1.3; }
+html[data-tpl="mau-17"] #main-page-frame .card-heading { font-family: 'Playfair Display', serif; font-weight: 600; font-size: 21px; letter-spacing: 3px; line-height: 1.3; }
+html[data-tpl="mau-18"] #main-page-frame .card-heading { font-family: 'Josefin Sans', sans-serif; font-weight: 400; font-size: 16px; letter-spacing: 5px; line-height: 1.5; }
+html[data-tpl="mau-21"] #main-page-frame .card-heading { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 700; font-size: 24px; letter-spacing: 2px; line-height: 1.3; }
+/* Hồng Nhung: bỏ hẳn lớp mờ sau khi chữ hiện xong (lớp mờ còn sót cắt ngang bóng nút → vệt đen nhấp nháy) và làm nhẹ bóng nút */
+html[data-tpl="mau-17"] #main-page-frame .tx.tx-in { filter: none; }
+html[data-tpl="mau-17"] #main-page-frame .rsvp-pill-btn, html[data-tpl="mau-17"] #main-page-frame .qr-view-btn { box-shadow: 0 0 0 1px #c9a24f, 0 6px 14px rgba(110, 10, 25, .28); }
