@@ -9,7 +9,7 @@
   <script>
     // Chọn mẫu thiệp NGAY khi mở (trước khi vẽ trang): nhớ trên máy → tham số ?mau= → mặc định
     (function () {
-      var q = new URLSearchParams(location.search), id = (q.get("id") || "").trim(), ok = /^mau-([1-9]|1[0-5])$/, t = "";
+      var q = new URLSearchParams(location.search), id = (q.get("id") || "").trim(), ok = /^mau-([1-9]|1[0-9]|2[01])$/, t = "";
       try { t = localStorage.getItem("tw_tpl_" + id) || ""; } catch (e) {}
       var m = (q.get("mau") || "").trim();
       if (!id || q.get("demo") === "1" || !ok.test(t)) t = ok.test(m) ? m : t;
@@ -426,7 +426,7 @@
       will-change: transform, opacity;
       transition: transform 0.9s cubic-bezier(0.22, 0.9, 0.24, 1), opacity 0.65s ease, filter 0.65s ease, box-shadow 0.65s ease;
     }
-    .deck-card img { width: 100%; height: 100%; object-fit: contain; display: block; transform-origin: center center; }
+    .deck-card img { width: 100%; height: 100%; object-fit: cover; display: block; transform-origin: center center; }
     .deck-card.prev { transform: translate3d(-92px, 8px, 0) scale(0.82) rotate(-5deg); opacity: 0.62; filter: brightness(0.93) saturate(0.9); z-index: 1; }
     .deck-card.active { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); opacity: 1; z-index: 3; box-shadow: 0 22px 40px rgba(74, 61, 53, 0.28); }
     .deck-card.next { transform: translate3d(92px, 8px, 0) scale(0.82) rotate(5deg); opacity: 0.62; filter: brightness(0.93) saturate(0.9); z-index: 1; }
@@ -1510,6 +1510,27 @@
     html[data-tpl="mau-1"] .deck-dot.on { width: 20px; background: linear-gradient(90deg, #d8b46a, #b48a45); }
     html[data-tpl="mau-1"] .deck-num { display: none; }
     html:not([data-tpl="mau-1"]) #deck-viewport .deck-card { transition: transform .7s cubic-bezier(.22, .9, .3, 1), opacity .5s ease, filter .5s ease; }
+    /* Lớp CSS cũ (.prev/.next/.hidden-*) còn gắn filter làm mờ — chồng lên hiệu ứng mới gây khựng: tắt hẳn, độ tối đã có lớp phủ .dk-shade */
+    #deck-viewport .deck-card, #deck-viewport .deck-card.prev, #deck-viewport .deck-card.next,
+    #deck-viewport .deck-card.hidden-left, #deck-viewport .deck-card.hidden-right { filter: none !important; }
+    /* ===== THANH LỊCH · album "Gallery 3D" chuyên nghiệp =====
+       ảnh giữa phóng chậm (Ken Burns), vệt sáng lướt qua khi ảnh vào giữa, bóng đổ dưới sàn, thanh tiến trình chạy theo nhịp tự chuyển */
+    html[data-tpl="mau-1"] #deck-viewport { height: 300px; perspective: 760px; }
+    html[data-tpl="mau-1"] #deck-viewport::after { content: ""; position: absolute; left: 50%; bottom: 10px; width: 60%; height: 28px; margin-left: -30%; pointer-events: none; z-index: 0;
+      background: radial-gradient(ellipse at center, rgba(70, 48, 22, .30), rgba(70, 48, 22, 0) 70%); }
+    html[data-tpl="mau-1"] #deck-viewport .deck-card, html[data-tpl="mau-1"] #deck-viewport .deck-card.active {
+      transition: transform .95s cubic-bezier(.2, .8, .16, 1), opacity .6s ease; box-shadow: 0 14px 26px rgba(60, 40, 20, .24), 0 0 0 1px rgba(201, 162, 79, .55); }
+    html[data-tpl="mau-1"] #deck-viewport .deck-card .dk-shade { transition: opacity .95s ease; }
+    html[data-tpl="mau-1"] body.view-only-mode #deck-viewport .deck-card img { scale: 1; transition: scale 4.2s cubic-bezier(.25, .6, .3, 1); }
+    html[data-tpl="mau-1"] body.view-only-mode #deck-viewport .deck-card.active img { scale: 1.08; }
+    html[data-tpl="mau-1"] #deck-viewport .deck-card::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: inherit;
+      background: linear-gradient(105deg, transparent 32%, rgba(255, 248, 228, .5) 48%, rgba(255, 248, 228, 0) 64%); transform: translate3d(-130%, 0, 0); }
+    html[data-tpl="mau-1"] #deck-viewport .deck-card.active::after { transform: translate3d(130%, 0, 0); transition: transform 1.5s cubic-bezier(.4, 0, .2, 1) .45s; }
+    html[data-tpl="mau-1"] .deck-dot { position: relative; overflow: hidden; border-radius: 6px; }
+    html[data-tpl="mau-1"] .deck-dot.on { width: 26px; background: rgba(180, 138, 69, .28); }
+    html[data-tpl="mau-1"] .deck-dot.on::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #d8b46a, #b48a45); transform-origin: 0 50%;
+      animation: dotFill 3.4s linear forwards; }
+    @keyframes dotFill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
     html[data-tpl="mau-4"] #deck-viewport .deck-card { transition: transform .75s cubic-bezier(.34, 1.45, .5, 1), opacity .4s ease, filter .4s ease; }
 
     /* --- Hiện dần từng phần khi cuộn tới --- */
@@ -1545,7 +1566,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=4" />
+  <link rel="stylesheet" href="mau-moi.css?v=5" />
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -1795,7 +1816,7 @@
         setText("splash-bride", shortName(c.bride) || "Vũ Hiền");
         setText("splash-date", (D < 10 ? "0" : "") + D + " tháng " + (M < 10 ? "0" : "") + M + ", " + Y);
         if (c.coverPhoto && /^https?:/.test(c.coverPhoto)) document.documentElement.style.setProperty("--cover-photo", 'url("' + String(c.coverPhoto).replace(/"/g, "%22") + '")');
-        if (c.templateId && /^mau-([1-9]|1[0-5])$/.test(c.templateId)) document.documentElement.setAttribute("data-tpl", c.templateId);
+        if (c.templateId && /^mau-([1-9]|1[0-9]|2[01])$/.test(c.templateId)) document.documentElement.setAttribute("data-tpl", c.templateId);
         var sg = document.getElementById("splash-guest");
         if (sg) { sg.textContent = note; if (guest) { var gs = document.createElement("span"); gs.className = "cover-guest-name"; gs.textContent = guest; sg.appendChild(gs); } }
         sp.classList.remove("cover-pending");
@@ -2676,7 +2697,13 @@
       ["mau-12", "Hồng Phấn Ruy Băng Lụa", "linear-gradient(135deg,#fbeeee,#e2a7ae)"],
       ["mau-13", "Đỏ Rượu Mẫu Đơn Nhũ Vàng", "linear-gradient(135deg,#5a1020,#c9a24f)"],
       ["mau-14", "Champagne Ngọc Trai", "linear-gradient(135deg,#f8f1e4,#cdb48a)"],
-      ["mau-15", "Cung Đình Sen Vàng", "linear-gradient(135deg,#8e1f1b,#e6b34a)"]
+      ["mau-15", "Cung Đình Sen Vàng", "linear-gradient(135deg,#8e1f1b,#e6b34a)"],
+      ["mau-16", "Long Phụng Hoàng Kim", "linear-gradient(135deg,#8e1418,#f0c766)"],
+      ["mau-17", "Hồng Nhung Hoàng Gia", "linear-gradient(135deg,#120607,#a3172a)"],
+      ["mau-18", "Thiên Nga Bạch Kim", "linear-gradient(135deg,#ffffff,#c3cad4)"],
+      ["mau-19", "Mẫu Đơn Thủy Mặc", "linear-gradient(135deg,#f3ece0,#b8213a)"],
+      ["mau-20", "Pha Lê Dạ Tiệc", "linear-gradient(135deg,#0b0f26,#9fb6d8)"],
+      ["mau-21", "Rococo Hồng Vàng", "linear-gradient(135deg,#fbf3ec,#d98a9c)"]
     ];
     function openTplModal() {
       if (isViewOnlyCard) return;
@@ -2754,13 +2781,19 @@
       host.className = "golden-leaves-burst burst-" + T;
       if (T === "mau-5" || T === "mau-7" || T === "mau-12") return true;
       if (T === "mau-1") return false;
-      const N = T === "mau-2" ? 60 : T === "mau-3" ? 34 : T === "mau-6" ? 40 : T === "mau-10" || T === "mau-11" ? 46 : 30;
+      const N = T === "mau-2" || T === "mau-16" ? 60 : T === "mau-3" ? 34 : T === "mau-6" || T === "mau-20" ? 40 : T === "mau-10" || T === "mau-11" || T === "mau-17" ? 46 : 30;
       const COL = T === "mau-2" ? ["#e0262a", "#f6d58a", "#c9141a", "#ffd76a", "#ff5047", "#e9b44c"]
                 : T === "mau-3" ? ["#9fb49a", "#8aa58a", "#b7c7ae", "#7f9a83", "#c6d3bd"]
                 : T === "mau-6" || T === "mau-10" || T === "mau-11" ? ["#f3dc9b", "#e8c877", "#d4af5a", "#fff3cf", "#b8913d"]
                 : T === "mau-13" ? ["#f3dc9b", "#b0293d", "#d4af5a", "#8e1f2e", "#e8c877"]
                 : T === "mau-14" ? ["#ffffff", "#f3eadb", "#e9dcc4", "#fffaf0"]
                 : T === "mau-15" ? ["#f3a9b8", "#e98aa0", "#f3dc9b", "#f8cbd5"]
+                : T === "mau-16" ? ["#fff1c2", "#f0c766", "#e0262a", "#ffd76a", "#c9962f"]
+                : T === "mau-17" ? ["#b3132a", "#8e0f22", "#d8283c", "#e9c97a", "#6d0a19"]
+                : T === "mau-18" ? ["#ffffff", "#f3f5f9", "#dfe4ec", "#ffffff"]
+                : T === "mau-19" ? ["#f1cd6e", "#e2b04a", "#fff1b8", "#b8213a"]
+                : T === "mau-20" ? ["#ffffff", "#dfe9ff", "#bcd0f5", "#fff3cf"]
+                : T === "mau-21" ? ["#f3c6cf", "#e8a3b2", "#fbe1e6", "#e9c97a", "#ffffff"]
                 : T === "mau-8" ? ["#c7b3e6", "#b49ad8", "#e2d6f3", "#9f86c9", "#ffffff"]
                 : T === "mau-9" ? ["rgba(255,255,255,.9)", "#d7f0f7", "#bfe6f1"]
                 : ["#f4a3b3", "#e795a4", "#f7c9cf", "#d9708a", "#ffffff"];
@@ -2841,7 +2874,7 @@
 
       clearTimeout(splashTimers[0]); clearTimeout(splashTimers[1]); clearTimeout(splashTimers[2]);
       const T = tplId();
-      const openDelay = T === "mau-2" ? 450 : T === "mau-5" ? 350 : T === "mau-4" ? 650 : T === "mau-7" ? 250 : T === "mau-10" ? 500 : T === "mau-11" || T === "mau-12" || T === "mau-15" ? 300 : T === "mau-13" ? 400 : 850;
+      const openDelay = T === "mau-2" ? 450 : T === "mau-5" ? 350 : T === "mau-4" ? 650 : T === "mau-7" ? 250 : T === "mau-10" ? 500 : T === "mau-11" || T === "mau-12" || T === "mau-15" ? 300 : T === "mau-13" ? 400 : T === "mau-16" || T === "mau-20" ? 350 : T === "mau-17" || T === "mau-21" ? 300 : T === "mau-18" ? 250 : T === "mau-19" ? 200 : 850;
       splashTimers[0] = setTimeout(() => {
         splash.classList.add("opening");
         startTextReveal();
@@ -3048,8 +3081,12 @@
       if (Math.abs(s - 1) < 0.001 && !x && !y) {
         // Chưa căn tay: ưu tiên phần trên ảnh (nơi thường có khuôn mặt) khi khung thấp hơn ảnh
         if (!g) return { scale: 1, x: 0, y: 0, v: 2 };
-        const rhf = g.rh / g.fh, my = Math.max(0, (rhf - 1) / 2 * 100);
-        return { scale: 1, x: 0, y: Math.round(Math.min(my, (0.5 - 0.38) * rhf * 100) * 10) / 10, v: 2 };
+        // Khung tròn / bầu dục cắt mất 4 góc ảnh → thu nhỏ ảnh một chút để đủ đầu, đủ mặt (chỗ trống đã có ảnh mờ lấp)
+        const fr = img.parentElement, rad = fr ? parseFloat(getComputedStyle(fr).borderTopLeftRadius) || 0 : 0;
+        const round = fr && (String(getComputedStyle(fr).borderTopLeftRadius).includes("%") ? rad >= 40 : rad >= fr.offsetWidth * 0.4);
+        const s0 = round ? Math.max(g.fit, 0.86) : 1;
+        const rhf = g.rh / g.fh, my = Math.max(0, (rhf * s0 - 1) / 2 * 100);
+        return { scale: s0, x: 0, y: Math.round(Math.min(my, (0.5 - 0.38) * rhf * s0 * 100) * 10) / 10, v: 2 };
       }
       if (!g) return crop;
       return { scale: Number((s * g.fit).toFixed(3)), x, y, v: 2 };
@@ -3067,8 +3104,11 @@
       const cfg = currentCfg || {};
       const src = cfg.coverPhoto || SAMPLE_PHOTOS[0];
       const els = [...document.querySelectorAll("#cover-splash .tpl-seal span, #cover-splash .splash-photo")].filter((el) => {
-        const bg = getComputedStyle(el).backgroundImage || "";
-        return bg.startsWith("url(") && !/\.svg/.test(bg.slice(0, 300)) && el.offsetWidth > 0;
+        if (el.offsetWidth <= 0) return false;
+        const cs = getComputedStyle(el);
+        if (cs.getPropertyValue("--cp").trim() === "1") return true;      // ảnh nằm ở lớp ::after (có ảnh mờ lấp nền)
+        const bg = cs.backgroundImage || "";
+        return bg.startsWith("url(") && !/\.svg/.test(bg.slice(0, 300));
       });
       if (!els.length) return;
       const seq = ++coverSyncSeq;
@@ -3088,18 +3128,25 @@
         const c = cfg.coverCrop || {};
         let sc = Number(c.scale) || 1;
         if (c.v !== 2 && (Math.abs(sc - 1) > 0.001 || c.x || c.y)) sc *= Math.min(1 / rwf, 1 / rhf);   // số căn ảnh kiểu cũ
-        sc = Math.min(2.8, Math.max(1, sc));
+        sc = Math.min(2.8, Math.max(0.6, sc));
         const mx = Math.max(0, (rwf * sc - 1) / 2 * 100), my = Math.max(0, (rhf * sc - 1) / 2 * 100);
         const x = Math.max(-mx, Math.min(mx, Number(c.x) || 0)), y = Math.max(-my, Math.min(my, Number(c.y) || 0));
         const fx = 0.5 - (x / 100) / (sc * rwf), fy = 0.5 - (y / 100) / (sc * rhf);   // tâm phần ảnh đang thấy
         els.forEach((el) => {
           const bw = el.offsetWidth, bh = el.offsetHeight;
           if (!bw || !bh) return;
-          const base = Math.max(bw / im.naturalWidth, bh / im.naturalHeight) * sc;
+          const pseudo = getComputedStyle(el).getPropertyValue("--cp").trim() === "1";
+          const base = Math.max(bw / im.naturalWidth, bh / im.naturalHeight) * (pseudo ? sc : Math.max(1, sc));
           const W = im.naturalWidth * base, H = im.naturalHeight * base;
-          const L = Math.max(bw - W, Math.min(0, bw / 2 - W * fx)), T = Math.max(bh - H, Math.min(0, bh / 2 - H * fy));
-          el.style.backgroundSize = `${W.toFixed(1)}px ${H.toFixed(1)}px, cover`;
-          el.style.backgroundPosition = `${L.toFixed(1)}px ${T.toFixed(1)}px, center`;
+          const pos = (box, size, f) => size <= box ? (box - size) / 2 : Math.max(box - size, Math.min(0, box / 2 - size * f));
+          const L = pos(bw, W, fx), T = pos(bh, H, fy);
+          if (pseudo) {
+            el.style.setProperty("--cp-size", `${W.toFixed(1)}px ${H.toFixed(1)}px`);
+            el.style.setProperty("--cp-pos", `${L.toFixed(1)}px ${T.toFixed(1)}px`);
+          } else {
+            el.style.backgroundSize = `${W.toFixed(1)}px ${H.toFixed(1)}px, cover`;
+            el.style.backgroundPosition = `${L.toFixed(1)}px ${T.toFixed(1)}px, center`;
+          }
         });
       };
       im.src = src;
@@ -3153,7 +3200,13 @@
       "mau-12": { branches: null, cover: null, leaves: ["#f3cfd2", "#e2a7ae", "#f8e1e3", "#e9c97a"] },
       "mau-13": { branches: null, cover: null, leaves: ["#8e1f2e", "#b0293d", "#e9c97a", "#d6b25e"] },
       "mau-14": { branches: null, cover: null, leaves: ["#ffffff", "#f3eadb", "#e9dcc4"] },
-      "mau-15": { branches: null, cover: null, leaves: ["#f3a9b8", "#e98aa0", "#f8cbd5", "#e9c97a"] }
+      "mau-15": { branches: null, cover: null, leaves: ["#f3a9b8", "#e98aa0", "#f8cbd5", "#e9c97a"] },
+      "mau-16": { branches: null, cover: null, leaves: ["#fff1c2", "#f0c766", "#ffd98a", "#ffffff"] },
+      "mau-17": { branches: null, cover: null, leaves: ["#b3132a", "#8e0f22", "#d8283c", "#6d0a19"] },
+      "mau-18": { branches: null, cover: null, leaves: ["#ffffff", "#f3f5f9", "#e4e8ef"] },
+      "mau-19": { branches: null, cover: null, leaves: ["#f1cd6e", "#e2b04a", "#fff1b8", "#c9962f"] },
+      "mau-20": { branches: null, cover: null, leaves: ["#ffffff", "#dfe9ff", "#bcd0f5", "#fff3cf"] },
+      "mau-21": { branches: null, cover: null, leaves: ["#f3c6cf", "#e8a3b2", "#fbe1e6", "#e9c97a"] }
     };
     function tplId() { const t = document.documentElement.getAttribute("data-tpl"); return TPL_DEFS[t] ? t : "mau-1"; }
     function tplDef() { return TPL_DEFS[tplId()]; }
@@ -3822,6 +3875,55 @@
         return { transform: `translate3d(0, ${(c * 20).toFixed(1)}px, 0) scale(${(1 - c * 0.07).toFixed(3)})`, opacity: o > 3.2 ? "0" : "1",
                  filter: `brightness(${(1 - c * 0.12).toFixed(3)})`, zIndex: String(100 - Math.round(o * 10)) };
       }
+      if (T === "mau-16") {
+        // Long Phụng: xoắn ốc 3D — ảnh xếp dọc theo đường xoắn bay lên phía sau
+        const ang = Math.max(-2.6, Math.min(3.6, o)) * 0.72, R = w * 0.95;
+        return { transform: `translate3d(${(Math.sin(ang) * R).toFixed(1)}px, ${(o * -26).toFixed(1)}px, ${((Math.cos(ang) - 1) * R).toFixed(1)}px) rotateY(${(ang * 57.3).toFixed(1)}deg) scale(${(1 - Math.min(a, 3) * 0.06).toFixed(3)})`,
+                 opacity: o < -1.6 || o > 3.2 ? "0" : "1", filter: `brightness(${(1 - Math.min(a, 3) * 0.14).toFixed(3)})`, zIndex: String(100 - Math.round(a * 10)) };
+      }
+      if (T === "mau-17") {
+        // Hồng Nhung: xào bài — ảnh đã xem trượt ra trái rồi luồn xuống dưới xấp, ảnh kế chờ sẵn phía sau
+        if (o < 0) {
+          const c = Math.max(o, -1.2);
+          return { transform: `translate3d(${(c * w * 0.95).toFixed(1)}px, ${(-c * 14).toFixed(1)}px, 0) rotate(${(c * 16).toFixed(2)}deg) scale(${(1 + c * 0.1).toFixed(3)})`,
+                   opacity: o < -1.15 ? "0" : "1", filter: "brightness(.8)", zIndex: String(Math.round(60 + o * 10)) };
+        }
+        const c = Math.min(o, 4), k = Math.round(c), tilt = ((k * 53) % 7 - 3) * 1.6;
+        return { transform: `translate3d(${(c * 9).toFixed(1)}px, ${(c * 9).toFixed(1)}px, 0) rotate(${(c < 0.6 ? c * tilt : tilt).toFixed(2)}deg) scale(${(1 - c * 0.04).toFixed(3)})`,
+                 opacity: o > 4.4 ? "0" : "1", filter: `brightness(${(1 - c * 0.08).toFixed(3)})`, zIndex: String(100 - Math.round(o * 10)) };
+      }
+      if (T === "mau-18") {
+        // Thiên Nga: ảnh đã xem bay lên nhẹ như lông vũ rồi tan, ảnh kế nổi dần từ dưới lên
+        if (o < 0) {
+          const c = Math.max(o, -1.4);
+          return { transform: `translate3d(${(c * -30).toFixed(1)}px, ${(c * 120).toFixed(1)}px, 0) rotate(${(c * -12).toFixed(2)}deg) scale(${(1 + c * 0.12).toFixed(3)})`,
+                   opacity: Math.max(0, 1 + c * 1.1).toFixed(2), filter: "none", zIndex: String(Math.round(120 + o)) };
+        }
+        const c = Math.min(o, 3);
+        return { transform: `translate3d(${(Math.sin(c * 1.7) * 26).toFixed(1)}px, ${(c * 26).toFixed(1)}px, 0) scale(${(1 - c * 0.1).toFixed(3)})`,
+                 opacity: o > 2.4 ? "0" : (1 - c * 0.18).toFixed(2), filter: `brightness(${(1 - c * 0.04).toFixed(3)})`, zIndex: String(100 - Math.round(o * 10)) };
+      }
+      if (T === "mau-19") {
+        // Thủy Mặc: các ảnh chồng đúng một chỗ, ảnh mới loang ra như giọt mực (xem CSS clip-path)
+        return { transform: "translate3d(0, 0, 0)", opacity: a > 1.5 ? "0" : "1", filter: "none", zIndex: String(o <= 0 ? Math.round(100 + o * 10) : Math.round(50 - o)) };
+      }
+      if (T === "mau-20") {
+        // Pha Lê: vòng lật dọc (kiểu hộp danh thiếp xoay) — ảnh lật từ dưới lên quanh trục ngang
+        const c = Math.max(-2.4, Math.min(2.4, o)), R = w * 0.9;
+        return { transform: `translate3d(0, ${(Math.sin(c * 0.62) * R).toFixed(1)}px, ${((Math.cos(c * 0.62) - 1) * R).toFixed(1)}px) rotateX(${(-c * 35.5).toFixed(1)}deg)`,
+                 opacity: a > 2.2 ? "0" : "1", filter: `brightness(${(1 - Math.min(a, 2) * 0.22).toFixed(3)})`, zIndex: String(100 - Math.round(a * 10)) };
+      }
+      if (T === "mau-21") {
+        // Rococo: hành lang tranh — ảnh kế treo dọc tường bên phải lùi xa dần, ảnh đã xem bước ra phía trước rồi tan
+        if (o < 0) {
+          const c = Math.max(o, -1.3);
+          return { transform: `translate3d(${(c * w * 0.9).toFixed(1)}px, 0, ${(-c * 140).toFixed(1)}px) rotateY(${(c * -28).toFixed(1)}deg)`,
+                   opacity: Math.max(0, 1 + c * 1.2).toFixed(2), filter: "none", zIndex: String(Math.round(120 + o)) };
+        }
+        const c = Math.min(o, 4), near = Math.min(c, 1);
+        return { transform: `translate3d(${(near * w * 0.62 + Math.max(0, c - 1) * w * 0.24).toFixed(1)}px, 0, ${(-near * 120 - Math.max(0, c - 1) * 70).toFixed(1)}px) rotateY(${(-near * 62).toFixed(1)}deg)`,
+                 opacity: o > 4.2 ? "0" : "1", filter: `brightness(${(1 - Math.min(c, 4) * 0.1).toFixed(3)})`, zIndex: String(100 - Math.round(o * 10)) };
+      }
       if (T === "mau-1") {
         // Thanh Lịch: vòng ảnh 3D — ảnh giữa to, 2 ảnh kế bên nép sau, 2 ảnh ngoài cùng xoay nghiêng sát mép
         const K = [ // [lệch ngang (theo bề rộng ảnh), độ sâu px, góc xoay, tỉ lệ, độ sáng]
@@ -3898,7 +4000,7 @@
         }).join("");
         Array.from(vp.children).forEach((card, idx) => {
           applyCoverflow(card, deckOffset(idx, activeSlide, total), false);
-          refitImgTransform(card.querySelector("img"), crops[idx]);
+          fitAlbumImg(card.querySelector("img"), idx);
         });
       } else {
         // Chỉ đổi lớp CSS: các thẻ trượt mượt thay vì nhảy cóc
@@ -3908,7 +4010,7 @@
           const img = card.querySelector("img");
           // Chỉ căn lại ảnh khi vị trí cắt thay đổi — tránh đo lại bố cục mỗi lần chuyển ảnh (gây khựng)
           const key = JSON.stringify(crops[idx] || null);
-          if (img && !img.classList.contains("dragging") && img.dataset.fitKey !== key) { img.dataset.fitKey = key; refitImgTransform(img, crops[idx]); }
+          if (img && !img.classList.contains("dragging") && img.dataset.fitKey !== key) { img.dataset.fitKey = key; fitAlbumImg(img, idx); }
         });
       }
       document.getElementById("deck-counter").textContent = `${activeSlide + 1}/${total}`;
@@ -3916,12 +4018,27 @@
       if (num) num.textContent = `${activeSlide + 1} / ${total}`;
       const dotsEl = document.getElementById("deck-dots");
       if (dotsEl) {
-        dotsEl.innerHTML = list.map((_, i) =>
-          `<button type="button" class="deck-dot${i === activeSlide ? " on" : ""}" onclick="setDeck(${i})" aria-label="Ảnh ${i + 1}"></button>`
-        ).join("");
+        if (dotsEl.children.length !== total) {
+          dotsEl.innerHTML = list.map((_, i) =>
+            `<button type="button" class="deck-dot" onclick="setDeck(${i})" aria-label="Ảnh ${i + 1}"></button>`).join("");
+        }
+        Array.from(dotsEl.children).forEach((d, i) => d.classList.toggle("on", i === activeSlide));
       }
       initDeckSwipe();
       bindDirectPhotoDragging();
+    }
+
+    // Ảnh album lấp đầy khung; số căn ảnh kiểu cũ được đổi sang kiểu mới để giữ đúng phần ảnh khách đã chọn
+    function fitAlbumImg(img, idx) {
+      if (!img) return;
+      const go = () => {
+        if (!Array.isArray(currentCfg.albumCrops)) currentCfg.albumCrops = [];
+        const n = normHeroCrop(img, currentCfg.albumCrops[idx]);
+        if (n && n.v === 2) currentCfg.albumCrops[idx] = n;
+        img.style.transform = formatCropTransform(clampCropToImage(img, n));
+        img.dataset.fitKey = JSON.stringify(currentCfg.albumCrops[idx] || null);
+      };
+      if (img.complete && img.naturalWidth) go(); else img.addEventListener("load", go, { once: true });
     }
 
     let deckLastUserAt = 0;
@@ -4023,7 +4140,7 @@
     let albumTimer = null;
     function startAlbumAutoSlide() {
       if (albumTimer) clearInterval(albumTimer);
-      const every = ({ "mau-1": 2600, "mau-6": 3200, "mau-9": 3200, "mau-10": 3600, "mau-12": 4200, "mau-13": 3200 })[tplId()] || 3000;   // Thanh Lịch: tự xoay nhanh hơn chút, như mẫu
+      const every = ({ "mau-1": 3400, "mau-6": 3200, "mau-9": 3200, "mau-10": 3600, "mau-12": 4200, "mau-13": 3200, "mau-16": 3400, "mau-18": 3800, "mau-19": 4200, "mau-20": 3400 })[tplId()] || 3000;   // Thanh Lịch: tự xoay nhanh hơn chút, như mẫu
       albumTimer = setInterval(() => {
         if (!document.hidden && !document.querySelector(".modal-bg.open") && Date.now() - deckLastUserAt > 6000) stepDeck(1, true);
       }, every);
@@ -4031,6 +4148,7 @@
 
     let autoScrollEnabled = true;
     let autoScrollRaf = null;
+    let scrollCarry = 0;
     let manualUserHoldUntil = 0;
 
     function startAutoScrollIfEnabled() {
@@ -4051,9 +4169,11 @@
         if (now > manualUserHoldUntil) {
           const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
           if (maxScroll > 0 && window.scrollY < maxScroll - 2) {
-            window.scrollBy(0, (dt * (IS_THUMB ? 95 : 24)) / 1000);
+            scrollCarry += (dt * (IS_THUMB ? 95 : 24)) / 1000;
+            const step = Math.floor(scrollCarry);
+            if (step >= 1) { scrollCarry -= step; window.scrollBy(0, step); }
           }
-        }
+        } else scrollCarry = 0;
         autoScrollRaf = requestAnimationFrame(tick);
       }
       autoScrollRaf = requestAnimationFrame(tick);
@@ -5375,7 +5495,7 @@
         };
       }
       const leaves = Array.from({ length: COUNT }, () => makeLeaf(true));
-      const SHAPE = () => ({ "mau-2": "confetti", "mau-3": "round", "mau-4": "heart", "mau-6": "diamond", "mau-8": "petal", "mau-9": "bubble", "mau-10": "dust", "mau-11": "dust", "mau-12": "petal", "mau-13": "petal", "mau-14": "pearl", "mau-15": "petal" })[tplId()] || "leaf";
+      const SHAPE = () => ({ "mau-2": "confetti", "mau-3": "round", "mau-4": "heart", "mau-6": "diamond", "mau-8": "petal", "mau-9": "bubble", "mau-10": "dust", "mau-11": "dust", "mau-12": "petal", "mau-13": "petal", "mau-14": "pearl", "mau-15": "petal", "mau-16": "star", "mau-17": "petal", "mau-18": "feather", "mau-19": "goldleaf", "mau-20": "star", "mau-21": "petal" })[tplId()] || "leaf";
 
       function drawLeaf(l) {
         const s = l.s, shape = SHAPE();
@@ -5399,6 +5519,16 @@
         if (shape === "diamond") { const k = s * 0.45; ctx.beginPath(); ctx.moveTo(0, -k); ctx.lineTo(k * 0.6, 0); ctx.lineTo(0, k); ctx.lineTo(-k * 0.6, 0); ctx.closePath(); ctx.fill(); ctx.restore(); return; }
         if (shape === "pearl") { ctx.globalAlpha = Math.min(1, l.a + 0.3); const g = ctx.createRadialGradient(-s * 0.1, -s * 0.12, 0, 0, 0, s * 0.3);
           g.addColorStop(0, "#ffffff"); g.addColorStop(1, "#d8c8aa"); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, s * 0.28, 0, Math.PI * 2); ctx.fill(); ctx.restore(); return; }
+        if (shape === "star") {   // sao lấp lánh 4 cánh, nhấp nháy
+          const k = s * (0.35 + 0.25 * Math.abs(Math.sin(l.t * 2.2 + l.ph)));
+          ctx.globalAlpha = Math.min(1, l.a + 0.25) * (0.45 + 0.55 * Math.abs(Math.sin(l.t * 1.8 + l.ph)));
+          ctx.beginPath(); ctx.moveTo(0, -k); ctx.quadraticCurveTo(0, 0, k, 0); ctx.quadraticCurveTo(0, 0, 0, k); ctx.quadraticCurveTo(0, 0, -k, 0); ctx.quadraticCurveTo(0, 0, 0, -k); ctx.fill(); ctx.restore(); return; }
+        if (shape === "feather") {   // lông vũ trắng bay
+          ctx.globalAlpha = Math.min(0.9, l.a + 0.25); ctx.beginPath(); ctx.moveTo(0, -s * 1.1);
+          ctx.bezierCurveTo(s * 0.5, -s * 0.5, s * 0.45, s * 0.6, 0, s * 1.1); ctx.bezierCurveTo(-s * 0.3, s * 0.5, -s * 0.4, -s * 0.5, 0, -s * 1.1); ctx.fill();
+          ctx.strokeStyle = "rgba(160,170,185,.7)"; ctx.lineWidth = 0.6; ctx.beginPath(); ctx.moveTo(0, -s); ctx.lineTo(0, s * 1.4); ctx.stroke(); ctx.restore(); return; }
+        if (shape === "goldleaf") {   // vụn lá vàng
+          ctx.globalAlpha = Math.min(1, l.a + 0.3); ctx.beginPath(); ctx.moveTo(-s * 0.4, -s * 0.3); ctx.lineTo(s * 0.35, -s * 0.45); ctx.lineTo(s * 0.45, s * 0.25); ctx.lineTo(-s * 0.2, s * 0.4); ctx.closePath(); ctx.fill(); ctx.restore(); return; }
         if (shape === "dust") { ctx.beginPath(); ctx.arc(0, 0, s * 0.16, 0, Math.PI * 2); ctx.fill(); ctx.restore(); return; }
         if (shape === "bubble") { ctx.globalAlpha = l.a * 0.8; ctx.strokeStyle = l.c; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(0, 0, s * 0.42, 0, Math.PI * 2); ctx.stroke(); ctx.restore(); return; }
         if (shape === "petal") { ctx.beginPath(); ctx.ellipse(0, 0, s * 0.32, s * 0.62, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore(); return; }
@@ -5620,7 +5750,7 @@
       window.addEventListener("message", (e) => {
         if (e.origin !== location.origin) return;
         const d = e.data || {};
-        if (d.tw === "play" && /^mau-([1-9]|1[0-5])$/.test(d.mau)) thumbPlay(d.mau, String(d.id || "").trim());
+        if (d.tw === "play" && /^mau-([1-9]|1[0-9]|2[01])$/.test(d.mau)) thumbPlay(d.mau, String(d.id || "").trim());
         if (d.tw === "stop") { clearTimeout(thumbTimer); if (autoScrollRaf) cancelAnimationFrame(autoScrollRaf); autoScrollRaf = null; }
       });
       try { parent.postMessage({ tw: "ready" }, location.origin); } catch (_) {}
@@ -5725,7 +5855,7 @@
       function apply(a) {
         const vh = window.innerHeight, top = window.scrollY;
         for (const b of branches) {
-          const y = b.offsetTop;
+          const y = b._top != null ? b._top : (b._top = b.offsetTop);
           if (y > top + vh + 200 || y + 260 < top) continue;   // chỉ cành đang thấy trên màn hình
           const sign = b.classList.contains("gb-l") ? 1 : -0.85;
           b.style.transform = a === null ? "" : `rotate(${(a * sign).toFixed(2)}deg)`;
