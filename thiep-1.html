@@ -1566,7 +1566,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=7" />
+  <link rel="stylesheet" href="mau-moi.css?v=8" />
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -5495,10 +5495,28 @@
         };
       }
       const leaves = Array.from({ length: COUNT }, () => makeLeaf(true));
-      const SHAPE = () => ({ "mau-2": "confetti", "mau-3": "round", "mau-4": "heart", "mau-6": "diamond", "mau-8": "petal", "mau-9": "bubble", "mau-10": "dust", "mau-11": "dust", "mau-12": "petal", "mau-13": "petal", "mau-14": "pearl", "mau-15": "petal", "mau-16": "star", "mau-17": "petal", "mau-18": "feather", "mau-19": "goldleaf", "mau-20": "star", "mau-21": "petal" })[tplId()] || "leaf";
+      const SHAPE = () => ({ "mau-2": "confetti", "mau-3": "round", "mau-4": "heart", "mau-6": "diamond", "mau-8": "petal", "mau-9": "bubble", "mau-10": "dust", "mau-11": "dust", "mau-12": "petal", "mau-13": "petal", "mau-14": "pearl", "mau-15": "petal", "mau-16": "lpimg", "mau-17": "petal", "mau-18": "feather", "mau-19": "goldleaf", "mau-20": "star", "mau-21": "petal" })[tplId()] || "leaf";
 
+      // Long Phụng: hoa mai vàng & lá vàng thật (ảnh) rơi xen sao lấp lánh
+      const LP_IMGS = tplId() === "mau-16" || IS_THUMB ? ["mau/lp-mai.webp", "mau/lp-ladon.webp"].map((src) => { const im = new Image(); im.src = src; return im; }) : [];
       function drawLeaf(l) {
-        const s = l.s, shape = SHAPE();
+        const s = l.s;
+        let shape = SHAPE();
+        if (shape === "lpimg") {
+          const pick = l.ph < 2.4 ? 0 : l.ph < 3.8 ? 1 : 2;
+          if (pick < 2) {
+            let im = LP_IMGS[pick];
+            if (!im) { LP_IMGS.push(...["mau/lp-mai.webp", "mau/lp-ladon.webp"].map((src) => { const x = new Image(); x.src = src; return x; })); im = LP_IMGS[pick]; }
+            if (im && im.complete && im.naturalWidth) {
+              ctx.save(); ctx.translate(l.x, l.y); ctx.rotate(l.rot); ctx.scale(1, 0.35 + 0.65 * Math.abs(Math.cos(l.flip)));
+              ctx.globalAlpha = Math.min(1, l.a + 0.45);
+              const w = s * (pick ? 2.6 : 2.3), h = w * im.naturalHeight / im.naturalWidth;
+              ctx.drawImage(im, -w / 2, -h / 2, w, h); ctx.restore();
+            }
+            return;
+          }
+          shape = "star";
+        }
         const pal = tplDef().leaves;
         if (!pal) return;
         if (pal.indexOf(l.c) < 0) l.c = pal[(Math.random() * pal.length) | 0];   // đổi mẫu → đổi màu
