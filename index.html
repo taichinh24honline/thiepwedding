@@ -4,6 +4,10 @@
   <meta charset="UTF-8" />
   <link rel="icon" href="favicon.png" type="image/png" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta property="og:site_name" content="ThiepWedding" />
+  <meta property="og:image" content="https://www.thiepwedding.com/og-logo.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>thiepwedding.com — Thiệp cưới online</title>
   <meta name="description" content="Tạo thiệp cưới online đẹp trong vài phút: ảnh cưới, nhạc nền, bản đồ, mã QR mừng cưới, xác nhận tham dự. Gửi khách bằng một đường link." />
@@ -638,6 +642,11 @@
     .tw-brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--w);
       font-family: 'Playfair Display', serif; font-weight: 600; font-size: 22px; letter-spacing: -.2px; white-space: nowrap; }
     .tw-heart { width: 28px; height: 26px; color: var(--w); flex: none; }
+    .tw-logo { height: 40px; width: auto; flex: none; display: block; }
+    .tw-wm { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 600; letter-spacing: -.3px; }
+    .tw-wm b { font-weight: 700; color: #8a1d3e; }
+    .tw-wm i { font-style: italic; color: #d0466f; }
+    .tw-logo-full { display: block; height: 120px; width: auto; margin: 0 auto 4px; }
     .tw-nav { display: flex; gap: 30px; margin: 0 auto; }
     .tw-nav a { color: #4a3940; text-decoration: none; font-size: 14.5px; font-weight: 500; padding: 6px 0; border-bottom: 2px solid transparent; }
     .tw-nav a:hover { color: var(--w); border-bottom-color: var(--w); }
@@ -816,6 +825,7 @@
       .topbar.tw-top { min-height: 56px; }
       .tw-brand { font-size: 20px; }
       .tw-heart { width: 25px; height: 23px; }
+      .tw-logo { height: 34px; }
       .tw-ghost, .acc-btn.tw-ghost { padding: 7px 11px; font-size: 12.5px; }
       .tw-hero { grid-template-columns: 1fr; min-height: 0; }
       .tw-hero-photo { position: absolute; right: 0; top: 0; bottom: 0; width: 56%; margin: 0; }
@@ -1076,7 +1086,7 @@
 </g>
   </defs></svg>
   <header class="topbar tw-top">
-    <a class="brand tw-brand" href="./" aria-label="ThiepWedding — trang chủ"><svg class="tw-heart" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 20.5C5.3 15.2 2 11.7 2 7.6 2 4.5 4.4 2 7.4 2c1.9 0 3.6 1 4.6 2.6C13 3 14.7 2 16.6 2 19.6 2 22 4.5 22 7.6c0 4.1-3.3 7.6-10 12.9z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><span>ThiepWedding</span><span id="brand-domain" hidden>thiepwedding.com</span></a>
+    <a class="brand tw-brand" href="./" aria-label="ThiepWedding — trang chủ"><img class="tw-logo" src="logo-icon.webp" alt="" width="57" height="40" /><span class="tw-wm"><b>Thiep</b><i>Wedding</i></span><span id="brand-domain" hidden>thiepwedding.com</span></a>
     <nav class="tw-nav" id="tw-nav" aria-label="Menu">
       <a href="#top" onclick="twMenu(false)">Trang chủ</a>
       <a href="#mau-thiep" onclick="twMenu(false)">Mẫu thiệp</a>
@@ -1429,7 +1439,7 @@
     </section>
   </main>
   <footer class="lp-footer">
-    <div class="lp-footer-brand"><svg class="tw-heart" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 20.5C5.3 15.2 2 11.7 2 7.6 2 4.5 4.4 2 7.4 2c1.9 0 3.6 1 4.6 2.6C13 3 14.7 2 16.6 2 19.6 2 22 4.5 22 7.6c0 4.1-3.3 7.6-10 12.9z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><span>ThiepWedding</span></div>
+    <div class="lp-footer-brand"><img class="tw-logo-full" src="logo-full.webp" alt="ThiepWedding — thiệp cưới online" width="376" height="240" loading="lazy" /></div>
     <div class="lp-footer-links">
       <a href="dieu-khoan.html">Điều khoản &amp; Chính sách dữ liệu</a>
       <span id="footer-contact"></span>
@@ -1841,31 +1851,48 @@
       document.querySelectorAll(".tw-tpl-img .mini").forEach((m) => { const w = m.parentElement.clientWidth; if (w) m.style.setProperty("--k", (w / 240).toFixed(4)); });
       document.querySelectorAll(".tw-tpl-img").forEach((a) => { const w = a.clientWidth; if (w) a.style.setProperty("--lk", (w / 420).toFixed(4)); });
     }
-    // Mỗi ô mẫu chạy chính thiệp thật của mẫu đó. Chỉ những ô đang nằm trên màn hình mới chạy (đỡ nặng máy)
-    let liveObs = null;
+    // Ô mẫu nằm giữa màn hình sẽ chạy chính thiệp thật của mẫu đó (bìa → mở → trượt xem).
+    // CHỈ 1 ô chạy mỗi lúc, và chỉ khi đã dừng cuộn — chạy nhiều thiệp cùng lúc làm iPhone bị quá tải, tự tải lại trang.
+    let liveA = null, liveT = 0, liveBound = false;
+    function stopLive() {
+      if (!liveA) return;
+      const f = liveA.querySelector(".tw-live");
+      if (f) { f.src = "about:blank"; f.remove(); }
+      liveA = null;
+    }
+    function pickLive() {
+      if (document.hidden) { stopLive(); return; }
+      const vh = window.innerHeight, mid = vh / 2;
+      let best = null, bd = 1e9;
+      document.querySelectorAll(".tw-tpl-img[data-sample]").forEach((a) => {
+        const r = a.getBoundingClientRect();
+        if (!r.width || r.top < 50 || r.bottom > vh - 10) return;      // phải thấy trọn ô
+        const d = Math.abs((r.top + r.bottom) / 2 - mid);
+        if (d < bd) { bd = d; best = a; }
+      });
+      if (best === liveA) return;
+      stopLive();
+      if (!best) return;
+      liveA = best;
+      const f = document.createElement("iframe");
+      f.className = "tw-live"; f.tabIndex = -1; f.setAttribute("aria-hidden", "true"); f.setAttribute("scrolling", "no");
+      f.title = "Thiệp mẫu đang chạy";
+      f.addEventListener("load", () => { if (f.src !== "about:blank") setTimeout(() => f.classList.add("on"), 700); });
+      f.dataset.base = best.getAttribute("href");
+      f.src = f.dataset.base + "&thumb=1";
+      best.appendChild(f);
+    }
     function setupLivePreviews() {
-      if (!("IntersectionObserver" in window)) return;
-      if (liveObs) liveObs.disconnect();
-      liveObs = new IntersectionObserver((entries) => {
-        entries.forEach((en) => {
-          const a = en.target;
-          clearTimeout(a._liveOff);
-          if (en.isIntersecting) {
-            if (a.querySelector(".tw-live")) return;
-            const f = document.createElement("iframe");
-            f.className = "tw-live"; f.tabIndex = -1; f.setAttribute("aria-hidden", "true"); f.setAttribute("scrolling", "no");
-            f.title = "Thiệp mẫu đang chạy";
-            f.addEventListener("load", () => { if (f.src !== "about:blank") setTimeout(() => f.classList.add("on"), 700); });
-            f.dataset.base = a.getAttribute("href");
-            f.src = f.dataset.base + "&thumb=1";
-            a.appendChild(f);
-          } else {
-            // Ra khỏi màn hình một lúc thì tắt hẳn để máy nhẹ
-            a._liveOff = setTimeout(() => { const f = a.querySelector(".tw-live"); if (f) { f.src = "about:blank"; f.remove(); } }, 1500);
-          }
-        });
-      }, { rootMargin: "120px 0px" });
-      document.querySelectorAll(".tw-tpl-img[data-sample]").forEach((a) => liveObs.observe(a));
+      stopLive();
+      if (!liveBound) {
+        liveBound = true;
+        const later = () => { clearTimeout(liveT); liveT = setTimeout(pickLive, 600); };
+        window.addEventListener("scroll", later, { passive: true });
+        window.addEventListener("resize", later);
+        document.addEventListener("visibilitychange", () => { if (document.hidden) stopLive(); else later(); });
+        window.addEventListener("pagehide", stopLive);
+      }
+      clearTimeout(liveT); liveT = setTimeout(pickLive, 900);
     }
     window.addEventListener("resize", fitMiniThumbs);
     // Menu điện thoại

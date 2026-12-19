@@ -5344,7 +5344,7 @@
       document.body.appendChild(cv);
       const ctx = cv.getContext("2d");
       if (!ctx) return;
-      const dpr = Math.min(1.25, window.devicePixelRatio || 1);   // lá nhỏ: độ nét vừa đủ, đỡ tốn GPU (album, cuộn trang mượt hơn)
+      const dpr = IS_THUMB ? 1 : Math.min(1.25, window.devicePixelRatio || 1);   // lá nhỏ: độ nét vừa đủ, đỡ tốn GPU (album, cuộn trang mượt hơn)
       let W = 0, H = 0;
       function resize() {
         W = window.innerWidth; H = window.innerHeight;
