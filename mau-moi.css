@@ -1631,3 +1631,64 @@ html[data-tpl="mau-21"] #main-page-frame .card-heading { font-family: 'Cormorant
 /* Hồng Nhung: bỏ hẳn lớp mờ sau khi chữ hiện xong (lớp mờ còn sót cắt ngang bóng nút → vệt đen nhấp nháy) và làm nhẹ bóng nút */
 html[data-tpl="mau-17"] #main-page-frame .tx.tx-in { filter: none; }
 html[data-tpl="mau-17"] #main-page-frame .rsvp-pill-btn, html[data-tpl="mau-17"] #main-page-frame .qr-view-btn { box-shadow: 0 0 0 1px #c9a24f, 0 6px 14px rgba(110, 10, 25, .28); }
+
+/* =====================================================================
+   MẪU 16 · LONG PHỤNG — BẢN MỚI dùng hình rồng, phượng, chữ Hỷ, mây, ngọc, hoa vàng của chủ web
+   Hiệu ứng: hào quang xoay sau chữ Hỷ · mây vàng trôi · ngọc rực lửa nhấp nháy · rồng phượng bay lượn
+   Mở thiệp: chữ Hỷ bừng sáng, rồng phượng bay vút, ngọc bay lên, mây tách đôi, loé vàng
+   ===================================================================== */
+html[data-tpl="mau-16"] #cover-splash { background: url("mau/lp-nen.webp") center / cover no-repeat, #8a0d0f; }
+html[data-tpl="mau-16"] #cover-splash > .tpl-hang { z-index: 2; }
+html[data-tpl="mau-16"] #cover-splash > .tpl-hang span { animation: none; filter: drop-shadow(0 6px 10px rgba(50, 0, 0, .55)); transition: transform 1.5s cubic-bezier(.55, 0, .3, 1), opacity 1.1s ease; }
+html[data-tpl="mau-16"] #cover-splash > .tpl-hang .h1 { left: -14%; top: auto; bottom: -1%; width: 66%; aspect-ratio: 440 / 450; background: url("mau/lp-rong.webp") center / contain no-repeat; }
+html[data-tpl="mau-16"] #cover-splash > .tpl-hang .h2 { right: -7%; bottom: 1%; width: 46%; aspect-ratio: 360 / 616; background: url("mau/lp-phuong.webp") center / contain no-repeat; }
+html[data-tpl="mau-16"] #cover-splash > .tpl-hang .h1 > *, html[data-tpl="mau-16"] #cover-splash > .tpl-hang span { will-change: transform; }
+html[data-tpl="mau-16"] #cover-splash > .tpl-hang .h1 { animation: lpBob 6.5s ease-in-out infinite; }
+html[data-tpl="mau-16"] #cover-splash > .tpl-hang .h2 { animation: lpBob 5.8s ease-in-out -2.5s infinite; }
+@keyframes lpBob { 0%, 100% { translate: 0 0; rotate: 0deg; } 50% { translate: 0 -9px; rotate: -1.2deg; } }
+/* ngọc rực lửa giữa rồng và phượng */
+html[data-tpl="mau-16"] #cover-splash > .tpl-hang::after { content: ""; position: absolute; left: 50%; bottom: 13%; width: 64px; height: 66px; margin-left: -32px;
+  background: url("mau/lp-ngoc.webp") center / contain no-repeat; filter: drop-shadow(0 0 14px rgba(255, 214, 110, .9)); animation: lpPearl 2.4s ease-in-out infinite;
+  transition: transform 1.4s cubic-bezier(.5, 0, .2, 1), opacity 1s ease; }
+@keyframes lpPearl { 0%, 100% { scale: 1; filter: drop-shadow(0 0 10px rgba(255, 214, 110, .7)); } 50% { scale: 1.08; filter: drop-shadow(0 0 22px rgba(255, 228, 150, 1)); } }
+/* mây vàng trôi */
+html[data-tpl="mau-16"] .tpl-doors { display: block; position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+html[data-tpl="mau-16"] .tpl-doors > span { position: absolute; width: 150px; aspect-ratio: 260 / 86; background: url("mau/lp-may.webp") center / contain no-repeat; opacity: .9;
+  transition: transform 1.4s cubic-bezier(.5, 0, .2, 1), opacity 1s ease; }
+html[data-tpl="mau-16"] .tpl-doors > span i { display: none; }
+html[data-tpl="mau-16"] .tpl-doors .dl { left: -4%; top: 6%; animation: lpCloud 14s ease-in-out infinite; }
+html[data-tpl="mau-16"] .tpl-doors .dr { right: -6%; top: 13%; width: 120px; transform: scaleX(-1); animation: lpCloud 17s ease-in-out -6s infinite reverse; }
+@keyframes lpCloud { 0%, 100% { translate: 0 0; } 50% { translate: 34px 4px; } }
+/* thẻ tên: khung vàng mảnh trên nền đỏ trong, thấy được hoa văn nền */
+html[data-tpl="mau-16"] #cover-splash .cover-card-shell { width: min(286px, 74vw); max-width: 286px; margin-top: -120px; padding: 12px 18px 24px;
+  background: radial-gradient(120% 80% at 50% 30%, rgba(150, 10, 14, .55), rgba(90, 4, 6, .35));
+  box-shadow: 0 0 0 1px rgba(240, 199, 102, .85), 0 0 0 5px rgba(110, 6, 8, .35), 0 0 0 6px rgba(217, 173, 82, .55), 0 24px 50px rgba(30, 0, 0, .45); }
+html[data-tpl="mau-16"] #cover-splash .cover-card-shell::before { border-color: rgba(240, 199, 102, .4); }
+html[data-tpl="mau-16"] .tpl-corners span { width: 52px; height: 18px; background-image: url("mau/lp-may.webp"); opacity: .85; }
+/* chữ Hỷ + hào quang xoay phía sau */
+html[data-tpl="mau-16"] .tpl-seal { width: 118px; height: 118px; margin: -66px auto 6px; background-image: url("mau/lp-hy.webp"); border-radius: 50%; filter: none; position: relative !important;
+  box-shadow: 0 0 0 2px rgba(255, 230, 160, .6), 0 0 26px rgba(255, 210, 110, .75); }
+html[data-tpl="mau-16"] .tpl-seal::before { content: ""; position: absolute; left: 50%; top: 50%; width: 300px; height: 300px; margin: -150px 0 0 -150px; z-index: -1; pointer-events: none; border-radius: 50%;
+  background: repeating-conic-gradient(rgba(255, 220, 140, .34) 0 6deg, rgba(255, 220, 140, 0) 6deg 18deg);
+  -webkit-mask: radial-gradient(circle, #000 18%, transparent 68%); mask: radial-gradient(circle, #000 18%, transparent 68%); animation: lpRays 26s linear infinite; }
+@keyframes lpRays { to { rotate: 360deg; } }
+/* tên cô dâu chú rể có ánh vàng chạy qua */
+html[data-tpl="mau-16"] #cover-splash .cover-names-serif { background: linear-gradient(100deg, #fbe5a6 35%, #fffbe8 48%, #f0c766 52%, #fbe5a6 65%) 0 0 / 260% 100%;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: lpShine 4.5s linear infinite; text-shadow: none; filter: drop-shadow(0 2px 3px rgba(60, 0, 0, .6)); }
+/* mở thiệp */
+html[data-tpl="mau-16"] #cover-splash.opening > .tpl-hang .h1 { transform: translate3d(-75%, -45%, 0) rotate(-14deg) scale(1.15); opacity: 0; }
+html[data-tpl="mau-16"] #cover-splash.opening > .tpl-hang .h2 { transform: translate3d(70%, -55%, 0) rotate(12deg) scale(1.15); opacity: 0; }
+html[data-tpl="mau-16"] #cover-splash.opening > .tpl-hang::after { transform: translate3d(0, -48vh, 0) scale(.5); opacity: 0; }
+html[data-tpl="mau-16"] #cover-splash.opening .tpl-doors .dl { transform: translate3d(-120%, 0, 0); opacity: 0; }
+html[data-tpl="mau-16"] #cover-splash.opening .tpl-doors .dr { transform: translate3d(120%, 0, 0) scaleX(-1); opacity: 0; }
+html[data-tpl="mau-16"] #cover-splash.opening .tpl-seal { transform: scale(1.9); opacity: 0; }
+/* trang thiệp */
+html[data-tpl="mau-16"] #main-page-frame { background: url("mau/lp-nen.webp") center top / 100% auto no-repeat, url("mau/do-hoa-van.svg") 0 0 / 120px 120px, linear-gradient(180deg, #a60f12, #7d0b0d 40%, #5e0809); }
+html[data-tpl="mau-16"] #main-page-frame .polaroid-box::before { left: -100px; bottom: -40px; width: 160px; aspect-ratio: 440 / 450; background: url("mau/lp-rong.webp") center / contain no-repeat; }
+html[data-tpl="mau-16"] #main-page-frame .polaroid-box::after { right: -78px; bottom: -36px; width: 110px; aspect-ratio: 360 / 616; background: url("mau/lp-phuong.webp") center / contain no-repeat; }
+html[data-tpl="mau-16"] #main-page-frame .card-heading::before { width: 54px; height: 54px; margin: -16px auto 8px; border-radius: 50%; background: url("mau/lp-hy.webp") center / contain no-repeat;
+  box-shadow: 0 0 14px rgba(240, 199, 102, .55); }
+html[data-tpl="mau-16"] #main-page-frame .cream-card {
+  background: url("mau/lp-may.webp") left 10px top 10px / 62px auto no-repeat, url("mau/lp-may.webp") right 10px bottom 10px / 62px auto no-repeat, url("mau/lp-hoa.webp") right 12px top 12px / 22px no-repeat,
+    url("mau/lp-hoa.webp") left 12px bottom 12px / 22px no-repeat, linear-gradient(180deg, #fffaf0, #fbefd6); }
+html[data-tpl="mau-16"] #main-page-frame .polaroid-card { background: radial-gradient(circle, #ffe9a8, #c9962f 70%); }
