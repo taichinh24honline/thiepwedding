@@ -1847,3 +1847,11 @@ html[data-tpl="mau-16"] #main-page-frame .cream-card :is(.rsvp-pill-btn, .qr-vie
 html[data-tpl="mau-16"] #main-page-frame .cream-card .rsvp-pill-btn * , html[data-tpl="mau-16"] #main-page-frame .cream-card .qr-view-btn * { color: #6a0a0e; text-shadow: none; }
 html[data-tpl="mau-16"] #main-page-frame .gb-form :is(input, textarea, select) { color: #4a1a10; text-shadow: none; }
 html[data-tpl="mau-16"] #main-page-frame .cream-card [style*="color"]:not(.rsvp-pill-btn):not(.qr-view-btn) { color: #ffe7b0 !important; }
+/* Long Phụng: giữ nền thẻ trong như trước, chỉ làm chữ rõ (chữ đậm hơn + viền bóng tối quanh nét chữ) */
+html[data-tpl="mau-16"] #main-page-frame .cream-card {
+  background: url("mau/lp-mau-don-goc-br.webp") right -18px bottom -16px / 128px auto no-repeat, radial-gradient(80% 30% at 50% 0%, rgba(255, 210, 130, .16), rgba(255, 210, 130, 0) 70%), rgba(110, 4, 8, .22); }
+html[data-tpl="mau-16"] #main-page-frame .calendar-panel, html[data-tpl="mau-16"] #main-page-frame .gb-item, html[data-tpl="mau-16"] #main-page-frame .gift-card-item, html[data-tpl="mau-16"] #main-page-frame .map-box { background: rgba(80, 0, 4, .2); }
+html[data-tpl="mau-16"] #main-page-frame .cream-card * { text-shadow: 0 0 1px rgba(40, 0, 0, .95), 0 1px 1px rgba(40, 0, 0, .95), 0 0 4px rgba(40, 0, 0, .85), 0 0 10px rgba(40, 0, 0, .6); }
+html[data-tpl="mau-16"] #main-page-frame .cream-card, html[data-tpl="mau-16"] #main-page-frame .cream-card :is(p, span, div, small, li, label, td, th) { font-weight: 600; }
+html[data-tpl="mau-16"] #main-page-frame .cream-card :is(.rsvp-pill-btn, .qr-view-btn, .cal-cell.heart-day), html[data-tpl="mau-16"] #main-page-frame .cream-card :is(.rsvp-pill-btn, .qr-view-btn) * { text-shadow: none; }
+html[data-tpl="mau-16"] #main-page-frame .gb-form :is(input, textarea, select) { text-shadow: none; font-weight: 400; }
