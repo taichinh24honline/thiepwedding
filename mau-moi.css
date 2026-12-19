@@ -498,3 +498,437 @@ html[data-tpl="mau-10"] .deck-dot.on { width: 18px; background: #c9a24f; }
 html[data-tpl="mau-10"] #main-page-frame .tx { opacity: 0; clip-path: inset(-30px -30px 100% -30px); transition: clip-path 1.2s cubic-bezier(.7, 0, .2, 1), opacity .8s ease; }
 html[data-tpl="mau-10"] #main-page-frame .tx.tx-in { clip-path: inset(-30px -30px -30px -30px); }
 html[data-tpl="mau-10"] #main-page-frame .tx.tx-h:not(.tx-in) { clip-path: inset(-30px 50% -30px 50%); }
+
+/* =====================================================================
+   MẪU 11 → 15 — dòng SANG TRỌNG: hoạ tiết vẽ riêng (mau/sang-*.svg)
+   ===================================================================== */
+html[data-tpl="mau-11"] #main-page-frame .deck-dots, html[data-tpl="mau-12"] #main-page-frame .deck-dots, html[data-tpl="mau-13"] #main-page-frame .deck-dots,
+html[data-tpl="mau-14"] #main-page-frame .deck-dots, html[data-tpl="mau-15"] #main-page-frame .deck-dots { display: flex; margin-top: 16px; gap: 7px; }
+html[data-tpl="mau-11"] .deck-num, html[data-tpl="mau-12"] .deck-num, html[data-tpl="mau-13"] .deck-num, html[data-tpl="mau-14"] .deck-num, html[data-tpl="mau-15"] .deck-num { display: none; }
+html[data-tpl="mau-11"] .deck-dot, html[data-tpl="mau-12"] .deck-dot, html[data-tpl="mau-13"] .deck-dot, html[data-tpl="mau-14"] .deck-dot,
+html[data-tpl="mau-15"] .deck-dot { width: 6px; height: 6px; transition: width .4s ease, background .4s ease; }
+html[data-tpl="mau-11"] #cover-splash .cover-kicker, html[data-tpl="mau-12"] #cover-splash .cover-kicker, html[data-tpl="mau-13"] #cover-splash .cover-kicker,
+html[data-tpl="mau-14"] #cover-splash .cover-kicker, html[data-tpl="mau-15"] #cover-splash .cover-kicker { white-space: nowrap; }
+html[data-tpl="mau-11"] #floating-petals, html[data-tpl="mau-12"] #floating-petals, html[data-tpl="mau-13"] #floating-petals, html[data-tpl="mau-14"] #floating-petals, html[data-tpl="mau-15"] #floating-petals,
+html[data-tpl="mau-11"] #cover-splash .cover-branch, html[data-tpl="mau-12"] #cover-splash .cover-branch, html[data-tpl="mau-13"] #cover-splash .cover-branch, html[data-tpl="mau-14"] #cover-splash .cover-branch, html[data-tpl="mau-15"] #cover-splash .cover-branch,
+html[data-tpl="mau-11"] #cover-splash .cover-heart-ring, html[data-tpl="mau-12"] #cover-splash .cover-heart-ring, html[data-tpl="mau-13"] #cover-splash .cover-heart-ring, html[data-tpl="mau-14"] #cover-splash .cover-heart-ring, html[data-tpl="mau-15"] #cover-splash .cover-heart-ring,
+html[data-tpl="mau-11"] #cover-splash .cover-ornament-line, html[data-tpl="mau-12"] #cover-splash .cover-ornament-line, html[data-tpl="mau-13"] #cover-splash .cover-ornament-line, html[data-tpl="mau-14"] #cover-splash .cover-ornament-line, html[data-tpl="mau-15"] #cover-splash .cover-ornament-line,
+html[data-tpl="mau-11"] #cover-splash .cover-date-row svg, html[data-tpl="mau-12"] #cover-splash .cover-date-row svg, html[data-tpl="mau-13"] #cover-splash .cover-date-row svg, html[data-tpl="mau-14"] #cover-splash .cover-date-row svg, html[data-tpl="mau-15"] #cover-splash .cover-date-row svg { display: none; }
+
+/* ---------------------------------------------------------------------
+   MẪU 11 · NGỌC LỤC BẢO HOÀNG GIA — màn nhung kéo sang hai bên, góc hoa văn Baroque, vòng nguyệt quế
+   --------------------------------------------------------------------- */
+html[data-tpl="mau-11"], html[data-tpl="mau-11"] body { background: #062a20; }
+html[data-tpl="mau-11"] #cover-splash { background: radial-gradient(70% 50% at 50% 45%, #13573f, #08392b 60%, #052219); overflow: hidden; }
+/* Hai tấm màn nhung */
+html[data-tpl="mau-11"] .tpl-doors { display: block; position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+html[data-tpl="mau-11"] .tpl-doors > span { position: absolute; top: 0; bottom: 0; width: 13%; transition: transform 1.3s cubic-bezier(.6, 0, .3, 1) .1s;
+  background: repeating-linear-gradient(90deg, rgba(0, 0, 0, .28) 0, rgba(255, 255, 255, .06) 9px, rgba(0, 0, 0, .3) 20px), linear-gradient(180deg, #0f4a3a, #0a3a2d);
+  box-shadow: 0 0 30px rgba(0, 0, 0, .5); }
+html[data-tpl="mau-11"] .tpl-doors .dl { left: 0; border-right: 3px solid #c9a24f; border-bottom-right-radius: 60% 12%; }
+html[data-tpl="mau-11"] .tpl-doors .dr { right: 0; border-left: 3px solid #c9a24f; border-bottom-left-radius: 60% 12%; }
+html[data-tpl="mau-11"] .tpl-doors i { position: absolute; top: 44%; width: 16px; height: 46px; border-radius: 8px 8px 50% 50%;
+  background: linear-gradient(180deg, #f3dc9b, #b8913d); box-shadow: 0 4px 8px rgba(0, 0, 0, .4); }
+html[data-tpl="mau-11"] .tpl-doors .dl i { right: -10px; }
+html[data-tpl="mau-11"] .tpl-doors .dr i { left: -10px; }
+/* Thiệp ngà, 4 góc hoa văn vàng */
+html[data-tpl="mau-11"] #cover-splash .cover-card-shell { position: relative; z-index: 3; width: min(300px, 72vw); max-width: 300px; padding: 40px 18px 42px; border-radius: 4px; overflow: visible; border: 0;
+  background: url("mau/sang-goc.svg") left 8px top 8px / 86px no-repeat, url("mau/sang-goc-tr.svg") right 8px top 8px / 86px no-repeat,
+    url("mau/sang-goc-bl.svg") left 8px bottom 8px / 86px no-repeat, url("mau/sang-goc-br.svg") right 8px bottom 8px / 86px no-repeat,
+    radial-gradient(120% 70% at 50% 0%, #fffdf6, #f7efdc 75%, #efe3c6);
+  box-shadow: 0 0 0 1px rgba(201, 162, 79, .7), 0 30px 60px rgba(0, 0, 0, .5); transition: transform 1s ease, opacity .8s ease; }
+html[data-tpl="mau-11"] #cover-splash .cover-card-shell::before { display: none; }
+/* Chữ lồng tên giữa vòng nguyệt quế */
+html[data-tpl="mau-11"] .tpl-seal { display: grid; place-items: center; width: 132px; height: 124px; margin: 0 auto 6px; background: url("mau/sang-nguyet-que.svg") center / contain no-repeat; }
+html[data-tpl="mau-11"] .tpl-seal span { margin-top: -6px; font-family: 'Playfair Display', serif; font-style: italic; font-size: 30px; color: #0f4a3a; letter-spacing: -1px; }
+html[data-tpl="mau-11"] .tpl-seal span::before { content: attr(data-mono); }
+html[data-tpl="mau-11"] #cover-splash .cover-kicker { font-family: 'Cormorant Garamond', serif; font-weight: 600; letter-spacing: 4px; font-size: 11px; color: #8a6a2a; }
+html[data-tpl="mau-11"] #cover-splash .cover-kicker::before, html[data-tpl="mau-11"] #cover-splash .cover-kicker::after { background: #c9a24f; }
+html[data-tpl="mau-11"] #cover-splash .cover-names-serif { font-family: 'Cormorant Garamond', serif; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px;
+  font-size: clamp(22px, 6.6vw, 27px); line-height: 1.18; color: #0f4a3a; text-shadow: none; }
+html[data-tpl="mau-11"] #cover-splash .cover-amp-small { font-family: 'Great Vibes', cursive; font-size: 32px; color: #b8913d; margin: -2px 0; }
+html[data-tpl="mau-11"] #cover-splash .cover-amp-small::before, html[data-tpl="mau-11"] #cover-splash .cover-amp-small::after { background: linear-gradient(90deg, transparent, #c9a24f); }
+html[data-tpl="mau-11"] #cover-splash .cover-date-label { font-family: 'Cormorant Garamond', serif; font-weight: 600; letter-spacing: 3px; font-size: 15px; color: #3c4a40; text-transform: uppercase; }
+html[data-tpl="mau-11"] #cover-splash .cover-invite-label { font-family: 'Great Vibes', cursive; font-size: 26px; color: #0f4a3a; text-shadow: none; }
+html[data-tpl="mau-11"] .cover-guest-name { color: #8a6a2a; }
+html[data-tpl="mau-11"] #cover-splash .open-card-cta { background: linear-gradient(135deg, #14634c, #0b3e2f); color: #f3dc9b; border-radius: 2px; box-shadow: 0 0 0 1px #c9a24f, 0 0 0 4px #f7efdc, 0 0 0 5px rgba(201, 162, 79, .7), 0 12px 24px rgba(0, 0, 0, .3);
+  font-family: 'Cormorant Garamond', serif; font-style: normal; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; }
+html[data-tpl="mau-11"] #cover-splash.opening { transform: none; opacity: 0; transition: opacity 1s ease 1.5s; }
+html[data-tpl="mau-11"] #cover-splash.opening .tpl-doors .dl { transform: translate3d(-104%, 0, 0); }
+html[data-tpl="mau-11"] #cover-splash.opening .tpl-doors .dr { transform: translate3d(104%, 0, 0); }
+html[data-tpl="mau-11"] #cover-splash.opening .cover-card-shell { transform: scale(1.06); opacity: 0; transition-delay: .7s; }
+/* Trang thiệp */
+html[data-tpl="mau-11"] #main-page-frame { --gold-ink: #8a6a2a; --gold-deep: #0f4a3a; --brown-ink: #23352c; --brown-soft: #5d6e64;
+  background: linear-gradient(rgba(6, 42, 32, .86), rgba(6, 42, 32, .86)), url("mau/sang-gam.svg") 0 0 / 90px 120px, #0a3a2d; }
+html[data-tpl="mau-11"] #main-page-frame .hero-kicker span { font-family: 'Cormorant Garamond', serif; font-weight: 600; letter-spacing: 4px; color: #e9cf8f; }
+html[data-tpl="mau-11"] #main-page-frame .hero-kicker::before, html[data-tpl="mau-11"] #main-page-frame .hero-kicker::after { background: #c9a24f; }
+html[data-tpl="mau-11"] #main-page-frame .couple-title { font-family: 'Cormorant Garamond', serif; font-weight: 600; text-transform: uppercase; letter-spacing: 3px;
+  font-size: clamp(27px, 8.4vw, 35px); line-height: 1.18; color: #f3dc9b; text-shadow: 0 2px 10px rgba(0, 0, 0, .35); }
+html[data-tpl="mau-11"] #main-page-frame .couple-title .amp-gold { font-family: 'Great Vibes', cursive; text-transform: none; color: #e9cf8f; }
+html[data-tpl="mau-11"] #main-page-frame .hero-date-row, html[data-tpl="mau-11"] #main-page-frame .hero-section .cover-sub-line { color: #f1e6cc; font-family: 'Cormorant Garamond', serif; letter-spacing: 2px; }
+html[data-tpl="mau-11"] #main-page-frame .hero-invite { font-family: 'Great Vibes', cursive; color: #e9cf8f; text-shadow: none; font-size: 28px; }
+html[data-tpl="mau-11"] #main-page-frame .guest-tag { color: #f3dc9b; text-shadow: none; background: linear-gradient(90deg, transparent, #c9a24f 22%, #c9a24f 78%, transparent) center bottom / 100% 1px no-repeat; }
+html[data-tpl="mau-11"] #main-page-frame .polaroid-card { transform: none; padding: 14px; border-radius: 2px;
+  background: url("mau/sang-goc.svg") left 3px top 3px / 54px no-repeat, url("mau/sang-goc-tr.svg") right 3px top 3px / 54px no-repeat,
+    url("mau/sang-goc-bl.svg") left 3px bottom 3px / 54px no-repeat, url("mau/sang-goc-br.svg") right 3px bottom 3px / 54px no-repeat, #f7efdc;
+  box-shadow: 0 0 0 1px #c9a24f, 0 22px 40px rgba(0, 0, 0, .45); }
+html[data-tpl="mau-11"] #main-page-frame .polaroid-frame-crop { aspect-ratio: 4 / 5; }
+html[data-tpl="mau-11"] #main-page-frame .washi-tape { display: none; }
+html[data-tpl="mau-11"] #main-page-frame .wax-seal-btn { background: radial-gradient(circle at 35% 30%, #1d7a5d, #0b3e2f); border: 2px solid #c9a24f; color: #f3dc9b; }
+html[data-tpl="mau-11"] #main-page-frame .cream-card { margin-top: 28px; padding: 46px 22px 34px; border-radius: 3px;
+  background: url("mau/sang-goc.svg") left 6px top 6px / 70px no-repeat, url("mau/sang-goc-tr.svg") right 6px top 6px / 70px no-repeat,
+    url("mau/sang-goc-bl.svg") left 6px bottom 6px / 70px no-repeat, url("mau/sang-goc-br.svg") right 6px bottom 6px / 70px no-repeat,
+    radial-gradient(120% 60% at 50% 0%, #fffdf6, #f7efdc 80%);
+  box-shadow: 0 0 0 1px rgba(201, 162, 79, .7), 0 18px 36px rgba(0, 0, 0, .35); }
+html[data-tpl="mau-11"] #main-page-frame .card-heading { font-family: 'Cormorant Garamond', serif; font-weight: 700; letter-spacing: 3px; font-size: 20px; color: #0f4a3a; text-shadow: none; }
+html[data-tpl="mau-11"] #main-page-frame .card-heading::before { content: ""; display: block; width: 52px; height: 48px; margin: -18px auto 6px; background: url("mau/sang-nguyet-que.svg") center / contain no-repeat; }
+html[data-tpl="mau-11"] #main-page-frame .card-heading[style*="margin-top"]::before { display: none; }
+html[data-tpl="mau-11"] #main-page-frame .card-heading::after { width: 130px; background: linear-gradient(45deg, transparent 40%, #c9a24f 40% 60%, transparent 60%) center / 8px 8px no-repeat,
+  linear-gradient(90deg, transparent, #c9a24f) left center / 56px 1px no-repeat, linear-gradient(270deg, transparent, #c9a24f) right center / 56px 1px no-repeat; height: 8px; }
+html[data-tpl="mau-11"] #main-page-frame .big-couple-name { font-family: 'Cormorant Garamond', serif; text-transform: uppercase; letter-spacing: 2px; color: #0f4a3a; text-shadow: none; font-size: clamp(22px, 6.6vw, 28px); }
+html[data-tpl="mau-11"] #main-page-frame .amp-symbol { font-family: 'Great Vibes', cursive; color: #b8913d; }
+html[data-tpl="mau-11"] #main-page-frame .rsvp-pill-btn, html[data-tpl="mau-11"] #main-page-frame .qr-view-btn { background: linear-gradient(135deg, #14634c, #0b3e2f); color: #f3dc9b; border-radius: 2px; box-shadow: inset 0 0 0 1px #c9a24f; letter-spacing: 2px; }
+html[data-tpl="mau-11"] #main-page-frame .cal-cell.heart-day { background: linear-gradient(135deg, #14634c, #0b3e2f); color: #f3dc9b; }
+html[data-tpl="mau-11"] #main-page-frame .calendar-panel, html[data-tpl="mau-11"] #main-page-frame .gb-form, html[data-tpl="mau-11"] #main-page-frame .gb-item,
+html[data-tpl="mau-11"] #main-page-frame .gift-card-item, html[data-tpl="mau-11"] #main-page-frame .map-box { border-radius: 2px; border-color: rgba(201, 162, 79, .55); background: rgba(255, 255, 255, .55); }
+html[data-tpl="mau-11"] #main-page-frame .site-credit { color: #c9a24f; }
+html[data-tpl="mau-11"] .fab-btn { background: linear-gradient(135deg, #14634c, #0b3e2f) !important; box-shadow: 0 0 0 1.5px #c9a24f, 0 8px 18px rgba(0, 0, 0, .4) !important; }
+html[data-tpl="mau-11"] #main-page-frame > [data-sec="family"] { order: 10; }
+html[data-tpl="mau-11"] #main-page-frame > [data-sec="album"] { order: 20; }
+html[data-tpl="mau-11"] #main-page-frame > [data-sec="party"] { order: 30; }
+html[data-tpl="mau-11"] #main-page-frame > [data-sec="venue"] { order: 40; }
+/* Album: vòng đu quay */
+html[data-tpl="mau-11"] #deck-viewport { height: 360px; align-items: flex-start; padding-top: 14px; }
+html[data-tpl="mau-11"] #deck-viewport .deck-card { width: min(196px, 52vw); aspect-ratio: 3 / 4; border-radius: 2px; border: 5px solid #fbf6ea; background: #e9dfc6; transform-origin: 50% 50%;
+  box-shadow: 0 0 0 1px #c9a24f, 0 14px 26px rgba(0, 0, 0, .25); transition: transform .9s cubic-bezier(.3, .8, .3, 1), opacity .5s ease; }
+html[data-tpl="mau-11"] .deck-dot { background: rgba(15, 74, 58, .3); }
+html[data-tpl="mau-11"] .deck-dot.on { width: 18px; background: linear-gradient(90deg, #d8b46a, #b48a45); }
+/* Chữ hiện: mở ra như trang sách quay từ hai bên */
+html[data-tpl="mau-11"] #main-page-frame .tx { opacity: 0; transform: perspective(800px) rotateY(calc(var(--tx-dir, 1) * 28deg)); transition: opacity 1s ease, transform 1.2s cubic-bezier(.2, .9, .25, 1); }
+html[data-tpl="mau-11"] #main-page-frame .tx.tx-h:not(.tx-in) { transform: perspective(800px) rotateX(-40deg); transform-origin: 50% 100%; }
+.burst-mau-11 .tb-piece { width: 6px; height: 6px; background: var(--c); transform: rotate(45deg); box-shadow: 0 0 8px rgba(243, 220, 155, .8); animation: tbConfetti var(--d) cubic-bezier(.25, .6, .4, 1) var(--dl) both; }
+
+/* ---------------------------------------------------------------------
+   MẪU 12 · HỒNG PHẤN RUY BĂNG LỤA — tấm vellum trong suốt buộc nơ lụa + dấu sáp vàng
+   --------------------------------------------------------------------- */
+html[data-tpl="mau-12"], html[data-tpl="mau-12"] body { background: #f6e4e2; }
+html[data-tpl="mau-12"] #cover-splash {
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .55 0 0 0 0 .35 0 0 0 0 .35 0 0 0 .09 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"),
+    radial-gradient(90% 60% at 50% 30%, #fbefee, #f1d6d4 70%, #e9c4c2); overflow: hidden; }
+/* Thẻ giấy cotton ngà phía dưới */
+html[data-tpl="mau-12"] #cover-splash .splash-photo { display: block; position: absolute; left: 50%; top: 50%; width: min(330px, 86vw); height: 540px; transform: translate(-50%, -50%) rotate(2.5deg);
+  background: #fffaf4; box-shadow: 0 24px 50px rgba(150, 90, 90, .25); border-radius: 3px; z-index: 0; transition: transform 1.4s ease .5s, opacity 1s ease .6s; }
+/* Tấm vellum trong mờ đè lên, có chữ */
+html[data-tpl="mau-12"] #cover-splash .cover-card-shell { position: relative; z-index: 1; max-width: 310px; min-height: 470px; padding: 120px 24px 40px; border-radius: 3px; overflow: visible; border: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .72), rgba(255, 255, 255, .58)); box-shadow: 0 0 0 1px rgba(255, 255, 255, .9), 0 10px 24px rgba(150, 90, 90, .15);
+  -webkit-backdrop-filter: blur(1.5px); backdrop-filter: blur(1.5px); transition: transform 1.3s cubic-bezier(.6, 0, .3, 1) .45s, opacity 1s ease .7s; }
+/* Dải ruy băng lụa vắt ngang + nơ */
+html[data-tpl="mau-12"] #cover-splash .cover-card-shell::before { display: block; content: ""; position: absolute; left: -14px; right: -14px; top: 54px; height: 26px; border: 0; border-radius: 0; z-index: 4;
+  background: linear-gradient(180deg, #f3cfd2, #e2a7ae 50%, #c98790); box-shadow: 0 3px 6px rgba(150, 80, 90, .25); transition: transform 1s cubic-bezier(.6, 0, .3, 1), opacity .6s ease .3s; }
+html[data-tpl="mau-12"] .tpl-seal { display: block; position: absolute !important; left: 50%; top: 14px; width: 170px; height: 116px; margin-left: -85px; z-index: 5 !important;
+  background: url("mau/sang-no-lua.svg") center / contain no-repeat; transition: transform 1s cubic-bezier(.6, 0, .3, 1), opacity .6s ease .3s; }
+html[data-tpl="mau-12"] .tpl-seal span { position: absolute; left: 50%; top: 40px; width: 40px; height: 40px; margin-left: -20px; display: grid; place-items: center; border-radius: 48% 52% 50% 50%;
+  background: radial-gradient(circle at 36% 32%, #f3dc9b, #c9a24f 60%, #9a7430); box-shadow: 0 3px 8px rgba(120, 80, 30, .4), inset 0 0 0 3px rgba(0, 0, 0, .08);
+  font-family: 'Playfair Display', serif; font-style: italic; font-size: 12px; color: #7a5a1f; letter-spacing: -.5px; }
+html[data-tpl="mau-12"] .tpl-seal span::before { content: attr(data-mono); }
+html[data-tpl="mau-12"] #cover-splash .cover-kicker { font-family: 'Montserrat', sans-serif; font-weight: 500; letter-spacing: 4px; font-size: 10px; color: #a06a72; }
+html[data-tpl="mau-12"] #cover-splash .cover-kicker::before, html[data-tpl="mau-12"] #cover-splash .cover-kicker::after { background: #d9a3aa; }
+html[data-tpl="mau-12"] #cover-splash .cover-names-serif { font-family: 'Great Vibes', cursive; font-weight: 400; font-size: clamp(44px, 13vw, 54px); line-height: 1.05; color: #8a4a55; text-shadow: none; }
+html[data-tpl="mau-12"] #cover-splash .cover-amp-small { font-family: 'Playfair Display', serif; font-style: italic; color: #c9a24f; }
+html[data-tpl="mau-12"] #cover-splash .cover-amp-small::before, html[data-tpl="mau-12"] #cover-splash .cover-amp-small::after { background: linear-gradient(90deg, transparent, #d9a3aa); }
+html[data-tpl="mau-12"] #cover-splash .cover-date-label { font-family: 'Montserrat', sans-serif; font-weight: 500; letter-spacing: 3px; font-size: 12px; color: #6d4650; text-transform: uppercase; }
+html[data-tpl="mau-12"] #cover-splash .cover-invite-label { font-family: 'Playfair Display', serif; font-style: italic; color: #a06a72; text-shadow: none; }
+html[data-tpl="mau-12"] .cover-guest-name { font-family: 'Great Vibes', cursive; font-style: normal; color: #8a4a55; }
+html[data-tpl="mau-12"] #cover-splash .open-card-cta { background: linear-gradient(135deg, #e7b3b9, #c98790); color: #fff; border-radius: 999px; box-shadow: 0 10px 22px rgba(150, 80, 90, .3);
+  font-family: 'Montserrat', sans-serif; font-style: normal; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; font-size: 12px; }
+/* Mở bìa: nơ và ruy băng tuột ra, vellum nhấc lên, thẻ ngà trượt xuống */
+html[data-tpl="mau-12"] #cover-splash.opening { transform: none; opacity: 0; transition: opacity .9s ease 1.6s; }
+html[data-tpl="mau-12"] #cover-splash.opening .tpl-seal { transform: translate3d(140%, -30px, 0) rotate(40deg); opacity: 0; }
+html[data-tpl="mau-12"] #cover-splash.opening .cover-card-shell::before { transform: translate3d(120%, 0, 0); opacity: 0; }
+html[data-tpl="mau-12"] #cover-splash.opening .cover-card-shell { transform: translate3d(0, -60vh, 0) rotate(-4deg); opacity: 0; }
+html[data-tpl="mau-12"] #cover-splash.opening .splash-photo { transform: translate(-50%, 30vh) rotate(6deg); opacity: 0; }
+/* Trang thiệp: giấy cotton viền răng cưa, nơ lụa nhỏ */
+html[data-tpl="mau-12"] #main-page-frame { --gold-ink: #a06a72; --gold-deep: #8a4a55; --brown-ink: #5a3a40; --brown-soft: #8c6f74;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .55 0 0 0 0 .35 0 0 0 0 .35 0 0 0 .07 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"),
+    linear-gradient(180deg, #fbefee, #f3dcda); }
+html[data-tpl="mau-12"] #main-page-frame .hero-kicker span { font-family: 'Montserrat', sans-serif; letter-spacing: 4px; font-size: 10px; color: #a06a72; }
+html[data-tpl="mau-12"] #main-page-frame .hero-kicker::before, html[data-tpl="mau-12"] #main-page-frame .hero-kicker::after { background: #d9a3aa; }
+html[data-tpl="mau-12"] #main-page-frame .couple-title { font-family: 'Great Vibes', cursive; font-size: clamp(46px, 13vw, 58px); color: #8a4a55; text-shadow: none; }
+html[data-tpl="mau-12"] #main-page-frame .couple-title .amp-gold { font-family: 'Playfair Display', serif; font-style: italic; color: #c9a24f; }
+html[data-tpl="mau-12"] #main-page-frame .hero-date-row, html[data-tpl="mau-12"] #main-page-frame .hero-section .cover-sub-line { color: #6d4650; font-family: 'Montserrat', sans-serif; letter-spacing: 3px; font-size: 13px; }
+html[data-tpl="mau-12"] #main-page-frame .hero-invite { font-family: 'Playfair Display', serif; font-style: italic; color: #a06a72; text-shadow: none; }
+html[data-tpl="mau-12"] #main-page-frame .guest-tag { font-family: 'Great Vibes', cursive; color: #8a4a55; text-shadow: none; background: linear-gradient(90deg, transparent, #d9a3aa 22%, #d9a3aa 78%, transparent) center bottom / 100% 1px no-repeat; }
+html[data-tpl="mau-12"] #main-page-frame .guest-tag::after { background: #c9a24f; }
+html[data-tpl="mau-12"] #main-page-frame .polaroid-card { transform: rotate(-2deg); padding: 10px; background: #fffaf4; border-radius: 2px; box-shadow: 0 18px 34px rgba(150, 90, 90, .25); }
+html[data-tpl="mau-12"] #main-page-frame .polaroid-frame-crop { aspect-ratio: 4 / 5; }
+html[data-tpl="mau-12"] #main-page-frame .washi-tape { left: 50%; top: -30px; width: 150px; height: 100px; margin-left: -75px; transform: none; background: url("mau/sang-no-lua.svg") center / contain no-repeat; box-shadow: none; opacity: 1; }
+html[data-tpl="mau-12"] #main-page-frame .wax-seal-btn { background: radial-gradient(circle at 36% 32%, #f3dc9b, #c9a24f 60%, #9a7430); border: 0; color: #fff; }
+html[data-tpl="mau-12"] #main-page-frame .cream-card { margin-top: 28px; padding: 40px 20px 32px; border-radius: 0; background: #fffaf4; box-shadow: 0 14px 30px rgba(150, 90, 90, .14);
+  -webkit-mask: radial-gradient(circle 7px at 50% 0, transparent 98%, #000) 0 0 / 18px 51% repeat-x, radial-gradient(circle 7px at 50% 100%, transparent 98%, #000) 0 100% / 18px 51% repeat-x;
+          mask: radial-gradient(circle 7px at 50% 0, transparent 98%, #000) 0 0 / 18px 51% repeat-x, radial-gradient(circle 7px at 50% 100%, transparent 98%, #000) 0 100% / 18px 51% repeat-x; }
+html[data-tpl="mau-12"] #main-page-frame .cream-card::before { content: ""; position: absolute; inset: 14px; border: 1px solid rgba(201, 162, 79, .55); pointer-events: none; }
+html[data-tpl="mau-12"] #main-page-frame .card-heading { font-family: 'Great Vibes', cursive; font-weight: 400; text-transform: none; letter-spacing: 0; font-size: 38px; color: #8a4a55; text-shadow: none; }
+html[data-tpl="mau-12"] #main-page-frame .card-heading::after { width: 64px; height: 44px; margin-top: 0; background: url("mau/sang-no-lua.svg") center / contain no-repeat; }
+html[data-tpl="mau-12"] #main-page-frame .big-couple-name { font-family: 'Great Vibes', cursive; font-size: clamp(32px, 9vw, 40px); color: #8a4a55; text-shadow: none; }
+html[data-tpl="mau-12"] #main-page-frame .rsvp-pill-btn, html[data-tpl="mau-12"] #main-page-frame .qr-view-btn { background: linear-gradient(135deg, #e7b3b9, #c98790); color: #fff; box-shadow: 0 8px 18px rgba(150, 80, 90, .25); }
+html[data-tpl="mau-12"] #main-page-frame .cal-cell.heart-day { background: linear-gradient(135deg, #e7b3b9, #c98790); color: #fff; }
+html[data-tpl="mau-12"] #main-page-frame .calendar-panel, html[data-tpl="mau-12"] #main-page-frame .gb-form, html[data-tpl="mau-12"] #main-page-frame .gb-item,
+html[data-tpl="mau-12"] #main-page-frame .gift-card-item, html[data-tpl="mau-12"] #main-page-frame .map-box { border-radius: 4px; border-color: rgba(217, 163, 170, .55); background: #fffdfb; }
+html[data-tpl="mau-12"] #main-page-frame .site-credit { color: #a06a72; }
+html[data-tpl="mau-12"] .fab-btn { background: linear-gradient(135deg, #e7b3b9, #c98790) !important; }
+html[data-tpl="mau-12"] #main-page-frame > [data-sec="album"] { order: 10; }
+html[data-tpl="mau-12"] #main-page-frame > [data-sec="party"] { order: 20; }
+html[data-tpl="mau-12"] #main-page-frame > [data-sec="family"] { order: 30; }
+html[data-tpl="mau-12"] #main-page-frame > [data-sec="venue"] { order: 40; }
+/* Album: ảnh hoà vào nhau chậm rãi (Ken Burns) */
+html[data-tpl="mau-12"] #deck-viewport { height: 390px; overflow: hidden; }
+html[data-tpl="mau-12"] #deck-viewport .deck-card { width: min(290px, 78vw); aspect-ratio: 4 / 5; border-radius: 2px; border: 8px solid #fffaf4; background: #f3dcda;
+  box-shadow: 0 0 0 1px rgba(201, 162, 79, .55), 0 16px 30px rgba(150, 90, 90, .2); transition: transform 2.2s cubic-bezier(.25, .7, .3, 1), opacity 1.4s ease; }
+html[data-tpl="mau-12"] .deck-dot { background: rgba(201, 135, 144, .35); }
+html[data-tpl="mau-12"] .deck-dot.on { width: 18px; background: #c98790; }
+/* Chữ hiện: hé mở từ tâm ra như tấm vellum được nhấc lên */
+html[data-tpl="mau-12"] #main-page-frame .tx { opacity: 0; clip-path: circle(0% at 50% 50%); transition: clip-path 1.4s cubic-bezier(.5, 0, .2, 1), opacity .8s ease; }
+html[data-tpl="mau-12"] #main-page-frame .tx.tx-in { clip-path: circle(150% at 50% 50%); }
+
+/* ---------------------------------------------------------------------
+   MẪU 13 · ĐỎ RƯỢU VANG & MẪU ĐƠN NHŨ VÀNG — gấm hoa, thiệp viền vỏ sò, băng chuyền 3D
+   --------------------------------------------------------------------- */
+html[data-tpl="mau-13"], html[data-tpl="mau-13"] body { background: #3d0a15; }
+html[data-tpl="mau-13"] #cover-splash { perspective: 1100px;
+  background: linear-gradient(rgba(70, 10, 24, .55), rgba(40, 5, 14, .75)), url("mau/sang-gam.svg") 0 0 / 84px 112px, radial-gradient(80% 60% at 50% 40%, #7a1428, #4a0c18 80%); }
+html[data-tpl="mau-13"] #cover-splash .cover-card-shell { position: relative; z-index: 1; max-width: 316px; padding: 46px 26px 44px; border-radius: 0; overflow: visible; border: 0; background: #fbf4e6;
+  -webkit-mask: radial-gradient(circle 8px at 50% 0, transparent 98%, #000) 0 0 / 20px 51% repeat-x, radial-gradient(circle 8px at 50% 100%, transparent 98%, #000) 0 100% / 20px 51% repeat-x;
+          mask: radial-gradient(circle 8px at 50% 0, transparent 98%, #000) 0 0 / 20px 51% repeat-x, radial-gradient(circle 8px at 50% 100%, transparent 98%, #000) 0 100% / 20px 51% repeat-x;
+  box-shadow: inset 0 0 0 16px #fbf4e6, inset 0 0 0 17px #c9a24f, inset 0 0 0 21px #fbf4e6, inset 0 0 0 21.6px rgba(201, 162, 79, .6);
+  transform-style: preserve-3d; transition: transform 1.3s cubic-bezier(.6, 0, .3, 1), opacity .5s ease .9s; }
+html[data-tpl="mau-13"] #cover-splash .cover-card-shell::before { display: none; }
+/* Cành mẫu đơn nhũ vàng ở 2 góc */
+html[data-tpl="mau-13"] #cover-splash > .tpl-hang { display: block; position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+html[data-tpl="mau-13"] #cover-splash > .tpl-hang span { position: absolute; width: 230px; height: 178px; background: url("mau/sang-canh-mau-don.svg") center / contain no-repeat;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .35)); transition: transform 1.2s ease, opacity .8s ease; }
+html[data-tpl="mau-13"] #cover-splash > .tpl-hang .h1 { left: calc(50% - 205px); top: calc(50% - 300px); transform: rotate(-8deg); }
+html[data-tpl="mau-13"] #cover-splash > .tpl-hang .h2 { left: calc(50% - 20px); top: calc(50% + 140px); transform: rotate(172deg); }
+html[data-tpl="mau-13"] .tpl-seal { display: block; width: 64px; height: 64px; margin: 0 auto 8px; background: url("mau/sang-mau-don.svg") center / contain no-repeat; opacity: .9; }
+html[data-tpl="mau-13"] .tpl-seal span { display: none; }
+html[data-tpl="mau-13"] #cover-splash .cover-kicker { font-family: 'Cormorant Garamond', serif; font-weight: 600; letter-spacing: 4px; font-size: 11px; color: #9a7430; }
+html[data-tpl="mau-13"] #cover-splash .cover-kicker::before, html[data-tpl="mau-13"] #cover-splash .cover-kicker::after { background: #c9a24f; }
+html[data-tpl="mau-13"] #cover-splash .cover-names-serif { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 500; font-size: clamp(32px, 9.6vw, 40px); line-height: 1.12; color: #6e1226; text-shadow: none; }
+html[data-tpl="mau-13"] #cover-splash .cover-amp-small { font-family: 'Great Vibes', cursive; font-size: 30px; color: #b8913d; }
+html[data-tpl="mau-13"] #cover-splash .cover-amp-small::before, html[data-tpl="mau-13"] #cover-splash .cover-amp-small::after { background: linear-gradient(90deg, transparent, #c9a24f); }
+html[data-tpl="mau-13"] #cover-splash .cover-date-label { font-family: 'Cormorant Garamond', serif; font-weight: 700; letter-spacing: 3px; font-size: 15px; color: #4a2a30; text-transform: uppercase; }
+html[data-tpl="mau-13"] #cover-splash .cover-invite-label { font-family: 'Playfair Display', serif; font-style: italic; color: #8a3444; text-shadow: none; }
+html[data-tpl="mau-13"] .cover-guest-name { color: #6e1226; }
+html[data-tpl="mau-13"] #cover-splash .open-card-cta { background: linear-gradient(135deg, #8e1f2e, #5a0f1c); color: #f3dc9b; border-radius: 999px; box-shadow: 0 0 0 1px #c9a24f, 0 12px 24px rgba(90, 15, 28, .35);
+  font-family: 'Playfair Display', serif; }
+/* Mở bìa: thiệp xoay nghiêng 3D rồi khuất, cành hoa toả ra */
+html[data-tpl="mau-13"] #cover-splash.opening { transform: none; opacity: 0; transition: opacity .9s ease 1.3s; }
+html[data-tpl="mau-13"] #cover-splash.opening .cover-card-shell { transform: rotateY(-95deg) scale(.9); opacity: 0; }
+html[data-tpl="mau-13"] #cover-splash.opening .tpl-hang .h1 { transform: translate3d(-60px, -60px, 0) rotate(-20deg); opacity: 0; }
+html[data-tpl="mau-13"] #cover-splash.opening .tpl-hang .h2 { transform: translate3d(60px, 60px, 0) rotate(190deg); opacity: 0; }
+/* Trang thiệp */
+html[data-tpl="mau-13"] #main-page-frame { --gold-ink: #9a7430; --gold-deep: #6e1226; --brown-ink: #4a2a30; --brown-soft: #7d5f64;
+  background: linear-gradient(rgba(70, 10, 24, .62), rgba(40, 5, 14, .8)), url("mau/sang-gam.svg") 0 0 / 84px 112px, #5a0f1c; }
+html[data-tpl="mau-13"] #main-page-frame .hero-kicker span { font-family: 'Cormorant Garamond', serif; font-weight: 600; letter-spacing: 4px; color: #e9cf8f; }
+html[data-tpl="mau-13"] #main-page-frame .hero-kicker::before, html[data-tpl="mau-13"] #main-page-frame .hero-kicker::after { background: #c9a24f; }
+html[data-tpl="mau-13"] #main-page-frame .couple-title { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 500; font-size: clamp(32px, 10vw, 42px); color: #f3dc9b; text-shadow: 0 2px 10px rgba(0, 0, 0, .35); }
+html[data-tpl="mau-13"] #main-page-frame .couple-title .amp-gold { font-family: 'Great Vibes', cursive; color: #e9cf8f; }
+html[data-tpl="mau-13"] #main-page-frame .hero-date-row, html[data-tpl="mau-13"] #main-page-frame .hero-section .cover-sub-line { color: #fbe9c4; font-family: 'Cormorant Garamond', serif; letter-spacing: 2px; }
+html[data-tpl="mau-13"] #main-page-frame .hero-invite { color: #e9cf8f; text-shadow: none; font-family: 'Playfair Display', serif; font-style: italic; }
+html[data-tpl="mau-13"] #main-page-frame .guest-tag { color: #f3dc9b; text-shadow: none; background: linear-gradient(90deg, transparent, #c9a24f 22%, #c9a24f 78%, transparent) center bottom / 100% 1px no-repeat; }
+html[data-tpl="mau-13"] #main-page-frame .polaroid-box::before { content: ""; position: absolute; left: -54px; top: -40px; width: 170px; height: 130px; z-index: 5; pointer-events: none;
+  background: url("mau/sang-canh-mau-don.svg") center / contain no-repeat; transform: rotate(-12deg); }
+html[data-tpl="mau-13"] #main-page-frame .polaroid-card { transform: none; padding: 8px; border-radius: 0; background: linear-gradient(135deg, #f3dc9b, #b8913d 55%, #e9cf8f); box-shadow: 0 22px 40px rgba(0, 0, 0, .45); }
+html[data-tpl="mau-13"] #main-page-frame .polaroid-frame-crop { aspect-ratio: 4 / 5; }
+html[data-tpl="mau-13"] #main-page-frame .washi-tape { display: none; }
+html[data-tpl="mau-13"] #main-page-frame .wax-seal-btn { background: radial-gradient(circle at 35% 30%, #b0293d, #5a0f1c); border: 2px solid #c9a24f; color: #f3dc9b; }
+html[data-tpl="mau-13"] #main-page-frame .cream-card { margin-top: 30px; padding: 44px 22px 36px; border-radius: 0; background: #fbf4e6;
+  box-shadow: inset 0 0 0 12px #fbf4e6, inset 0 0 0 13px #c9a24f, inset 0 0 0 16px #fbf4e6, inset 0 0 0 16.6px rgba(201, 162, 79, .6);
+  -webkit-mask: radial-gradient(circle 8px at 50% 0, transparent 98%, #000) 0 0 / 20px 51% repeat-x, radial-gradient(circle 8px at 50% 100%, transparent 98%, #000) 0 100% / 20px 51% repeat-x;
+          mask: radial-gradient(circle 8px at 50% 0, transparent 98%, #000) 0 0 / 20px 51% repeat-x, radial-gradient(circle 8px at 50% 100%, transparent 98%, #000) 0 100% / 20px 51% repeat-x; }
+html[data-tpl="mau-13"] #main-page-frame .card-heading { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 500; letter-spacing: 1px; text-transform: none; font-size: 26px; color: #6e1226; text-shadow: none; }
+html[data-tpl="mau-13"] #main-page-frame .card-heading::before { content: ""; display: block; width: 40px; height: 40px; margin: 0 auto 6px; background: url("mau/sang-mau-don.svg") center / contain no-repeat; }
+html[data-tpl="mau-13"] #main-page-frame .card-heading[style*="margin-top"]::before { display: none; }
+html[data-tpl="mau-13"] #main-page-frame .card-heading::after { background: linear-gradient(90deg, transparent, #c9a24f, transparent) center / 120px 1px no-repeat; width: 120px; height: 4px; }
+html[data-tpl="mau-13"] #main-page-frame .big-couple-name { font-family: 'Playfair Display', serif; font-style: italic; color: #6e1226; text-shadow: none; font-size: clamp(26px, 7.6vw, 32px); }
+html[data-tpl="mau-13"] #main-page-frame .amp-symbol { font-family: 'Great Vibes', cursive; color: #b8913d; }
+html[data-tpl="mau-13"] #main-page-frame .rsvp-pill-btn, html[data-tpl="mau-13"] #main-page-frame .qr-view-btn { background: linear-gradient(135deg, #8e1f2e, #5a0f1c); color: #f3dc9b; box-shadow: 0 0 0 1px #c9a24f, 0 8px 18px rgba(90, 15, 28, .3); }
+html[data-tpl="mau-13"] #main-page-frame .cal-cell.heart-day { background: linear-gradient(135deg, #8e1f2e, #5a0f1c); color: #f3dc9b; }
+html[data-tpl="mau-13"] #main-page-frame .calendar-panel, html[data-tpl="mau-13"] #main-page-frame .gb-form, html[data-tpl="mau-13"] #main-page-frame .gb-item,
+html[data-tpl="mau-13"] #main-page-frame .gift-card-item, html[data-tpl="mau-13"] #main-page-frame .map-box { border-radius: 2px; border-color: rgba(201, 162, 79, .55); background: #fffaf0; }
+html[data-tpl="mau-13"] #main-page-frame .site-credit { color: #e9cf8f; }
+html[data-tpl="mau-13"] .fab-btn { background: linear-gradient(135deg, #8e1f2e, #5a0f1c) !important; box-shadow: 0 0 0 1.5px #c9a24f, 0 8px 18px rgba(0, 0, 0, .4) !important; }
+html[data-tpl="mau-13"] #main-page-frame > [data-sec="party"] { order: 10; }
+html[data-tpl="mau-13"] #main-page-frame > [data-sec="album"] { order: 20; }
+html[data-tpl="mau-13"] #main-page-frame > [data-sec="family"] { order: 30; }
+html[data-tpl="mau-13"] #main-page-frame > [data-sec="venue"] { order: 40; }
+/* Album: băng chuyền tròn 3D */
+html[data-tpl="mau-13"] #deck-viewport { height: 320px; perspective: 900px; perspective-origin: 50% 40%; }
+html[data-tpl="mau-13"] #deck-viewport .deck-card { width: min(176px, 46vw); aspect-ratio: 3 / 4; border-radius: 0; border: 4px solid #fbf4e6; background: #f1e2c8;
+  box-shadow: 0 0 0 1px #c9a24f, 0 14px 26px rgba(60, 10, 20, .3); transition: transform 1s cubic-bezier(.35, .1, .25, 1), opacity .5s ease; }
+html[data-tpl="mau-13"] .deck-dot { background: rgba(110, 18, 38, .3); }
+html[data-tpl="mau-13"] .deck-dot.on { width: 18px; background: linear-gradient(90deg, #d8b46a, #b48a45); }
+/* Chữ hiện: trồi lên từ đáy như được kéo khỏi phong bì */
+html[data-tpl="mau-13"] #main-page-frame .tx { opacity: 0; clip-path: inset(100% -30px -30px -30px); transform: translate3d(0, 16px, 0); transition: clip-path 1.1s cubic-bezier(.7, 0, .2, 1), transform 1.1s cubic-bezier(.2, .9, .2, 1), opacity .6s ease; }
+html[data-tpl="mau-13"] #main-page-frame .tx.tx-in { clip-path: inset(-30px -30px -30px -30px); }
+.burst-mau-13 .tb-piece { width: 10px; height: 15px; border-radius: 50% 0 50% 0; background: var(--c); animation: tbConfetti var(--d) ease-in var(--dl) both; }
+
+/* ---------------------------------------------------------------------
+   MẪU 14 · CHAMPAGNE NGỌC TRAI & REN — lụa satin, chuỗi ngọc trai, viền ren, ảnh rải trên bàn
+   --------------------------------------------------------------------- */
+html[data-tpl="mau-14"], html[data-tpl="mau-14"] body { background: #f3eadb; }
+html[data-tpl="mau-14"] #cover-splash { overflow: hidden;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0) 20%, rgba(255, 255, 255, .55) 38%, rgba(255, 255, 255, 0) 52%, rgba(255, 255, 255, .35) 70%, rgba(255, 255, 255, 0) 84%),
+    linear-gradient(160deg, #f8f1e4, #e9dcc4 55%, #d8c4a0); }
+/* Chuỗi ngọc trai vắt trên đầu */
+html[data-tpl="mau-14"] #cover-splash > .tpl-hang { display: block; position: absolute; left: -10px; right: -10px; top: 0; height: 130px; z-index: 2; pointer-events: none;
+  background: url("mau/sang-ngoc-trai.svg") center top / 100% 100% no-repeat; filter: drop-shadow(0 3px 3px rgba(120, 90, 50, .25)); transition: transform 1.4s cubic-bezier(.6, 0, .3, 1); }
+html[data-tpl="mau-14"] #cover-splash > .tpl-hang span { display: none; }
+html[data-tpl="mau-14"] #cover-splash .cover-card-shell { position: relative; z-index: 1; max-width: 316px; padding: 54px 26px 54px; border-radius: 2px; overflow: visible; border: 0;
+  background: url("mau/sang-ren.svg") left top / 60px 20px repeat-x, url("mau/sang-ren.svg") left bottom / 60px 20px repeat-x, #fffdf8;
+  box-shadow: 0 26px 50px rgba(120, 90, 50, .25); transition: transform 1.3s cubic-bezier(.6, 0, .3, 1), opacity 1s ease .4s; }
+html[data-tpl="mau-14"] #cover-splash .cover-card-shell::before { display: block; content: ""; position: absolute; inset: 26px 12px; border: 1px solid rgba(190, 160, 110, .6); border-radius: 2px; }
+html[data-tpl="mau-14"] #cover-splash .cover-card-shell { background-position: left -1px top -1px, left bottom; }
+/* Cụm ngọc trai + chữ lồng tên */
+html[data-tpl="mau-14"] .tpl-seal { display: grid; place-items: center; width: 82px; height: 82px; margin: 0 auto 10px; border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, #fffdf8 0 56%, transparent 57%), repeating-conic-gradient(from 0deg, #f8f3ea 0 7deg, #e2d3b8 9deg, #f8f3ea 11deg 15deg);
+  box-shadow: 0 2px 6px rgba(120, 90, 50, .25); }
+html[data-tpl="mau-14"] .tpl-seal span { font-family: 'Great Vibes', cursive; font-size: 30px; color: #a8875a; }
+html[data-tpl="mau-14"] .tpl-seal span::before { content: attr(data-mono); }
+html[data-tpl="mau-14"] #cover-splash .cover-kicker { font-family: 'Cormorant Garamond', serif; font-weight: 600; letter-spacing: 4px; font-size: 11px; color: #8f7550; }
+html[data-tpl="mau-14"] #cover-splash .cover-kicker::before, html[data-tpl="mau-14"] #cover-splash .cover-kicker::after { background: #cdb48a; }
+html[data-tpl="mau-14"] #cover-splash .cover-names-serif { font-family: 'Great Vibes', cursive; font-weight: 400; font-size: clamp(44px, 13vw, 54px); line-height: 1.05;
+  color: #a07c48; text-shadow: none; -webkit-text-fill-color: #a07c48; }
+html[data-tpl="mau-14"] #cover-splash .cover-amp-small { font-family: 'Cormorant Garamond', serif; font-style: italic; color: #b89a6c; }
+html[data-tpl="mau-14"] #cover-splash .cover-amp-small::before, html[data-tpl="mau-14"] #cover-splash .cover-amp-small::after { background: linear-gradient(90deg, transparent, #cdb48a); }
+html[data-tpl="mau-14"] #cover-splash .cover-date-label { font-family: 'Cormorant Garamond', serif; font-weight: 700; letter-spacing: 3px; font-size: 15px; color: #5e4c3c; text-transform: uppercase; }
+html[data-tpl="mau-14"] #cover-splash .cover-invite-label { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 600; color: #8f7550; text-shadow: none; }
+html[data-tpl="mau-14"] .cover-guest-name { font-family: 'Great Vibes', cursive; color: #8f6c3c; }
+html[data-tpl="mau-14"] #cover-splash .open-card-cta { background: linear-gradient(135deg, #e6d3b0, #c3a575); color: #fff; border-radius: 999px; box-shadow: 0 10px 22px rgba(120, 90, 50, .3), inset 0 1px 0 rgba(255, 255, 255, .5);
+  font-family: 'Cormorant Garamond', serif; font-style: normal; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; }
+/* Mở bìa: chuỗi ngọc kéo lên, thiệp nổi lên rồi tan vào ánh sáng */
+html[data-tpl="mau-14"] #cover-splash.opening { transform: none; opacity: 0; transition: opacity 1.2s ease 1.1s; }
+html[data-tpl="mau-14"] #cover-splash.opening .tpl-hang { transform: translate3d(0, -140px, 0); }
+html[data-tpl="mau-14"] #cover-splash.opening .cover-card-shell { transform: translate3d(0, -24px, 0) scale(1.04); opacity: 0; }
+/* Trang thiệp */
+html[data-tpl="mau-14"] #main-page-frame { --gold-ink: #a8875a; --gold-deep: #8f6c3c; --brown-ink: #5e4c3c; --brown-soft: #8a7966;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, .4) 45%, rgba(255, 255, 255, 0) 60%) 0 0 / 100% 900px, linear-gradient(180deg, #f8f1e4, #efe4d0); }
+html[data-tpl="mau-14"] #main-page-frame .hero-kicker span { font-family: 'Cormorant Garamond', serif; font-weight: 600; letter-spacing: 4px; color: #8f7550; }
+html[data-tpl="mau-14"] #main-page-frame .hero-kicker::before, html[data-tpl="mau-14"] #main-page-frame .hero-kicker::after { background: #cdb48a; }
+html[data-tpl="mau-14"] #main-page-frame .couple-title { font-family: 'Great Vibes', cursive; font-size: clamp(46px, 13vw, 58px); color: #a8875a; text-shadow: 0 1px 0 #fff; }
+html[data-tpl="mau-14"] #main-page-frame .couple-title .amp-gold { font-family: 'Cormorant Garamond', serif; font-style: italic; color: #b89a6c; }
+html[data-tpl="mau-14"] #main-page-frame .hero-date-row, html[data-tpl="mau-14"] #main-page-frame .hero-section .cover-sub-line { color: #5e4c3c; font-family: 'Cormorant Garamond', serif; font-weight: 700; letter-spacing: 2px; }
+html[data-tpl="mau-14"] #main-page-frame .hero-invite { color: #8f7550; text-shadow: none; }
+html[data-tpl="mau-14"] #main-page-frame .polaroid-card { transform: none; padding: 12px 12px 12px; border-radius: 2px; background: url("mau/sang-ren.svg") left top / 60px 20px repeat-x, url("mau/sang-ren.svg") left bottom / 60px 20px repeat-x, #fffdf8;
+  box-shadow: 0 20px 36px rgba(120, 90, 50, .22); padding-top: 22px; padding-bottom: 22px; }
+html[data-tpl="mau-14"] #main-page-frame .polaroid-frame-crop { aspect-ratio: 4 / 5; }
+html[data-tpl="mau-14"] #main-page-frame .washi-tape { left: -6%; right: -6%; width: auto; top: -26px; height: 60px; margin: 0; transform: none; background: url("mau/sang-ngoc-trai.svg") center / 100% 100% no-repeat; box-shadow: none; opacity: 1; }
+html[data-tpl="mau-14"] #main-page-frame .wax-seal-btn { background: radial-gradient(circle at 35% 30%, #fff, #e9dcc4 60%, #cdb48a); border: 0; color: #a8875a; }
+html[data-tpl="mau-14"] #main-page-frame .cream-card { margin-top: 30px; padding: 44px 20px 40px; border-radius: 2px;
+  background: url("mau/sang-ren.svg") left -1px top -1px / 60px 20px repeat-x, url("mau/sang-ren.svg") left bottom / 60px 20px repeat-x, #fffdf8; box-shadow: 0 14px 30px rgba(120, 90, 50, .14); }
+html[data-tpl="mau-14"] #main-page-frame .cream-card::before { content: ""; position: absolute; left: 50%; top: 22px; width: 140px; height: 10px; margin-left: -70px; pointer-events: none;
+  background: radial-gradient(circle at 35% 35%, #fff, #e2d3b8 70%) 0 50% / 10px 10px repeat-x; }
+html[data-tpl="mau-14"] #main-page-frame .card-heading { font-family: 'Great Vibes', cursive; font-weight: 400; text-transform: none; letter-spacing: 0; font-size: 38px; color: #a8875a; text-shadow: none; margin-top: 8px; }
+html[data-tpl="mau-14"] #main-page-frame .card-heading::after { width: 110px; height: 8px; background: radial-gradient(circle, #cdb48a 0 2.5px, transparent 3px) center / 8px 8px no-repeat,
+  linear-gradient(90deg, transparent, #cdb48a) left center / 48px 1px no-repeat, linear-gradient(270deg, transparent, #cdb48a) right center / 48px 1px no-repeat; }
+html[data-tpl="mau-14"] #main-page-frame .big-couple-name { font-family: 'Great Vibes', cursive; color: #a8875a; text-shadow: none; font-size: clamp(32px, 9vw, 40px); }
+html[data-tpl="mau-14"] #main-page-frame .rsvp-pill-btn, html[data-tpl="mau-14"] #main-page-frame .qr-view-btn { background: linear-gradient(135deg, #e6d3b0, #c3a575); color: #fff; box-shadow: 0 8px 18px rgba(120, 90, 50, .25); }
+html[data-tpl="mau-14"] #main-page-frame .cal-cell.heart-day { background: linear-gradient(135deg, #e6d3b0, #c3a575); color: #fff; }
+html[data-tpl="mau-14"] #main-page-frame .calendar-panel, html[data-tpl="mau-14"] #main-page-frame .gb-form, html[data-tpl="mau-14"] #main-page-frame .gb-item,
+html[data-tpl="mau-14"] #main-page-frame .gift-card-item, html[data-tpl="mau-14"] #main-page-frame .map-box { border-radius: 6px; border-color: rgba(205, 180, 138, .55); background: #fffefb; }
+html[data-tpl="mau-14"] #main-page-frame .site-credit { color: #8f7550; }
+html[data-tpl="mau-14"] .fab-btn { background: linear-gradient(135deg, #e6d3b0, #c3a575) !important; }
+html[data-tpl="mau-14"] #main-page-frame > [data-sec="family"] { order: 10; }
+html[data-tpl="mau-14"] #main-page-frame > [data-sec="party"] { order: 20; }
+html[data-tpl="mau-14"] #main-page-frame > [data-sec="album"] { order: 30; }
+html[data-tpl="mau-14"] #main-page-frame > [data-sec="venue"] { order: 40; }
+/* Album: ảnh rải trên bàn */
+html[data-tpl="mau-14"] #deck-viewport { height: 360px; }
+html[data-tpl="mau-14"] #deck-viewport .deck-card { width: min(206px, 54vw); aspect-ratio: auto; height: auto; padding: 8px 8px 30px; border-radius: 1px; border: 0; background: #fffdf8;
+  box-shadow: 0 10px 22px rgba(120, 90, 50, .22); transition: transform .95s cubic-bezier(.3, .9, .3, 1), opacity .5s ease; }
+html[data-tpl="mau-14"] #deck-viewport .deck-card img { aspect-ratio: 4 / 5; height: auto; object-fit: cover; }
+html[data-tpl="mau-14"] .deck-dot { background: rgba(168, 135, 90, .3); }
+html[data-tpl="mau-14"] .deck-dot.on { width: 18px; background: #c3a575; }
+/* Chữ hiện: hạ nhẹ từ trên xuống như lụa rơi */
+html[data-tpl="mau-14"] #main-page-frame .tx { opacity: 0; transform: translate3d(0, -22px, 0); transition: opacity 1.3s ease, transform 1.5s cubic-bezier(.16, 1, .3, 1); }
+html[data-tpl="mau-14"] #main-page-frame .tx.tx-h:not(.tx-in) { transform: translate3d(0, -10px, 0) scale(1.1); }
+.burst-mau-14 .tb-piece { top: auto; bottom: -30px; width: 10px; height: 10px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, var(--c) 60%, #cdb48a);
+  box-shadow: 0 1px 3px rgba(120, 90, 50, .3); animation: tbHeart var(--d) ease-out var(--dl) both; }
+
+/* ---------------------------------------------------------------------
+   MẪU 15 · CUNG ĐÌNH SEN VÀNG — cuộn thư lụa vàng, viền triện, sen vàng, mây cung đình
+   --------------------------------------------------------------------- */
+html[data-tpl="mau-15"], html[data-tpl="mau-15"] body { background: #5e0f0c; }
+html[data-tpl="mau-15"] #cover-splash { overflow: hidden;
+  background: url("mau/do-hoa-van.svg") 0 0 / 120px 120px, radial-gradient(80% 60% at 50% 40%, #a3221c, #6e1410 70%, #4a0b08); }
+/* Cuộn thư: hai trục gỗ trên / dưới */
+html[data-tpl="mau-15"] #cover-splash .cover-card-shell { position: relative; z-index: 1; max-width: 300px; padding: 56px 24px 56px; border-radius: 0; overflow: visible; border: 0;
+  background: url("mau/sang-trien.svg") left 10px top 14px / 14px 14px repeat-x, url("mau/sang-trien.svg") left 10px bottom 14px / 14px 14px repeat-x,
+    linear-gradient(90deg, rgba(160, 110, 20, .18), transparent 12%, transparent 88%, rgba(160, 110, 20, .18)), linear-gradient(180deg, #f8e2a2, #f0cf7a 50%, #e8bf5e);
+  box-shadow: inset 0 0 0 6px rgba(142, 31, 27, .0), 0 24px 50px rgba(40, 5, 3, .5); transform-origin: 50% 0; transition: transform 1.2s cubic-bezier(.6, 0, .3, 1) .2s, opacity .6s ease 1s; }
+html[data-tpl="mau-15"] #cover-splash .cover-card-shell::before { display: block; content: ""; position: absolute; left: -16px; right: -16px; top: -12px; height: 18px; border: 0; border-radius: 9px; z-index: 5;
+  background: linear-gradient(180deg, #7a3b16, #4a2008 60%, #2e1404); box-shadow: 0 4px 8px rgba(0, 0, 0, .45); }
+html[data-tpl="mau-15"] #cover-splash .cover-card-shell::after { content: ""; position: absolute; left: -16px; right: -16px; bottom: -12px; height: 18px; border-radius: 9px; z-index: 5;
+  background: linear-gradient(180deg, #7a3b16, #4a2008 60%, #2e1404); box-shadow: 0 4px 8px rgba(0, 0, 0, .45); transition: transform 1.2s cubic-bezier(.6, 0, .3, 1) .2s; }
+html[data-tpl="mau-15"] .tpl-seal { display: block; width: 110px; height: 78px; margin: 0 auto 6px; background: url("mau/sang-sen.svg") center / contain no-repeat;
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, .5)) brightness(.78) sepia(.3) saturate(1.6); }
+html[data-tpl="mau-15"] .tpl-seal span { display: none; }
+html[data-tpl="mau-15"] #cover-splash .cover-kicker { font-family: 'Cormorant Garamond', serif; font-weight: 700; letter-spacing: 4px; font-size: 11px; color: #8e1f1b; }
+html[data-tpl="mau-15"] #cover-splash .cover-kicker::before, html[data-tpl="mau-15"] #cover-splash .cover-kicker::after { background: #8e1f1b; }
+html[data-tpl="mau-15"] #cover-splash .cover-names-serif { font-family: 'Playfair Display', serif; font-weight: 600; font-size: clamp(29px, 8.8vw, 36px); line-height: 1.15; color: #7a1712; text-shadow: 0 1px 0 rgba(255, 240, 200, .6); }
+html[data-tpl="mau-15"] #cover-splash .cover-amp-small { font-family: 'Great Vibes', cursive; font-size: 30px; color: #8e1f1b; }
+html[data-tpl="mau-15"] #cover-splash .cover-amp-small::before, html[data-tpl="mau-15"] #cover-splash .cover-amp-small::after { background: linear-gradient(90deg, transparent, #8e1f1b); }
+html[data-tpl="mau-15"] #cover-splash .cover-date-label { font-family: 'Cormorant Garamond', serif; font-weight: 700; letter-spacing: 3px; font-size: 15px; color: #4a1a10; text-transform: uppercase; }
+html[data-tpl="mau-15"] #cover-splash .cover-invite-label { font-family: 'Playfair Display', serif; font-style: italic; color: #7a1712; text-shadow: none; }
+html[data-tpl="mau-15"] .cover-guest-name { color: #7a1712; }
+html[data-tpl="mau-15"] #cover-splash .open-card-cta { background: linear-gradient(135deg, #b52a22, #7a1712); color: #f8e2a2; border-radius: 4px; box-shadow: 0 0 0 1px #e8bf5e, 0 0 0 4px #b52a22, 0 10px 22px rgba(60, 10, 5, .4);
+  font-family: 'Playfair Display', serif; }
+/* Mở bìa: cuộn thư cuộn lên */
+html[data-tpl="mau-15"] #cover-splash.opening { transform: none; opacity: 0; transition: opacity .9s ease 1.4s; }
+html[data-tpl="mau-15"] #cover-splash.opening .cover-card-shell { transform: scaleY(.04); }
+/* Trang thiệp: nền sơn mài đỏ, thẻ lụa vàng viền triện */
+html[data-tpl="mau-15"] #main-page-frame { --gold-ink: #8e1f1b; --gold-deep: #7a1712; --brown-ink: #4a1a10; --brown-soft: #7a5440;
+  background: url("mau/do-hoa-van.svg") 0 0 / 120px 120px, linear-gradient(180deg, #8e1a15, #6e1410); }
+html[data-tpl="mau-15"] #main-page-frame .hero-kicker span { font-family: 'Cormorant Garamond', serif; font-weight: 700; letter-spacing: 4px; color: #f8e2a2; }
+html[data-tpl="mau-15"] #main-page-frame .hero-kicker::before, html[data-tpl="mau-15"] #main-page-frame .hero-kicker::after { background: #e8bf5e; }
+html[data-tpl="mau-15"] #main-page-frame .couple-title { font-family: 'Playfair Display', serif; font-weight: 600; font-size: clamp(30px, 9.4vw, 40px); color: #f8e2a2; text-shadow: 0 2px 10px rgba(40, 5, 3, .45); }
+html[data-tpl="mau-15"] #main-page-frame .couple-title .amp-gold { font-family: 'Great Vibes', cursive; color: #f0cf7a; }
+html[data-tpl="mau-15"] #main-page-frame .hero-date-row, html[data-tpl="mau-15"] #main-page-frame .hero-section .cover-sub-line { color: #fbe9c4; font-family: 'Cormorant Garamond', serif; letter-spacing: 2px; }
+html[data-tpl="mau-15"] #main-page-frame .hero-invite { color: #f0cf7a; text-shadow: none; }
+html[data-tpl="mau-15"] #main-page-frame .guest-tag { color: #f8e2a2; text-shadow: none; background: linear-gradient(90deg, transparent, #e8bf5e 22%, #e8bf5e 78%, transparent) center bottom / 100% 1px no-repeat; }
+html[data-tpl="mau-15"] #main-page-frame .polaroid-card { transform: none; padding: 12px; border-radius: 0;
+  background: url("mau/sang-trien.svg") left top / 12px 12px repeat-x, url("mau/sang-trien.svg") left bottom / 12px 12px repeat-x, url("mau/sang-trien.svg") left top / 12px 12px repeat-y, url("mau/sang-trien.svg") right top / 12px 12px repeat-y, #f0cf7a;
+  box-shadow: 0 22px 40px rgba(40, 5, 3, .45); }
+html[data-tpl="mau-15"] #main-page-frame .polaroid-frame-crop { aspect-ratio: 4 / 5; }
+html[data-tpl="mau-15"] #main-page-frame .washi-tape { display: none; }
+html[data-tpl="mau-15"] #main-page-frame .wax-seal-btn { background: radial-gradient(circle at 35% 30%, #d23a30, #7a1712); border: 2px solid #e8bf5e; color: #f8e2a2; }
+html[data-tpl="mau-15"] #main-page-frame .cream-card { margin-top: 30px; padding: 40px 22px 34px; border-radius: 0;
+  background: url("mau/sang-trien.svg") left 8px top 8px / 12px 12px repeat-x, url("mau/sang-trien.svg") left 8px bottom 8px / 12px 12px repeat-x,
+    linear-gradient(90deg, rgba(160, 110, 20, .14), transparent 10%, transparent 90%, rgba(160, 110, 20, .14)), linear-gradient(180deg, #fbecc0, #f3d88c);
+  box-shadow: 0 0 0 4px #7a1712, 0 0 0 5px #e8bf5e, 0 16px 34px rgba(40, 5, 3, .4); }
+html[data-tpl="mau-15"] #main-page-frame .card-heading { font-family: 'Playfair Display', serif; font-weight: 700; letter-spacing: 2px; font-size: 21px; color: #7a1712; text-shadow: none; }
+html[data-tpl="mau-15"] #main-page-frame .card-heading::before { content: ""; display: block; width: 62px; height: 44px; margin: 0 auto 4px; background: url("mau/sang-sen.svg") center / contain no-repeat;
+  filter: brightness(.7) sepia(.4) saturate(2) hue-rotate(-10deg); }
+html[data-tpl="mau-15"] #main-page-frame .card-heading[style*="margin-top"]::before { display: none; }
+html[data-tpl="mau-15"] #main-page-frame .card-heading::after { background: linear-gradient(90deg, transparent, #8e1f1b, transparent) center / 120px 1px no-repeat; height: 4px; }
+html[data-tpl="mau-15"] #main-page-frame .big-couple-name { font-family: 'Playfair Display', serif; font-weight: 600; color: #7a1712; text-shadow: none; font-size: clamp(24px, 7vw, 30px); }
+html[data-tpl="mau-15"] #main-page-frame .amp-symbol { font-family: 'Great Vibes', cursive; color: #8e1f1b; }
+html[data-tpl="mau-15"] #main-page-frame .rsvp-pill-btn, html[data-tpl="mau-15"] #main-page-frame .qr-view-btn { background: linear-gradient(135deg, #b52a22, #7a1712); color: #f8e2a2; border-radius: 4px; box-shadow: 0 0 0 1px #e8bf5e; }
+html[data-tpl="mau-15"] #main-page-frame .cal-cell.heart-day { background: linear-gradient(135deg, #b52a22, #7a1712); color: #f8e2a2; }
+html[data-tpl="mau-15"] #main-page-frame .calendar-panel, html[data-tpl="mau-15"] #main-page-frame .gb-form, html[data-tpl="mau-15"] #main-page-frame .gb-item,
+html[data-tpl="mau-15"] #main-page-frame .gift-card-item, html[data-tpl="mau-15"] #main-page-frame .map-box { border-radius: 2px; border-color: rgba(142, 31, 27, .45); background: rgba(255, 250, 235, .75); }
+html[data-tpl="mau-15"] #main-page-frame .site-credit { color: #f0cf7a; }
+html[data-tpl="mau-15"] .fab-btn { background: linear-gradient(135deg, #b52a22, #7a1712) !important; box-shadow: 0 0 0 1.5px #e8bf5e, 0 8px 18px rgba(0, 0, 0, .4) !important; }
+html[data-tpl="mau-15"] #main-page-frame > [data-sec="family"] { order: 10; }
+html[data-tpl="mau-15"] #main-page-frame > [data-sec="party"] { order: 20; }
+html[data-tpl="mau-15"] #main-page-frame > [data-sec="venue"] { order: 30; }
+html[data-tpl="mau-15"] #main-page-frame > [data-sec="album"] { order: 40; }
+/* Album: xếp chồng dọc */
+html[data-tpl="mau-15"] #deck-viewport { height: 380px; align-items: flex-start; padding-top: 6px; }
+html[data-tpl="mau-15"] #deck-viewport .deck-card { width: min(224px, 58vw); aspect-ratio: 3 / 4; border-radius: 0; border: 6px solid #f0cf7a; background: #fbecc0;
+  box-shadow: 0 0 0 1px #8e1f1b, 0 16px 30px rgba(40, 5, 3, .3); transition: transform .9s cubic-bezier(.3, .85, .3, 1), opacity .6s ease; }
+html[data-tpl="mau-15"] .deck-dot { background: rgba(142, 31, 27, .3); }
+html[data-tpl="mau-15"] .deck-dot.on { width: 18px; background: #8e1f1b; }
+/* Chữ hiện: mở ngang từ giữa như cuộn thư được trải ra */
+html[data-tpl="mau-15"] #main-page-frame .tx { opacity: 0; clip-path: inset(-30px 50% -30px 50%); transition: clip-path 1.2s cubic-bezier(.6, 0, .2, 1), opacity .7s ease; }
+html[data-tpl="mau-15"] #main-page-frame .tx.tx-in { clip-path: inset(-30px -30px -30px -30px); }
+.burst-mau-15 .tb-piece { width: 11px; height: 16px; border-radius: 50% 50% 50% 50% / 70% 70% 30% 30%; background: var(--c); animation: tbConfetti var(--d) ease-in var(--dl) both; }

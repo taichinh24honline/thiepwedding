@@ -1540,7 +1540,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=1" />
+  <link rel="stylesheet" href="mau-moi.css?v=3" />
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -2665,7 +2665,12 @@
       ["mau-7", "Thư Tay Giấy Kraft", "linear-gradient(135deg,#d9bf98,#8a6a45)"],
       ["mau-8", "Tím Oải Hương", "linear-gradient(135deg,#f3eefa,#b49ad8)"],
       ["mau-9", "Biển Xanh", "linear-gradient(135deg,#e6f6fa,#2f8fb0)"],
-      ["mau-10", "Đen Vàng Kim", "linear-gradient(135deg,#111,#c9a24f)"]
+      ["mau-10", "Đen Vàng Kim", "linear-gradient(135deg,#111,#c9a24f)"],
+      ["mau-11", "Ngọc Lục Bảo Hoàng Gia", "linear-gradient(135deg,#0f4a3a,#c9a24f)"],
+      ["mau-12", "Hồng Phấn Ruy Băng Lụa", "linear-gradient(135deg,#fbeeee,#e2a7ae)"],
+      ["mau-13", "Đỏ Rượu Mẫu Đơn Nhũ Vàng", "linear-gradient(135deg,#5a1020,#c9a24f)"],
+      ["mau-14", "Champagne Ngọc Trai", "linear-gradient(135deg,#f8f1e4,#cdb48a)"],
+      ["mau-15", "Cung Đình Sen Vàng", "linear-gradient(135deg,#8e1f1b,#e6b34a)"]
     ];
     function openTplModal() {
       if (isViewOnlyCard) return;
@@ -2741,12 +2746,15 @@
     // Hạt bay khi mở thiệp theo từng mẫu: Đỏ = pháo giấy đỏ vàng, Sage = lá bay theo gió, Hồng = tim bay lên, Tối giản = không
     function spawnTplBurst(T, host) {
       host.className = "golden-leaves-burst burst-" + T;
-      if (T === "mau-5" || T === "mau-7") return true;
+      if (T === "mau-5" || T === "mau-7" || T === "mau-12") return true;
       if (T === "mau-1") return false;
-      const N = T === "mau-2" ? 60 : T === "mau-3" ? 34 : T === "mau-6" ? 40 : T === "mau-10" ? 46 : 30;
+      const N = T === "mau-2" ? 60 : T === "mau-3" ? 34 : T === "mau-6" ? 40 : T === "mau-10" || T === "mau-11" ? 46 : 30;
       const COL = T === "mau-2" ? ["#e0262a", "#f6d58a", "#c9141a", "#ffd76a", "#ff5047", "#e9b44c"]
                 : T === "mau-3" ? ["#9fb49a", "#8aa58a", "#b7c7ae", "#7f9a83", "#c6d3bd"]
-                : T === "mau-6" || T === "mau-10" ? ["#f3dc9b", "#e8c877", "#d4af5a", "#fff3cf", "#b8913d"]
+                : T === "mau-6" || T === "mau-10" || T === "mau-11" ? ["#f3dc9b", "#e8c877", "#d4af5a", "#fff3cf", "#b8913d"]
+                : T === "mau-13" ? ["#f3dc9b", "#b0293d", "#d4af5a", "#8e1f2e", "#e8c877"]
+                : T === "mau-14" ? ["#ffffff", "#f3eadb", "#e9dcc4", "#fffaf0"]
+                : T === "mau-15" ? ["#f3a9b8", "#e98aa0", "#f3dc9b", "#f8cbd5"]
                 : T === "mau-8" ? ["#c7b3e6", "#b49ad8", "#e2d6f3", "#9f86c9", "#ffffff"]
                 : T === "mau-9" ? ["rgba(255,255,255,.9)", "#d7f0f7", "#bfe6f1"]
                 : ["#f4a3b3", "#e795a4", "#f7c9cf", "#d9708a", "#ffffff"];
@@ -2754,7 +2762,7 @@
         const el = document.createElement("span");
         el.className = "tb-piece";
         el.style.setProperty("--c", COL[i % COL.length]);
-        el.style.setProperty("--d", (T === "mau-3" ? 2.2 : T === "mau-8" ? 3 : T === "mau-9" ? 2.6 : 1.9) + (i % 7) * 0.22 + "s");
+        el.style.setProperty("--d", (T === "mau-3" ? 2.2 : T === "mau-8" || T === "mau-15" ? 3 : T === "mau-9" || T === "mau-14" ? 2.6 : 1.9) + (i % 7) * 0.22 + "s");
         el.style.setProperty("--dl", ((i % 12) * 0.06).toFixed(2) + "s");
         el.style.setProperty("--x", ((i * 37) % 100) + "%");
         el.style.setProperty("--y", ((i * 53) % 90) + "%");
@@ -2825,7 +2833,7 @@
 
       clearTimeout(splashTimers[0]); clearTimeout(splashTimers[1]); clearTimeout(splashTimers[2]);
       const T = tplId();
-      const openDelay = T === "mau-2" ? 450 : T === "mau-5" ? 350 : T === "mau-4" ? 650 : T === "mau-7" ? 250 : T === "mau-10" ? 500 : 850;
+      const openDelay = T === "mau-2" ? 450 : T === "mau-5" ? 350 : T === "mau-4" ? 650 : T === "mau-7" ? 250 : T === "mau-10" ? 500 : T === "mau-11" || T === "mau-12" || T === "mau-15" ? 300 : T === "mau-13" ? 400 : 850;
       splashTimers[0] = setTimeout(() => {
         splash.classList.add("opening");
         startTextReveal();
@@ -3072,7 +3080,12 @@
       "mau-7": { branches: null, cover: null, leaves: null },
       "mau-8": { branches: null, cover: null, leaves: ["#c7b3e6", "#b49ad8", "#e2d6f3", "#9f86c9", "#f1e9fa"] },
       "mau-9": { branches: null, cover: null, leaves: ["#ffffff", "#d7f0f7", "#bfe6f1"] },
-      "mau-10": { branches: null, cover: null, leaves: ["#e9c97a", "#d6b25e", "#f6e2a8"] }
+      "mau-10": { branches: null, cover: null, leaves: ["#e9c97a", "#d6b25e", "#f6e2a8"] },
+      "mau-11": { branches: null, cover: null, leaves: ["#e9c97a", "#d6b25e", "#f6e2a8", "#fff3cf"] },
+      "mau-12": { branches: null, cover: null, leaves: ["#f3cfd2", "#e2a7ae", "#f8e1e3", "#e9c97a"] },
+      "mau-13": { branches: null, cover: null, leaves: ["#8e1f2e", "#b0293d", "#e9c97a", "#d6b25e"] },
+      "mau-14": { branches: null, cover: null, leaves: ["#ffffff", "#f3eadb", "#e9dcc4"] },
+      "mau-15": { branches: null, cover: null, leaves: ["#f3a9b8", "#e98aa0", "#f8cbd5", "#e9c97a"] }
     };
     function tplId() { const t = document.documentElement.getAttribute("data-tpl"); return TPL_DEFS[t] ? t : "mau-1"; }
     function tplDef() { return TPL_DEFS[tplId()]; }
@@ -3683,6 +3696,46 @@
         return { transform: `translate3d(${(c * 5).toFixed(1)}px, ${(c * 5).toFixed(1)}px, 0)`, opacity: o > 3.2 ? "0" : "1",
                  filter: `brightness(${(1 - Math.min(o, 1) * 0.25).toFixed(3)})`, zIndex: String(100 - Math.round(o * 10)) };
       }
+      if (T === "mau-11") {
+        // Ngọc lục bảo: vòng đu quay — ảnh xếp trên một vòng tròn lớn, quay quanh tâm phía dưới
+        const R = w * 1.75, th = 0.42, c = Math.max(-2.6, Math.min(2.6, o)), ang = c * th;
+        return {
+          transform: `translate3d(${(R * Math.sin(ang)).toFixed(1)}px, ${(R * (1 - Math.cos(ang))).toFixed(1)}px, 0) rotate(${(ang * 57.3).toFixed(2)}deg) scale(${(1 - Math.min(a, 2.6) * 0.13).toFixed(3)})`,
+          opacity: a > 2.4 ? "0" : "1", filter: `brightness(${(1 - Math.min(a, 2) * 0.12).toFixed(3)})`, zIndex: String(100 - Math.round(a * 10))
+        };
+      }
+      if (T === "mau-12") {
+        // Ruy băng lụa: ảnh hoà dần vào nhau, ảnh mới từ từ thu về như máy quay chậm (Ken Burns)
+        const t = Math.min(a, 1);
+        return { transform: `scale(${(1 + t * 0.1).toFixed(3)}) translate3d(${(o * -6).toFixed(1)}px, 0, 0)`, opacity: (1 - t).toFixed(3), filter: "none", zIndex: String(100 - Math.round(a * 10)) };
+      }
+      if (T === "mau-13") {
+        // Đỏ rượu: băng chuyền tròn 3D — ảnh xếp quanh một trụ tròn, quay 40° mỗi ảnh
+        const R = w * 1.05, c = Math.max(-2.5, Math.min(2.5, o));
+        return {
+          transform: `translate3d(0, 0, ${(-R).toFixed(1)}px) rotateY(${(c * 40).toFixed(2)}deg) translate3d(0, 0, ${R.toFixed(1)}px)`,
+          opacity: a > 2.3 ? "0" : "1", filter: `brightness(${(1 - Math.min(a, 2) * 0.22).toFixed(3)})`, zIndex: String(100 - Math.round(a * 10))
+        };
+      }
+      if (T === "mau-14") {
+        // Champagne: ảnh rải trên bàn — ảnh đang xem nổi lên giữa, ảnh khác nằm nghiêng lộn xộn phía sau
+        if (a < 0.001) return { transform: "translate3d(0, 0, 0) rotate(0deg) scale(1)", opacity: "1", filter: "none", zIndex: "120" };
+        const k = Math.round(o), seed = ((k * 7919) % 97 + 97) % 97 / 97, seed2 = ((k * 104729) % 89 + 89) % 89 / 89;
+        const t = Math.min(a, 1), far = Math.min(a, 4);
+        const tx = (seed - 0.5) * w * 1.15, ty = (seed2 - 0.5) * 70 + 10, rot = (seed - 0.5) * 34;
+        return {
+          transform: `translate3d(${(tx * t).toFixed(1)}px, ${(ty * t).toFixed(1)}px, 0) rotate(${(rot * t).toFixed(2)}deg) scale(${(1 - t * 0.2).toFixed(3)})`,
+          opacity: far > 3.6 ? "0" : "1", filter: `brightness(${(1 - t * 0.1).toFixed(3)})`, zIndex: String(100 - Math.round(a * 10))
+        };
+      }
+      if (T === "mau-15") {
+        // Cung đình: xếp chồng theo chiều dọc — ảnh sau ló ra phía dưới, ảnh đã xem trượt lên rồi tan
+        const h = w * 4 / 3;
+        if (o < 0) return { transform: `translate3d(0, ${(Math.max(o, -1) * h * 0.55).toFixed(1)}px, 0) scale(${(1 + Math.min(a, 1) * 0.04).toFixed(3)})`, opacity: Math.max(0, 1 - a * 1.4).toFixed(2), filter: "none", zIndex: "120" };
+        const c = Math.min(o, 3);
+        return { transform: `translate3d(0, ${(c * 20).toFixed(1)}px, 0) scale(${(1 - c * 0.07).toFixed(3)})`, opacity: o > 3.2 ? "0" : "1",
+                 filter: `brightness(${(1 - c * 0.12).toFixed(3)})`, zIndex: String(100 - Math.round(o * 10)) };
+      }
       if (T === "mau-1") {
         // Thanh Lịch: vòng ảnh 3D — ảnh giữa to, 2 ảnh kế bên nép sau, 2 ảnh ngoài cùng xoay nghiêng sát mép
         const K = [ // [lệch ngang (theo bề rộng ảnh), độ sâu px, góc xoay, tỉ lệ, độ sáng]
@@ -3884,7 +3937,7 @@
     let albumTimer = null;
     function startAlbumAutoSlide() {
       if (albumTimer) clearInterval(albumTimer);
-      const every = ({ "mau-1": 2600, "mau-6": 3200, "mau-9": 3200, "mau-10": 3600 })[tplId()] || 3000;   // Thanh Lịch: tự xoay nhanh hơn chút, như mẫu
+      const every = ({ "mau-1": 2600, "mau-6": 3200, "mau-9": 3200, "mau-10": 3600, "mau-12": 4200, "mau-13": 3200 })[tplId()] || 3000;   // Thanh Lịch: tự xoay nhanh hơn chút, như mẫu
       albumTimer = setInterval(() => {
         if (!document.hidden && !document.querySelector(".modal-bg.open") && Date.now() - deckLastUserAt > 6000) stepDeck(1, true);
       }, every);
@@ -5235,7 +5288,7 @@
         };
       }
       const leaves = Array.from({ length: COUNT }, () => makeLeaf(true));
-      const SHAPE = () => ({ "mau-2": "confetti", "mau-3": "round", "mau-4": "heart", "mau-6": "diamond", "mau-8": "petal", "mau-9": "bubble", "mau-10": "dust" })[tplId()] || "leaf";
+      const SHAPE = () => ({ "mau-2": "confetti", "mau-3": "round", "mau-4": "heart", "mau-6": "diamond", "mau-8": "petal", "mau-9": "bubble", "mau-10": "dust", "mau-11": "dust", "mau-12": "petal", "mau-13": "petal", "mau-14": "pearl", "mau-15": "petal" })[tplId()] || "leaf";
 
       function drawLeaf(l) {
         const s = l.s, shape = SHAPE();
@@ -5257,6 +5310,8 @@
         }
         if (shape === "confetti") { ctx.fillRect(-s * 0.35, -s * 0.6, s * 0.7, s * 1.2); ctx.restore(); return; }
         if (shape === "diamond") { const k = s * 0.45; ctx.beginPath(); ctx.moveTo(0, -k); ctx.lineTo(k * 0.6, 0); ctx.lineTo(0, k); ctx.lineTo(-k * 0.6, 0); ctx.closePath(); ctx.fill(); ctx.restore(); return; }
+        if (shape === "pearl") { ctx.globalAlpha = Math.min(1, l.a + 0.3); const g = ctx.createRadialGradient(-s * 0.1, -s * 0.12, 0, 0, 0, s * 0.3);
+          g.addColorStop(0, "#ffffff"); g.addColorStop(1, "#d8c8aa"); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, s * 0.28, 0, Math.PI * 2); ctx.fill(); ctx.restore(); return; }
         if (shape === "dust") { ctx.beginPath(); ctx.arc(0, 0, s * 0.16, 0, Math.PI * 2); ctx.fill(); ctx.restore(); return; }
         if (shape === "bubble") { ctx.globalAlpha = l.a * 0.8; ctx.strokeStyle = l.c; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(0, 0, s * 0.42, 0, Math.PI * 2); ctx.stroke(); ctx.restore(); return; }
         if (shape === "petal") { ctx.beginPath(); ctx.ellipse(0, 0, s * 0.32, s * 0.62, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore(); return; }
