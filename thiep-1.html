@@ -1566,7 +1566,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=9" />
+  <link rel="stylesheet" href="mau-moi.css?v=10" />
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -2888,6 +2888,7 @@
         splash.classList.add("hidden");
         document.documentElement.classList.remove("cover-lock");
         if (heart) heart.classList.remove("twinkle-on-open");
+        fitNames();
         isOpeningSplash = false;
         startAutoScrollIfEnabled();
         if (!isViewOnlyCard) {
@@ -3153,6 +3154,24 @@
     }
     window.addEventListener("resize", () => { clearTimeout(window.__csT); window.__csT = setTimeout(syncCoverPhotos, 200); });
 
+    // ===== Tên cô dâu / chú rể luôn nằm gọn 1 dòng (không bị "Mạnh" trên, "Hùng" dưới): tự thu nhỏ chữ cho vừa =====
+    function fitNames() {
+      const els = document.querySelectorAll("#splash-groom, #splash-bride, #top-couple-title .nm, #groom-full-name, #bride-full-name");
+      els.forEach((el) => {
+        el.style.fontSize = ""; el.style.whiteSpace = "nowrap";
+        if (el.classList.contains("nm")) el.style.display = "block";
+        const w = el.clientWidth;
+        if (!w) return;                                      // đang ẩn → đo lại khi hiện
+        const need = el.scrollWidth;
+        if (need <= w + 1) return;
+        const k = w / need * 0.97;
+        if (k < 0.58) { el.style.whiteSpace = ""; return; }  // tên quá dài: cho xuống dòng còn hơn chữ quá nhỏ
+        el.style.fontSize = (parseFloat(getComputedStyle(el).fontSize) * k).toFixed(1) + "px";
+      });
+    }
+    window.addEventListener("resize", () => { clearTimeout(window.__fnT); window.__fnT = setTimeout(fitNames, 150); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitNames());
+
     function formatCropTransform(crop) {
       const c = crop || { scale: 1, x: 0, y: 0 };
       return `translate3d(${Number(c.x || 0)}%, ${Number(c.y || 0)}%, 0) scale(${Number(c.scale || 1)})`;
@@ -3230,6 +3249,7 @@
         if (hi && currentCfg && currentCfg.coverCrop && currentCfg.coverCrop.v === 2) refitImgTransform(hi, currentCfg.coverCrop);
       });
       if (currentCfg) requestAnimationFrame(syncCoverPhotos);
+      requestAnimationFrame(fitNames);
     }
 
     function renderAll(CFG, GUEST_NAME) {
@@ -3273,6 +3293,7 @@
       document.getElementById("top-couple-title").innerHTML =
         `<span class="nm">${esc(shortPair(CFG.groom))}</span><span class="amp-gold">&amp;</span><span class="nm">${esc(shortPair(CFG.bride))}</span>`;
       document.getElementById("top-cover-sub").textContent = `${ddLabel} tháng ${mmLabel}, ${YY}`;
+      requestAnimationFrame(fitNames);
       document.getElementById("top-invite").textContent = noteText;
 
       const pill = document.getElementById("guest-pill");
@@ -4445,7 +4466,7 @@
       isOpeningSplash = false;
       resetTextReveal(false);
       sp.classList.remove("opening", "hidden", "cover-pending");
-      requestAnimationFrame(syncCoverPhotos);
+      requestAnimationFrame(syncCoverPhotos); requestAnimationFrame(fitNames);
       const hh = document.getElementById("splash-heart"); if (hh) hh.classList.remove("twinkle-on-open");
       document.documentElement.classList.add("cover-lock");
     }

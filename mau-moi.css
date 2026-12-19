@@ -1787,3 +1787,50 @@ html[data-tpl="mau-16"] #main-page-frame .tpl-hang-hero .h1 { left: -22px; top: 
 html[data-tpl="mau-16"] #main-page-frame .tpl-hang-hero .h2 { display: block; right: -22px; left: auto; top: auto; bottom: -22px; width: 46%; aspect-ratio: 640 / 467; background-image: url("mau/lp-mau-don-goc-br.webp");
   opacity: 1; animation: lpSway 8s ease-in-out -3s infinite; transform-origin: 100% 100%; filter: drop-shadow(0 8px 12px rgba(50, 0, 0, .45)); }
 html[data-tpl="mau-16"] #main-page-frame .tpl-hang-hero { inset: 0; height: auto; }
+
+/* ===== MẪU 16 · BẢN 4: rồng phượng & mây không còn bị che · thẻ trong suốt · hoa lá đung đưa hai mép ===== */
+/* bìa: chữ Hỷ + rồng phượng ở nửa trên, bảng tên gọn ở nửa dưới */
+html[data-tpl="mau-16"] #cover-splash .cover-card-shell { width: min(262px, 70vw); max-width: 262px; margin-top: min(230px, 30vh); padding: 30px 16px 40px; }
+html[data-tpl="mau-16"] .tpl-seal { top: max(-226px, -29vh); width: 138px; height: 141px; margin-left: -69px; }
+html[data-tpl="mau-16"] #cover-splash > .tpl-hang .h1 { left: -9%; top: max(64px, 8.5vh); width: 46%; z-index: 1; }
+html[data-tpl="mau-16"] #cover-splash > .tpl-hang .h2 { right: -10%; top: max(54px, 7.2vh); width: 49%; }
+html[data-tpl="mau-16"] #cover-splash .tpl-corners .c1 { width: min(48vw, 220px); left: -14px; top: -14px; }
+html[data-tpl="mau-16"] #cover-splash .tpl-corners .c2 { width: min(50vw, 230px); right: -14px; bottom: -12px; }
+html[data-tpl="mau-16"] .tpl-doors .dl { right: -8%; top: auto; bottom: 30%; width: 30%; z-index: 1; }
+html[data-tpl="mau-16"] .tpl-doors .dr { left: -8%; bottom: 14%; width: 32%; }
+html[data-tpl="mau-16"] .tpl-doors .dl i, html[data-tpl="mau-16"] .tpl-doors .dr i { display: none; }
+html[data-tpl="mau-16"] .tpl-doors::before { display: block; left: 30%; top: max(28px, 3.6vh); bottom: auto; width: 26%; opacity: .9; }
+html[data-tpl="mau-16"] #cover-splash .cover-card-shell::before { bottom: -40px; width: 112px; }
+/* hoa lá vàng đung đưa ở hai mép màn hình (cả bìa lẫn trong thiệp) */
+html[data-tpl="mau-16"] body::before, html[data-tpl="mau-16"] body::after { content: ""; position: fixed; z-index: 6; pointer-events: none; background: center / contain no-repeat;
+  filter: drop-shadow(0 6px 10px rgba(50, 0, 0, .45)); will-change: transform; }
+html[data-tpl="mau-16"] body::before { left: -34px; top: 34%; width: 112px; aspect-ratio: 260 / 367; background-image: url("mau/lp-canhla.webp"); transform-origin: 0 100%; rotate: 8deg; animation: lpEdgeL 5.5s ease-in-out infinite; }
+html[data-tpl="mau-16"] body::after { right: -30px; top: 52%; width: 120px; aspect-ratio: 260 / 216; background-image: url("mau/lp-nuhoa.webp"); transform: scaleX(-1); transform-origin: 0 100%; animation: lpEdgeR 6.3s ease-in-out -2s infinite; }
+@keyframes lpEdgeL { 0%, 100% { rotate: 6deg; } 50% { rotate: 13deg; } }
+@keyframes lpEdgeR { 0%, 100% { rotate: -4deg; } 50% { rotate: -11deg; } }
+html[data-tpl="mau-16"] #main-page-frame { overflow-x: clip; }
+
+/* ---------- trong thiệp: KHÔNG còn nền trắng — chữ vàng/kem nằm thẳng trên nền đỏ, khung viền vàng ---------- */
+html[data-tpl="mau-16"] #main-page-frame { --gold-ink: #f3d27a; --gold-deep: #ffe6a6; --brown-ink: #fff1cf; --brown-soft: #f1d7a6; color: #fff1cf; }
+html[data-tpl="mau-16"] #main-page-frame .cream-card { margin-top: 64px; padding: 96px 18px 40px; border-radius: 14px; color: #fff1cf;
+  background: url("mau/lp-mau-don-goc-br.webp") right -18px bottom -16px / 128px auto no-repeat, radial-gradient(80% 30% at 50% 0%, rgba(255, 210, 130, .16), rgba(255, 210, 130, 0) 70%), rgba(110, 4, 8, .28);
+  box-shadow: inset 0 0 0 1px rgba(255, 228, 160, .45), 0 0 0 2px #e8bf62, 0 0 0 6px rgba(122, 10, 14, .55), 0 0 0 7.5px #f3d27a, 0 0 30px rgba(255, 196, 96, .25); }
+html[data-tpl="mau-16"] #main-page-frame .cream-card * { text-shadow: 0 1px 3px rgba(60, 0, 0, .55); }
+html[data-tpl="mau-16"] #main-page-frame .card-heading { color: #ffe6a6; }
+html[data-tpl="mau-16"] #main-page-frame .big-couple-name { color: #f6d98a; }
+html[data-tpl="mau-16"] #main-page-frame .cream-card :is(p, span, div, small, li, label, strong, b) { color: inherit; }
+html[data-tpl="mau-16"] #main-page-frame .cream-card :is(.amp-symbol, [class*="time"], [class*="day"], [class*="date"], .cal-month, .cal-title) { color: #ffe6a6; }
+html[data-tpl="mau-16"] #main-page-frame .calendar-panel, html[data-tpl="mau-16"] #main-page-frame .gb-item, html[data-tpl="mau-16"] #main-page-frame .gift-card-item,
+html[data-tpl="mau-16"] #main-page-frame .map-box, html[data-tpl="mau-16"] #main-page-frame .gb-form { background: rgba(80, 0, 4, .32); border: 1px solid rgba(243, 210, 122, .55); border-radius: 10px; color: #fff1cf; }
+html[data-tpl="mau-16"] #main-page-frame .cal-cell { color: #fff1cf; }
+html[data-tpl="mau-16"] #main-page-frame .cal-cell.heart-day { color: #6a0a0e; text-shadow: none; }
+html[data-tpl="mau-16"] #main-page-frame .gb-form :is(input, textarea, select) { background: rgba(255, 248, 230, .94); color: #4a1a10; text-shadow: none; }
+html[data-tpl="mau-16"] #main-page-frame .cream-card :is(a:not(.rsvp-pill-btn)) { color: #ffe6a6; }
+html[data-tpl="mau-16"] #main-page-frame .rsvp-pill-btn, html[data-tpl="mau-16"] #main-page-frame .qr-view-btn { color: #6a0a0e; text-shadow: none; }
+html[data-tpl="mau-16"] #main-page-frame .cream-card [style*="border"] { border-color: rgba(243, 210, 122, .45) !important; }
+html[data-tpl="mau-16"] #cover-splash .cover-card-shell::before { top: auto; height: auto; right: auto; inset: auto auto -40px 50%; }
+html.cover-lock[data-tpl="mau-16"] body::before, html.cover-lock[data-tpl="mau-16"] body::after { opacity: 0; }
+html[data-tpl="mau-16"] body::before, html[data-tpl="mau-16"] body::after { transition: opacity 1s ease .6s; }
+html[data-tpl="mau-16"] body::before { left: -46px; width: 92px; top: 30%; }
+html[data-tpl="mau-16"] body::after { right: -44px; width: 96px; top: 60%; }
+html[data-tpl="mau-16"] body::after { transform-origin: 50% 100%; }
