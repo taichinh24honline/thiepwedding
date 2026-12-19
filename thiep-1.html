@@ -5608,19 +5608,27 @@
       if (IS_THUMB) startThumbLoop();
     })();
 
-    // Khung xem trước trên trang chủ: bìa → mở thiệp → trượt xem → quay lại bìa, lặp lại
+    // Khung xem trước trên trang chủ: trang chủ báo mẫu nào cần chạy → đổi mẫu ngay trong trang (không tải lại),
+    // hiện bìa → mở thiệp → trượt xem. Chỉ MỘT khung này cho cả lưới mẫu nên máy rất nhẹ.
+    let thumbTimer = 0;
     function startThumbLoop() {
-      const cycle = () => setTimeout(() => {
-        openWeddingCard();
-        setTimeout(() => {
-          if (autoScrollRaf) cancelAnimationFrame(autoScrollRaf);
-          autoScrollRaf = null;
-          window.scrollTo(0, 0);
-          showSplashAgain();
-          cycle();
-        }, 15500);
-      }, 4500);
-      cycle();
+      window.addEventListener("message", (e) => {
+        if (e.origin !== location.origin) return;
+        const d = e.data || {};
+        if (d.tw === "play" && /^mau-([1-9]|1[0-5])$/.test(d.mau)) thumbPlay(d.mau);
+        if (d.tw === "stop") { clearTimeout(thumbTimer); if (autoScrollRaf) cancelAnimationFrame(autoScrollRaf); autoScrollRaf = null; }
+      });
+      try { parent.postMessage({ tw: "ready" }, location.origin); } catch (_) {}
+    }
+    function thumbPlay(mau) {
+      clearTimeout(thumbTimer);
+      if (autoScrollRaf) cancelAnimationFrame(autoScrollRaf);
+      autoScrollRaf = null;
+      window.scrollTo(0, 0);
+      showSplashAgain();
+      currentCfg.templateId = mau;
+      applyTemplate(mau, currentCfg);
+      thumbTimer = setTimeout(openWeddingCard, Number(new URLSearchParams(location.search).get("hold")) || 2200);
     }
   
     // ---- Cành lá vàng: rải dọc hai bên thiệp, đung đưa theo cử động cuộn ----
