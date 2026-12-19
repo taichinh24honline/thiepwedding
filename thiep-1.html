@@ -1498,7 +1498,12 @@
     html[data-tpl="mau-5"] #deck-viewport { overflow: hidden; }
     /* Album mượt: chỉ chạy transform + opacity (GPU); bóng đổ cố định, lớp phủ tối thay cho filter */
     #deck-viewport .deck-card { will-change: transform, opacity; backface-visibility: hidden; -webkit-backface-visibility: hidden; transform-style: flat; }
-    #deck-viewport .deck-card .dk-shade { position: absolute; inset: 0; border-radius: inherit; background: #000; opacity: 0; transition: opacity .6s ease; pointer-events: none; }
+    #deck-viewport .deck-card .dk-fill { position: absolute; inset: 0; z-index: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }
+    #deck-viewport .deck-card .dk-fill::before { content: ""; position: absolute; inset: -16px; background: var(--ph, none) center / cover no-repeat; filter: blur(12px) saturate(1.05); opacity: .9; }
+    html[data-tpl="mau-8"] #deck-viewport .deck-card .dk-fill { inset: 9px 9px 34px; border-radius: 0; }
+    html[data-tpl="mau-14"] #deck-viewport .deck-card .dk-fill { inset: 8px 8px 30px; border-radius: 0; }
+    #deck-viewport .deck-card img { position: relative; z-index: 1; }
+    #deck-viewport .deck-card .dk-shade { z-index: 2;  position: absolute; inset: 0; border-radius: inherit; background: #000; opacity: 0; transition: opacity .6s ease; pointer-events: none; }
     #deck-viewport .deck-card img { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
     #main-page-frame #deck-viewport .deck-card, #main-page-frame #deck-viewport .deck-card.active { transition-property: transform, opacity; }
     /* Thanh Lịch: album vòng 3D như mẫu */
@@ -1566,7 +1571,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=12" />
+  <link rel="stylesheet" href="mau-moi.css?v=13" />
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -3072,25 +3077,28 @@
       c.x = Math.round(Math.max(-mx, Math.min(mx, c.x)) * 10) / 10;
       c.y = Math.round(Math.max(-my, Math.min(my, c.y)) * 10) / 10;
       c.v = 2;
+      if (crop && crop.auto) c.auto = true; else c.m = 1;
       return c;
     }
     // Ảnh bìa trong thiệp: trước đây tính theo "hiện trọn ảnh" (v1), nay tính theo "lấp đầy khung" (v2) → đổi số cũ sang mới, giữ nguyên phần ảnh khách đã căn
-    function normHeroCrop(img, crop) {
-      if (!crop || crop.v === 2) return crop;
+    // Ảnh chưa căn tay (hoặc mặc định cũ) → hiện TOÀN BỘ ảnh, không mất đầu / góc; chỗ trống có ảnh mờ lấp
+    function isAutoCrop(crop) {
+      if (!crop || crop.auto) return true;
       const s = Number(crop.scale) || 1, x = Number(crop.x) || 0, y = Number(crop.y) || 0;
+      if (crop.v !== 2) return Math.abs(s - 1) < 0.001 && !x && !y;
+      if (crop.m) return false;
+      return !x && (Math.abs(s - 1) < 0.002 || Math.abs(s - 0.86) < 0.006);
+    }
+    function normHeroCrop(img, crop) {
       const g = coverGeometry(img);
-      if (Math.abs(s - 1) < 0.001 && !x && !y) {
-        // Chưa căn tay: ưu tiên phần trên ảnh (nơi thường có khuôn mặt) khi khung thấp hơn ảnh
-        if (!g) return { scale: 1, x: 0, y: 0, v: 2 };
-        // Khung tròn / bầu dục cắt mất 4 góc ảnh → thu nhỏ ảnh một chút để đủ đầu, đủ mặt (chỗ trống đã có ảnh mờ lấp)
-        const fr = img.parentElement, rad = fr ? parseFloat(getComputedStyle(fr).borderTopLeftRadius) || 0 : 0;
-        const round = fr && (String(getComputedStyle(fr).borderTopLeftRadius).includes("%") ? rad >= 40 : rad >= fr.offsetWidth * 0.4);
-        const s0 = round ? Math.max(g.fit, 0.86) : 1;
-        const rhf = g.rh / g.fh, my = Math.max(0, (rhf * s0 - 1) / 2 * 100);
-        return { scale: s0, x: 0, y: Math.round(Math.min(my, (0.5 - 0.38) * rhf * s0 * 100) * 10) / 10, v: 2 };
+      if (isAutoCrop(crop)) {
+        if (!g) return crop || null;
+        return { scale: Number(g.fit.toFixed(3)), x: 0, y: 0, v: 2, auto: true };
       }
+      if (crop.v === 2) return crop;
+      const s = Number(crop.scale) || 1, x = Number(crop.x) || 0, y = Number(crop.y) || 0;
       if (!g) return crop;
-      return { scale: Number((s * g.fit).toFixed(3)), x, y, v: 2 };
+      return { scale: Number((s * g.fit).toFixed(3)), x, y, v: 2, m: 1 };
     }
     function refitImgTransform(img, crop) {
       if (!img) return;
@@ -3391,7 +3399,7 @@
         if (!g || g.fit > 0.995) return;
         const c = getCrop() || { scale: 1, x: 0, y: 0 };
         const isFit = Math.abs(Number(c.scale || 1) - g.fit) < 0.03;
-        const next = isFit ? { scale: 1, x: 0, y: 0 } : { scale: Number(g.fit.toFixed(3)), x: 0, y: 0 };
+        const next = isFit ? clampCropToImage(imgEl, { scale: 1, x: 0, y: 0 }) : { scale: Number(g.fit.toFixed(3)), x: 0, y: 0, v: 2, auto: true };
         imgEl.style.transition = "transform 0.35s ease";
         setCrop(next);
         applyLiveTransform(next);
@@ -4017,7 +4025,7 @@
         vp.innerHTML = list.map((src, idx) => {
           const cls = deckClassFor(idx, activeSlide, total);
           const tr = formatCropTransform(crops[idx]);
-          return `<div class="deck-card ${cls}" onclick="setDeck(${idx})"><img src="${esc(TW.safeSrc(src))}" alt="Album ảnh ${idx + 1}" draggable="false" loading="lazy" decoding="async" style="transform:${tr}" /><i class="dk-shade"></i></div>`;
+          return `<div class="deck-card ${cls}" onclick="setDeck(${idx})"><i class="dk-fill" style="--ph:url(&quot;${esc(String(TW.safeSrc(src)).replace(/"/g, "%22"))}&quot;)"></i><img src="${esc(TW.safeSrc(src))}" alt="Album ảnh ${idx + 1}" draggable="false" loading="lazy" decoding="async" style="transform:${tr}" /><i class="dk-shade"></i></div>`;
         }).join("");
         Array.from(vp.children).forEach((card, idx) => {
           applyCoverflow(card, deckOffset(idx, activeSlide, total), false);
