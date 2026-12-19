@@ -14,6 +14,7 @@
       var m = (q.get("mau") || "").trim();
       if (!id || q.get("demo") === "1" || !ok.test(t)) t = ok.test(m) ? m : t;
       document.documentElement.setAttribute("data-tpl", ok.test(t) ? t : "mau-1");
+      if (q.get("thumb") === "1") document.documentElement.classList.add("thumb");
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -386,7 +387,7 @@
     }
     .polaroid-card { background: #ffffff; padding: 9px 9px 28px; box-shadow: 0 14px 28px rgba(74, 61, 53, 0.14); transform: rotate(-3.2deg); }
     .polaroid-frame-crop { width: 100%; aspect-ratio: 3 / 4.25; overflow: hidden; position: relative; background: #efe8de; display: flex; align-items: center; justify-content: center; }
-    .polaroid-frame-crop img { width: 100%; height: 100%; object-fit: contain; display: block; transform-origin: center center; }
+    .polaroid-frame-crop img { width: 100%; height: 100%; object-fit: cover; display: block; transform-origin: center center; }
 
     .hero-edit-chips { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
     .edit-photo-chip {
@@ -933,7 +934,7 @@
     @keyframes coverSwayTL { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(3.2deg); } }
     @keyframes coverSwayBR { 0%, 100% { transform: rotate(2deg); } 50% { transform: rotate(-3.2deg); } }
     @media (prefers-reduced-motion: reduce) { .cover-branch { animation: none; } }
-    /* Bìa: ẩn chữ mẫu cho tới khi tải xong thông tin thật (tránh hiện tên "Hoàng Nam & Thảo Vy" rồi mới đổi) */
+    /* Bìa: ẩn chữ mẫu cho tới khi tải xong thông tin thật (tránh hiện tên "Mạnh Hùng & Vũ Hiền" rồi mới đổi) */
     .cover-splash.cover-pending .cover-card-shell > :not(.cover-branch) { visibility: hidden; }
     .cover-splash.cover-pending .cover-card-shell::after {
       content: ""; position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; z-index: 4;
@@ -1070,6 +1071,10 @@
     .gl-row button.del { border-color: transparent; color: #a33b2f; padding: 5px 7px; }
     .gl-empty { font-size: 12.5px; color: #8c7b70; text-align: center; padding: 10px 0 2px; }
     /* Bản dùng thử (khách xem) */
+    html.thumb .floating-controls, html.thumb .trial-tag, html.thumb #toast-bar, html.thumb .toast-bar, html.thumb #tw-zalo { display: none !important; }
+    html.thumb, html.thumb body { scrollbar-width: none; }
+    html.thumb ::-webkit-scrollbar { display: none; }
+    html.thumb body { pointer-events: none; }
     .trial-tag { position: fixed; left: 50%; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 66; padding: 5px 12px; border-radius: 999px; background: rgba(60,46,36,.72); color: #f6ead2; font-size: 11px; letter-spacing: .4px; white-space: nowrap; pointer-events: none; }
     html.no-brand #main-page-frame > [data-sec="credit"] { display: none !important; }
     .ck-acc-box { display: flex; align-items: center; gap: 10px; margin-top: 10px; padding: 10px 10px 10px 14px; border-radius: 14px; background: linear-gradient(135deg, #fbf5e8, #f4e8cf); border: 1px solid rgba(176,138,72,.45); }
@@ -1540,7 +1545,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=3" />
+  <link rel="stylesheet" href="mau-moi.css?v=4" />
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -1739,9 +1744,9 @@
 
       <div class="cover-kicker"><span>Thiệp mời đám cưới</span></div>
 
-      <div id="splash-groom" class="cover-names-serif">Hoàng Nam</div>
+      <div id="splash-groom" class="cover-names-serif">Mạnh Hùng</div>
       <div class="cover-amp-small">&amp;</div>
-      <div id="splash-bride" class="cover-names-serif">Thảo Vy</div>
+      <div id="splash-bride" class="cover-names-serif">Vũ Hiền</div>
 
       <div class="cover-ornament-line"><svg viewBox="0 0 150 26" aria-hidden="true">
         <g fill="none" stroke="#b99350" stroke-width=".9" stroke-linecap="round">
@@ -1786,8 +1791,8 @@
         var Y = parseInt(p[0], 10) || 2026, M = parseInt(p[1], 10) || 1, D = parseInt(p[2], 10) || 3;
         var note = String(c.coverNote || "Trân trọng kính mời").trim();
         var guest = qs.get("demo") === "1" ? "" : ((qs.get("khach") || "").trim() || String(c.guest || "").trim());
-        setText("splash-groom", shortName(c.groom) || "Hoàng Nam");
-        setText("splash-bride", shortName(c.bride) || "Thảo Vy");
+        setText("splash-groom", shortName(c.groom) || "Mạnh Hùng");
+        setText("splash-bride", shortName(c.bride) || "Vũ Hiền");
         setText("splash-date", (D < 10 ? "0" : "") + D + " tháng " + (M < 10 ? "0" : "") + M + ", " + Y);
         if (c.coverPhoto && /^https?:/.test(c.coverPhoto)) document.documentElement.style.setProperty("--cover-photo", 'url("' + String(c.coverPhoto).replace(/"/g, "%22") + '")');
         if (c.templateId && /^mau-([1-9]|1[0-5])$/.test(c.templateId)) document.documentElement.setAttribute("data-tpl", c.templateId);
@@ -1833,7 +1838,7 @@
     <header class="hero-section" data-sec="hero">
       <div class="tpl-hang tpl-hang-hero" aria-hidden="true"><span class="h1"></span><span class="h2"></span></div>
       <div class="hero-kicker"><span>Thiệp mời đám cưới</span></div>
-      <h1 id="top-couple-title" class="couple-title">Hoàng Nam &amp; Thảo Vy</h1>
+      <h1 id="top-couple-title" class="couple-title">Mạnh Hùng &amp; Vũ Hiền</h1>
       <div class="hero-date-row">
         <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="5" width="22" height="20" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 11h22" stroke="currentColor" stroke-width="1.6"/><path d="M9 3v4.5M19 3v4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><g fill="currentColor"><circle cx="9" cy="15" r="1.2"/><circle cx="14" cy="15" r="1.2"/><circle cx="19" cy="15" r="1.2"/><circle cx="9" cy="20" r="1.2"/><circle cx="14" cy="20" r="1.2"/></g></svg>
         <span id="top-cover-sub" class="cover-sub-line">03 tháng 01, 2026</span>
@@ -2357,6 +2362,7 @@
     const PLAN_RANK = { le: 1, studio: 1, caocap: 2, vip: 3 };
     const trialActive = () => cardStatus !== "paid" && !!cardTrialUntil && cardTrialUntil > new Date();
     const fmtWhen = (d) => `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")} ngày ${d.getDate()}/${d.getMonth() + 1}`;
+    const IS_THUMB = document.documentElement.classList.contains("thumb");   // khung xem trước tự chạy trên trang chủ
     let isDemoView = false;      // đang xem thiệp mẫu (không có id, hoặc thiệp quảng bá)
     let isShowcaseView = false;  // thiệp thật admin chọn làm mẫu quảng bá
 
@@ -2489,8 +2495,8 @@
       cardId: "",
       templateId: "mau-1",
       theme: "warm",
-      groom: "Nguyễn Hoàng Nam",
-      bride: "Trần Thảo Vy",
+      groom: "Nguyễn Mạnh Hùng",
+      bride: "Trần Vũ Hiền",
       guest: "",
       coverNote: "Trân trọng kính mời",
       date: "2026-01-03",
@@ -2827,9 +2833,11 @@
         heart.classList.add("twinkle-on-open");
       }
       spawnGoldenLeavesOnOpen(tplId());
-      playOpenSfxById(currentCfg.openSfxId);
-      const track = resolveTrackByIdOrFile(currentCfg.musicId, currentCfg.musicFile);
-      if (track.file) syncMusicSource(track, true);
+      if (!IS_THUMB) {
+        playOpenSfxById(currentCfg.openSfxId);
+        const track = resolveTrackByIdOrFile(currentCfg.musicId, currentCfg.musicFile);
+        if (track.file) syncMusicSource(track, true);
+      }
 
       clearTimeout(splashTimers[0]); clearTimeout(splashTimers[1]); clearTimeout(splashTimers[2]);
       const T = tplId();
@@ -3002,7 +3010,7 @@
     }
 
     function formatCoupleHeading(groom, bride) {
-      return `Wedding Invitation — ${(groom || "Nguyễn Hoàng Nam").trim()} & ${(bride || "Trần Thảo Vy").trim()}`;
+      return `Wedding Invitation — ${(groom || "Nguyễn Mạnh Hùng").trim()} & ${(bride || "Trần Vũ Hiền").trim()}`;
     }
 
     // ===== Giữ ảnh luôn lấp đầy khung (không lộ góc trống) =====
@@ -3029,7 +3037,22 @@
       const my = Math.max(0, ((g.rh * c.scale - g.fh) / 2 / g.fh) * 100);
       c.x = Math.round(Math.max(-mx, Math.min(mx, c.x)) * 10) / 10;
       c.y = Math.round(Math.max(-my, Math.min(my, c.y)) * 10) / 10;
+      c.v = 2;
       return c;
+    }
+    // Ảnh bìa trong thiệp: trước đây tính theo "hiện trọn ảnh" (v1), nay tính theo "lấp đầy khung" (v2) → đổi số cũ sang mới, giữ nguyên phần ảnh khách đã căn
+    function normHeroCrop(img, crop) {
+      if (!crop || crop.v === 2) return crop;
+      const s = Number(crop.scale) || 1, x = Number(crop.x) || 0, y = Number(crop.y) || 0;
+      const g = coverGeometry(img);
+      if (Math.abs(s - 1) < 0.001 && !x && !y) {
+        // Chưa căn tay: ưu tiên phần trên ảnh (nơi thường có khuôn mặt) khi khung thấp hơn ảnh
+        if (!g) return { scale: 1, x: 0, y: 0, v: 2 };
+        const rhf = g.rh / g.fh, my = Math.max(0, (rhf - 1) / 2 * 100);
+        return { scale: 1, x: 0, y: Math.round(Math.min(my, (0.5 - 0.38) * rhf * 100) * 10) / 10, v: 2 };
+      }
+      if (!g) return crop;
+      return { scale: Number((s * g.fit).toFixed(3)), x, y, v: 2 };
     }
     function refitImgTransform(img, crop) {
       if (!img) return;
@@ -3037,6 +3060,51 @@
       if (img.complete && img.naturalWidth) apply();
       else img.addEventListener("load", apply, { once: true });
     }
+
+    // ===== Ảnh trên BÌA lấy đúng phần ảnh (vị trí & độ phóng) mà khách đã căn ở khung ảnh trong thiệp =====
+    let coverSyncSeq = 0;
+    function syncCoverPhotos() {
+      const cfg = currentCfg || {};
+      const src = cfg.coverPhoto || SAMPLE_PHOTOS[0];
+      const els = [...document.querySelectorAll("#cover-splash .tpl-seal span, #cover-splash .splash-photo")].filter((el) => {
+        const bg = getComputedStyle(el).backgroundImage || "";
+        return bg.startsWith("url(") && !/\.svg/.test(bg.slice(0, 300)) && el.offsetWidth > 0;
+      });
+      if (!els.length) return;
+      const seq = ++coverSyncSeq;
+      const im = new Image();
+      im.onload = () => {
+        if (seq !== coverSyncSeq || !im.naturalWidth) return;
+        const r = im.naturalWidth / im.naturalHeight;
+        // Tỉ lệ khung ảnh trong thiệp của mẫu đang dùng
+        const frame = document.querySelector(".polaroid-frame-crop");
+        let f = 4 / 5;
+        if (frame) {
+          const ar = String(getComputedStyle(frame).aspectRatio || "").split("/").map((v) => parseFloat(v));
+          if (ar[0] > 0) f = ar.length > 1 && ar[1] > 0 ? ar[0] / ar[1] : ar[0];
+          else if (frame.offsetWidth && frame.offsetHeight) f = frame.offsetWidth / frame.offsetHeight;
+        }
+        const rwf = r >= f ? r / f : 1, rhf = r >= f ? 1 : f / r;   // kích thước ảnh so với khung (đã lấp đầy)
+        const c = cfg.coverCrop || {};
+        let sc = Number(c.scale) || 1;
+        if (c.v !== 2 && (Math.abs(sc - 1) > 0.001 || c.x || c.y)) sc *= Math.min(1 / rwf, 1 / rhf);   // số căn ảnh kiểu cũ
+        sc = Math.min(2.8, Math.max(1, sc));
+        const mx = Math.max(0, (rwf * sc - 1) / 2 * 100), my = Math.max(0, (rhf * sc - 1) / 2 * 100);
+        const x = Math.max(-mx, Math.min(mx, Number(c.x) || 0)), y = Math.max(-my, Math.min(my, Number(c.y) || 0));
+        const fx = 0.5 - (x / 100) / (sc * rwf), fy = 0.5 - (y / 100) / (sc * rhf);   // tâm phần ảnh đang thấy
+        els.forEach((el) => {
+          const bw = el.offsetWidth, bh = el.offsetHeight;
+          if (!bw || !bh) return;
+          const base = Math.max(bw / im.naturalWidth, bh / im.naturalHeight) * sc;
+          const W = im.naturalWidth * base, H = im.naturalHeight * base;
+          const L = Math.max(bw - W, Math.min(0, bw / 2 - W * fx)), T = Math.max(bh - H, Math.min(0, bh / 2 - H * fy));
+          el.style.backgroundSize = `${W.toFixed(1)}px ${H.toFixed(1)}px, cover`;
+          el.style.backgroundPosition = `${L.toFixed(1)}px ${T.toFixed(1)}px, center`;
+        });
+      };
+      im.src = src;
+    }
+    window.addEventListener("resize", () => { clearTimeout(window.__csT); window.__csT = setTimeout(syncCoverPhotos, 200); });
 
     function formatCropTransform(crop) {
       const c = crop || { scale: 1, x: 0, y: 0 };
@@ -3104,6 +3172,11 @@
       if (photo) document.documentElement.style.setProperty("--cover-photo", `url("${photo.replace(/"/g, "%22")}")`);
       try { if (cfg && cfg.cardId) localStorage.setItem("tw_tpl_" + cfg.cardId, id); } catch (_) {}
       if (changed && window.__relayoutBranches) window.__relayoutBranches();
+      if (changed) requestAnimationFrame(() => {
+        const hi = document.getElementById("cover-polaroid-img");
+        if (hi && currentCfg && currentCfg.coverCrop && currentCfg.coverCrop.v === 2) refitImgTransform(hi, currentCfg.coverCrop);
+      });
+      if (currentCfg) requestAnimationFrame(syncCoverPhotos);
     }
 
     function renderAll(CFG, GUEST_NAME) {
@@ -3133,12 +3206,12 @@
       const mmLabel = String(MM).padStart(2, "0");
       const noteText = (CFG.coverNote || "Trân trọng kính mời").trim();
 
-      document.getElementById("splash-groom").textContent = shortPair(CFG.groom) || "Hoàng Nam";
+      document.getElementById("splash-groom").textContent = shortPair(CFG.groom) || "Mạnh Hùng";
       // Chữ lồng (monogram) 2 chữ cái đầu tên — dùng cho các mẫu có con dấu tên trên bìa
       const ini = (n) => { const w = String(n || "").trim().split(/\s+/).filter(Boolean); return (w[w.length - 1] || "").charAt(0).toUpperCase(); };
       const sealSpan = document.querySelector("#cover-splash .tpl-seal span");
       if (sealSpan) sealSpan.dataset.mono = (ini(CFG.groom) || "H") + "&" + (ini(CFG.bride) || "V");
-      document.getElementById("splash-bride").textContent = shortPair(CFG.bride) || "Thảo Vy";
+      document.getElementById("splash-bride").textContent = shortPair(CFG.bride) || "Vũ Hiền";
       document.getElementById("splash-date").textContent = `${ddLabel} tháng ${mmLabel}, ${YY}`;
       const sgEl = document.getElementById("splash-guest");
       sgEl.textContent = noteText;
@@ -3159,7 +3232,14 @@
 
       const coverImg = document.getElementById("cover-polaroid-img");
       coverImg.src = CFG.coverPhoto || SAMPLE_PHOTOS[0];
-      refitImgTransform(coverImg, CFG.coverCrop);
+      const fitHero = () => {
+        const n = normHeroCrop(coverImg, CFG.coverCrop);
+        if (n && n.v === 2) CFG.coverCrop = n;
+        coverImg.style.transform = formatCropTransform(clampCropToImage(coverImg, n));
+        syncCoverPhotos();
+      };
+      if (coverImg.complete && coverImg.naturalWidth) fitHero();
+      else coverImg.addEventListener("load", fitHero, { once: true });
 
       // Thiệp thật bỏ trống thông tin bố mẹ thì để trống, không hiện tên mẫu
       const sampleOk = (isDemoView && !isShowcaseView) || !CFG.cardId;
@@ -3526,10 +3606,16 @@
         if (target === "cover") {
           currentCfg.coverPhoto = dataUrl;
           currentCfg.coverCrop = { scale: 1, x: 0, y: 0 };
+          document.documentElement.style.setProperty("--cover-photo", `url("${dataUrl}")`);
           const coverImg = document.getElementById("cover-polaroid-img");
           if (coverImg) {
             coverImg.src = dataUrl;
-            refitImgTransform(coverImg, currentCfg.coverCrop);
+            const fitNew = () => {
+              currentCfg.coverCrop = normHeroCrop(coverImg, currentCfg.coverCrop) || currentCfg.coverCrop;
+              coverImg.style.transform = formatCropTransform(clampCropToImage(coverImg, currentCfg.coverCrop));
+              syncCoverPhotos();
+            };
+            if (coverImg.complete && coverImg.naturalWidth && coverImg.src === dataUrl) fitNew(); else coverImg.addEventListener("load", fitNew, { once: true });
           }
           showFrameGestureHint(document.querySelector(".polaroid-frame-crop"));
           showToastBar("Đã thay ảnh bìa mới");
@@ -3570,7 +3656,7 @@
         attachDirectDrag(
           coverImg,
           () => currentCfg.coverCrop || { scale: 1, x: 0, y: 0 },
-          (nextCrop) => { currentCfg.coverCrop = nextCrop; },
+          (nextCrop) => { currentCfg.coverCrop = nextCrop; syncCoverPhotos(); },
           () => {
             persistStateNow(currentCfg);
             syncCardToServer(currentCfg);
@@ -3965,7 +4051,7 @@
         if (now > manualUserHoldUntil) {
           const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
           if (maxScroll > 0 && window.scrollY < maxScroll - 2) {
-            window.scrollBy(0, (dt * 24) / 1000);
+            window.scrollBy(0, (dt * (IS_THUMB ? 95 : 24)) / 1000);
           }
         }
         autoScrollRaf = requestAnimationFrame(tick);
@@ -4034,7 +4120,7 @@
         y: parseInt(document.getElementById("crop-y-inp").value || "0", 10)
       };
       if (cropTargetType === "cover") {
-        currentCfg.coverCrop = nextCrop;
+        currentCfg.coverCrop = nextCrop; syncCoverPhotos();
         document.getElementById("cover-polaroid-img").style.transform = formatCropTransform(nextCrop);
       } else {
         if (!Array.isArray(currentCfg.albumCrops)) currentCfg.albumCrops = [];
@@ -4239,6 +4325,7 @@
       isOpeningSplash = false;
       resetTextReveal(false);
       sp.classList.remove("opening", "hidden", "cover-pending");
+      requestAnimationFrame(syncCoverPhotos);
       const hh = document.getElementById("splash-heart"); if (hh) hh.classList.remove("twinkle-on-open");
       document.documentElement.classList.add("cover-lock");
     }
@@ -5401,7 +5488,7 @@
       const isShowcase = viewOnly && !!cardIdFromUrl && qs.get("demo") === "1";
       isDemoView = viewOnly && (!cardIdFromUrl || isShowcase);
       isShowcaseView = isShowcase;
-      if (isDemoView) {
+      if (isDemoView && !IS_THUMB) {
         const back = document.createElement("a");
         back.href = "index.html";
         back.textContent = "←"; back.setAttribute("aria-label", "Quay lại chọn mẫu");
@@ -5518,7 +5605,23 @@
         } catch (_) {}
       }
       bindDirectPhotoDragging();
+      if (IS_THUMB) startThumbLoop();
     })();
+
+    // Khung xem trước trên trang chủ: bìa → mở thiệp → trượt xem → quay lại bìa, lặp lại
+    function startThumbLoop() {
+      const cycle = () => setTimeout(() => {
+        openWeddingCard();
+        setTimeout(() => {
+          if (autoScrollRaf) cancelAnimationFrame(autoScrollRaf);
+          autoScrollRaf = null;
+          window.scrollTo(0, 0);
+          showSplashAgain();
+          cycle();
+        }, 15500);
+      }, 4500);
+      cycle();
+    }
   
     // ---- Cành lá vàng: rải dọc hai bên thiệp, đung đưa theo cử động cuộn ----
     (function goldBranches() {
