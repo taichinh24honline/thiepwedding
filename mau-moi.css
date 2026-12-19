@@ -1834,3 +1834,16 @@ html[data-tpl="mau-16"] body::before, html[data-tpl="mau-16"] body::after { tran
 html[data-tpl="mau-16"] body::before { left: -46px; width: 92px; top: 30%; }
 html[data-tpl="mau-16"] body::after { right: -44px; width: 96px; top: 60%; }
 html[data-tpl="mau-16"] body::after { transform-origin: 50% 100%; }
+/* Long Phụng: chữ trong thẻ thông tin rõ hơn — nền thẻ đậm hơn, chữ sáng & dày hơn, viền bóng chữ rõ */
+html[data-tpl="mau-16"] #main-page-frame .cream-card {
+  background: url("mau/lp-mau-don-goc-br.webp") right -18px bottom -16px / 128px auto no-repeat, radial-gradient(80% 30% at 50% 0%, rgba(255, 210, 130, .14), rgba(255, 210, 130, 0) 70%), rgba(58, 0, 3, .66); }
+html[data-tpl="mau-16"] #main-page-frame .cream-card, html[data-tpl="mau-16"] #main-page-frame .cream-card :is(p, span, div, small, li, label, strong, b, td, th) { color: #fff6e0; }
+html[data-tpl="mau-16"] #main-page-frame .cream-card * { text-shadow: 0 1px 2px rgba(30, 0, 0, .9), 0 0 6px rgba(30, 0, 0, .55); }
+html[data-tpl="mau-16"] #main-page-frame .cream-card :is(small, .muted, [class*="label"], [class*="sub"], [class*="note"], [class*="lunar"], [class*="caption"], [class*="hint"]) { color: #ffe7b0; font-weight: 600; }
+html[data-tpl="mau-16"] #main-page-frame .cream-card :is(h3, h4, strong, b, [class*="time"], [class*="name"], [class*="day"]) { color: #ffe08a; }
+html[data-tpl="mau-16"] #main-page-frame .card-heading { color: #ffe08a; }
+html[data-tpl="mau-16"] #main-page-frame .calendar-panel, html[data-tpl="mau-16"] #main-page-frame .gb-item, html[data-tpl="mau-16"] #main-page-frame .gift-card-item, html[data-tpl="mau-16"] #main-page-frame .map-box { background: rgba(40, 0, 2, .5); }
+html[data-tpl="mau-16"] #main-page-frame .cream-card :is(.rsvp-pill-btn, .qr-view-btn, .cal-cell.heart-day) { color: #6a0a0e; text-shadow: none; }
+html[data-tpl="mau-16"] #main-page-frame .cream-card .rsvp-pill-btn * , html[data-tpl="mau-16"] #main-page-frame .cream-card .qr-view-btn * { color: #6a0a0e; text-shadow: none; }
+html[data-tpl="mau-16"] #main-page-frame .gb-form :is(input, textarea, select) { color: #4a1a10; text-shadow: none; }
+html[data-tpl="mau-16"] #main-page-frame .cream-card [style*="color"]:not(.rsvp-pill-btn):not(.qr-view-btn) { color: #ffe7b0 !important; }
