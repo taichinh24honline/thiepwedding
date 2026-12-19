@@ -9,7 +9,7 @@
   <script>
     // Chọn mẫu thiệp NGAY khi mở (trước khi vẽ trang): nhớ trên máy → tham số ?mau= → mặc định
     (function () {
-      var q = new URLSearchParams(location.search), id = (q.get("id") || "").trim(), ok = /^mau-[1-5]$/, t = "";
+      var q = new URLSearchParams(location.search), id = (q.get("id") || "").trim(), ok = /^mau-([1-9]|1[0-5])$/, t = "";
       try { t = localStorage.getItem("tw_tpl_" + id) || ""; } catch (e) {}
       var m = (q.get("mau") || "").trim();
       if (!id || q.get("demo") === "1" || !ok.test(t)) t = ok.test(m) ? m : t;
@@ -19,6 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Be+Vietnam+Pro:wght@400;500;600;700&family=Great+Vibes&family=Dancing+Script:wght@500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;0,600;1,400&family=Allura&family=Josefin+Sans:wght@300;400;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-outer: #efe8de;
@@ -1367,7 +1368,7 @@
     html[data-tpl="mau-5"] #main-page-frame .card-heading::before { content: counter(sec, decimal-leading-zero); display: block; font-family: 'Playfair Display', serif; font-weight: 400;
       font-size: 44px; letter-spacing: 0; line-height: 1; margin-bottom: 8px; color: #111; }
     html[data-tpl="mau-5"] #main-page-frame .card-heading::after { display: none; }
-    html[data-tpl="mau-5"] #main-page-frame .card-heading[style]::before { display: none; }
+    html[data-tpl="mau-5"] #main-page-frame .card-heading[style*="margin-top"]::before { display: none; }
     html[data-tpl="mau-5"] #main-page-frame .big-couple-name, html[data-tpl="mau-5"] #main-page-frame .amp-symbol { font-family: 'Playfair Display', serif; font-weight: 400; color: #111; text-shadow: none; }
     html[data-tpl="mau-5"] #main-page-frame .big-couple-name { font-size: clamp(24px, 7vw, 30px); text-transform: uppercase; letter-spacing: 2px; }
     html[data-tpl="mau-5"] #main-page-frame .amp-symbol { font-style: italic; font-size: 24px; color: #8a8a8a; }
@@ -1490,10 +1491,15 @@
     html[data-tpl="mau-4"] #deck-viewport .deck-card { border: 5px solid #fff; border-radius: 26px; box-shadow: 0 14px 30px rgba(194, 90, 114, .25), 0 0 0 2px #f7d3da; }
     html[data-tpl="mau-5"] #deck-viewport .deck-card { border-radius: 0; box-shadow: none; }
     html[data-tpl="mau-5"] #deck-viewport { overflow: hidden; }
+    /* Album mượt: chỉ chạy transform + opacity (GPU); bóng đổ cố định, lớp phủ tối thay cho filter */
+    #deck-viewport .deck-card { will-change: transform, opacity; backface-visibility: hidden; -webkit-backface-visibility: hidden; transform-style: flat; }
+    #deck-viewport .deck-card .dk-shade { position: absolute; inset: 0; border-radius: inherit; background: #000; opacity: 0; transition: opacity .6s ease; pointer-events: none; }
+    #deck-viewport .deck-card img { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    #main-page-frame #deck-viewport .deck-card, #main-page-frame #deck-viewport .deck-card.active { transition-property: transform, opacity; }
     /* Thanh Lịch: album vòng 3D như mẫu */
     html[data-tpl="mau-1"] #deck-viewport { height: 290px; perspective: 700px; perspective-origin: 50% 50%; }
-    html[data-tpl="mau-1"] #deck-viewport .deck-card { width: min(206px, 52vw); aspect-ratio: 5 / 6; border-radius: 14px; box-shadow: 0 16px 30px rgba(60, 40, 20, .28);
-      transition: transform .75s cubic-bezier(.33, .9, .3, 1), opacity .6s ease, filter .6s ease; }
+    html[data-tpl="mau-1"] #deck-viewport .deck-card, html[data-tpl="mau-1"] #deck-viewport .deck-card.active { width: min(206px, 52vw); aspect-ratio: 5 / 6; border-radius: 14px;
+      box-shadow: 0 10px 22px rgba(60, 40, 20, .22); transition: transform .7s cubic-bezier(.33, .9, .3, 1), opacity .5s ease; }
     html[data-tpl="mau-1"] #main-page-frame .deck-dots { display: flex; margin-top: 16px; gap: 7px; }
     html[data-tpl="mau-1"] .deck-dot { width: 6px; height: 6px; background: rgba(156, 119, 66, .3); transition: width .4s ease, background .4s ease; }
     html[data-tpl="mau-1"] .deck-dot.on { width: 20px; background: linear-gradient(90deg, #d8b46a, #b48a45); }
@@ -1533,6 +1539,8 @@
     html[data-tpl="mau-5"] #main-page-frame .tx.tx-h:not(.tx-in) { clip-path: inset(97% -30px -30px -30px); transform: translateY(24px); }
   </style>
 
+  <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
+  <link rel="stylesheet" href="mau-moi.css?v=1" />
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -1782,7 +1790,7 @@
         setText("splash-bride", shortName(c.bride) || "Thảo Vy");
         setText("splash-date", (D < 10 ? "0" : "") + D + " tháng " + (M < 10 ? "0" : "") + M + ", " + Y);
         if (c.coverPhoto && /^https?:/.test(c.coverPhoto)) document.documentElement.style.setProperty("--cover-photo", 'url("' + String(c.coverPhoto).replace(/"/g, "%22") + '")');
-        if (c.templateId && /^mau-[1-5]$/.test(c.templateId)) document.documentElement.setAttribute("data-tpl", c.templateId);
+        if (c.templateId && /^mau-([1-9]|1[0-5])$/.test(c.templateId)) document.documentElement.setAttribute("data-tpl", c.templateId);
         var sg = document.getElementById("splash-guest");
         if (sg) { sg.textContent = note; if (guest) { var gs = document.createElement("span"); gs.className = "cover-guest-name"; gs.textContent = guest; sg.appendChild(gs); } }
         sp.classList.remove("cover-pending");
@@ -2652,7 +2660,12 @@
       ["mau-2", "Đỏ Song Hỷ", "linear-gradient(135deg,#c3292b,#7a0f12)"],
       ["mau-3", "Sage Hoa Lá", "linear-gradient(135deg,#eef2ea,#9fb49a)"],
       ["mau-4", "Hồng Pastel", "linear-gradient(135deg,#fdeef1,#efa6b2)"],
-      ["mau-5", "Trắng Tối Giản", "linear-gradient(135deg,#fbfaf8,#1d1d1d)"]
+      ["mau-5", "Trắng Tối Giản", "linear-gradient(135deg,#fbfaf8,#1d1d1d)"],
+      ["mau-6", "Xanh Navy Art Deco", "linear-gradient(135deg,#14213d,#c9a24f)"],
+      ["mau-7", "Thư Tay Giấy Kraft", "linear-gradient(135deg,#d9bf98,#8a6a45)"],
+      ["mau-8", "Tím Oải Hương", "linear-gradient(135deg,#f3eefa,#b49ad8)"],
+      ["mau-9", "Biển Xanh", "linear-gradient(135deg,#e6f6fa,#2f8fb0)"],
+      ["mau-10", "Đen Vàng Kim", "linear-gradient(135deg,#111,#c9a24f)"]
     ];
     function openTplModal() {
       if (isViewOnlyCard) return;
@@ -2728,16 +2741,20 @@
     // Hạt bay khi mở thiệp theo từng mẫu: Đỏ = pháo giấy đỏ vàng, Sage = lá bay theo gió, Hồng = tim bay lên, Tối giản = không
     function spawnTplBurst(T, host) {
       host.className = "golden-leaves-burst burst-" + T;
-      if (T === "mau-5") return true;
+      if (T === "mau-5" || T === "mau-7") return true;
       if (T === "mau-1") return false;
-      const N = T === "mau-2" ? 60 : T === "mau-3" ? 34 : 30;
+      const N = T === "mau-2" ? 60 : T === "mau-3" ? 34 : T === "mau-6" ? 40 : T === "mau-10" ? 46 : 30;
       const COL = T === "mau-2" ? ["#e0262a", "#f6d58a", "#c9141a", "#ffd76a", "#ff5047", "#e9b44c"]
-                : T === "mau-3" ? ["#9fb49a", "#8aa58a", "#b7c7ae", "#7f9a83", "#c6d3bd"] : ["#f4a3b3", "#e795a4", "#f7c9cf", "#d9708a", "#ffffff"];
+                : T === "mau-3" ? ["#9fb49a", "#8aa58a", "#b7c7ae", "#7f9a83", "#c6d3bd"]
+                : T === "mau-6" || T === "mau-10" ? ["#f3dc9b", "#e8c877", "#d4af5a", "#fff3cf", "#b8913d"]
+                : T === "mau-8" ? ["#c7b3e6", "#b49ad8", "#e2d6f3", "#9f86c9", "#ffffff"]
+                : T === "mau-9" ? ["rgba(255,255,255,.9)", "#d7f0f7", "#bfe6f1"]
+                : ["#f4a3b3", "#e795a4", "#f7c9cf", "#d9708a", "#ffffff"];
       for (let i = 0; i < N; i++) {
         const el = document.createElement("span");
         el.className = "tb-piece";
         el.style.setProperty("--c", COL[i % COL.length]);
-        el.style.setProperty("--d", (T === "mau-3" ? 2.2 : 1.9) + (i % 7) * 0.22 + "s");
+        el.style.setProperty("--d", (T === "mau-3" ? 2.2 : T === "mau-8" ? 3 : T === "mau-9" ? 2.6 : 1.9) + (i % 7) * 0.22 + "s");
         el.style.setProperty("--dl", ((i % 12) * 0.06).toFixed(2) + "s");
         el.style.setProperty("--x", ((i * 37) % 100) + "%");
         el.style.setProperty("--y", ((i * 53) % 90) + "%");
@@ -2808,7 +2825,7 @@
 
       clearTimeout(splashTimers[0]); clearTimeout(splashTimers[1]); clearTimeout(splashTimers[2]);
       const T = tplId();
-      const openDelay = T === "mau-2" ? 450 : T === "mau-5" ? 350 : T === "mau-4" ? 650 : 850;
+      const openDelay = T === "mau-2" ? 450 : T === "mau-5" ? 350 : T === "mau-4" ? 650 : T === "mau-7" ? 250 : T === "mau-10" ? 500 : 850;
       splashTimers[0] = setTimeout(() => {
         splash.classList.add("opening");
         startTextReveal();
@@ -3050,7 +3067,12 @@
                  leaves: ["#9fb49a", "#b7c7ae", "#8aa58a", "#c6d3bd", "#a9bfa3"] },
       "mau-4": { branches: { r: "mau/hong-hoa-1.svg", l: "mau/hong-hoa-2.svg", rw: 120, rh: 230 / 140, lw: 120, lh: 150 / 130 }, cover: { tl: "mau/hong-hoa-2.svg", br: "mau/hong-hoa-1.svg", flipTl: true },
                  leaves: ["#f4b9c2", "#f7c9cf", "#efa6b2", "#fde6e9", "#e795a4"] },
-      "mau-5": { branches: null, cover: null, leaves: null }
+      "mau-5": { branches: null, cover: null, leaves: null },
+      "mau-6": { branches: null, cover: null, leaves: ["#e8c877", "#d4af5a", "#f3dc9b", "#b8913d"] },
+      "mau-7": { branches: null, cover: null, leaves: null },
+      "mau-8": { branches: null, cover: null, leaves: ["#c7b3e6", "#b49ad8", "#e2d6f3", "#9f86c9", "#f1e9fa"] },
+      "mau-9": { branches: null, cover: null, leaves: ["#ffffff", "#d7f0f7", "#bfe6f1"] },
+      "mau-10": { branches: null, cover: null, leaves: ["#e9c97a", "#d6b25e", "#f6e2a8"] }
     };
     function tplId() { const t = document.documentElement.getAttribute("data-tpl"); return TPL_DEFS[t] ? t : "mau-1"; }
     function tplDef() { return TPL_DEFS[tplId()]; }
@@ -3099,6 +3121,10 @@
       const noteText = (CFG.coverNote || "Trân trọng kính mời").trim();
 
       document.getElementById("splash-groom").textContent = shortPair(CFG.groom) || "Hoàng Nam";
+      // Chữ lồng (monogram) 2 chữ cái đầu tên — dùng cho các mẫu có con dấu tên trên bìa
+      const ini = (n) => { const w = String(n || "").trim().split(/\s+/).filter(Boolean); return (w[w.length - 1] || "").charAt(0).toUpperCase(); };
+      const sealSpan = document.querySelector("#cover-splash .tpl-seal span");
+      if (sealSpan) sealSpan.dataset.mono = (ini(CFG.groom) || "H") + "&" + (ini(CFG.bride) || "V");
       document.getElementById("splash-bride").textContent = shortPair(CFG.bride) || "Thảo Vy";
       document.getElementById("splash-date").textContent = `${ddLabel} tháng ${mmLabel}, ${YY}`;
       const sgEl = document.getElementById("splash-guest");
@@ -3615,6 +3641,48 @@
         // Trượt phẳng kiểu tạp chí
         return { transform: `translate3d(${(o * (w + 16)).toFixed(1)}px, 0, 0)`, opacity: a > 1.6 ? "0" : "1", filter: "none", zIndex: String(100 - Math.round(a * 10)) };
       }
+      if (T === "mau-6") {
+        // Art Deco: khối lập phương xoay — mỗi ảnh là một mặt, quay 90° sang ảnh kế
+        if (a >= 1) return { transform: `translate3d(0, 0, ${(-w / 2).toFixed(1)}px) rotateY(${(sg * 90).toFixed(1)}deg) translate3d(0, 0, ${(w / 2).toFixed(1)}px)`, opacity: "0", filter: "none", zIndex: "1" };
+        return {
+          transform: `translate3d(0, 0, ${(-w / 2).toFixed(1)}px) rotateY(${(o * 90).toFixed(2)}deg) translate3d(0, 0, ${(w / 2).toFixed(1)}px)`,
+          opacity: "1", filter: `brightness(${(1 - a * 0.45).toFixed(3)})`, zIndex: String(100 - Math.round(a * 10))
+        };
+      }
+      if (T === "mau-7") {
+        // Kraft: cuộn phim — các khung ảnh nằm trên một dải phim trượt ngang
+        return {
+          transform: `translate3d(${(o * (w + 14)).toFixed(1)}px, 0, 0) scale(${(1 - Math.min(a, 1) * 0.08).toFixed(3)})`,
+          opacity: a > 2.6 ? "0" : "1", filter: `brightness(${(1 - Math.min(a, 1) * 0.35).toFixed(3)})`, zIndex: String(100 - Math.round(a * 10))
+        };
+      }
+      if (T === "mau-8") {
+        // Oải hương: ảnh polaroid kẹp trên sợi dây võng, đung đưa khi trượt
+        const c = Math.max(-2.6, Math.min(2.6, o));
+        return {
+          transform: `translate3d(${(c * w * 0.78).toFixed(1)}px, ${(c * c * 9).toFixed(1)}px, 0) rotate(${(Math.sin(c * 1.3) * 7).toFixed(2)}deg) scale(${(1 - Math.min(a, 2) * 0.1).toFixed(3)})`,
+          opacity: a > 2.4 ? "0" : "1", filter: `brightness(${(1 - Math.min(a, 2) * 0.06).toFixed(3)})`, zIndex: String(100 - Math.round(a * 10))
+        };
+      }
+      if (T === "mau-9") {
+        // Biển: đường hầm chiều sâu — ảnh sau nằm xa dần, ảnh đã xem lao về phía người xem rồi tan
+        if (o < 0) return { transform: `translate3d(0, ${(o * -18).toFixed(1)}px, ${(Math.min(a, 1) * 230).toFixed(1)}px)`, opacity: Math.max(0, 1 - a * 1.6).toFixed(2), filter: "none", zIndex: "120" };
+        const c = Math.min(o, 3.2);
+        return {
+          transform: `translate3d(${(c * 10).toFixed(1)}px, ${(-c * 26).toFixed(1)}px, ${(-c * 150).toFixed(1)}px)`,
+          opacity: o > 3.2 ? "0" : (1 - Math.max(0, c - 2) * 0.6).toFixed(2), filter: `brightness(${(1 - c * 0.12).toFixed(3)})`, zIndex: String(100 - Math.round(o * 10))
+        };
+      }
+      if (T === "mau-10") {
+        // Đen vàng kim: lật trang sách — trang đang xem lật sang trái, các trang sau xếp chồng bên dưới
+        if (o < 0) {
+          const t = Math.min(a, 1);
+          return { transform: `rotateY(${(-t * 178).toFixed(2)}deg)`, opacity: a >= 1 ? "0" : "1", filter: `brightness(${(1 - t * 0.5).toFixed(3)})`, zIndex: String(150 - Math.round(a * 10)) };
+        }
+        const c = Math.min(o, 3);
+        return { transform: `translate3d(${(c * 5).toFixed(1)}px, ${(c * 5).toFixed(1)}px, 0)`, opacity: o > 3.2 ? "0" : "1",
+                 filter: `brightness(${(1 - Math.min(o, 1) * 0.25).toFixed(3)})`, zIndex: String(100 - Math.round(o * 10)) };
+      }
       if (T === "mau-1") {
         // Thanh Lịch: vòng ảnh 3D — ảnh giữa to, 2 ảnh kế bên nép sau, 2 ảnh ngoài cùng xoay nghiêng sát mép
         const K = [ // [lệch ngang (theo bề rộng ảnh), độ sâu px, góc xoay, tỉ lệ, độ sáng]
@@ -3644,11 +3712,22 @@
       const st = coverflowStyle(o);
       const prev = card.dataset.off == null ? null : +card.dataset.off;
       // Ảnh nhảy từ mép này sang mép kia (vòng lại): đặt thẳng, không cho bay ngang qua giữa
-      const jump = prev !== null && Math.abs(o - prev) > 2.5;
+      // …và ảnh khuất hẳn (ngoài tầm nhìn cả trước lẫn sau): đặt thẳng, không tốn công chạy hiệu ứng
+      const jump = prev !== null && (Math.abs(o - prev) > 2.5 || (Math.abs(o) >= 3 && Math.abs(prev) >= 3));
       if (!animate || jump) card.style.transition = "none";
       card.style.transform = st.transform;
       card.style.opacity = st.opacity;
-      card.style.filter = st.filter;
+      // Làm tối ảnh bên cạnh bằng 1 lớp phủ (rẻ, chạy bằng GPU) thay cho filter — filter trên ảnh 3D gây giật trên iPhone
+      const mb = /brightness\(([\d.]+)\)/.exec(st.filter || "");
+      const sh = card.lastElementChild && card.lastElementChild.classList.contains("dk-shade") ? card.lastElementChild : null;
+      if (sh) sh.style.opacity = mb ? Math.max(0, Math.min(0.6, 1 - parseFloat(mb[1]))).toFixed(3) : "0";
+      card.style.filter = "";
+      // Ảnh khuất hẳn: ẩn hoàn toàn SAU khi hiệu ứng chạy xong (đỡ tốn GPU, không cắt ngang hiệu ứng)
+      clearTimeout(card._hideT);
+      if (parseFloat(st.opacity) === 0) {
+        if (!animate || jump) card.style.visibility = "hidden";
+        else card._hideT = setTimeout(() => { if (card.style.opacity === "0") card.style.visibility = "hidden"; }, 900);
+      } else card.style.visibility = "";
       card.style.zIndex = st.zIndex;
       card.style.pointerEvents = Math.abs(o) > 3.4 ? "none" : "";
       card.dataset.off = String(o);
@@ -3676,7 +3755,7 @@
         vp.innerHTML = list.map((src, idx) => {
           const cls = deckClassFor(idx, activeSlide, total);
           const tr = formatCropTransform(crops[idx]);
-          return `<div class="deck-card ${cls}" onclick="setDeck(${idx})"><img src="${esc(TW.safeSrc(src))}" alt="Album ảnh ${idx + 1}" draggable="false" loading="lazy" decoding="async" style="transform:${tr}" /></div>`;
+          return `<div class="deck-card ${cls}" onclick="setDeck(${idx})"><img src="${esc(TW.safeSrc(src))}" alt="Album ảnh ${idx + 1}" draggable="false" loading="lazy" decoding="async" style="transform:${tr}" /><i class="dk-shade"></i></div>`;
         }).join("");
         Array.from(vp.children).forEach((card, idx) => {
           applyCoverflow(card, deckOffset(idx, activeSlide, total), false);
@@ -3688,7 +3767,9 @@
           card.className = "deck-card " + deckClassFor(idx, activeSlide, total);
           applyCoverflow(card, deckOffset(idx, activeSlide, total));
           const img = card.querySelector("img");
-          if (img && !img.classList.contains("dragging")) refitImgTransform(img, crops[idx]);
+          // Chỉ căn lại ảnh khi vị trí cắt thay đổi — tránh đo lại bố cục mỗi lần chuyển ảnh (gây khựng)
+          const key = JSON.stringify(crops[idx] || null);
+          if (img && !img.classList.contains("dragging") && img.dataset.fitKey !== key) { img.dataset.fitKey = key; refitImgTransform(img, crops[idx]); }
         });
       }
       document.getElementById("deck-counter").textContent = `${activeSlide + 1}/${total}`;
@@ -3803,7 +3884,7 @@
     let albumTimer = null;
     function startAlbumAutoSlide() {
       if (albumTimer) clearInterval(albumTimer);
-      const every = tplId() === "mau-1" ? 2600 : 3000;   // Thanh Lịch: tự xoay nhanh hơn chút, như mẫu
+      const every = ({ "mau-1": 2600, "mau-6": 3200, "mau-9": 3200, "mau-10": 3600 })[tplId()] || 3000;   // Thanh Lịch: tự xoay nhanh hơn chút, như mẫu
       albumTimer = setInterval(() => {
         if (!document.hidden && !document.querySelector(".modal-bg.open") && Date.now() - deckLastUserAt > 6000) stepDeck(1, true);
       }, every);
@@ -5123,7 +5204,7 @@
       document.body.appendChild(cv);
       const ctx = cv.getContext("2d");
       if (!ctx) return;
-      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const dpr = Math.min(1.25, window.devicePixelRatio || 1);   // lá nhỏ: độ nét vừa đủ, đỡ tốn GPU (album, cuộn trang mượt hơn)
       let W = 0, H = 0;
       function resize() {
         W = window.innerWidth; H = window.innerHeight;
@@ -5154,7 +5235,7 @@
         };
       }
       const leaves = Array.from({ length: COUNT }, () => makeLeaf(true));
-      const SHAPE = () => ({ "mau-2": "confetti", "mau-3": "round", "mau-4": "heart" })[tplId()] || "leaf";
+      const SHAPE = () => ({ "mau-2": "confetti", "mau-3": "round", "mau-4": "heart", "mau-6": "diamond", "mau-8": "petal", "mau-9": "bubble", "mau-10": "dust" })[tplId()] || "leaf";
 
       function drawLeaf(l) {
         const s = l.s, shape = SHAPE();
@@ -5175,6 +5256,10 @@
           ctx.fill(); ctx.restore(); return;
         }
         if (shape === "confetti") { ctx.fillRect(-s * 0.35, -s * 0.6, s * 0.7, s * 1.2); ctx.restore(); return; }
+        if (shape === "diamond") { const k = s * 0.45; ctx.beginPath(); ctx.moveTo(0, -k); ctx.lineTo(k * 0.6, 0); ctx.lineTo(0, k); ctx.lineTo(-k * 0.6, 0); ctx.closePath(); ctx.fill(); ctx.restore(); return; }
+        if (shape === "dust") { ctx.beginPath(); ctx.arc(0, 0, s * 0.16, 0, Math.PI * 2); ctx.fill(); ctx.restore(); return; }
+        if (shape === "bubble") { ctx.globalAlpha = l.a * 0.8; ctx.strokeStyle = l.c; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(0, 0, s * 0.42, 0, Math.PI * 2); ctx.stroke(); ctx.restore(); return; }
+        if (shape === "petal") { ctx.beginPath(); ctx.ellipse(0, 0, s * 0.32, s * 0.62, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore(); return; }
         if (shape === "round") {
           ctx.beginPath(); ctx.ellipse(0, 0, s * 0.62, s * 0.5, 0, 0, Math.PI * 2); ctx.fill();
           ctx.globalAlpha = l.a * 0.5; ctx.strokeStyle = "rgba(255,255,255,0.6)"; ctx.lineWidth = 0.8;
@@ -5197,6 +5282,9 @@
 
       let last = performance.now();
       function frame(now) {
+        // Lá rơi chậm → vẽ 30 khung/giây là đủ, nhường sức cho album và cuộn trang
+        if (now - last < 30) { requestAnimationFrame(frame); return; }
+        if (document.hidden) { last = now; requestAnimationFrame(frame); return; }
         const dt = Math.min(0.05, (now - last) / 1000);
         last = now;
         ctx.clearRect(0, 0, W, H);

@@ -9,6 +9,7 @@
   <meta name="description" content="Tạo thiệp cưới online đẹp trong vài phút: ảnh cưới, nhạc nền, bản đồ, mã QR mừng cưới, xác nhận tham dự. Gửi khách bằng một đường link." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;1,400&family=Allura&family=Josefin+Sans:wght@300;400&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Be+Vietnam+Pro:wght@400;500;600;700&family=Great+Vibes&family=Dancing+Script:wght@500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
@@ -503,6 +504,60 @@
     .mini-mau-5 .mc-a { font-family: 'Playfair Display', serif; font-style: italic; font-size: 15px; opacity: .85; }
     .mini-mau-5 .mc-d { font-family: 'Montserrat', sans-serif; font-weight: 500; font-size: 10px; letter-spacing: 3px; margin-top: 10px; }
 
+    /* ---- Ảnh xem trước mẫu 6 → 10 (vẽ bằng HTML) ---- */
+    /* Vẽ ở khổ cố định 240×320 rồi thu nhỏ vừa ô (JS đặt --k) → chữ không bị vỡ trên điện thoại */
+    .tw-tpl-img .mini { inset: auto; left: 0; top: 0; width: 240px; height: 320px; transform: scale(var(--k, 1)); transform-origin: 0 0; }
+    .mini-mau-6 { background: repeating-conic-gradient(from -90deg at 50% 0%, rgba(212,175,90,.18) 0 2deg, transparent 2deg 7deg), radial-gradient(90% 60% at 50% 0%, #1d2d55, #0f1a33 75%); }
+    .mini-mau-6 .mc { width: 64%; padding: 70px 10px 18px; color: #e9cf8f; border-radius: 120px 120px 3px 3px; background: rgba(15,26,51,.92);
+      box-shadow: 0 0 0 1.5px #c9a24f, 0 0 0 5px #0f1a33, 0 0 0 6px rgba(201,162,79,.55), 0 20px 40px rgba(0,0,0,.5); }
+    .mini-mau-6 .mc-seal { display: block; position: absolute; left: 50%; top: 14px; width: 90px; height: 45px; margin-left: -45px; border-radius: 45px 45px 0 0;
+      background: repeating-conic-gradient(from -90deg at 50% 100%, #c9a24f 0 1.6deg, transparent 1.6deg 12deg);
+      -webkit-mask: radial-gradient(circle at 50% 100%, transparent 14px, #000 15px); mask: radial-gradient(circle at 50% 100%, transparent 14px, #000 15px); }
+    .mini-mau-6 .mc-k { color: #d8c08a; font-family: 'Josefin Sans', sans-serif; letter-spacing: 2.5px; }
+    .mini-mau-6 .mc-n { font-family: 'Bodoni Moda', serif; text-transform: uppercase; letter-spacing: 2px; font-size: 18px; line-height: 1.3; }
+    .mini-mau-6 .mc-a { font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 14px; color: #c9a24f; }
+    .mini-mau-6 .mc-d { font-family: 'Josefin Sans', sans-serif; font-weight: 400; font-size: 9.5px; letter-spacing: 2.5px; color: #f1e6cc; }
+    .mini-mau-7 { background: radial-gradient(120% 70% at 50% 20%, #d9bc92, #c29c6c 70%, #a98256); }
+    .mini-mau-7 .mb1 { left: 12%; right: 12%; bottom: 14%; height: 34%; border-radius: 4px; background: linear-gradient(32deg, #a37b51 50%, transparent 50.4%) left bottom / 51% 100% no-repeat,
+      linear-gradient(-32deg, #a37b51 50%, transparent 50.4%) right bottom / 51% 100% no-repeat, linear-gradient(180deg, #8f6a43, #7a5733); box-shadow: 0 16px 30px rgba(60,38,18,.4); }
+    .mini-mau-7 .mc { width: 66%; margin-top: -10%; background: repeating-linear-gradient(180deg, transparent 0 19px, rgba(122,87,51,.12) 19px 20px), #fbf5e9; border-radius: 2px;
+      transform: rotate(-1.5deg); color: #5a3d22; padding-top: 26px; box-shadow: 0 10px 22px rgba(60,38,18,.35); }
+    .mini-mau-7 .mc-seal { display: grid; place-items: center; position: absolute; left: 50%; top: -18px; width: 38px; height: 38px; margin-left: -19px; border-radius: 47% 53% 50% 50%;
+      background: radial-gradient(circle at 36% 32%, #c8453b, #8e1f1b 70%); color: #f6d6c4; font-family: 'EB Garamond', serif; font-style: italic; font-size: 12px; }
+    .mini-mau-7 .mc-seal::before { content: "N&V"; }
+    .mini-mau-7 .mc-k { color: #7a5733; font-family: 'EB Garamond', serif; font-style: italic; text-transform: none; letter-spacing: 1px; font-size: 9px; }
+    .mini-mau-7 .mc-n { font-family: 'Dancing Script', cursive; font-weight: 600; font-size: 25px; }
+    .mini-mau-7 .mc-a { font-family: 'EB Garamond', serif; font-style: italic; color: #a37b51; font-size: 15px; }
+    .mini-mau-7 .mc-d { font-family: 'EB Garamond', serif; }
+    .mini-mau-8 { background: radial-gradient(38% 26% at 12% 10%, rgba(180,154,216,.55), transparent 72%), radial-gradient(42% 28% at 92% 90%, rgba(159,134,201,.45), transparent 72%),
+      radial-gradient(30% 20% at 80% 14%, rgba(239,214,226,.6), transparent 70%), linear-gradient(180deg, #fbf9fd, #f1ebf8); }
+    .mini-mau-8 .mc { color: #5d4b82; padding-top: 6px; }
+    .mini-mau-8 .mc-seal { display: block; width: 96px; height: 120px; margin: 0 auto 8px; border-radius: 50%; border: 4px solid #fff;
+      background: url("https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=400&q=70") center / cover;
+      box-shadow: 0 0 0 1px #b49ad8, 0 0 0 7px rgba(255,255,255,.6), 0 0 0 8px rgba(180,154,216,.5); }
+    .mini-mau-8 .mc-k { color: #8a7aa6; font-family: 'Josefin Sans', sans-serif; letter-spacing: 2.5px; }
+    .mini-mau-8 .mc-n { font-family: 'Allura', cursive; font-size: 32px; }
+    .mini-mau-8 .mc-a { font-family: 'Allura', cursive; color: #b49ad8; }
+    .mini-mau-8 .mc-d { font-family: 'Josefin Sans', sans-serif; font-weight: 400; font-size: 10px; letter-spacing: 2px; }
+    .mini-mau-9 { background: radial-gradient(40% 22% at 78% 14%, rgba(255,244,214,.95), transparent 70%), linear-gradient(180deg, #dff3f8 0%, #b9e3ef 46%, #6fbcd6 70%, #2f8fb0 100%); }
+    .mini-mau-9 .mb1 { left: 0; right: 0; bottom: 0; height: 26%;
+      background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 100' preserveAspectRatio='none'><path d='M0 30 C60 10 140 10 200 30 S340 50 400 30 V100 H0Z' fill='%23ffffff' fill-opacity='.55'/><path d='M0 56 C50 40 150 40 200 56 S350 72 400 56 V100 H0Z' fill='%23f3e4c8'/></svg>") center / 100% 100% no-repeat; }
+    .mini-mau-9 .mc { margin-top: -18%; background: rgba(255,255,255,.72); border: 1px solid #fff; border-radius: 18px; color: #1f5f7a; box-shadow: 0 16px 30px rgba(31,95,122,.2); }
+    .mini-mau-9 .mc-seal { display: block; width: 26px; height: 26px; margin: 0 auto 6px; border-radius: 50%; background: radial-gradient(circle, #ffe3a3 0 44%, #f6c96b 46% 60%, transparent 62%); }
+    .mini-mau-9 .mc-k { color: #2c7393; font-family: 'Josefin Sans', sans-serif; letter-spacing: 2.5px; }
+    .mini-mau-9 .mc-n { font-family: 'Josefin Sans', sans-serif; font-weight: 300; text-transform: uppercase; letter-spacing: 3px; font-size: 17px; line-height: 1.3; }
+    .mini-mau-9 .mc-a { font-family: 'Allura', cursive; color: #2f8fb0; font-size: 22px; }
+    .mini-mau-9 .mc-d { font-family: 'Josefin Sans', sans-serif; font-weight: 400; font-size: 10px; letter-spacing: 2px; }
+    .mini-mau-10 { background: radial-gradient(70% 50% at 50% 38%, #26211a, #0b0b0b 75%); }
+    .mini-mau-10 .mc { width: 68%; border: 1px solid #c9a24f; box-shadow: 0 0 0 4px #0b0b0b, 0 0 0 5px rgba(201,162,79,.5); color: #e9cf8f; }
+    .mini-mau-10 .mc-seal { display: grid; place-items: center; width: 58px; height: 58px; margin: 0 auto 10px; border-radius: 50%; border: 1.5px solid #c9a24f;
+      box-shadow: inset 0 0 0 4px #0b0b0b, inset 0 0 0 5px rgba(201,162,79,.5); font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 17px; color: #e9cf8f; }
+    .mini-mau-10 .mc-seal::before { content: "N&V"; }
+    .mini-mau-10 .mc-k { color: #bfae86; font-family: 'Josefin Sans', sans-serif; letter-spacing: 3px; }
+    .mini-mau-10 .mc-n { font-family: 'Cormorant Garamond', serif; text-transform: uppercase; letter-spacing: 3px; font-size: 18px; line-height: 1.3; }
+    .mini-mau-10 .mc-a { font-family: 'Cormorant Garamond', serif; font-style: italic; color: #c9a24f; font-size: 16px; }
+    .mini-mau-10 .mc-d { font-family: 'Josefin Sans', sans-serif; font-weight: 400; font-size: 9.5px; letter-spacing: 2.5px; color: #efe4c8; }
+
     /* =====================================================================
        GIAO DIỆN MỚI — tông đỏ rượu & hồng phấn (theo mẫu ThiepWedding)
        ===================================================================== */
@@ -608,7 +663,7 @@
     .tw-tpl-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
     .tw-tpl { background: #fffaf9; border-radius: 16px; overflow: hidden; box-shadow: 0 12px 28px rgba(110, 21, 49, .1); display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s; }
     .tw-tpl:hover { transform: translateY(-3px); box-shadow: 0 18px 36px rgba(110, 21, 49, .16); }
-    .tw-tpl-img { display: block; aspect-ratio: 3 / 4; overflow: hidden; background: var(--blush-2); }
+    .tw-tpl-img { display: block; position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: var(--blush-2); }
     .tw-tpl-img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; display: block; }
     .tw-tpl-body { padding: 10px 10px 12px; text-align: center; display: flex; flex-direction: column; gap: 2px; flex: 1; }
     .tw-tpl-body b { font-size: 16px; color: #3d2a31; }
@@ -988,7 +1043,7 @@
         <div class="tw-hero-photo"><img src="mau/tc-hero.webp" alt="Cô dâu chú rể" width="494" height="350" fetchpriority="high" /></div>
       </div>
       <div class="tw-stats">
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M8 7h8M8 11h8M8 15h5"/></svg><b id="tw-stat-tpl">5 mẫu</b><span>Mẫu thiệp đẹp</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M8 7h8M8 11h8M8 15h5"/></svg><b id="tw-stat-tpl">10 mẫu</b><span>Mẫu thiệp đẹp</span></div>
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H8a2.5 2.5 0 1 1 0-5c3 0 4 5 4 5zM12 7h4a2.5 2.5 0 1 0 0-5c-3 0-4 5-4 5z"/></svg><b>3 ngày</b><span>Dùng thử miễn phí</span></div>
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.5"/></svg><b id="tw-stat-price">149k</b><span>Giá chỉ từ</span></div>
       </div>
@@ -1331,7 +1386,17 @@
       { id: "m4", templateId: "mau-4", target: "thiep-1.html", badge: "Mẫu 04 • Lãng Mạn", title: "Hồng Pastel",
         desc: "Hồng phấn, hoa hồng, nơ ruy băng, ảnh tròn — ngọt ngào, trẻ trung." },
       { id: "m5", templateId: "mau-5", target: "thiep-1.html", badge: "Mẫu 05 • Hiện Đại", title: "Trắng Tối Giản",
-        desc: "Ảnh cưới tràn màn hình, chữ in thanh lịch, đen trắng kiểu tạp chí — hiện đại, tinh tế." }
+        desc: "Ảnh cưới tràn màn hình, chữ in thanh lịch, đen trắng kiểu tạp chí — hiện đại, tinh tế." },
+      { id: "m6", templateId: "mau-6", target: "thiep-1.html", badge: "Mẫu 06 • Cổ Điển", title: "Xanh Navy Art Deco",
+        desc: "Cổng vòm, quạt nan vàng kiểu Gatsby, album xoay khối lập phương — sang trọng, ấn tượng." },
+      { id: "m7", templateId: "mau-7", target: "thiep-1.html", badge: "Mẫu 07 • Hoài Cổ", title: "Thư Tay Giấy Kraft",
+        desc: "Lá thư rút ra từ phong bì, dấu sáp đỏ, giấy ghi chú dán băng keo, album cuộn phim." },
+      { id: "m8", templateId: "mau-8", target: "thiep-1.html", badge: "Mẫu 08 • Mộng Mơ", title: "Tím Oải Hương",
+        desc: "Màu nước tím dịu, ảnh khung bầu dục, ảnh polaroid kẹp trên dây — nhẹ nhàng, lãng mạn." },
+      { id: "m9", templateId: "mau-9", target: "thiep-1.html", badge: "Mẫu 09 • Biển", title: "Biển Xanh",
+        desc: "Sóng biển chuyển động, thẻ trắng viền sóng, album ảnh trôi theo chiều sâu — hợp tiệc cưới biển." },
+      { id: "m10", templateId: "mau-10", target: "thiep-1.html", badge: "Mẫu 10 • Sang Trọng", title: "Đen Vàng Kim",
+        desc: "Nền đen, chữ lồng tên mạ vàng, số La Mã, album lật trang sách — đẳng cấp, tối giản." }
     ];
 
     const MUSIC_LIBRARY = [
@@ -1661,8 +1726,16 @@
       });
     }
 
-    const TPL_SHORT = { "mau-1": "Thanh Lịch", "mau-2": "Truyền Thống", "mau-3": "Tự Nhiên", "mau-4": "Lãng Mạn", "mau-5": "Tối Giản" };
-    const TPL_ORDER = ["mau-2", "mau-1", "mau-4", "mau-3", "mau-5"];
+    const TPL_SHORT = { "mau-1": "Thanh Lịch", "mau-2": "Truyền Thống", "mau-3": "Tự Nhiên", "mau-4": "Lãng Mạn", "mau-5": "Tối Giản",
+      "mau-6": "Art Deco", "mau-7": "Thư Tay", "mau-8": "Oải Hương", "mau-9": "Biển Xanh", "mau-10": "Đen Vàng" };
+    const TPL_ORDER = ["mau-2", "mau-1", "mau-4", "mau-3", "mau-5", "mau-10", "mau-6", "mau-8", "mau-7", "mau-9"];
+    // Mẫu chưa có ảnh chụp sẵn: vẽ bìa thu nhỏ bằng HTML (dùng đúng phông chữ của mẫu)
+    const TPL_HAS_IMG = { "mau-1": 1, "mau-2": 1, "mau-3": 1, "mau-4": 1, "mau-5": 1 };
+    function tplThumb(tpl) {
+      if (TPL_HAS_IMG[tpl.templateId]) return `<img src="mau/tc-${TW.esc(tpl.templateId)}.webp" alt="Mẫu thiệp ${TW.esc(tpl.title)}" loading="lazy" width="360" height="600" />`;
+      return `<div class="mini mini-${TW.esc(tpl.templateId)}" role="img" aria-label="Mẫu thiệp ${TW.esc(tpl.title)}"><span class="mb mb1"></span>
+        <div class="mc"><div class="mc-seal"></div><div class="mc-k">Thiệp mời đám cưới</div><div class="mc-n">Hoàng Nam</div><div class="mc-a">&amp;</div><div class="mc-n">Thảo Vy</div><div class="mc-d">03 · 01 · 2026</div></div></div>`;
+    }
     function renderTemplateCards() {
       const box = document.getElementById("template-cards");
       const order = TEMPLATE_LIST.map((tpl, idx) => ({ tpl, idx }))
@@ -1670,7 +1743,7 @@
       box.innerHTML = order.map(({ tpl, idx }) => `
         <article class="tw-tpl">
           <a class="tw-tpl-img" data-sample="${TW.esc(tpl.templateId)}" href="${sampleLink(tpl)}" aria-label="Xem mẫu ${TW.esc(tpl.title)}">
-            <img src="mau/tc-${TW.esc(tpl.templateId)}.webp" alt="Mẫu thiệp ${TW.esc(tpl.title)}" loading="lazy" width="360" height="600" />
+            ${tplThumb(tpl)}
           </a>
           <div class="tw-tpl-body">
             <b>${TW.esc(TPL_SHORT[tpl.templateId] || tpl.title)}</b>
@@ -1684,7 +1757,12 @@
       `).join("");
       const st = document.getElementById("tw-stat-tpl");
       if (st) st.textContent = TEMPLATE_LIST.length + " mẫu";
+      fitMiniThumbs();
     }
+    function fitMiniThumbs() {
+      document.querySelectorAll(".tw-tpl-img .mini").forEach((m) => { const w = m.parentElement.clientWidth; if (w) m.style.setProperty("--k", (w / 240).toFixed(4)); });
+    }
+    window.addEventListener("resize", fitMiniThumbs);
     // Menu điện thoại
     function twMenu(open) {
       const top = document.querySelector(".tw-top");
