@@ -2079,3 +2079,31 @@ html[data-tpl="mau-16"] .wd-cd-box b { color: #ffd23f; }
 /* giữ nguyên chữ tối trên nút vàng, ô nhập & hộp hướng dẫn nền sáng */
 html[data-tpl="mau-16"] #main-page-frame .cream-card :is(.rsvp-pill-btn, .qr-view-btn, .cal-cell.heart-day), html[data-tpl="mau-16"] #main-page-frame .cream-card :is(.rsvp-pill-btn, .qr-view-btn) * { color: #6a0a0e; }
 html[data-tpl="mau-16"] #main-page-frame .gb-form :is(input, textarea, select) { color: #4a1a10; }
+
+/* ===== MẪU 16 · VÀNG NHŨ SÁNG LẤP LÁNH (sửa chữ bị đen/thâm) ===== */
+/* chữ ánh kim: không dùng bóng chữ (iPhone vẽ bóng xuyên qua chữ → đen); thay bằng viền sáng mảnh + vệt nhũ chạy */
+html[data-tpl="mau-16"] #cover-splash .cover-names-serif, html[data-tpl="mau-16"] #main-page-frame .couple-title, html[data-tpl="mau-16"] #main-page-frame .big-couple-name,
+html[data-tpl="mau-16"] #main-page-frame .card-heading {
+  background: linear-gradient(100deg, #ffd84a 0%, #fff0a0 18%, #ffcf2a 30%, #fffbe0 42%, #ffd23a 50%, #ffe680 62%, #ffc81e 75%, #fff3b8 88%, #ffd84a 100%) 0 0 / 220% 100%;
+  -webkit-background-clip: text; background-clip: text; color: #ffd84a; -webkit-text-fill-color: transparent;
+  text-shadow: none !important; filter: drop-shadow(0 1px 0 rgba(120, 40, 0, .55)) drop-shadow(0 0 6px rgba(255, 215, 90, .45));
+  animation: lpNhu 4.5s linear infinite; }
+@keyframes lpNhu { from { background-position: 0% 0; } to { background-position: -220% 0; } }
+html[data-tpl="mau-16"] #main-page-frame .card-heading * { text-shadow: none !important; }
+html[data-tpl="mau-16"] :is(#cover-splash .cover-amp-small, #main-page-frame .couple-title .amp-gold, #main-page-frame .amp-symbol) { color: #ffe066; -webkit-text-fill-color: #ffe066; text-shadow: 0 0 8px rgba(255, 215, 90, .55), 0 1px 1px rgba(110, 30, 0, .5) !important; }
+/* chữ thường: vàng sáng tươi, bóng mảnh nhẹ (không còn viền đen dày làm vàng bị thâm) */
+html[data-tpl="mau-16"] #cover-splash :is(.cover-kicker, .cover-date-label, .cover-date-row, .cover-invite-label, .cover-guest-name),
+html[data-tpl="mau-16"] #main-page-frame :is(.hero-kicker span, .hero-date-row, .hero-invite, .guest-tag, .site-credit) { color: #ffe066; text-shadow: 0 1px 1px rgba(110, 20, 0, .55), 0 0 8px rgba(255, 210, 80, .35); }
+html[data-tpl="mau-16"] #main-page-frame .cream-card * { text-shadow: 0 1px 1px rgba(110, 20, 0, .5), 0 0 6px rgba(255, 210, 80, .25); }
+html[data-tpl="mau-16"] #main-page-frame .cream-card, html[data-tpl="mau-16"] #main-page-frame .cream-card :is(p, span, div, small, li, label, strong, b, td, th, a:not(.rsvp-pill-btn)) { color: #ffe066; }
+html[data-tpl="mau-16"] #main-page-frame .cream-card :is(h3, h4, strong, b, [class*="time"], [class*="name"], [class*="day"], [class*="date"], .cal-month, .cal-title) { color: #ffd93d; }
+html[data-tpl="mau-16"] #main-page-frame .cream-card :is(small, .muted, [class*="label"], [class*="sub"], [class*="note"], [class*="lunar"], [class*="caption"], [class*="hint"]) { color: #ffe88a; }
+html[data-tpl="mau-16"] #main-page-frame .cream-card [style*="color"]:not(.rsvp-pill-btn):not(.qr-view-btn) { color: #ffe88a !important; }
+html[data-tpl="mau-16"] #main-page-frame .cal-cell { color: #ffe066; }
+/* tên to trong thiệp: chữ ánh kim cần tách khỏi quy tắc màu chung ở trên */
+html[data-tpl="mau-16"] #main-page-frame .cream-card .big-couple-name { color: #ffd84a; -webkit-text-fill-color: transparent; }
+/* giữ chữ tối trên nút vàng, ô nhập, hộp hướng dẫn */
+html[data-tpl="mau-16"] #main-page-frame .cream-card :is(.rsvp-pill-btn, .qr-view-btn, .cal-cell.heart-day), html[data-tpl="mau-16"] #main-page-frame .cream-card :is(.rsvp-pill-btn, .qr-view-btn) * { color: #6a0a0e; text-shadow: none; }
+html[data-tpl="mau-16"] #main-page-frame .gb-form :is(input, textarea, select) { color: #4a1a10; text-shadow: none; }
+html[data-tpl="mau-16"] #main-page-frame :is(.photo-guide-banner, .edit-photo-chip, .deck-arrow, .copy-btn), html[data-tpl="mau-16"] #main-page-frame :is(.photo-guide-banner, .edit-photo-chip, .deck-arrow, .copy-btn) * { text-shadow: none !important; }
+@media (prefers-reduced-motion: reduce) { html[data-tpl="mau-16"] :is(.cover-names-serif, .couple-title, .big-couple-name, .card-heading) { animation: none; } }
