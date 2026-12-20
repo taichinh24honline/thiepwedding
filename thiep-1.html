@@ -166,6 +166,7 @@
       animation: heartGlyphSparkle 0.55s ease-in-out infinite;
     }
 
+    .tpl-edge { display: none; }
     .golden-leaves-burst {
       position: fixed;
       top: 0;
@@ -1571,7 +1572,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=13" />
+  <link rel="stylesheet" href="mau-moi.css?v=14" />
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -1751,6 +1752,7 @@
   <audio id="bg-music-player" loop preload="metadata"></audio>
 
   <div id="golden-leaves-burst" class="golden-leaves-burst"></div>
+  <div class="tpl-edge" aria-hidden="true"><i class="e1"></i><i class="e2"></i><i class="e3"></i><i class="e4"></i><i class="e5"></i><i class="e6"></i><i class="e7"></i><i class="e8"></i><i class="e9"></i><i class="e10"></i><i class="e11"></i><i class="e12"></i></div>
   <div id="cover-splash" class="cover-splash cover-pending" role="dialog" aria-label="Bìa thiệp cưới">
     <div id="floating-petals" class="floating-petals"></div>
     <div class="splash-photo" aria-hidden="true"></div>
@@ -2786,6 +2788,45 @@
       host.className = "golden-leaves-burst burst-" + T;
       if (T === "mau-5" || T === "mau-7" || T === "mau-12") return true;
       if (T === "mau-1") return false;
+      if (T === "mau-16") {
+        // Long Phụng: hoa mẫu đơn, hoa mai, cành lá vàng bung nở từ giữa ra khắp màn hình
+        const IM = ["lp-mau-don", "lp-mai", "lp-canhla2", "lp-hoa", "lp-nuhoa", "lp-ladon", "lp-mai", "lp-capla", "lp-hoa", "lp-ladon"];
+        const bloom = document.createElement("span");
+        bloom.className = "lp-bloom";
+        host.appendChild(bloom);
+        const n = 34;
+        for (let i = 0; i < n; i++) {
+          const el = document.createElement("span");
+          const name = IM[i % IM.length];
+          el.className = "tb-flow";
+          const a = (i / n) * Math.PI * 2 + (i % 3) * 0.21;
+          const dist = 46 + (i % 5) * 9;                       // vmax
+          const big = name === "lp-mau-don" || name === "lp-nuhoa" || name === "lp-canhla2";
+          el.style.setProperty("--img", 'url("mau/' + name + '.webp")');
+          el.style.setProperty("--w", (big ? 64 + (i % 3) * 14 : name === "lp-ladon" ? 30 + (i % 3) * 6 : 34 + (i % 4) * 7) + "px");
+          el.style.setProperty("--tx", (Math.cos(a) * dist).toFixed(1) + "vmax");
+          el.style.setProperty("--ty", (Math.sin(a) * dist * 0.92 + 8).toFixed(1) + "vmax");
+          el.style.setProperty("--mx", (Math.cos(a) * dist * 0.55).toFixed(1) + "vmax");
+          el.style.setProperty("--my", (Math.sin(a) * dist * 0.5 - 4).toFixed(1) + "vmax");
+          el.style.setProperty("--r", ((i % 2 ? 1 : -1) * (90 + (i % 5) * 50)) + "deg");
+          el.style.setProperty("--s", (0.9 + (i % 4) * 0.12).toFixed(2));
+          el.style.setProperty("--d", (1.9 + (i % 6) * 0.16).toFixed(2) + "s");
+          el.style.setProperty("--dl", ((i % 8) * 0.035).toFixed(2) + "s");
+          host.appendChild(el);
+        }
+        for (let i = 0; i < 26; i++) {
+          const el = document.createElement("span");
+          el.className = "tb-spark";
+          const a = (i / 26) * Math.PI * 2 + 0.4;
+          el.style.setProperty("--tx", (Math.cos(a) * (30 + (i % 4) * 8)).toFixed(1) + "vmax");
+          el.style.setProperty("--ty", (Math.sin(a) * (30 + (i % 4) * 8)).toFixed(1) + "vmax");
+          el.style.setProperty("--d", (1.2 + (i % 5) * 0.15).toFixed(2) + "s");
+          el.style.setProperty("--dl", ((i % 6) * 0.04).toFixed(2) + "s");
+          host.appendChild(el);
+        }
+        setTimeout(() => { if (host.className.indexOf(T) > 0) host.innerHTML = ""; }, 3600);
+        return true;
+      }
       const N = T === "mau-2" || T === "mau-16" ? 60 : T === "mau-3" ? 34 : T === "mau-6" || T === "mau-20" ? 40 : T === "mau-10" || T === "mau-11" || T === "mau-17" ? 46 : 30;
       const COL = T === "mau-2" ? ["#e0262a", "#f6d58a", "#c9141a", "#ffd76a", "#ff5047", "#e9b44c"]
                 : T === "mau-3" ? ["#9fb49a", "#8aa58a", "#b7c7ae", "#7f9a83", "#c6d3bd"]

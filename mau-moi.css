@@ -1855,3 +1855,61 @@ html[data-tpl="mau-16"] #main-page-frame .cream-card * { text-shadow: 0 0 1px rg
 html[data-tpl="mau-16"] #main-page-frame .cream-card, html[data-tpl="mau-16"] #main-page-frame .cream-card :is(p, span, div, small, li, label, td, th) { font-weight: 600; }
 html[data-tpl="mau-16"] #main-page-frame .cream-card :is(.rsvp-pill-btn, .qr-view-btn, .cal-cell.heart-day), html[data-tpl="mau-16"] #main-page-frame .cream-card :is(.rsvp-pill-btn, .qr-view-btn) * { text-shadow: none; }
 html[data-tpl="mau-16"] #main-page-frame .gb-form :is(input, textarea, select) { text-shadow: none; font-weight: 400; }
+
+/* ===== MẪU 16 · BẢN 5: nền đỏ tươi mới · mở thiệp hoa lá bung nở · hoa lá nhỏ đung đưa dọc hai mép ===== */
+html[data-tpl="mau-16"] #cover-splash { background: radial-gradient(70% 50% at 50% 34%, rgba(255, 214, 130, .3), rgba(255, 214, 130, 0) 70%), url("mau/lp-nen-do.webp") center top / 100% auto repeat-y, #c30402; }
+html[data-tpl="mau-16"] #cover-splash .splash-photo { opacity: .12; }
+html[data-tpl="mau-16"] #main-page-frame { background: radial-gradient(120% 40% at 50% 0%, rgba(255, 214, 130, .22), transparent 70%), url("mau/lp-nen-do.webp") center top / 100% auto repeat-y, #c30402; }
+html[data-tpl="mau-16"] #main-page-frame .hero-section { background: radial-gradient(90% 40% at 50% 0%, rgba(255, 222, 150, .24), rgba(255, 222, 150, 0) 70%), rgba(150, 0, 4, .16); }
+html[data-tpl="mau-16"] #main-page-frame .cream-card { background: url("mau/lp-mau-don-goc-br.webp") right -18px bottom -16px / 128px auto no-repeat, radial-gradient(80% 30% at 50% 0%, rgba(255, 222, 150, .18), rgba(255, 222, 150, 0) 70%), rgba(150, 0, 4, .16); }
+html[data-tpl="mau-16"] #main-page-frame :is(.calendar-panel, .gb-item, .gift-card-item, .map-box, .gb-form) { background: rgba(140, 0, 4, .18); }
+html[data-tpl="mau-16"] #cover-splash .cover-card-shell { background: radial-gradient(90% 50% at 50% 0%, rgba(255, 222, 150, .2), rgba(255, 222, 150, 0) 70%), rgba(160, 2, 6, .5); }
+
+/* bỏ lớp loé sáng hình chữ nhật & tia sáng phóng to khi mở (gây ô vuông mờ) */
+html[data-tpl="mau-16"] #cover-splash.opening .tpl-doors::after { animation: none; opacity: 0; }
+html[data-tpl="mau-16"] #cover-splash.opening .tpl-seal::before { transform: none; opacity: 0; transition: opacity .35s ease; }
+html[data-tpl="mau-16"] #cover-splash.opening .tpl-seal::after { animation: none; opacity: 0; }
+html[data-tpl="mau-16"] #cover-splash.opening .tpl-seal { transform: scale(.4) rotate(-25deg); opacity: 0; transition: transform .7s cubic-bezier(.5, 0, .7, .4), opacity .6s ease; transition-delay: 0s; }
+html[data-tpl="mau-16"] #cover-splash.opening .cover-card-shell { transform: scale(.92); opacity: 0; transition: transform .6s ease, opacity .5s ease; transition-delay: .05s; }
+html[data-tpl="mau-16"] #cover-splash.opening { opacity: 0; transition: opacity .75s ease .5s; }
+html[data-tpl="mau-16"] #cover-splash.opening .splash-photo { opacity: 0; transition: opacity .4s ease; }
+
+/* hoa lá bung nở */
+.burst-mau-16 { z-index: 96; overflow: hidden; }
+.burst-mau-16 .lp-bloom { position: absolute; left: 50%; top: 44%; width: 150px; aspect-ratio: 380 / 401; margin: -79px 0 0 -75px; background: url("mau/lp-mau-don.webp") center / contain no-repeat;
+  filter: drop-shadow(0 0 18px rgba(255, 220, 140, .8)); animation: lpBloomC 1.5s cubic-bezier(.2, .8, .3, 1) both; }
+@keyframes lpBloomC { 0% { transform: scale(.1) rotate(-40deg); opacity: 0; } 30% { transform: scale(1.15) rotate(6deg); opacity: 1; } 55% { transform: scale(1) rotate(0); opacity: 1; } 100% { transform: scale(2.4) rotate(10deg); opacity: 0; } }
+.burst-mau-16 .tb-flow { position: absolute; left: 50%; top: 44%; width: var(--w); aspect-ratio: 1; margin: calc(var(--w) / -2) 0 0 calc(var(--w) / -2);
+  background: var(--img) center / contain no-repeat; filter: drop-shadow(0 4px 6px rgba(70, 0, 0, .45)); opacity: 0; will-change: transform, opacity;
+  animation: lpFly var(--d) cubic-bezier(.12, .75, .35, 1) calc(var(--dl) + .12s) both; }
+@keyframes lpFly { 0% { transform: translate3d(0, 0, 0) scale(.15) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  45% { transform: translate3d(var(--mx), var(--my), 0) scale(var(--s)) rotate(calc(var(--r) * .5)); opacity: 1; }
+  80% { opacity: .95; }
+  100% { transform: translate3d(var(--tx), var(--ty), 0) scale(var(--s)) rotate(var(--r)); opacity: 0; } }
+.burst-mau-16 .tb-spark { position: absolute; left: 50%; top: 44%; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: #fff3c4;
+  box-shadow: 0 0 8px 2px rgba(255, 210, 110, .9); opacity: 0; animation: lpSpark var(--d) cubic-bezier(.1, .7, .3, 1) var(--dl) both; }
+@keyframes lpSpark { 0% { transform: translate3d(0, 0, 0) scale(.4); opacity: 0; } 12% { opacity: 1; } 100% { transform: translate3d(var(--tx), var(--ty), 0) scale(1); opacity: 0; } }
+
+/* hoa lá nhỏ, mảnh, đung đưa dọc hai mép màn hình (thay hai cành to cũ) */
+html[data-tpl="mau-16"] body::before, html[data-tpl="mau-16"] body::after { content: none; display: none; }
+html[data-tpl="mau-16"] .tpl-edge { display: block; position: fixed; inset: 0; z-index: 6; pointer-events: none; overflow: hidden; transition: opacity .8s ease; }
+html[data-tpl="mau-16"].cover-lock .tpl-edge { opacity: 0; }
+html[data-tpl="mau-16"] .tpl-edge i { position: absolute; display: block; background: center / contain no-repeat; filter: drop-shadow(0 3px 4px rgba(70, 0, 0, .4)); will-change: transform;
+  animation: lpEdgeSw var(--sd, 5s) ease-in-out var(--sdl, 0s) infinite alternate; }
+html[data-tpl="mau-16"] .tpl-edge i:nth-child(odd) { left: -8px; transform-origin: 0 60%; }
+html[data-tpl="mau-16"] .tpl-edge i:nth-child(even) { right: -8px; transform-origin: 100% 60%; scale: -1 1; translate: -100% 0; }
+@keyframes lpEdgeSw { from { rotate: var(--a0, -4deg); } to { rotate: var(--a1, 6deg); } }
+html[data-tpl="mau-16"] .tpl-edge .e1 { top: 9%; width: 62px; aspect-ratio: 260 / 367; background-image: url("mau/lp-canhla.webp"); --a0: 14deg; --a1: 24deg; --sd: 4.6s; }
+html[data-tpl="mau-16"] .tpl-edge .e2 { top: 15%; width: 73px; aspect-ratio: 260 / 216; background-image: url("mau/lp-nuhoa.webp"); --a0: -8deg; --a1: 4deg; --sd: 5.4s; --sdl: -2s; }
+html[data-tpl="mau-16"] .tpl-edge .e3 { top: 27%; width: 35px; aspect-ratio: 90 / 83; left: 4px !important; background-image: url("mau/lp-mai.webp"); --a0: -20deg; --a1: 20deg; --sd: 6s; }
+html[data-tpl="mau-16"] .tpl-edge .e4 { top: 31%; width: 65px; aspect-ratio: 260 / 220; background-image: url("mau/lp-canhla2.webp"); --a0: 4deg; --a1: 14deg; --sd: 4.9s; --sdl: -1s; }
+html[data-tpl="mau-16"] .tpl-edge .e5 { top: 41%; width: 68px; aspect-ratio: 260 / 216; background-image: url("mau/lp-nuhoa.webp"); --a0: -6deg; --a1: 6deg; --sd: 5.2s; --sdl: -3s; }
+html[data-tpl="mau-16"] .tpl-edge .e6 { top: 47%; width: 35px; aspect-ratio: 90 / 83; right: 4px !important; background-image: url("mau/lp-mai.webp"); --a0: -18deg; --a1: 18deg; --sd: 6.4s; }
+html[data-tpl="mau-16"] .tpl-edge .e7 { top: 56%; width: 40px; aspect-ratio: 110 / 145; background-image: url("mau/lp-capla.webp"); --a0: 30deg; --a1: 42deg; --sd: 4.2s; --sdl: -1.5s; }
+html[data-tpl="mau-16"] .tpl-edge .e8 { top: 63%; width: 62px; aspect-ratio: 260 / 367; background-image: url("mau/lp-canhla.webp"); --a0: 8deg; --a1: 18deg; --sd: 5s; --sdl: -2.4s; }
+html[data-tpl="mau-16"] .tpl-edge .e9 { top: 71%; width: 70px; aspect-ratio: 260 / 220; background-image: url("mau/lp-canhla2.webp"); --a0: -4deg; --a1: 8deg; --sd: 5.6s; --sdl: -.8s; }
+html[data-tpl="mau-16"] .tpl-edge .e10 { top: 78%; width: 40px; aspect-ratio: 110 / 145; background-image: url("mau/lp-capla.webp"); --a0: -30deg; --a1: -18deg; --sd: 4.4s; --sdl: -3.2s; }
+html[data-tpl="mau-16"] .tpl-edge .e11 { top: 86%; width: 32px; aspect-ratio: 90 / 83; left: 6px !important; background-image: url("mau/lp-hoa.webp"); --a0: -25deg; --a1: 25deg; --sd: 7s; }
+html[data-tpl="mau-16"] .tpl-edge .e12 { top: 88%; width: 65px; aspect-ratio: 260 / 216; background-image: url("mau/lp-nuhoa.webp"); --a0: -10deg; --a1: 2deg; --sd: 5.3s; --sdl: -4s; }
+@media (prefers-reduced-motion: reduce) { html[data-tpl="mau-16"] .tpl-edge i { animation: none; } }
