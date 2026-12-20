@@ -1479,7 +1479,7 @@ html[data-tpl="mau-20"] #cover-splash { overflow: hidden;
     radial-gradient(70% 50% at 50% 10%, #2b3778, #131a40 55%, #090c20); }
 html[data-tpl="mau-20"] #cover-splash > .tpl-hang { display: block; position: absolute; left: 0; right: 0; top: 0; height: 0; z-index: 4; pointer-events: none; }
 html[data-tpl="mau-20"] #cover-splash > .tpl-hang .h1 { position: absolute; left: 50%; top: -24px; width: 230px; margin-left: -115px; aspect-ratio: 300 / 310; background: url("mau/den-chum.svg") center top / contain no-repeat;
-  transform-origin: 50% 0; animation: plSwing 5s ease-in-out infinite; filter: drop-shadow(0 0 18px rgba(255, 220, 150, .35)); }
+  transform-origin: 50% 0; animation: plSwing 5s ease-in-out infinite; }
 html[data-tpl="mau-20"] #cover-splash > .tpl-hang .h2 { display: none; }
 @keyframes plSwing { 0%, 100% { rotate: -1.6deg; } 50% { rotate: 1.6deg; } }
 html[data-tpl="mau-20"] #cover-splash .cover-card-shell { position: relative; z-index: 3; width: min(296px, 76vw); max-width: 296px; margin-top: 150px; padding: 40px 20px 32px; border-radius: 4px; border: 0; overflow: visible;
@@ -1606,12 +1606,12 @@ html[data-tpl="mau-16"] .tpl-doors .dr { right: -10%; top: 9%; width: 36%; aspec
 html[data-tpl="mau-16"] .tpl-doors .dl i { left: 150%; top: 150%; width: 70%; aspect-ratio: 320 / 135; background-image: url("mau/lp-may2.webp"); opacity: .75; animation: lpDrift 11s ease-in-out -3s infinite reverse; }
 html[data-tpl="mau-16"] .tpl-doors .dr i { right: 150%; top: 260%; width: 60%; aspect-ratio: 320 / 108; background-image: url("mau/lp-may.webp"); opacity: .7; animation: lpDrift 15s ease-in-out -8s infinite; }
 html[data-tpl="mau-16"] .tpl-doors::before { content: ""; position: absolute; left: -6%; bottom: 3%; width: 42%; aspect-ratio: 320 / 135; background: url("mau/lp-may2.webp") center / contain no-repeat;
-  filter: drop-shadow(0 4px 6px rgba(60, 0, 0, .45)); animation: lpDrift 14s ease-in-out -2s infinite; transition: transform 1.5s ease, opacity 1s ease; }
+ animation: lpDrift 14s ease-in-out -2s infinite; transition: transform 1.5s ease, opacity 1s ease; }
 @keyframes lpDrift { 0%, 100% { translate: 0 0; } 50% { translate: 26px -5px; } }
 /* dây hoa văn thắt nút ở đỉnh — tua rua đung đưa */
 html[data-tpl="mau-16"] #cover-splash > .tpl-hang { display: block; position: absolute; inset: 0; z-index: 2; pointer-events: none; }
 html[data-tpl="mau-16"] #cover-splash > .tpl-hang::before { content: ""; position: absolute; left: 50%; top: -6px; width: 76%; max-width: 330px; aspect-ratio: 520 / 286; translate: -50% 0;
-  background: url("mau/lp-day-that.webp") center top / contain no-repeat; filter: drop-shadow(0 4px 8px rgba(60, 0, 0, .55)); transform-origin: 50% 0; animation: lpSwing 4.6s ease-in-out infinite;
+  background: url("mau/lp-day-that.webp") center top / contain no-repeat; transform-origin: 50% 0; animation: lpSwing 4.6s ease-in-out infinite;
   transition: transform 1.4s cubic-bezier(.5, 0, .2, 1), opacity 1s ease; }
 @keyframes lpSwing { 0%, 100% { rotate: -1.4deg; } 50% { rotate: 1.4deg; } }
 /* rồng (trái) & phượng (phải) bay lượn chầu chữ Hỷ */
@@ -1765,7 +1765,7 @@ html[data-tpl="mau-16"] #cover-splash.opening .tpl-seal { transform: scale(1.6);
 html[data-tpl="mau-16"] #main-page-frame { background: radial-gradient(120% 40% at 50% 0%, rgba(255, 170, 90, .2), transparent 70%), url("mau/lp-nen-hy.webp") center top / 100% auto repeat-y, #a00d12; }
 html[data-tpl="mau-16"] #main-page-frame .tpl-hang-hero { overflow: visible; height: auto; bottom: auto; top: 0; z-index: 2; }
 html[data-tpl="mau-16"] #main-page-frame .tpl-hang-hero .h1 { left: -18px; top: -14px; width: 56%; aspect-ratio: 640 / 429; background-image: url("mau/lp-mau-don-goc-tl.webp"); opacity: 1; mix-blend-mode: normal;
-  animation: lpSway 7s ease-in-out infinite; transform-origin: 0 0; filter: drop-shadow(0 8px 12px rgba(50, 0, 0, .45)); }
+  animation: lpSway 7s ease-in-out infinite; transform-origin: 0 0; }
 html[data-tpl="mau-16"] #main-page-frame .tpl-hang-hero .h2 { display: none; }
 html[data-tpl="mau-16"] #main-page-frame .couple-title { font-family: 'Imperial Script', 'Great Vibes', cursive; font-weight: 400; font-size: clamp(52px, 15vw, 64px); line-height: 1.04; letter-spacing: 0;
   filter: drop-shadow(0 2px 0 rgba(110, 30, 0, .5)) drop-shadow(0 3px 8px rgba(40, 0, 0, .55)); }
@@ -1785,7 +1785,7 @@ html[data-tpl="mau-16"] #main-page-frame .hero-section { margin: 26px 4px 10px; 
   box-shadow: inset 0 0 0 1px rgba(255, 236, 180, .5), inset 0 0 26px rgba(40, 0, 0, .45), 0 0 0 2px #e8bf62, 0 0 0 6px #7a0a0e, 0 0 0 7.5px #f3d27a, 0 0 30px rgba(255, 196, 96, .3), 0 24px 48px rgba(40, 0, 0, .55); }
 html[data-tpl="mau-16"] #main-page-frame .tpl-hang-hero .h1 { left: -22px; top: -22px; width: 48%; }
 html[data-tpl="mau-16"] #main-page-frame .tpl-hang-hero .h2 { display: block; right: -22px; left: auto; top: auto; bottom: -22px; width: 46%; aspect-ratio: 640 / 467; background-image: url("mau/lp-mau-don-goc-br.webp");
-  opacity: 1; animation: lpSway 8s ease-in-out -3s infinite; transform-origin: 100% 100%; filter: drop-shadow(0 8px 12px rgba(50, 0, 0, .45)); }
+  opacity: 1; animation: lpSway 8s ease-in-out -3s infinite; transform-origin: 100% 100%; }
 html[data-tpl="mau-16"] #main-page-frame .tpl-hang-hero { inset: 0; height: auto; }
 
 /* ===== MẪU 16 · BẢN 4: rồng phượng & mây không còn bị che · thẻ trong suốt · hoa lá đung đưa hai mép ===== */
@@ -2110,7 +2110,7 @@ html[data-tpl="mau-16"] #main-page-frame :is(.photo-guide-banner, .edit-photo-ch
 
 /* Thiên Nga: bó hồng trắng (ảnh thật) dưới ảnh cô dâu chú rể, thay hình vẽ */
 html[data-tpl="mau-18"] #main-page-frame .polaroid-box::after { left: 50%; bottom: -46px; width: 300px; margin-left: -150px; aspect-ratio: 820 / 329; transform: none;
-  background: url("mau/tn-hong-trang.webp") center / contain no-repeat; filter: drop-shadow(0 6px 10px rgba(90, 100, 120, .18)); transform-origin: 50% 100%; animation: tnBloomSway 6s ease-in-out infinite; }
+  background: url("mau/tn-hong-trang.webp") center / contain no-repeat; transform-origin: 50% 100%; animation: tnBloomSway 6s ease-in-out infinite; }
 @keyframes tnBloomSway { 0%, 100% { rotate: 0deg; scale: 1; } 50% { rotate: .8deg; scale: 1.02; } }
 
 /* =====================================================================
@@ -2970,3 +2970,28 @@ html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="m
 /* bỏ vệt sáng 1px ở mép ảnh (nền sáng của khung lộ ra ở mép lẻ điểm ảnh) */
 html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"],[data-tpl="mau-26"]) #main-page-frame :is(.polaroid-frame-crop, .polaroid-card, .polaroid-box) { background: transparent !important; box-shadow: none !important; border: 0 !important; }
 html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"],[data-tpl="mau-26"]) #main-page-frame .polaroid-frame-crop::after { bottom: -1px !important; }
+
+
+/* =====================================================================
+   CHỐNG GIẬT (tất cả mẫu): bỏ các hiệu ứng bắt máy VẼ LẠI từng khung hình suốt thời gian xem
+   (ánh kim chạy trên chữ, ánh sáng lướt trên ảnh, nhấp nháy bằng bộ lọc màu…). Giữ nguyên màu vàng nhũ & hình trang trí,
+   chỉ đứng yên. Các chuyển động bằng dịch/xoay (lồng đèn đung đưa, lá rơi…) vẫn giữ vì máy xử lý nhẹ.
+   ===================================================================== */
+@keyframes lpNhu { from { opacity: 1; } to { opacity: 1; } }
+@keyframes lpShine { from { opacity: 1; } to { opacity: 1; } }
+@keyframes tnShine { from { opacity: 0; } to { opacity: 0; } }
+@keyframes plFrameGlow { from { opacity: 1; } to { opacity: 1; } }
+@keyframes tvSunGlow { from { opacity: 1; } to { opacity: 1; } }
+@keyframes tvZoom { from { opacity: 1; } to { opacity: 1; } }
+@keyframes tvFilmRun { from { opacity: 1; } to { opacity: 1; } }
+html[data-tpl="mau-20"] #main-page-frame .polaroid-frame-crop::after { animation: none !important; opacity: 0; }
+/* Chữ & ảnh hiện dần chỉ dùng mờ-rõ + dịch chuyển (máy xử lý nhẹ); bỏ kiểu "cắt hình" và "làm nhoè" khi hiện
+   vì 2 kiểu này bắt iPhone vẽ lại liên tục trong lúc cuộn → giật */
+html[data-tpl] #main-page-frame .tx, html[data-tpl] #main-page-frame .tx.tx-in, html[data-tpl] #main-page-frame .tx.tx-h:not(.tx-in) { clip-path: none !important; filter: none !important; }
+html[data-tpl="mau-12"] #main-page-frame .tx:not(.tx-in) { transform: scale(.94); }
+html[data-tpl="mau-12"] #main-page-frame .tx { transition: opacity 1s ease, transform 1.2s cubic-bezier(.22, 1, .36, 1) !important; }
+html[data-tpl="mau-5"] #main-page-frame .tx:not(.tx-in) { transform: translateX(-16px); }
+html[data-tpl="mau-5"] #main-page-frame .tx { transition: opacity 1s ease, transform 1.1s cubic-bezier(.22, 1, .36, 1) !important; }
+html[data-tpl] .album-grid .ag-item img, html[data-tpl] .album-grid .ag-item.ag-in img { clip-path: none !important; }
+html[data-tpl="mau-23"] .album-grid .ag-item, html[data-tpl="mau-25"] .album-grid .ag-item { opacity: 0; translate: 0 30px; transition: opacity .9s ease calc(var(--i) * .12s), translate 1.1s cubic-bezier(.22, 1, .36, 1) calc(var(--i) * .12s); }
+html[data-tpl="mau-23"] .album-grid .ag-item.ag-in, html[data-tpl="mau-25"] .album-grid .ag-item.ag-in { opacity: 1; translate: 0 0; }
