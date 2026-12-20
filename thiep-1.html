@@ -1570,7 +1570,7 @@
 
     /* ===== Chữ hiện dần khi lướt — MỖI MẪU MỘT KIỂU ===== */
     #main-page-frame .tx { transition-delay: var(--tx-delay, 0ms) !important; backface-visibility: hidden; }
-    #main-page-frame .tx:not(.tx-in) { will-change: transform, opacity; }
+    /* không ép mọi khối chữ thành lớp riêng (quá nhiều lớp làm iPhone giật khi cuộn) */
     html[data-tpl] #main-page-frame .tx.tx-in { opacity: 1; transform: none; filter: none; clip-path: none; }
     html[data-tpl="mau-5"] #main-page-frame .tx.tx-in { clip-path: inset(-30px -30px -30px -30px); }
     /* Mẫu 1 — Cẩm thạch: nội dung lơ lửng nổi lên êm, tiêu đề hạ xuống nhẹ và rõ dần (chỉ dùng opacity/transform → mượt) */
@@ -1593,7 +1593,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=45" />
+  <link rel="stylesheet" href="mau-moi.css?v=46" />
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -3455,6 +3455,27 @@
     };
     function tplId() { const t = document.documentElement.getAttribute("data-tpl"); return TPL_DEFS[t] ? t : "mau-1"; }
     function tplDef() { return TPL_DEFS[tplId()]; }
+    // Tràn Viền: mép trên/dưới của các khối khác màu nền tan dần vào nền chung (vẽ bằng nền, không dùng mask → nhẹ máy)
+    function tvBlendEdges() {
+      const frame = document.getElementById("main-page-frame");
+      if (!frame) return;
+      const on = /^mau-2[2-6]$/.test(tplId());
+      const pb = getComputedStyle(frame).backgroundColor;
+      const tr = pb.replace(/rgba?\(([^)]+)\)/, (m, v) => "rgba(" + v.split(",").slice(0, 3).join(",") + ",0)");
+      frame.querySelectorAll(":scope > section[data-sec], :scope > .hero-section").forEach((el) => {
+        if (el.dataset.tvEdge) { el.style.backgroundImage = ""; delete el.dataset.tvEdge; }
+        if (!on) return;
+        const cs = getComputedStyle(el), bgi = cs.backgroundImage, bgc = cs.backgroundColor;
+        const has = (bgi && bgi !== "none") || (bgc && bgc !== "rgba(0, 0, 0, 0)" && bgc !== "transparent" && bgc !== pb);
+        if (!has) return;
+        const edge = el.classList.contains("hero-section")
+          ? `linear-gradient(180deg, ${tr} 0, ${tr} calc(100% - 56px), ${pb} 100%)`
+          : `linear-gradient(180deg, ${pb} 0, ${tr} 46px, ${tr} calc(100% - 46px), ${pb} 100%)`;
+        el.style.backgroundImage = edge + (bgi && bgi !== "none" ? ", " + bgi : "");
+        el.dataset.tvEdge = "1";
+      });
+    }
+    window.addEventListener("load", () => setTimeout(tvBlendEdges, 60));
     function applyTemplate(id, cfg) {
       setTimeout(preloadOpenBurst, 300);
       id = TPL_DEFS[id] ? id : "mau-1";
@@ -3520,6 +3541,7 @@
       return { set(cfg) { target = targetOf(cfg); stop(); tick(); start(); } };
     })();
     function renderAll(CFG, GUEST_NAME) {
+      requestAnimationFrame(() => requestAnimationFrame(tvBlendEdges));
       // Thiệp nháp cũ còn ảnh mẫu cũ → đổi sang ảnh mẫu cô dâu chú rể mới
       if (CFG) {
         if (Array.isArray(CFG.albumPhotos)) CFG.albumPhotos = CFG.albumPhotos.map((u) => isOldSample(u) ? SAMPLE_PHOTOS[OLD_SAMPLE_PHOTOS.indexOf(u) % SAMPLE_PHOTOS.length] : u);
@@ -5799,7 +5821,7 @@
       const secs = document.querySelectorAll("#main-page-frame > section[data-sec]");
       const io = new IntersectionObserver((ents) => {
         ents.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("rv-in"); io.unobserve(e.target); } });
-      }, { rootMargin: "0px 0px -12% 0px" });
+      }, { rootMargin: "0px 0px 12% 0px" });          // hiện sẵn trước khi cuộn tới → không thấy khoảng trống khi lướt nhanh
       secs.forEach((el) => { el.classList.add("rv"); io.observe(el); });
     })();
 
@@ -5832,7 +5854,7 @@
           e.target.classList.add("tx-in");
           txObserver.unobserve(e.target);
         });
-      }, { rootMargin: "0px 0px -8% 0px", threshold: 0 });
+      }, { rootMargin: "0px 0px 4% 0px", threshold: 0 });
       // chờ bìa hé ra một chút rồi mới chạy phần đầu thiệp
       setTimeout(() => { if (txObserver) els.forEach((el) => txObserver.observe(el)); }, 280);
       window.addEventListener("scroll", txSweep, { passive: true });
@@ -6366,7 +6388,7 @@
       if (!/^mau-([1-9]|1[0-9]|2[0-6])$/.test(t)) return;
       var st = document.createElement("style");
       st.textContent = '.tw-make-cta{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9000;display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:999px;background:linear-gradient(135deg,#8a2a4a,#6d1f3a);color:#fff;font:700 15px/1.2 "Be Vietnam Pro",system-ui,sans-serif;text-decoration:none;white-space:nowrap;box-shadow:0 8px 24px rgba(60,10,30,.35),0 0 0 2px rgba(255,255,255,.75);opacity:0;pointer-events:none}' +
-        '.tw-make-cta.show{opacity:1;pointer-events:auto;animation:twCtaIn .6s ease 1.4s both,twCtaPulse 2.6s ease-in-out 2.2s infinite}' +
+        '.tw-make-cta.show{opacity:1;pointer-events:auto;animation:twCtaIn .6s ease 1.4s both}' +
         '.tw-make-cta:active{transform:translateX(-50%) scale(.96)}' +
         '@keyframes twCtaIn{from{opacity:0;transform:translate(-50%,20px)}to{opacity:1;transform:translateX(-50%)}}' +
         '@keyframes twCtaPulse{0%,100%{box-shadow:0 8px 24px rgba(60,10,30,.35),0 0 0 2px rgba(255,255,255,.75)}50%{box-shadow:0 8px 24px rgba(60,10,30,.35),0 0 0 6px rgba(255,255,255,.35)}}';

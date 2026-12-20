@@ -2695,7 +2695,7 @@ html[data-tpl="mau-26"] #main-page-frame .hero-section > .hero-invite { order: 5
 /* =====================================================================
    MƯỢT HƠN CHO TẤT CẢ MẪU: bỏ kiểu nảy giật, bỏ làm mờ cả khối lớn (nặng máy), đường cong chuyển động êm
    ===================================================================== */
-html[data-tpl] #main-page-frame > section.rv { filter: none !important; will-change: transform, opacity; backface-visibility: hidden; }
+html[data-tpl] #main-page-frame > section.rv { filter: none !important; }
 html[data-tpl] #main-page-frame > section.rv.rv-in { will-change: auto; }
 html[data-tpl="mau-2"] #main-page-frame > section.rv { transform: perspective(900px) rotateX(-10deg) translate3d(0, 24px, 0); transition: transform 1.1s cubic-bezier(.22, 1, .36, 1), opacity 1s ease; }
 html[data-tpl="mau-2"] #main-page-frame .tx { transform: perspective(700px) rotateX(-35deg) translate3d(0, 10px, 0); transition: opacity .9s ease, transform 1.1s cubic-bezier(.22, 1, .36, 1); }
@@ -2955,3 +2955,15 @@ html[data-tpl="mau-22"] #main-page-frame .polaroid-frame-crop::after { backgroun
 html[data-tpl="mau-23"] #main-page-frame .polaroid-frame-crop::after { background: linear-gradient(180deg, rgba(17, 17, 17, 0) 70%, rgba(17, 17, 17, .85) 92%, #111 100%) !important; }
 html[data-tpl="mau-22"] #main-page-frame .wax-seal-btn { bottom: 60px !important; }
 html[data-tpl="mau-23"] #main-page-frame .wax-seal-btn { top: auto !important; bottom: 60px !important; }
+
+/* =====================================================================
+   TRÀN VIỀN · CHỐNG GIẬT LAG
+   - bỏ "mask" trên các khối lớn (rất nặng với iPhone khi cuộn) → mép tan mờ nay vẽ bằng nền (tvBlendEdges)
+   - bỏ lớp ảnh nhoè (blur) lót sau ảnh: ảnh đã đúng tỉ lệ khung nên không cần
+   ===================================================================== */
+html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"],[data-tpl="mau-26"]) #main-page-frame > :is(section[data-sec], .hero-section) { -webkit-mask-image: none !important; mask-image: none !important; }
+html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"],[data-tpl="mau-26"]) #main-page-frame > section[data-sec] { margin-top: 0 !important; }
+html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"],[data-tpl="mau-26"]) #main-page-frame .polaroid-frame-crop::before { display: none !important; }
+html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"],[data-tpl="mau-26"]) .album-grid .ag-item .ag-fill { display: none !important; }
+html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"],[data-tpl="mau-26"]) .album-grid .ag-item { background: transparent !important; }
+html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"],[data-tpl="mau-26"]) #main-page-frame > section.rv { will-change: auto !important; }
