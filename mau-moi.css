@@ -1953,3 +1953,10 @@ html[data-tpl="mau-16"] #main-page-frame :is(.photo-guide-banner, .edit-photo-ch
 html[data-tpl="mau-16"] #main-page-frame .photo-guide-banner strong { color: #9a1418 !important; font-weight: 700; }
 html[data-tpl="mau-16"] #main-page-frame .edit-photo-chip { font-weight: 600; }
 html[data-tpl="mau-16"] #main-page-frame :is(#album-count, .deck-count, .deck-num, .deck-swipe-hint, .deck-swipe-hint *) { color: #fff1cf; text-shadow: 0 1px 1px rgba(40, 0, 0, .9); font-weight: 600; }
+
+/* ===== MẪU 16: bỏ hoạ tiết bông sen — thay bằng chữ Song Hỷ; Song Hỷ trên ảnh tách hẳn khỏi vòng ảnh ===== */
+html[data-tpl="mau-16"] #main-page-frame .polaroid-card::after { content: none; display: none; }
+html[data-tpl="mau-16"] #main-page-frame .polaroid-card::before { top: -112px; width: 92px; height: 94px; margin-left: -46px; }
+html[data-tpl="mau-16"] #main-page-frame .polaroid-box { margin-top: 104px; }
+html[data-tpl="mau-16"] #main-page-frame .card-heading::after { width: 52px; height: 53px; margin-top: 8px; background: url("mau/lp-hy.webp") center / contain no-repeat; filter: drop-shadow(0 0 8px rgba(255, 214, 120, .55)); }
+html[data-tpl="mau-16"] #cover-splash .cover-card-shell::before { width: 70px; aspect-ratio: 420 / 428; inset: auto auto -36px 50%; background: url("mau/lp-hy.webp") center / contain no-repeat; filter: drop-shadow(0 0 10px rgba(255, 214, 120, .7)); }
