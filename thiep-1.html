@@ -465,6 +465,16 @@
     .cal-cell { height: 28px; display: grid; place-items: center; border-radius: 50%; }
     .cal-cell.heart-day { background: #fbf7f0; color: #7c685a; font-size: 13px; font-weight: 700; }
 
+    /* Đếm ngược đến ngày cưới (nằm trong bảng lịch, tự theo màu của từng mẫu) */
+    .wd-countdown { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(128, 110, 90, .3); border-top-color: color-mix(in srgb, currentColor 28%, transparent); text-align: center; }
+    .wd-cd-title { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 16px; opacity: .9; margin-bottom: 10px; }
+    .wd-cd-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; max-width: 300px; margin: 0 auto; }
+    .wd-cd-box { padding: 9px 0 7px; border-radius: 12px; border: 1px solid rgba(128, 110, 90, .35); background: rgba(255, 255, 255, .08); border: 1px solid color-mix(in srgb, currentColor 35%, transparent); background: color-mix(in srgb, currentColor 7%, transparent); }
+    .wd-cd-box b { display: block; font-family: 'Cormorant Garamond', 'Playfair Display', serif; font-size: 26px; line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .wd-cd-box span { display: block; margin-top: 4px; font-size: 10.5px; letter-spacing: 1.5px; text-transform: uppercase; opacity: .8; }
+    .wd-cd-done { display: none; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 20px; font-weight: 600; }
+    .wd-countdown.done .wd-cd-row, .wd-countdown.done .wd-cd-title { display: none; }
+    .wd-countdown.done .wd-cd-done { display: block; }
     .card-footer-actions { text-align: center; margin-top: 16px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
     .add-cal-btn { background: none; border: none; font-size: 12.5px; color: #6e5e53; text-decoration: underline; cursor: pointer; font-family: inherit; }
     .rsvp-pill-btn { background: #7c685a; color: #fbf7f0; border: none; border-radius: 999px; padding: 11px 22px; font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; }
@@ -1996,6 +2006,16 @@
       <div class="calendar-panel">
         <div id="cal-heading" class="calendar-header">Tháng 01 / 2026</div>
         <div id="cal-cells" class="calendar-table"></div>
+        <div id="wd-countdown" class="wd-countdown" aria-live="off">
+          <div class="wd-cd-title">Đếm ngược đến ngày chung đôi</div>
+          <div class="wd-cd-row">
+            <div class="wd-cd-box"><b id="cd-d">00</b><span>Ngày</span></div>
+            <div class="wd-cd-box"><b id="cd-h">00</b><span>Giờ</span></div>
+            <div class="wd-cd-box"><b id="cd-m">00</b><span>Phút</span></div>
+            <div class="wd-cd-box"><b id="cd-s">00</b><span>Giây</span></div>
+          </div>
+          <div class="wd-cd-done"></div>
+        </div>
       </div>
 
       <div class="card-footer-actions">
@@ -3379,6 +3399,46 @@
       requestAnimationFrame(fitNames);
     }
 
+    // ===== Đếm ngược đến ngày cưới: lấy ngày cưới + giờ khai tiệc; chỉ chạy khi bảng lịch đang thấy trên màn hình =====
+    const wdCountdown = (() => {
+      let timer = 0, visible = true, target = 0;
+      const pad = (n) => String(n).padStart(2, "0");
+      function targetOf(cfg) {
+        const [y, m, d] = String(cfg.date || "2026-01-03").split("-").map(Number);
+        const [hh, mm] = String(cfg.time || "18:00").split(":").map(Number);
+        if (!y || !m || !d) return 0;
+        return new Date(y, m - 1, d, hh || 0, mm || 0, 0).getTime();   // giờ Việt Nam theo máy khách
+      }
+      function tick() {
+        const box = document.getElementById("wd-countdown");
+        if (!box || !target) return;
+        const now = Date.now();
+        let diff = target - now;
+        if (diff <= 0) {
+          const t = new Date(target), n = new Date(now);
+          const sameDay = t.getFullYear() === n.getFullYear() && t.getMonth() === n.getMonth() && t.getDate() === n.getDate();
+          const days = Math.floor((now - target) / 86400000);
+          box.classList.add("done");
+          box.querySelector(".wd-cd-done").textContent = sameDay ? "Hôm nay là ngày vui của chúng mình!" : `Đã về chung một nhà được ${days} ngày`;
+          stop();
+          return;
+        }
+        box.classList.remove("done");
+        const s = Math.floor(diff / 1000);
+        document.getElementById("cd-d").textContent = Math.floor(s / 86400) > 99 ? String(Math.floor(s / 86400)) : pad(Math.floor(s / 86400));
+        document.getElementById("cd-h").textContent = pad(Math.floor(s % 86400 / 3600));
+        document.getElementById("cd-m").textContent = pad(Math.floor(s % 3600 / 60));
+        document.getElementById("cd-s").textContent = pad(s % 60);
+      }
+      function stop() { clearInterval(timer); timer = 0; }
+      function start() { if (!timer && visible && !document.hidden) { tick(); timer = setInterval(tick, 1000); } }
+      document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
+      const box = document.getElementById("wd-countdown");
+      if (box && window.IntersectionObserver) {
+        new IntersectionObserver((es) => { visible = es[0].isIntersecting; visible ? start() : stop(); tick(); }, { rootMargin: "120px" }).observe(box);
+      }
+      return { set(cfg) { target = targetOf(cfg); stop(); tick(); start(); } };
+    })();
     function renderAll(CFG, GUEST_NAME) {
       currentCfg = CFG;
       applyTemplate(CFG.templateId || "mau-1", CFG);
@@ -3468,6 +3528,7 @@
       document.getElementById("party-lunar").textContent = lunarLine(CFG.lunar);
       document.getElementById("slot-welcome").textContent = CFG.welcomeTime || "17:30";
       document.getElementById("slot-party").textContent = CFG.time || "18:00";
+      wdCountdown.set(CFG);
 
       activeSlide = 0;
       renderDeck(CFG);
