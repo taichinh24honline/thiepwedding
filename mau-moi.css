@@ -2107,3 +2107,8 @@ html[data-tpl="mau-16"] #main-page-frame .cream-card :is(.rsvp-pill-btn, .qr-vie
 html[data-tpl="mau-16"] #main-page-frame .gb-form :is(input, textarea, select) { color: #4a1a10; text-shadow: none; }
 html[data-tpl="mau-16"] #main-page-frame :is(.photo-guide-banner, .edit-photo-chip, .deck-arrow, .copy-btn), html[data-tpl="mau-16"] #main-page-frame :is(.photo-guide-banner, .edit-photo-chip, .deck-arrow, .copy-btn) * { text-shadow: none !important; }
 @media (prefers-reduced-motion: reduce) { html[data-tpl="mau-16"] :is(.cover-names-serif, .couple-title, .big-couple-name, .card-heading) { animation: none; } }
+
+/* Thiên Nga: bó hồng trắng (ảnh thật) dưới ảnh cô dâu chú rể, thay hình vẽ */
+html[data-tpl="mau-18"] #main-page-frame .polaroid-box::after { left: 50%; bottom: -46px; width: 300px; margin-left: -150px; aspect-ratio: 820 / 329; transform: none;
+  background: url("mau/tn-hong-trang.webp") center / contain no-repeat; filter: drop-shadow(0 6px 10px rgba(90, 100, 120, .18)); transform-origin: 50% 100%; animation: tnBloomSway 6s ease-in-out infinite; }
+@keyframes tnBloomSway { 0%, 100% { rotate: 0deg; scale: 1; } 50% { rotate: .8deg; scale: 1.02; } }
