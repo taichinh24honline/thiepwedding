@@ -1593,7 +1593,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=44" />
+  <link rel="stylesheet" href="mau-moi.css?v=45" />
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -1899,7 +1899,7 @@
         <div class="washi-tape"></div>
         <div class="polaroid-card">
           <div class="polaroid-frame-crop">
-            <img id="cover-polaroid-img" alt="Ảnh chung cô dâu chú rể" onload="this.parentNode.style.setProperty('--ph','url(&quot;'+String(this.src).replace(/&quot;/g,'%22')+'&quot;)')" />
+            <img id="cover-polaroid-img" alt="Ảnh chung cô dâu chú rể" onload="this.parentNode.style.setProperty('--ph','url(&quot;'+String(this.src).replace(/&quot;/g,'%22')+'&quot;)'); if (this.naturalWidth) { var ar = this.naturalWidth + ' / ' + this.naturalHeight; this.parentNode.style.setProperty('--ph-ar', ar); document.documentElement.style.setProperty('--cover-ar', ar); } if (window.refitAllPhotos) setTimeout(refitAllPhotos, 30);" />
           </div>
         </div>
         <button class="wax-seal-btn" type="button" onclick="scrollToRsvp()" title="Gửi lời chúc">♥</button>

@@ -2885,3 +2885,73 @@ html[data-tpl="mau-26"] #main-page-frame .polaroid-card::after { display: none !
 html[data-tpl="mau-26"] #main-page-frame .polaroid-frame-crop { aspect-ratio: 4 / 5; }
 html[data-tpl="mau-26"] #main-page-frame .polaroid-frame-crop::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; background: linear-gradient(180deg, rgba(255, 214, 224, .18) 0%, rgba(255, 214, 224, 0) 40%, rgba(255, 247, 245, 0) 78%, #fff7f5 100%); }
 html[data-tpl="mau-26"] #main-page-frame .wax-seal-btn { right: 40px; bottom: 60px; }
+
+/* =====================================================================
+   TRÀN VIỀN · BẢN 4 — ẢNH GIỮ NGUYÊN TỈ LỆ GỐC (dọc là dọc), KHÔNG CẮT, CHỮ KHÔNG CHE MẶT, NHẸ MÁY
+   ===================================================================== */
+/* --- bìa: ảnh tràn hết bề ngang, cao đúng theo tỉ lệ ảnh gốc, tan dần vào nền ở mép dưới --- */
+html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"],[data-tpl="mau-26"]) #cover-splash .splash-photo {
+  inset: auto 0 auto 0 !important; top: var(--tv-top, 0px) !important; left: 0 !important; right: 0 !important; bottom: auto !important;
+  width: auto !important; height: auto !important; aspect-ratio: var(--cover-ar, 3 / 4) !important; margin: 0 !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  background-size: 100% auto !important; background-position: 50% 0 !important; animation: none !important; transform: none;
+  -webkit-mask-image: linear-gradient(180deg, #000 0, #000 72%, transparent 100%) !important; mask-image: linear-gradient(180deg, #000 0, #000 72%, transparent 100%) !important; }
+html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"],[data-tpl="mau-26"]) #cover-splash { align-items: flex-end !important; }
+/* chữ trên bìa luôn nằm phần dưới (không đè lên mặt) */
+html[data-tpl="mau-22"] #cover-splash::after { background: linear-gradient(180deg, rgba(8, 20, 12, 0) 45%, rgba(8, 20, 12, .55) 62%, rgba(16, 38, 26, .96) 80%, #10261a 100%) !important; }
+html[data-tpl="mau-22"] #cover-splash .cover-card-shell { padding-bottom: 5vh !important; }
+html[data-tpl="mau-23"] #cover-splash { --tv-top: 96px; }
+html[data-tpl="mau-23"] #cover-splash::after { background: linear-gradient(180deg, #111 0, #111 96px, rgba(17, 17, 17, 0) 150px, rgba(17, 17, 17, 0) 52%, rgba(17, 17, 17, .7) 72%, #111 92%) !important; }
+html[data-tpl="mau-23"] #cover-splash::before { top: auto !important; bottom: 34vh !important; }
+html[data-tpl="mau-24"] #cover-splash .splash-photo::after { background: linear-gradient(180deg, rgba(255, 196, 120, .22) 0%, rgba(255, 160, 90, 0) 45%, rgba(224, 120, 78, .5) 80%, #e0784e 100%) !important; }
+html[data-tpl="mau-24"] #cover-splash { background: linear-gradient(180deg, #f3a35f 0%, #e0784e 55%, #b4514a 78%, #4e2341 100%) !important; }
+html[data-tpl="mau-25"] #cover-splash { --tv-top: calc(8vh + 150px); }
+html[data-tpl="mau-25"] #cover-splash .cover-card-shell { padding-top: 6vh !important; }
+html[data-tpl="mau-25"] #cover-splash::after { background: linear-gradient(180deg, rgba(20, 33, 61, 0) 0%, rgba(20, 33, 61, 0) 60%, rgba(20, 33, 61, .85) 80%, #14213d 94%) !important; }
+html[data-tpl="mau-25"] #cover-splash .splash-photo { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 12%, #000 72%, transparent 100%) !important; mask-image: linear-gradient(180deg, transparent 0, #000 12%, #000 72%, transparent 100%) !important; }
+html[data-tpl="mau-26"] #cover-splash { align-items: flex-end !important; }
+html[data-tpl="mau-26"] #cover-splash .cover-card-shell { margin: 0 auto 5vh !important; }
+html[data-tpl="mau-26"] #cover-splash .splash-photo::after { background: linear-gradient(180deg, rgba(255, 214, 224, .18) 0%, rgba(255, 214, 224, 0) 45%, rgba(60, 15, 30, .45) 100%) !important; }
+html[data-tpl="mau-26"] #cover-splash::before { -webkit-mask-image: none; }
+
+/* --- ảnh chính trong thiệp: khung đúng tỉ lệ ảnh gốc → thấy trọn ảnh, không khoảng trống, không cắt --- */
+html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"],[data-tpl="mau-26"]) #main-page-frame .polaroid-frame-crop { aspect-ratio: var(--ph-ar, 3 / 4) !important; border-radius: 0 !important; }
+/* Tạp Chí: chữ chuyển xuống góc dưới phải ảnh (không che mặt) */
+html[data-tpl="mau-23"] #main-page-frame .hero-section { grid-template-rows: 1fr auto auto auto auto !important; }
+html[data-tpl="mau-23"] #main-page-frame .hero-section > .hero-kicker { grid-row: 2 !important; padding-top: 0 !important; }
+html[data-tpl="mau-23"] #main-page-frame .hero-section > .couple-title { grid-row: 3 !important; }
+html[data-tpl="mau-23"] #main-page-frame .hero-section > .hero-date-row { grid-row: 4 !important; }
+html[data-tpl="mau-23"] #main-page-frame .hero-section > .hero-invite { grid-row: 5 !important; padding-bottom: 64px !important; }
+html[data-tpl="mau-23"] #main-page-frame .polaroid-frame-crop::after { background: linear-gradient(180deg, rgba(0, 0, 0, 0) 52%, rgba(0, 0, 0, .55) 75%, rgba(0, 0, 0, .85) 100%) !important; }
+html[data-tpl="mau-23"] #main-page-frame .wax-seal-btn { top: 16px; bottom: auto !important; }
+/* Navy Vàng: ảnh nằm dưới tên, không kéo lên dưới chữ */
+html[data-tpl="mau-25"] #main-page-frame .hero-section > .polaroid-box { margin-top: 24px !important; }
+html[data-tpl="mau-25"] #main-page-frame .polaroid-frame-crop::after { background: linear-gradient(180deg, #14213d 0%, rgba(20, 33, 61, 0) 10%, rgba(20, 33, 61, 0) 85%, rgba(20, 33, 61, .7) 100%) !important; }
+
+/* --- album: mỗi ảnh hiện đúng tỉ lệ gốc, không cắt --- */
+html[data-tpl="mau-22"] #main-page-frame .album-grid { display: block !important; column-count: 2; column-gap: 6px; }
+html[data-tpl="mau-23"] #main-page-frame .album-grid { display: block !important; column-count: 2; column-gap: 4px; padding: 0 4px; }
+html[data-tpl="mau-23"] #main-page-frame .album-grid .ag-item:first-child { column-span: all; }
+html:is([data-tpl="mau-22"],[data-tpl="mau-23"]) #main-page-frame .album-grid .ag-item { break-inside: avoid; margin: 0 0 6px; aspect-ratio: auto !important; grid-column: auto !important; grid-row: auto !important; transform: none !important; }
+html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-25"],[data-tpl="mau-26"]) #main-page-frame .album-grid .ag-item img { height: auto !important; max-height: none !important; }
+html[data-tpl="mau-26"] #main-page-frame .album-grid .ag-item { aspect-ratio: auto !important; }
+html[data-tpl="mau-24"] #main-page-frame .album-grid .ag-item { flex: 0 0 auto !important; height: 60vh; aspect-ratio: auto !important; width: auto; }
+html[data-tpl="mau-24"] #main-page-frame .album-grid .ag-item img { height: 100% !important; width: auto !important; }
+
+/* --- nhẹ máy: bỏ chuyển động vẽ lại liên tục, khối nội dung chỉ hiện mờ dần (không dịch chuyển) --- */
+html[data-tpl="mau-26"] #cover-splash::before, html[data-tpl="mau-26"] #main-page-frame .hero-section > .polaroid-box::before, html[data-tpl="mau-24"] #cover-splash .cover-card-shell::before, html[data-tpl="mau-24"] #main-page-frame .hero-section > .polaroid-box::before { animation: none !important; }
+html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"],[data-tpl="mau-26"]) body.view-only-mode #main-page-frame .polaroid-frame-crop img { animation: none !important; }
+html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"],[data-tpl="mau-26"]) #main-page-frame > section.rv { transform: none !important; transition: opacity .9s ease !important; will-change: opacity; }
+/* sửa lỗi Giờ Vàng: lớp nắng phủ ảnh bị co thành dải ngang ở đầu ảnh */
+html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"],[data-tpl="mau-26"]) #main-page-frame .polaroid-frame-crop::after { height: auto !important; top: 0 !important; bottom: 0 !important; left: 0 !important; right: 0 !important; }
+/* Rừng Xanh & Tạp Chí: chữ nằm DƯỚI ảnh (chỉ gối lên phần mép ảnh đã tan mờ) → không bao giờ che mặt */
+html:is([data-tpl="mau-22"],[data-tpl="mau-23"]) #main-page-frame .hero-section { grid-template-rows: auto auto auto auto auto !important; }
+html:is([data-tpl="mau-22"],[data-tpl="mau-23"]) #main-page-frame .hero-section > .polaroid-box { grid-row: 1 !important; }
+html:is([data-tpl="mau-22"],[data-tpl="mau-23"]) #main-page-frame .hero-section > .hero-kicker { grid-row: 2 !important; margin-top: -46px !important; }
+html:is([data-tpl="mau-22"],[data-tpl="mau-23"]) #main-page-frame .hero-section > .couple-title { grid-row: 3 !important; }
+html:is([data-tpl="mau-22"],[data-tpl="mau-23"]) #main-page-frame .hero-section > .hero-date-row { grid-row: 4 !important; }
+html:is([data-tpl="mau-22"],[data-tpl="mau-23"]) #main-page-frame .hero-section > .hero-invite { grid-row: 5 !important; padding-bottom: 66px !important; }
+html[data-tpl="mau-22"] #main-page-frame .hero-section { background: #10261a; }
+html[data-tpl="mau-22"] #main-page-frame .polaroid-frame-crop::after { background: linear-gradient(180deg, rgba(16, 38, 26, 0) 70%, rgba(16, 38, 26, .85) 92%, #10261a 100%) !important; }
+html[data-tpl="mau-23"] #main-page-frame .polaroid-frame-crop::after { background: linear-gradient(180deg, rgba(17, 17, 17, 0) 70%, rgba(17, 17, 17, .85) 92%, #111 100%) !important; }
+html[data-tpl="mau-22"] #main-page-frame .wax-seal-btn { bottom: 60px !important; }
+html[data-tpl="mau-23"] #main-page-frame .wax-seal-btn { top: auto !important; bottom: 60px !important; }
