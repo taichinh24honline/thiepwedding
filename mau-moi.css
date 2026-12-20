@@ -1913,3 +1913,28 @@ html[data-tpl="mau-16"] .tpl-edge .e10 { top: 78%; width: 40px; aspect-ratio: 11
 html[data-tpl="mau-16"] .tpl-edge .e11 { top: 86%; width: 32px; aspect-ratio: 90 / 83; left: 6px !important; background-image: url("mau/lp-hoa.webp"); --a0: -25deg; --a1: 25deg; --sd: 7s; }
 html[data-tpl="mau-16"] .tpl-edge .e12 { top: 88%; width: 65px; aspect-ratio: 260 / 216; background-image: url("mau/lp-nuhoa.webp"); --a0: -10deg; --a1: 2deg; --sd: 5.3s; --sdl: -4s; }
 @media (prefers-reduced-motion: reduce) { html[data-tpl="mau-16"] .tpl-edge i { animation: none; } }
+
+/* ===== MẪU 16 · BẢN 6: mở thiệp mượt hơn · cành lá hai bên như mẫu Thanh Lịch ===== */
+/* bỏ dải hoa lá dày ở mép màn hình — thay bằng cành lá thưa, nằm trong thiệp, đung đưa theo cử động cuộn */
+html[data-tpl="mau-16"] .tpl-edge { display: none !important; }
+html[data-tpl="mau-16"] #main-page-frame .gold-branch { opacity: 1; filter: drop-shadow(0 4px 6px rgba(70, 0, 0, .35)); }
+html[data-tpl="mau-16"] #main-page-frame .gold-branch.gb-l { left: -34px; }
+html[data-tpl="mau-16"] #main-page-frame .gold-branch.gb-r { right: -30px; }
+html[data-tpl="mau-16"] #main-page-frame .gold-branch.gb-r img { scale: -1 1; }
+
+/* mở thiệp: giữ đủ hoa lá & đổ bóng; mỗi bông là một lớp riêng chỉ đổi vị trí/độ mờ → máy vẽ bóng 1 lần, không vẽ lại mỗi khung hình */
+html[data-tpl="mau-16"] #cover-splash.opening { opacity: 0; transition: opacity 1.1s cubic-bezier(.4, 0, .2, 1) .55s; }
+html[data-tpl="mau-16"] #cover-splash.opening .cover-card-shell { transform: translate3d(0, 10px, 0) scale(.94); opacity: 0; transition: transform .9s cubic-bezier(.4, 0, .2, 1), opacity .7s ease; transition-delay: 0s; }
+html[data-tpl="mau-16"] #cover-splash.opening .tpl-seal { transform: scale(.6); opacity: 0; transition: transform .9s cubic-bezier(.4, 0, .2, 1), opacity .7s ease; }
+html[data-tpl="mau-16"] #cover-splash > .tpl-hang span, html[data-tpl="mau-16"] .tpl-doors > span, html[data-tpl="mau-16"] .tpl-corners span { transition: transform 1.4s cubic-bezier(.45, 0, .2, 1), opacity 1.1s ease; }
+html[data-tpl="mau-16"] #cover-splash.opening > .tpl-hang .h1 { transform: translate3d(-45%, -30%, 0) scale(1.08); opacity: 0; }
+html[data-tpl="mau-16"] #cover-splash.opening > .tpl-hang .h2 { transform: translate3d(45%, -30%, 0) scale(1.08); opacity: 0; }
+html[data-tpl="mau-16"] #cover-splash.opening :is(.tpl-hang span, .tpl-doors span, .tpl-corners span) { animation-play-state: paused; }
+.burst-mau-16 .lp-bloom { filter: drop-shadow(0 0 18px rgba(255, 220, 140, .8)); animation: lpBloomC 1.8s cubic-bezier(.22, .61, .36, 1) both; will-change: transform, opacity; }
+@keyframes lpBloomC { 0% { transform: scale(.2) rotate(-30deg); opacity: 0; } 35% { transform: scale(1.05) rotate(0); opacity: 1; } 60% { transform: scale(1.1); opacity: .95; } 100% { transform: scale(2.1) rotate(8deg); opacity: 0; } }
+.burst-mau-16 .tb-flow { filter: drop-shadow(0 4px 6px rgba(70, 0, 0, .45)); will-change: transform, opacity; transform: translateZ(0); animation: lpFly var(--d) cubic-bezier(.22, .61, .36, 1) calc(var(--dl) + .2s) both; backface-visibility: hidden; }
+@keyframes lpFly { 0% { transform: translate3d(0, 0, 0) scale(.2) rotate(0deg); opacity: 0; }
+  15% { opacity: 1; }
+  75% { opacity: 1; }
+  100% { transform: translate3d(var(--tx), var(--ty), 0) scale(var(--s)) rotate(var(--r)); opacity: 0; } }
+.burst-mau-16 .tb-spark { box-shadow: none; width: 10px; height: 10px; margin: -5px 0 0 -5px; background: radial-gradient(circle, #fff8d8 0 25%, rgba(255, 214, 120, .8) 40%, rgba(255, 214, 120, 0) 70%); }
