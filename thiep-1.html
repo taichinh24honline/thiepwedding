@@ -5545,14 +5545,7 @@
       document.documentElement.classList.add("memorial");
       const k = document.querySelector("#main-page-frame .hero-kicker span");
       if (k) k.textContent = "Kỷ niệm ngày cưới";
-      const row = document.querySelector("#main-page-frame .hero-date-row");
-      if (row && !document.getElementById("memorial-line")) {
-        const d = document.createElement("div");
-        d.id = "memorial-line"; d.className = "memorial-line";
-        const y = Math.floor(days / 365);
-        d.textContent = `💞 Đã về chung một nhà ${days.toLocaleString("vi-VN")} ngày` + (y >= 1 ? ` (${y} năm)` : "");
-        row.insertAdjacentElement("afterend", d);
-      }
+      document.getElementById("memorial-line")?.remove();   // bỏ dòng "Đã về chung một nhà … ngày"
       const sk = document.getElementById("splash-kicker") || document.querySelector("#cover-splash .cover-kicker");
       if (sk) sk.textContent = "Kỷ niệm ngày cưới";
       const inv = document.getElementById("top-invite");
