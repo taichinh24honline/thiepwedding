@@ -58,7 +58,7 @@
     .result.err { background: var(--err-bg); color: var(--err); }
 
     .tabs { display: flex; gap: 4px; margin: 18px 0 12px; background: var(--alt); padding: 4px; border-radius: 999px; }
-    .tab { flex: 1; border: 0; background: none; padding: 9px 4px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+    .tab { flex: 1; border: 0; background: none; padding: 9px 2px; border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; }
     .tab.on { background: #fff; color: var(--dark); box-shadow: 0 2px 8px rgba(74, 61, 53, 0.1); }
     .count { display: inline-block; min-width: 20px; padding: 0 6px; margin-left: 4px; border-radius: 999px; font-size: 11.5px; line-height: 18px;
       background: rgba(122, 102, 88, 0.18); color: var(--dark); }
@@ -178,6 +178,7 @@
         <button class="tab on" data-tab="draft" type="button" onclick="switchTab('draft')">Chờ duyệt <span id="count-draft" class="count">0</span></button>
         <button class="tab" data-tab="paid" type="button" onclick="switchTab('paid')">Đã duyệt <span id="count-paid" class="count">0</span></button>
         <button class="tab" data-tab="acc" type="button" onclick="switchTab('acc')">Gói khách <span id="count-acc" class="count">0</span></button>
+        <button class="tab" data-tab="cancelled" type="button" onclick="switchTab('cancelled')">Đã huỷ <span id="count-cancelled" class="count">0</span></button>
       </div>
 
       <div id="list" class="list"></div>
@@ -266,7 +267,7 @@
 
     let adminKey = "";
     let tab = "draft";
-    const cache = { draft: [], paid: [], acc: [], loose: [] };
+    const cache = { draft: [], paid: [], acc: [], loose: [], cancelled: [] };
     let loadingNow = false;
 
     /* ---------- mã bí mật ---------- */
@@ -402,6 +403,7 @@
       document.getElementById("count-draft").classList.toggle("has", cache.draft.length > 0);
       document.getElementById("count-paid").textContent = cache.paid.length;
       document.getElementById("count-acc").textContent = cache.acc.filter((a) => !a.cancelled).length;
+      document.getElementById("count-cancelled").textContent = cache.cancelled.length;
       document.getElementById("sub-line").textContent = cache.draft.length
         ? `${cache.draft.length} đơn đang chờ duyệt` : "Không có đơn chờ duyệt";
       if (tab === "acc") return renderAccounts(flashId);
@@ -412,16 +414,21 @@
 
       if (!rows.length) {
         list.innerHTML = `<div class="empty">${q ? "Không có thiệp khớp với nội dung đã nhập." :
-          tab === "draft" ? "Chưa có đơn nào chờ duyệt." : "Chưa duyệt thiệp nào."}</div>`;
+          tab === "draft" ? "Chưa có đơn nào chờ duyệt." : tab === "cancelled" ? (cancelErr || "Chưa huỷ đơn nào.") : "Chưa duyệt thiệp nào."}</div>`;
         return;
       }
       list.innerHTML = rows.map((r) => {
         const names = [r.chu_re, r.co_dau].filter(Boolean).map(esc).join(" &amp; ") || "(chưa nhập tên)";
-        const when = tab === "draft" ? `Tạo ${ago(r.created_at)}` : `Duyệt ${ago(r.paid_at)}`;
+        const when = tab === "paid" ? `Duyệt ${ago(r.paid_at)}` : `Tạo ${ago(r.created_at)}`;
         const actions = tab === "draft"
           ? `<button class="btn btn-main btn-sm" type="button" data-act="approve" data-id="${esc(r.id)}">Duyệt</button>
              <button class="btn btn-ghost btn-sm" type="button" data-act="copy-id" data-id="${esc(r.id)}">Copy ID</button>
-             <button class="btn btn-ghost btn-sm" type="button" data-act="copy-edit" data-id="${esc(r.id)}">🔑 Link sửa</button>`
+             <button class="btn btn-ghost btn-sm" type="button" data-act="copy-edit" data-id="${esc(r.id)}">🔑 Link sửa</button>
+             <button class="btn btn-danger btn-sm" type="button" data-act="cancel-order" data-id="${esc(r.id)}">Huỷ đơn</button>`
+          : tab === "cancelled"
+          ? `<button class="btn btn-ghost btn-sm" type="button" data-act="restore-order" data-id="${esc(r.id)}">↩ Khôi phục</button>
+             <button class="btn btn-main btn-sm" type="button" data-act="approve" data-id="${esc(r.id)}">Duyệt</button>
+             <button class="btn btn-ghost btn-sm" type="button" data-act="copy-id" data-id="${esc(r.id)}">Copy ID</button>`
           : `${showBtn(r.id)}
              <a class="btn btn-ghost btn-sm" href="${esc(guestLink(r.id))}" target="_blank" rel="noopener">Xem thiệp</a>
              <button class="btn btn-ghost btn-sm" type="button" data-act="copy-link" data-id="${esc(r.id)}">Copy link</button>
@@ -442,7 +449,7 @@
 
 
     /* ---------- Gói & tài khoản khách ---------- */
-    let accErr = "";
+    let accErr = "", cancelErr = "";
     const PLAN_NAME = { le: "Gói Cơ Bản", caocap: "Gói Cao Cấp", vip: "Gói Trọn Gói", studio: "Gói Studio (cũ)" };
     const vnd = (n) => Number(n || 0).toLocaleString("vi-VN") + "đ";
     function expiryText(c) {
@@ -657,11 +664,13 @@
       const btn = document.getElementById("btn-refresh");
       btn.classList.add("spin");
       try {
-        const [d, p, a] = await Promise.all([
+        const [d, p, a, x] = await Promise.all([
           call("admin_list_cards", { p_status: "draft" }),
           call("admin_list_cards", { p_status: "paid" }),
-          call("admin_list_accounts", {}).catch((e) => { if (e.message === "BAD_KEY") throw e; accErr = e.message; return null; })
+          call("admin_list_accounts", {}).catch((e) => { if (e.message === "BAD_KEY") throw e; accErr = e.message; return null; }),
+          call("admin_list_cards", { p_status: "cancelled" }).catch(() => [])
         ]);
+        cache.cancelled = x || [];
         if (a) { accErr = ""; cache.acc = a.accounts || []; cache.loose = a.cards || []; }
         // Thiệp bị khoá do huỷ gói không tính là "chờ duyệt"
         const offCards = new Set(cache.acc.filter((x) => x.cancelled).flatMap((x) => (x.cards || []).map((c) => c.id)));
@@ -775,6 +784,27 @@
         b.classList.add("armed"); b.textContent = "Bấm lần nữa";
         clearTimeout(armed.get(id));
         armed.set(id, setTimeout(() => { b.classList.remove("armed"); b.textContent = "Huỷ duyệt"; }, 3000));
+        return;
+      }
+
+      if (act === "cancel-order" && !b.classList.contains("armed")) {
+        b.classList.add("armed"); b.textContent = "Bấm lần nữa";
+        clearTimeout(armed.get(id));
+        armed.set(id, setTimeout(() => { b.classList.remove("armed"); b.textContent = "Huỷ đơn"; }, 3000));
+        return;
+      }
+      if (act === "cancel-order" || act === "restore-order") {
+        const item = b.closest(".item");
+        item.classList.add("loading");
+        try {
+          await call("admin_cancel_card", { p_card: id, p_on: act === "cancel-order" });
+          toast(act === "cancel-order" ? "Đã huỷ đơn — xem lại ở mục Đã huỷ" : "Đã khôi phục về Chờ duyệt");
+          await load(false, id);
+        } catch (e) {
+          item.classList.remove("loading");
+          if (e.message === "BAD_KEY") return;
+          toast(/chưa có chức năng|PGRST202|admin_cancel_card/i.test(e.message) ? "Hãy chạy SQL huỷ đơn (supabase-huy-don.sql) trên Supabase trước." : e.message);
+        }
         return;
       }
 
