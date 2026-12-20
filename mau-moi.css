@@ -1938,3 +1938,6 @@ html[data-tpl="mau-16"] #cover-splash.opening :is(.tpl-hang span, .tpl-doors spa
   75% { opacity: 1; }
   100% { transform: translate3d(var(--tx), var(--ty), 0) scale(var(--s)) rotate(var(--r)); opacity: 0; } }
 .burst-mau-16 .tb-spark { box-shadow: none; width: 10px; height: 10px; margin: -5px 0 0 -5px; background: radial-gradient(circle, #fff8d8 0 25%, rgba(255, 214, 120, .8) 40%, rgba(255, 214, 120, 0) 70%); }
+/* Long Phụng: không đặt cành lá ở mép màn hình */
+html[data-tpl="mau-16"] .tpl-edge, html[data-tpl="mau-16"] #main-page-frame .gold-branch { display: none !important; }
+html[data-tpl="mau-16"] body::before, html[data-tpl="mau-16"] body::after { content: none !important; display: none !important; }
