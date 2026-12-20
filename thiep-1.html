@@ -1593,7 +1593,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=49" />
+  <link rel="stylesheet" href="mau-moi.css?v=50" />
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -3477,6 +3477,7 @@
     }
     window.addEventListener("load", () => setTimeout(tvBlendEdges, 60));
     function applyTemplate(id, cfg) {
+      deckCardW = 0;
       setTimeout(preloadOpenBurst, 300);
       id = TPL_DEFS[id] ? id : "mau-1";
       const changed = document.documentElement.getAttribute("data-tpl") !== id;
@@ -4081,9 +4082,11 @@
       return off;
     }
     // Hình dạng cho 1 vị trí lệch (có thể lẻ khi đang vuốt) — MỖI MẪU MỘT KIỂU ALBUM
+    let deckCardW = 0;
+    window.addEventListener("resize", () => { deckCardW = 0; });
     function coverflowStyle(o) {
       const a = Math.abs(o), sg = o < 0 ? -1 : 1, near = Math.min(a, 1), far = Math.max(0, a - 1);
-      const w = (document.querySelector("#deck-viewport .deck-card") || {}).offsetWidth || 232;
+      const w = deckCardW || (deckCardW = (document.querySelector("#deck-viewport .deck-card") || {}).offsetWidth || 0) || 232;
       const T = tplId();
       if (T === "mau-2") {
         // Quạt giấy: các ảnh xoè ra quanh điểm dưới cùng
@@ -4556,11 +4559,21 @@
     }
 
     let albumTimer = null;
+    let deckOnScreen = false, lastScrollAt = 0;
+    window.addEventListener("scroll", () => { lastScrollAt = performance.now(); }, { passive: true });
+    (function watchDeck() {
+      const vp = document.getElementById("deck-viewport");
+      if (!vp || !("IntersectionObserver" in window)) { deckOnScreen = true; return; }
+      new IntersectionObserver((en) => { deckOnScreen = en[0].isIntersecting; }, { threshold: 0.3 }).observe(vp);
+    })();
     function startAlbumAutoSlide() {
       if (albumTimer) clearInterval(albumTimer);
       const every = ({ "mau-1": 3400, "mau-6": 3200, "mau-9": 3200, "mau-10": 3600, "mau-12": 4200, "mau-13": 3200, "mau-16": 3400, "mau-18": 3800, "mau-19": 4200, "mau-20": 3400 })[tplId()] || 3000;   // Thanh Lịch: tự xoay nhanh hơn chút, như mẫu
       if (/^mau-2[2-6]$/.test(tplId())) return;   // Tràn Viền: album dạng lưới, không tự chuyển ảnh (giữ nguyên ảnh đang chọn)
       albumTimer = setInterval(() => {
+        // Chỉ tự chuyển ảnh khi khung album đang hiện trên màn hình VÀ khách không đang cuộn
+        // (trước đây cứ 3 giây lại chuyển ảnh kể cả khi đang lướt chỗ khác → máy khựng đều đặn khi cuộn)
+        if (!deckOnScreen || performance.now() - lastScrollAt < 900) return;
         if (!document.hidden && !document.querySelector(".modal-bg.open") && Date.now() - deckLastUserAt > 6000) stepDeck(1, true);
       }, every);
     }
@@ -5819,7 +5832,7 @@
       const secs = document.querySelectorAll("#main-page-frame > section[data-sec]");
       const io = new IntersectionObserver((ents) => {
         ents.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("rv-in"); io.unobserve(e.target); } });
-      }, { rootMargin: "0px 0px 12% 0px" });          // hiện sẵn trước khi cuộn tới → không thấy khoảng trống khi lướt nhanh
+      }, { rootMargin: "0px 0px -12% 0px" });
       secs.forEach((el) => { el.classList.add("rv"); io.observe(el); });
     })();
 
@@ -5852,7 +5865,7 @@
           e.target.classList.add("tx-in");
           txObserver.unobserve(e.target);
         });
-      }, { rootMargin: "0px 0px 4% 0px", threshold: 0 });
+      }, { rootMargin: "0px 0px -8% 0px", threshold: 0 });
       // chờ bìa hé ra một chút rồi mới chạy phần đầu thiệp
       setTimeout(() => { if (txObserver) els.forEach((el) => txObserver.observe(el)); }, 280);
       window.addEventListener("scroll", txSweep, { passive: true });
@@ -6077,7 +6090,7 @@
         const back = document.createElement("a");
         back.href = "index.html";
         back.textContent = "←"; back.setAttribute("aria-label", "Quay lại chọn mẫu");
-        back.style.cssText = "position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:10px;z-index:90;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:rgba(85,70,60,.82);color:#fbf7f0;font:600 18px system-ui,sans-serif;text-decoration:none;";
+        back.style.cssText = "position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:10px;z-index:90;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:rgba(85,70,60,.82);color:#fbf7f0;font:600 18px system-ui,sans-serif;text-decoration:none;backdrop-filter:blur(6px);";
         document.body.appendChild(back);
       }
 
@@ -6386,7 +6399,7 @@
       if (!/^mau-([1-9]|1[0-9]|2[0-6])$/.test(t)) return;
       var st = document.createElement("style");
       st.textContent = '.tw-make-cta{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9000;display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:999px;background:linear-gradient(135deg,#8a2a4a,#6d1f3a);color:#fff;font:700 15px/1.2 "Be Vietnam Pro",system-ui,sans-serif;text-decoration:none;white-space:nowrap;box-shadow:0 8px 24px rgba(60,10,30,.35),0 0 0 2px rgba(255,255,255,.75);opacity:0;pointer-events:none}' +
-        '.tw-make-cta.show{opacity:1;pointer-events:auto;animation:twCtaIn .6s ease 1.4s both}' +
+        '.tw-make-cta.show{opacity:1;pointer-events:auto;animation:twCtaIn .6s ease 1.4s both,twCtaPulse 2.6s ease-in-out 2.2s infinite}' +
         '.tw-make-cta:active{transform:translateX(-50%) scale(.96)}' +
         '@keyframes twCtaIn{from{opacity:0;transform:translate(-50%,20px)}to{opacity:1;transform:translateX(-50%)}}' +
         '@keyframes twCtaPulse{0%,100%{box-shadow:0 8px 24px rgba(60,10,30,.35),0 0 0 2px rgba(255,255,255,.75)}50%{box-shadow:0 8px 24px rgba(60,10,30,.35),0 0 0 6px rgba(255,255,255,.35)}}';
