@@ -2560,3 +2560,21 @@ html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="m
 html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"],[data-tpl="mau-26"]) body:not(.view-only-mode) .album-grid .ag-item { cursor: pointer; }
 html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"],[data-tpl="mau-26"]) body:not(.view-only-mode) .album-grid .ag-item.ag-sel { outline: 3px solid #e8b04a; outline-offset: -3px; }
 html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"],[data-tpl="mau-26"]) body:not(.view-only-mode) .album-grid .ag-item.ag-sel::before { content: "Đang chọn"; position: absolute; left: 6px; top: 6px; z-index: 4; padding: 3px 8px; border-radius: 10px; background: #e8b04a; color: #1c1416; font: 600 11px/1.3 'Be Vietnam Pro', sans-serif; }
+
+/* ===== TRÀN VIỀN · PHÔNG CHỮ NGHỆ THUẬT, ĐỒNG BỘ (theo các mẫu cũ) =====
+   Tên dâu rể + lời mời: Great Vibes (chữ bay bướm, rõ dấu tiếng Việt)
+   Tiêu đề mục + nhãn nhỏ: Cormorant Garamond in hoa giãn chữ */
+html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"],[data-tpl="mau-26"]) #cover-splash .cover-names-serif,
+html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"],[data-tpl="mau-26"]) #main-page-frame .couple-title,
+html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"],[data-tpl="mau-26"]) #main-page-frame .big-couple-name { font-family: 'Great Vibes', 'Dancing Script', cursive !important; font-style: normal !important; font-weight: 400 !important; text-transform: none !important; letter-spacing: 0 !important; }
+html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"],[data-tpl="mau-26"]) #cover-splash .cover-names-serif { font-size: clamp(46px, 13.5vw, 58px) !important; line-height: 1.12 !important; }
+html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"],[data-tpl="mau-26"]) #main-page-frame .couple-title { font-size: clamp(48px, 14vw, 60px) !important; line-height: 1.12 !important; }
+html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"],[data-tpl="mau-26"]) #main-page-frame .big-couple-name { font-size: clamp(40px, 12vw, 48px) !important; line-height: 1.2 !important; }
+html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"],[data-tpl="mau-26"]) #cover-splash .cover-amp-small { font-family: 'Great Vibes', cursive !important; font-style: normal !important; font-size: 34px !important; }
+html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"],[data-tpl="mau-26"]) #cover-splash .cover-invite-label,
+html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"],[data-tpl="mau-26"]) #main-page-frame .hero-invite { font-family: 'Great Vibes', 'Dancing Script', cursive !important; font-style: normal !important; font-weight: 400 !important; font-size: 26px !important; letter-spacing: 0 !important; line-height: 1.3 !important; }
+html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"],[data-tpl="mau-26"]) #main-page-frame .card-heading { font-family: 'Cormorant Garamond', serif !important; font-style: normal !important; font-weight: 700 !important; font-size: 22px !important; letter-spacing: 3.5px !important; text-transform: uppercase !important; line-height: 1.3 !important; }
+html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"],[data-tpl="mau-26"]) #cover-splash :is(.cover-kicker, .cover-date-label, .open-card-cta),
+html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"],[data-tpl="mau-26"]) #main-page-frame :is(.hero-kicker span, .hero-date-row) { font-family: 'Cormorant Garamond', serif !important; font-style: normal !important; font-weight: 700 !important; }
+html[data-tpl="mau-22"] #cover-splash .cover-card-shell::before { font-family: 'Great Vibes', cursive !important; font-style: normal !important; transform: none !important; }
+html[data-tpl="mau-23"] #cover-splash::before { font-family: 'Cormorant Garamond', serif; font-weight: 600; }
