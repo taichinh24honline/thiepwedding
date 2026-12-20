@@ -307,7 +307,7 @@ html[data-tpl="mau-8"] #deck-viewport::before { content: ""; position: absolute;
   background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 46' preserveAspectRatio='none'><path d='M0 4 Q200 52 400 4' fill='none' stroke='%23a3927a' stroke-width='1.6'/></svg>") center / 100% 100% no-repeat; }
 html[data-tpl="mau-8"] #deck-viewport .deck-card { width: min(186px, 49vw); aspect-ratio: auto; height: auto; padding: 9px 9px 34px; border-radius: 2px; border: 0; background: #fff;
   transform-origin: 50% 0; top: 22px; box-shadow: 0 10px 22px rgba(74, 64, 96, .18); transition: transform .9s cubic-bezier(.3, 1.25, .45, 1), opacity .5s ease; }
-html[data-tpl="mau-8"] #deck-viewport .deck-card img { aspect-ratio: 4 / 5; height: auto; object-fit: cover; }
+html[data-tpl="mau-8"] #deck-viewport .deck-card img { aspect-ratio: 4 / 5; height: auto; object-fit: contain; }
 html[data-tpl="mau-8"] #deck-viewport .deck-card::before { content: ""; position: absolute; left: 50%; top: 0; width: 12px; height: 26px; margin-left: -6px; z-index: 3;
   border-radius: 2px; background: linear-gradient(90deg, #c9a97a, #e7cfa5 50%, #c9a97a); box-shadow: 0 1px 2px rgba(0, 0, 0, .2); }
 html[data-tpl="mau-8"] .deck-dot { background: rgba(180, 154, 216, .35); }
@@ -845,7 +845,7 @@ html[data-tpl="mau-14"] #main-page-frame > [data-sec="venue"] { order: 40; }
 html[data-tpl="mau-14"] #deck-viewport { height: 360px; }
 html[data-tpl="mau-14"] #deck-viewport .deck-card { width: min(206px, 54vw); aspect-ratio: auto; height: auto; padding: 8px 8px 30px; border-radius: 1px; border: 0; background: #fffdf8;
   box-shadow: 0 10px 22px rgba(120, 90, 50, .22); transition: transform .95s cubic-bezier(.3, .9, .3, 1), opacity .5s ease; }
-html[data-tpl="mau-14"] #deck-viewport .deck-card img { aspect-ratio: 4 / 5; height: auto; object-fit: cover; }
+html[data-tpl="mau-14"] #deck-viewport .deck-card img { aspect-ratio: 4 / 5; height: auto; object-fit: contain; }
 html[data-tpl="mau-14"] .deck-dot { background: rgba(168, 135, 90, .3); }
 html[data-tpl="mau-14"] .deck-dot.on { width: 18px; background: #c3a575; }
 /* Chữ hiện: hạ nhẹ từ trên xuống như lụa rơi */
@@ -1945,3 +1945,11 @@ html[data-tpl="mau-16"] body::before, html[data-tpl="mau-16"] body::after { cont
 /* Khung ảnh có mặt nạ: báo phần thấy rõ để khi thu nhỏ / chạm 2 lần ảnh nằm trọn bên trong */
 html[data-tpl="mau-9"] #main-page-frame .polaroid-frame-crop { --fit-h: .72; }
 html[data-tpl="mau-18"] #main-page-frame .polaroid-frame-crop { --fit-ellipse: 1; --fit-w: .86; --fit-h: .86; }
+
+/* Long Phụng: chữ sắc nét — viền tối mỏng thay cho bóng toả rộng (gây nhoè); nút & hộp hướng dẫn nền sáng thì chữ đậm màu, không bóng */
+html[data-tpl="mau-16"] #main-page-frame .cream-card * { text-shadow: 0 1px 1px rgba(40, 0, 0, .9), 0 0 2px rgba(40, 0, 0, .75); }
+html[data-tpl="mau-16"] #main-page-frame :is(.photo-guide-banner, .edit-photo-chip, .deck-arrow, .copy-btn, .tpl-chip, button.edit-only),
+html[data-tpl="mau-16"] #main-page-frame :is(.photo-guide-banner, .edit-photo-chip, .deck-arrow, .copy-btn) * { text-shadow: none !important; color: #4a2018 !important; font-weight: 500; }
+html[data-tpl="mau-16"] #main-page-frame .photo-guide-banner strong { color: #9a1418 !important; font-weight: 700; }
+html[data-tpl="mau-16"] #main-page-frame .edit-photo-chip { font-weight: 600; }
+html[data-tpl="mau-16"] #main-page-frame :is(#album-count, .deck-count, .deck-num, .deck-swipe-hint, .deck-swipe-hint *) { color: #fff1cf; text-shadow: 0 1px 1px rgba(40, 0, 0, .9); font-weight: 600; }

@@ -388,7 +388,7 @@
     }
     .polaroid-card { background: #ffffff; padding: 9px 9px 28px; box-shadow: 0 14px 28px rgba(74, 61, 53, 0.14); transform: rotate(-3.2deg); }
     .polaroid-frame-crop { width: 100%; aspect-ratio: 3 / 4.25; overflow: hidden; position: relative; background: #efe8de; display: flex; align-items: center; justify-content: center; }
-    .polaroid-frame-crop img { width: 100%; height: 100%; object-fit: cover; display: block; transform-origin: center center; }
+    .polaroid-frame-crop img { width: 100%; height: 100%; object-fit: contain; display: block; transform-origin: center center; }
 
     .hero-edit-chips { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
     .edit-photo-chip {
@@ -427,7 +427,7 @@
       will-change: transform, opacity;
       transition: transform 0.9s cubic-bezier(0.22, 0.9, 0.24, 1), opacity 0.65s ease, filter 0.65s ease, box-shadow 0.65s ease;
     }
-    .deck-card img { width: 100%; height: 100%; object-fit: cover; display: block; transform-origin: center center; }
+    .deck-card img { width: 100%; height: 100%; object-fit: contain; display: block; transform-origin: center center; }
     .deck-card.prev { transform: translate3d(-92px, 8px, 0) scale(0.82) rotate(-5deg); opacity: 0.62; filter: brightness(0.93) saturate(0.9); z-index: 1; }
     .deck-card.active { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); opacity: 1; z-index: 3; box-shadow: 0 22px 40px rgba(74, 61, 53, 0.28); }
     .deck-card.next { transform: translate3d(92px, 8px, 0) scale(0.82) rotate(5deg); opacity: 0.62; filter: brightness(0.93) saturate(0.9); z-index: 1; }
@@ -1572,7 +1572,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=17" />
+  <link rel="stylesheet" href="mau-moi.css?v=19" />
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -2934,6 +2934,7 @@
       splashTimers[0] = setTimeout(() => {
         splash.classList.add("opening");
         startTextReveal();
+        refitAllPhotos();
       }, openDelay);
       // Bìa đang mở (đã xuyên chạm) → cho vuốt xem thiệp ngay, không phải chờ hết hiệu ứng
       splashTimers[2] = setTimeout(() => {
@@ -2945,6 +2946,7 @@
         document.documentElement.classList.remove("cover-lock");
         if (heart) heart.classList.remove("twinkle-on-open");
         fitNames();
+        refitAllPhotos();
         isOpeningSplash = false;
         startAutoScrollIfEnabled();
         if (!isViewOnlyCard) {
@@ -3106,7 +3108,9 @@
     // ===== Giữ ảnh luôn lấp đầy khung (không lộ góc trống) =====
     function coverGeometry(img) {
       if (!img || !img.naturalWidth || !img.naturalHeight || !img.offsetWidth || !img.offsetHeight) return null;
-      if (getComputedStyle(img).objectFit !== "cover") return null;
+      const of = getComputedStyle(img).objectFit;
+      // Ảnh trong khung thiệp & album hiển thị kiểu "contain" (không cắt trước) rồi phóng theo số căn → thu nhỏ là thấy đủ cả ảnh
+      if (of !== "cover" && !(of === "contain" && img.closest(".polaroid-frame-crop, .deck-card"))) return null;
       const fw = img.offsetWidth, fh = img.offsetHeight;
       const r = img.naturalWidth / img.naturalHeight, f = fw / fh;
       const rw = r >= f ? fh * r : fw;
@@ -3205,7 +3209,7 @@
     }
     function refitImgTransform(img, crop) {
       if (!img) return;
-      const apply = () => { img.style.transform = formatCropTransform(clampCropToImage(img, crop)); };
+      const apply = () => { img.style.transform = cropTransform(img, clampCropToImage(img, crop)); };
       if (img.complete && img.naturalWidth) apply();
       else img.addEventListener("load", apply, { once: true });
     }
@@ -3283,6 +3287,17 @@
     window.addEventListener("resize", () => { clearTimeout(window.__fnT); window.__fnT = setTimeout(fitNames, 150); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitNames());
 
+    // Số căn ảnh tính theo "lấp đầy khung" (scale 1 = vừa phủ kín khung). Ảnh khung thiệp hiển thị kiểu contain → đổi ra hệ số thật
+    function cropTransform(img, crop) {
+      const c = crop || { scale: 1, x: 0, y: 0 };
+      let s = Number(c.scale || 1);
+      if (img && getComputedStyle(img).objectFit === "contain") {
+        const g = coverGeometry(img);
+        if (!g) return "none";                               // khung chưa đo được (đang ẩn) → hiện trọn ảnh, căn lại khi hiện
+        if (g.fit > 0) s = s / g.fit;
+      }
+      return `translate3d(${Number(c.x || 0)}%, ${Number(c.y || 0)}%, 0) scale(${s.toFixed(4)})`;
+    }
     function formatCropTransform(crop) {
       const c = crop || { scale: 1, x: 0, y: 0 };
       return `translate3d(${Number(c.x || 0)}%, ${Number(c.y || 0)}%, 0) scale(${Number(c.scale || 1)})`;
@@ -3421,7 +3436,7 @@
       const fitHero = () => {
         const n = normHeroCrop(coverImg, CFG.coverCrop);
         if (n && n.v === 2) CFG.coverCrop = n;
-        coverImg.style.transform = formatCropTransform(clampCropToImage(coverImg, n));
+        coverImg.style.transform = cropTransform(coverImg, clampCropToImage(coverImg, n));
         syncCoverPhotos();
       };
       if (coverImg.complete && coverImg.naturalWidth) fitHero();
@@ -3515,8 +3530,7 @@
       }
 
       function applyLiveTransform(cropObj) {
-        const s = Number(cropObj.scale || 1).toFixed(2);
-        imgEl.style.transform = `translate3d(${Number(cropObj.x || 0)}%, ${Number(cropObj.y || 0)}%, 0) scale(${s})`;
+        imgEl.style.transform = cropTransform(imgEl, cropObj);
       }
 
       function syncGestureAnchor() {
@@ -3800,7 +3814,7 @@
             coverImg.src = dataUrl;
             const fitNew = () => {
               currentCfg.coverCrop = normHeroCrop(coverImg, currentCfg.coverCrop) || currentCfg.coverCrop;
-              coverImg.style.transform = formatCropTransform(clampCropToImage(coverImg, currentCfg.coverCrop));
+              coverImg.style.transform = cropTransform(coverImg, clampCropToImage(coverImg, currentCfg.coverCrop));
               syncCoverPhotos();
             };
             if (coverImg.complete && coverImg.naturalWidth && coverImg.src === dataUrl) fitNew(); else coverImg.addEventListener("load", fitNew, { once: true });
@@ -4130,7 +4144,7 @@
         deckSignature = sig;
         vp.innerHTML = list.map((src, idx) => {
           const cls = deckClassFor(idx, activeSlide, total);
-          const tr = formatCropTransform(crops[idx]);
+          const tr = "none";   // ảnh album hiện trọn ngay; căn theo số đã lưu khi ảnh tải xong (fitAlbumImg)
           return `<div class="deck-card ${cls}" onclick="setDeck(${idx})"><i class="dk-fill" style="--ph:url(&quot;${esc(String(TW.safeSrc(src)).replace(/"/g, "%22"))}&quot;)"></i><img src="${esc(TW.safeSrc(src))}" alt="Album ảnh ${idx + 1}" draggable="false" loading="lazy" decoding="async" style="transform:${tr}" /><i class="dk-shade"></i></div>`;
         }).join("");
         Array.from(vp.children).forEach((card, idx) => {
@@ -4164,13 +4178,25 @@
     }
 
     // Ảnh album lấp đầy khung; số căn ảnh kiểu cũ được đổi sang kiểu mới để giữ đúng phần ảnh khách đã chọn
+    // Căn lại mọi ảnh khi khung vừa hiện / đổi cỡ (lúc bìa còn che, khung ảnh chưa đo được)
+    function refitAllPhotos() {
+      const coverImg = document.getElementById("cover-polaroid-img");
+      if (coverImg && coverImg.naturalWidth && coverGeometry(coverImg)) {
+        const n = normHeroCrop(coverImg, currentCfg.coverCrop);
+        if (n && n.v === 2) currentCfg.coverCrop = n;
+        if (!coverImg.classList.contains("dragging")) coverImg.style.transform = cropTransform(coverImg, clampCropToImage(coverImg, n));
+      }
+      document.querySelectorAll("#deck-viewport .deck-card img").forEach((img, idx) => { if (!img.classList.contains("dragging")) fitAlbumImg(img, idx); });
+    }
+    window.addEventListener("resize", () => { clearTimeout(window.__rfT); window.__rfT = setTimeout(refitAllPhotos, 250); });
     function fitAlbumImg(img, idx) {
       if (!img) return;
       const go = () => {
         if (!Array.isArray(currentCfg.albumCrops)) currentCfg.albumCrops = [];
         const n = normHeroCrop(img, currentCfg.albumCrops[idx]);
+        if (!n && !coverGeometry(img)) return;              // khung đang ẩn → căn lại khi hiện (refitAllPhotos)
         if (n && n.v === 2) currentCfg.albumCrops[idx] = n;
-        img.style.transform = formatCropTransform(clampCropToImage(img, n));
+        img.style.transform = cropTransform(img, clampCropToImage(img, n));
         img.dataset.fitKey = JSON.stringify(currentCfg.albumCrops[idx] || null);
       };
       if (img.complete && img.naturalWidth) go(); else img.addEventListener("load", go, { once: true });
