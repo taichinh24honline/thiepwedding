@@ -475,6 +475,17 @@
     .wd-cd-done { display: none; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 20px; font-weight: 600; }
     .wd-countdown.done .wd-cd-row, .wd-countdown.done .wd-cd-title { display: none; }
     .wd-countdown.done .wd-cd-done { display: block; }
+    /* Xem ảnh album toàn màn hình (mẫu tràn viền) */
+    #ag-lightbox { position: fixed; inset: 0; z-index: 200; display: none; place-items: center; background: rgba(10, 10, 12, .94); }
+    #ag-lightbox.on { display: grid; animation: aglFade .35s ease both; }
+    #ag-lightbox img { max-width: 100vw; max-height: 86vh; object-fit: contain; }
+    #ag-lightbox img.agl-in { animation: aglIn .45s cubic-bezier(.2, .8, .3, 1) both; }
+    #ag-lightbox button { position: absolute; border: 0; background: rgba(255, 255, 255, .14); color: #fff; width: 44px; height: 44px; border-radius: 50%; font-size: 22px; line-height: 44px; padding: 0; }
+    #ag-lightbox .agl-x { top: 16px; right: 16px; font-size: 18px; }
+    #ag-lightbox .agl-p { left: 10px; top: 50%; margin-top: -22px; } #ag-lightbox .agl-n { right: 10px; top: 50%; margin-top: -22px; }
+    #ag-lightbox .agl-c { position: absolute; bottom: 22px; left: 0; right: 0; text-align: center; color: rgba(255, 255, 255, .8); font: 500 13px/1 'Be Vietnam Pro', sans-serif; letter-spacing: 2px; }
+    @keyframes aglFade { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes aglIn { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
     .card-footer-actions { text-align: center; margin-top: 16px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
     .add-cal-btn { background: none; border: none; font-size: 12.5px; color: #6e5e53; text-decoration: underline; cursor: pointer; font-family: inherit; }
     .rsvp-pill-btn { background: #7c685a; color: #fbf7f0; border: none; border-radius: 999px; padding: 11px 22px; font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; }
@@ -1582,7 +1593,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=32" />
+  <link rel="stylesheet" href="mau-moi.css?v=33" />
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -4262,7 +4273,45 @@
       if (sig === albumGridSig && box.children.length === list.length) return;
       albumGridSig = sig;
       box.innerHTML = list.map((src, i) =>
-        `<figure class="ag-item ag-${i % 6}"><img src="${esc(TW.safeSrc(src))}" alt="Album ảnh ${i + 1}" loading="lazy" decoding="async" draggable="false" /></figure>`).join("");
+        `<figure class="ag-item ag-${i % 6}" style="--i:${i % 4}" onclick="openAgLightbox(${i})"><img src="${esc(TW.safeSrc(src))}" alt="Album ảnh ${i + 1}" loading="lazy" decoding="async" draggable="false" /></figure>`).join("");
+      agObserve(box);
+    }
+    // Ảnh album hiện dần khi cuộn tới (mỗi mẫu một kiểu hiệu ứng, khai báo trong CSS qua lớp .ag-in)
+    let agIO = null;
+    function agObserve(box) {
+      const items = box.querySelectorAll(".ag-item");
+      if (!("IntersectionObserver" in window)) { items.forEach((el) => el.classList.add("ag-in")); return; }
+      if (!agIO) agIO = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("ag-in"); agIO.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+      items.forEach((el) => agIO.observe(el));
+    }
+    // Bấm ảnh album → xem ảnh đầy đủ toàn màn hình, vuốt/bấm để chuyển ảnh
+    function openAgLightbox(i) {
+      const imgs = [...document.querySelectorAll("#album-grid .ag-item img")].map((im) => im.src);
+      if (!imgs.length) return;
+      let lb = document.getElementById("ag-lightbox");
+      if (!lb) {
+        lb = document.createElement("div");
+        lb.id = "ag-lightbox";
+        lb.innerHTML = '<img alt="Ảnh album" /><button type="button" class="agl-x" aria-label="Đóng">✕</button><button type="button" class="agl-p" aria-label="Ảnh trước">‹</button><button type="button" class="agl-n" aria-label="Ảnh sau">›</button><div class="agl-c"></div>';
+        document.body.appendChild(lb);
+        let sx = 0;
+        lb.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; }, { passive: true });
+        lb.addEventListener("touchend", (e) => { const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) lb._go(dx < 0 ? 1 : -1); }, { passive: true });
+        lb.querySelector(".agl-x").onclick = () => lb.classList.remove("on");
+        lb.querySelector(".agl-p").onclick = (e) => { e.stopPropagation(); lb._go(-1); };
+        lb.querySelector(".agl-n").onclick = (e) => { e.stopPropagation(); lb._go(1); };
+        lb.addEventListener("click", (e) => { if (e.target === lb) lb.classList.remove("on"); });
+      }
+      lb._list = imgs; lb._i = i;
+      lb._go = (d) => { lb._i = (lb._i + d + lb._list.length) % lb._list.length; show(); };
+      const show = () => {
+        const im = lb.querySelector("img");
+        im.classList.remove("agl-in"); void im.offsetWidth;
+        im.src = lb._list[lb._i]; im.classList.add("agl-in");
+        lb.querySelector(".agl-c").textContent = (lb._i + 1) + " / " + lb._list.length;
+      };
+      show();
+      lb.classList.add("on");
     }
     function renderDeck(CFG = currentCfg) {
       const list = CFG.albumPhotos && CFG.albumPhotos.length ? CFG.albumPhotos : SAMPLE_PHOTOS;

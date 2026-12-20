@@ -2478,3 +2478,64 @@ html[data-tpl="mau-26"] #main-page-frame .hero-date-row, html[data-tpl="mau-26"]
 /* Đen Trắng: ô cuối lấp kín hàng cuối của lưới */
 html[data-tpl="mau-23"] .album-grid .ag-item:last-child:nth-child(3n+2) { grid-column: span 2; aspect-ratio: 2 / 1; }
 html[data-tpl="mau-23"] .album-grid .ag-item:last-child:nth-child(3n+1):not(:first-child) { grid-column: span 3; aspect-ratio: 3 / 1.6; }
+
+/* ===== TRÀN VIỀN · PHÔNG CHỮ DỄ ĐỌC (bỏ chữ viết tay rối mắt) & HIỆU ỨNG ===== */
+/* 22 Rừng Xanh: Playfair nghiêng */
+html[data-tpl="mau-22"] #cover-splash .cover-card-shell::before { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 400; font-size: clamp(56px, 17vw, 74px); transform: rotate(-4deg); margin-bottom: 6px; }
+html[data-tpl="mau-22"] #cover-splash .cover-amp-small { font-family: 'Playfair Display', serif; font-style: italic; font-size: 22px; }
+html[data-tpl="mau-22"] #main-page-frame .couple-title { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 500; font-size: clamp(36px, 10.5vw, 46px); line-height: 1.12; }
+html[data-tpl="mau-22"] #main-page-frame .big-couple-name { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 500; font-size: clamp(30px, 8.6vw, 38px); }
+html[data-tpl="mau-22"] #main-page-frame .card-heading { font-family: 'Playfair Display', serif; font-size: 28px; }
+/* 24 Hoàng Hôn: Noto Serif Display */
+html[data-tpl="mau-24"] #cover-splash .cover-names-serif { font-family: 'Noto Serif Display', serif; font-style: italic; font-weight: 500; font-size: clamp(36px, 10.5vw, 46px); line-height: 1.12; }
+html[data-tpl="mau-24"] #cover-splash .cover-amp-small { font-family: 'Noto Serif Display', serif; font-style: italic; font-size: 24px; }
+html[data-tpl="mau-24"] #main-page-frame .couple-title { font-family: 'Noto Serif Display', serif; font-style: italic; font-weight: 500; font-size: clamp(36px, 10.5vw, 46px); line-height: 1.12; }
+html[data-tpl="mau-24"] #main-page-frame .big-couple-name { font-family: 'Noto Serif Display', serif; font-style: italic; font-weight: 500; font-size: clamp(30px, 8.6vw, 38px); }
+html[data-tpl="mau-24"] #main-page-frame .card-heading { font-family: 'Noto Serif Display', serif; font-weight: 500; font-size: 27px; letter-spacing: 1px; }
+/* 26 Phim Hồng: Playfair đứng */
+html[data-tpl="mau-26"] #cover-splash .cover-names-serif { font-family: 'Playfair Display', serif; font-weight: 500; font-size: clamp(36px, 10.5vw, 46px); line-height: 1.12; }
+html[data-tpl="mau-26"] #cover-splash .cover-amp-small { font-family: 'Playfair Display', serif; font-style: italic; font-size: 24px; }
+html[data-tpl="mau-26"] #main-page-frame .couple-title { font-family: 'Playfair Display', serif; font-weight: 500; font-size: clamp(36px, 10.5vw, 46px); line-height: 1.12; }
+html[data-tpl="mau-26"] #main-page-frame .couple-title .amp-gold { font-style: italic; }
+html[data-tpl="mau-26"] #main-page-frame .big-couple-name { font-family: 'Playfair Display', serif; font-weight: 500; font-size: clamp(30px, 8.6vw, 38px); }
+
+/* hiệu ứng chung: ảnh chính trôi nhẹ (Ken Burns) khi khách xem */
+@keyframes tvZoom { from { scale: 1; } to { scale: 1.07; } }
+html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"],[data-tpl="mau-26"]) body.view-only-mode #main-page-frame .polaroid-frame-crop img { animation: tvZoom 12s ease-in-out infinite alternate; transform-origin: 50% 35%; }
+/* tiêu đề mục: nét trang trí vẽ ra khi cuộn tới */
+html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"],[data-tpl="mau-26"]) #main-page-frame .card-heading.tx::after { transform: scaleX(0); transition: transform 1.1s cubic-bezier(.2, .8, .3, 1) .35s; }
+html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"],[data-tpl="mau-26"]) #main-page-frame .card-heading.tx.tx-in::after { transform: scaleX(1); }
+
+/* album: ảnh hiện dần khi cuộn tới — mỗi mẫu một kiểu; bấm ảnh để xem toàn màn hình */
+.album-grid .ag-item { cursor: zoom-in; }
+.album-grid .ag-item img { scale: 1.12; transition: scale 1.8s cubic-bezier(.2, .8, .3, 1), filter 1s ease, opacity 1s ease; }
+.album-grid .ag-item.ag-in img { scale: 1; }
+/* 22: trồi lên lần lượt */
+html[data-tpl="mau-22"] .album-grid .ag-item { opacity: 0; translate: 0 50px; transition: opacity .9s ease calc(var(--i) * .12s), translate 1.1s cubic-bezier(.2, .8, .3, 1) calc(var(--i) * .12s); }
+html[data-tpl="mau-22"] .album-grid .ag-item.ag-in { opacity: 1; translate: 0 0; }
+/* 23: màn mở từ trên xuống, ảnh đen trắng bừng màu */
+html[data-tpl="mau-23"] .album-grid .ag-item img { clip-path: inset(0 0 100% 0); transition: clip-path 1.1s cubic-bezier(.7, 0, .2, 1) calc(var(--i) * .14s), scale 1.8s ease, filter 1s ease .9s; }
+html[data-tpl="mau-23"] .album-grid .ag-item.ag-in img { clip-path: inset(0 0 0 0); }
+html[data-tpl="mau-23"] .album-grid .ag-item.ag-in img { filter: grayscale(0); transition-delay: .9s; }
+/* 24: phóng ra từ nhỏ, nghiêng nhẹ */
+html[data-tpl="mau-24"] .album-grid .ag-item { opacity: 0; scale: .82; rotate: -3deg; transition: opacity .8s ease, scale 1s cubic-bezier(.2, .8, .3, 1), rotate 1s ease; }
+html[data-tpl="mau-24"] .album-grid .ag-item.ag-in { opacity: 1; scale: 1; rotate: 0deg; }
+/* 25: rèm mở từ giữa ra, khung chỉ vàng vẽ sau */
+html[data-tpl="mau-25"] .album-grid .ag-item img { clip-path: inset(0 50% 0 50%); transition: clip-path 1.2s cubic-bezier(.7, 0, .2, 1) calc(var(--i) * .12s), scale 1.8s ease; }
+html[data-tpl="mau-25"] .album-grid .ag-item.ag-in img { clip-path: inset(0 0 0 0); }
+html[data-tpl="mau-25"] .album-grid .ag-item::after { opacity: 0; scale: 1.08; transition: opacity .8s ease 1s, scale .8s ease 1s; }
+html[data-tpl="mau-25"] .album-grid .ag-item.ag-in::after { opacity: 1; scale: 1; }
+/* 26: khung phim trượt vào từ hai bên */
+html[data-tpl="mau-26"] .album-grid .ag-item { opacity: 0; transition: opacity .8s ease, translate 1.1s cubic-bezier(.2, .8, .3, 1); }
+html[data-tpl="mau-26"] .album-grid .ag-item:nth-child(odd) { translate: -70px 0; } html[data-tpl="mau-26"] .album-grid .ag-item:nth-child(even) { translate: 70px 0; }
+html[data-tpl="mau-26"] .album-grid .ag-item.ag-in { opacity: 1; translate: 0 0; }
+@media (prefers-reduced-motion: reduce) { .album-grid .ag-item, .album-grid .ag-item img { transition: none !important; clip-path: none !important; opacity: 1 !important; translate: none !important; scale: 1 !important; } }
+/* chữ hiện dần khi cuộn tới — mỗi mẫu một kiểu */
+html[data-tpl="mau-22"] #main-page-frame .tx { opacity: 0; transform: translate3d(0, 22px, 0); transition: opacity 1s ease, transform 1.2s cubic-bezier(.16, 1, .3, 1); }
+html[data-tpl="mau-23"] #main-page-frame .tx { opacity: 0; clip-path: inset(0 100% 0 0); transition: opacity .6s ease, clip-path 1.1s cubic-bezier(.7, 0, .2, 1); }
+html[data-tpl="mau-24"] #main-page-frame .tx { opacity: 0; transform: scale(.94); transition: opacity 1.1s ease, transform 1.3s cubic-bezier(.16, 1, .3, 1); }
+html[data-tpl="mau-25"] #main-page-frame .tx { opacity: 0; transform: translate3d(0, 16px, 0); transition: opacity 1s ease, transform 1.1s cubic-bezier(.16, 1, .3, 1); }
+html[data-tpl="mau-25"] #main-page-frame .tx.tx-h { letter-spacing: .3em; transition: opacity 1s ease, transform 1.1s ease, letter-spacing 1.4s cubic-bezier(.16, 1, .3, 1); }
+html[data-tpl="mau-25"] #main-page-frame .tx.tx-h.tx-in { letter-spacing: 0; }
+html[data-tpl="mau-26"] #main-page-frame .tx { opacity: 0; filter: blur(6px); transform: translate3d(0, 8px, 0); transition: opacity 1s ease, filter 1.1s ease, transform 1.1s ease; }
+html[data-tpl="mau-23"] #main-page-frame .tx.tx-in { clip-path: inset(-20px -20px -20px -20px); }
