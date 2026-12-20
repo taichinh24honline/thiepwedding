@@ -385,7 +385,7 @@
     /* ---------- Thiệp mẫu quảng bá trên trang chủ ---------- */
     let showcase = {};                       // { "mau-1": "thiep-…" }
     const TPL_TITLE = { "mau-1": "Cẩm Thạch", "mau-2": "Đỏ Song Hỷ", "mau-3": "Sage Hoa Lá", "mau-4": "Hồng Pastel", "mau-5": "Trắng Tối Giản",
-      "mau-6": "Navy Art Deco", "mau-7": "Thư Tay Kraft", "mau-8": "Tím Oải Hương", "mau-9": "Biển Xanh", "mau-10": "Đen Vàng Kim", "mau-11": "Ngọc Lục Bảo Hoàng Gia", "mau-12": "Hồng Phấn Ruy Băng", "mau-13": "Đỏ Rượu Mẫu Đơn", "mau-14": "Champagne Ngọc Trai", "mau-15": "Cung Đình Sen Vàng", "mau-16": "Long Phụng Hoàng Kim", "mau-17": "Hồng Nhung Hoàng Gia", "mau-18": "Thiên Nga Bạch Kim", "mau-19": "Mẫu Đơn Thủy Mặc", "mau-20": "Pha Lê Dạ Tiệc", "mau-21": "Rococo Hồng Vàng", "mau-22": "Long Phụng Hồng Môn" };
+      "mau-6": "Navy Art Deco", "mau-7": "Thư Tay Kraft", "mau-8": "Tím Oải Hương", "mau-9": "Biển Xanh", "mau-10": "Đen Vàng Kim", "mau-11": "Ngọc Lục Bảo Hoàng Gia", "mau-12": "Hồng Phấn Ruy Băng", "mau-13": "Đỏ Rượu Mẫu Đơn", "mau-14": "Champagne Ngọc Trai", "mau-15": "Cung Đình Sen Vàng", "mau-16": "Long Phụng Hoàng Kim", "mau-17": "Hồng Nhung Hoàng Gia", "mau-18": "Thiên Nga Bạch Kim", "mau-19": "Mẫu Đơn Thủy Mặc", "mau-20": "Pha Lê Dạ Tiệc", "mau-21": "Rococo Hồng Vàng" };
     const tplLabel = (t) => (String(t).replace("mau-", "Mẫu ")) + (TPL_TITLE[t] ? " · " + TPL_TITLE[t] : "");
     function showOf(id) { return Object.keys(showcase).find((t) => showcase[t] === id) || ""; }
     function showBtn(id) {
