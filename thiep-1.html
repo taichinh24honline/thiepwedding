@@ -1593,7 +1593,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=38" />
+  <link rel="stylesheet" href="mau-moi.css?v=39" />
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -2502,12 +2502,16 @@
       return ok;
     }
 
-    const SAMPLE_PHOTOS = [
+    // Ảnh mẫu cô dâu chú rể (thiệp mẫu & thiệp mới chưa tải ảnh)
+    const SAMPLE_PHOTOS = [1, 2, 3, 4, 5].map((n) => new URL(`mau/anh-mau-${n}.webp`, location.href).href);
+    // Ảnh mẫu cũ (thiệp nháp lưu trước đây) — vẫn coi là ảnh mẫu, tự đổi sang ảnh mẫu mới
+    const OLD_SAMPLE_PHOTOS = [
       "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80",
       "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80",
       "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=800&q=80",
       "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80"
     ];
+    const isOldSample = (u) => OLD_SAMPLE_PHOTOS.includes(u);
 
     const MUSIC_LIBRARY = [
       { id: "50-nam", title: "50 Năm Về Sau", file: "nhac/50%20na%CC%86m%20ve%CC%82%CC%80%20sau.mp3", old: "50Namvesau.MP3" },
@@ -3511,6 +3515,11 @@
       return { set(cfg) { target = targetOf(cfg); stop(); tick(); start(); } };
     })();
     function renderAll(CFG, GUEST_NAME) {
+      // Thiệp nháp cũ còn ảnh mẫu cũ → đổi sang ảnh mẫu cô dâu chú rể mới
+      if (CFG) {
+        if (Array.isArray(CFG.albumPhotos)) CFG.albumPhotos = CFG.albumPhotos.map((u) => isOldSample(u) ? SAMPLE_PHOTOS[OLD_SAMPLE_PHOTOS.indexOf(u) % SAMPLE_PHOTOS.length] : u);
+        if (isOldSample(CFG.coverPhoto)) CFG.coverPhoto = SAMPLE_PHOTOS[0];
+      }
       currentCfg = CFG;
       applyTemplate(CFG.templateId || "mau-1", CFG);
       document.getElementById("main-page-frame").dataset.theme = CFG.theme || "warm";
@@ -3793,7 +3802,7 @@
     }
     function isSampleAlbum() {
       const L = currentCfg.albumPhotos;
-      return !Array.isArray(L) || !L.length || L.every((u) => SAMPLE_PHOTOS.includes(u));
+      return !Array.isArray(L) || !L.length || L.every((u) => SAMPLE_PHOTOS.includes(u) || isOldSample(u));
     }
     function updateAlbumCount() {
       const el = document.getElementById("album-count");

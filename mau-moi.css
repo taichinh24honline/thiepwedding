@@ -2582,3 +2582,6 @@ html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="m
 html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"],[data-tpl="mau-26"]) body:not(.view-only-mode) .album-grid .ag-item .frame-gesture-hint { z-index: 5; }
 .ag-guide-tap { display: none; }
 html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"],[data-tpl="mau-26"]) .ag-guide-tap { display: inline; }
+
+/* Ảnh bìa trọn khung: canh theo phía trên ảnh để không mất đầu cô dâu chú rể */
+html:is([data-tpl="mau-5"],[data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"],[data-tpl="mau-26"]) #cover-splash .splash-photo { background-position: 50% 6%, 0 0 !important; }
