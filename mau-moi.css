@@ -2143,11 +2143,3 @@ html[data-tpl="mau-18"] #main-page-frame .polaroid-box::before { content: ""; po
 html[data-tpl="mau-18"] #main-page-frame .polaroid-box::after { left: -20px; right: auto; bottom: -52px; margin-left: 0; width: 78%; aspect-ratio: 820 / 413; transform: none; filter: none;
   background: url("mau/tn-hoa-canh.webp") center / contain no-repeat; transform-origin: 20% 80%; animation: tnSway 7s ease-in-out -2s infinite; }
 html[data-tpl="mau-18"] #main-page-frame .wax-seal-btn { right: 6px; bottom: 16px; z-index: 8; }
-/* Thiên Nga: ảnh cô dâu chú rể hình tròn, viền mờ dần ra trắng */
-html[data-tpl="mau-18"] #main-page-frame .polaroid-frame-crop { aspect-ratio: 1 / 1; border-radius: 50%; --fit-ellipse: 1; --fit-w: .8; --fit-h: .8;
-  -webkit-mask: radial-gradient(closest-side, #000 74%, transparent 100%); -webkit-mask-composite: source-over; mask: radial-gradient(closest-side, #000 74%, transparent 100%); mask-composite: add; }
-html[data-tpl="mau-18"] #main-page-frame .polaroid-frame-crop { --fit-ellipse: 0; --fit-w: 1; --fit-h: 1; }
-html[data-tpl="mau-18"] #main-page-frame .polaroid-frame-crop { aspect-ratio: 5 / 6; }
-html[data-tpl="mau-18"] #main-page-frame .polaroid-frame-crop { --auto-fill: .8; }
-/* Thiên Nga: bỏ nét kẻ ngang đôi tim phía trên ảnh */
-html[data-tpl="mau-18"] #main-page-frame .hero-invite::after { content: none; display: none; }
