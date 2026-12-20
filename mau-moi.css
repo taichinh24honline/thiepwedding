@@ -2555,7 +2555,7 @@ html[data-tpl="mau-25"] .album-grid .ag-item img { height: auto; }
 html[data-tpl="mau-26"] .album-grid .ag-item { aspect-ratio: auto; }
 html[data-tpl="mau-26"] .album-grid .ag-item img { height: auto; max-height: 76vh; margin: 0 auto; }
 /* Đang tạo thiệp: dùng đúng album lưới như thiệp mẫu; bấm ảnh để chọn rồi Thay / Xoá */
-html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"],[data-tpl="mau-26"]) body:not(.view-only-mode) #main-page-frame [data-sec="album"] :is(#deck-viewport, .deck-num, .deck-dots, .deck-swipe-hint, .deck-arrow, .deck-count, .photo-guide-banner) { display: none !important; }
+html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"],[data-tpl="mau-26"]) body:not(.view-only-mode) #main-page-frame [data-sec="album"] :is(#deck-viewport, .deck-num, .deck-dots, .deck-swipe-hint, .deck-arrow, .deck-count) { display: none !important; }
 html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"],[data-tpl="mau-26"]) body:not(.view-only-mode) #main-page-frame [data-sec="album"] .deck-controls { justify-content: center; margin-top: 10px; }
 html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"],[data-tpl="mau-26"]) body:not(.view-only-mode) .album-grid .ag-item { cursor: pointer; }
 html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"],[data-tpl="mau-26"]) body:not(.view-only-mode) .album-grid .ag-item.ag-sel { outline: 3px solid #e8b04a; outline-offset: -3px; }
@@ -2578,3 +2578,9 @@ html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="m
 html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"],[data-tpl="mau-26"]) #main-page-frame :is(.hero-kicker span, .hero-date-row) { font-family: 'Cormorant Garamond', serif !important; font-style: normal !important; font-weight: 700 !important; }
 html[data-tpl="mau-22"] #cover-splash .cover-card-shell::before { font-family: 'Great Vibes', cursive !important; font-style: normal !important; transform: none !important; }
 html[data-tpl="mau-23"] #cover-splash::before { font-family: 'Cormorant Garamond', serif; font-weight: 600; }
+
+/* Album lưới khi tạo thiệp: ảnh đang chọn kéo 1 ngón / chụm 2 ngón để chỉnh (bấm đúp: hiện trọn ↔ lấp khung) */
+html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"],[data-tpl="mau-26"]) body:not(.view-only-mode) .album-grid .ag-item.ag-sel img { touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"],[data-tpl="mau-26"]) body:not(.view-only-mode) .album-grid .ag-item .frame-gesture-hint { z-index: 5; }
+.ag-guide-tap { display: none; }
+html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"],[data-tpl="mau-26"]) .ag-guide-tap { display: inline; }

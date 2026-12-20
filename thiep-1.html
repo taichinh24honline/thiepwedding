@@ -1593,7 +1593,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=35" />
+  <link rel="stylesheet" href="mau-moi.css?v=36" />
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -1971,7 +1971,7 @@
           <button class="edit-photo-chip edit-only" style="margin-top:0;" type="button" onclick="triggerPhotoUpload('album')">Thay ảnh mới</button>
         </div>
         <div class="photo-guide-banner edit-only">
-          <strong>Hướng dẫn sửa ảnh album:</strong> Bấm <strong>Thay ảnh mới</strong> cho ảnh đang chọn • <strong>Kéo 1 ngón</strong> dịch trái/phải/lên/xuống • <strong>Chụm 2 ngón</strong> thu phóng.
+          <strong>Hướng dẫn sửa ảnh album:</strong> <span class="ag-guide-tap">Bấm vào ảnh để chọn • </span>Bấm <strong>Thay ảnh mới</strong> cho ảnh đang chọn • <strong>Kéo 1 ngón</strong> dịch trái/phải/lên/xuống • <strong>Chụm 2 ngón</strong> thu phóng.
         </div>
         <input id="album-photo-file-inp" type="file" accept="image/*" style="display:none;" onchange="handlePhotoFileSelected(event, 'album')" />
         <div class="album-tools edit-only">
@@ -3188,7 +3188,7 @@
       if (!img || !img.naturalWidth || !img.naturalHeight || !img.offsetWidth || !img.offsetHeight) return null;
       const of = getComputedStyle(img).objectFit;
       // Ảnh trong khung thiệp & album hiển thị kiểu "contain" (không cắt trước) rồi phóng theo số căn → thu nhỏ là thấy đủ cả ảnh
-      if (of !== "cover" && !(of === "contain" && img.closest(".polaroid-frame-crop, .deck-card"))) return null;
+      if (of !== "cover" && !(of === "contain" && img.closest(".polaroid-frame-crop, .deck-card, .ag-item"))) return null;
       const fw = img.offsetWidth, fh = img.offsetHeight;
       const r = img.naturalWidth / img.naturalHeight, f = fw / fh;
       const rw = r >= f ? fh * r : fw;
@@ -3690,6 +3690,9 @@
         if (document.body.classList.contains("view-only-mode")) return;
         const deckCard = imgEl.closest(".deck-card");
         if (deckCard && !deckCard.classList.contains("active")) return;
+        const agItem = imgEl.closest(".ag-item");
+        if (agItem && !agItem.classList.contains("ag-sel")) return;   // album lưới: chỉ ảnh đang chọn mới kéo/chụm được
+
         e.preventDefault();
         e.stopPropagation();
         pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -4276,13 +4279,40 @@
           `<figure class="ag-item ag-${i % 6}" style="--i:${i % 4}" onclick="agTap(${i})"><i class="ag-fill" style="--ph:url(&quot;${esc(String(TW.safeSrc(src)).replace(/"/g, "%22"))}&quot;)"></i><img src="${esc(TW.safeSrc(src))}" alt="Album ảnh ${i + 1}" loading="lazy" decoding="async" draggable="false" /></figure>`).join("");
         agObserve(box);
       }
-      // Khi đang tạo thiệp: đánh dấu ảnh đang chọn (để Thay ảnh / Xoá ảnh)
-      Array.from(box.children).forEach((el, i) => el.classList.toggle("ag-sel", i === activeSlide));
+      // Khi đang tạo thiệp: đánh dấu ảnh đang chọn (để Thay ảnh / Xoá ảnh / kéo chụm chỉnh ảnh)
+      Array.from(box.children).forEach((el, i) => {
+        el.classList.toggle("ag-sel", i === activeSlide);
+        const img = el.querySelector("img");
+        const key = JSON.stringify((currentCfg.albumCrops || [])[i] || null);
+        if (img && !img.classList.contains("dragging") && img.dataset.fitKey !== key) fitGridImg(img, i);
+        if (img && !document.body.classList.contains("view-only-mode")) {
+          attachDirectDrag(
+            img,
+            () => { if (!Array.isArray(currentCfg.albumCrops)) currentCfg.albumCrops = []; return currentCfg.albumCrops[i] || { scale: 1, x: 0, y: 0 }; },
+            (nextCrop) => { if (!Array.isArray(currentCfg.albumCrops)) currentCfg.albumCrops = []; currentCfg.albumCrops[i] = nextCrop; img.dataset.fitKey = JSON.stringify(nextCrop); },
+            () => { persistStateNow(currentCfg); syncCardToServer(currentCfg); showToastBar(`Đã lưu vị trí ảnh album #${i + 1}`); }
+          );
+        }
+      });
+    }
+    // Căn ảnh album lưới theo vị trí/thu phóng đã lưu (mặc định hiện trọn cả ảnh)
+    function fitGridImg(img, idx) {
+      const go = () => {
+        if (!Array.isArray(currentCfg.albumCrops)) currentCfg.albumCrops = [];
+        const n = normHeroCrop(img, currentCfg.albumCrops[idx]);
+        if (!n && !coverGeometry(img)) return;
+        if (n && n.v === 2) currentCfg.albumCrops[idx] = n;
+        img.style.transform = cropTransform(img, clampCropToImage(img, n));
+        img.dataset.fitKey = JSON.stringify(currentCfg.albumCrops[idx] || null);
+      };
+      if (img.complete && img.naturalWidth) go(); else img.addEventListener("load", go, { once: true });
     }
     // Bấm ảnh album: khách xem → mở toàn màn hình; đang tạo thiệp → chọn ảnh đó để thay/xoá
     function agTap(i) {
       if (document.body.classList.contains("view-only-mode")) return openAgLightbox(i);
+      const changed = activeSlide !== i;
       activeSlide = i; renderDeck(currentCfg);
+      if (changed) showFrameGestureHint(document.querySelectorAll("#album-grid .ag-item")[i]);
     }
     // Ảnh album hiện dần khi cuộn tới (mỗi mẫu một kiểu hiệu ứng, khai báo trong CSS qua lớp .ag-in)
     let agIO = null;
@@ -4377,6 +4407,7 @@
         if (!coverImg.classList.contains("dragging")) coverImg.style.transform = cropTransform(coverImg, clampCropToImage(coverImg, n));
       }
       document.querySelectorAll("#deck-viewport .deck-card img").forEach((img, idx) => { if (!img.classList.contains("dragging")) fitAlbumImg(img, idx); });
+      document.querySelectorAll("#album-grid .ag-item img").forEach((img, idx) => { if (!img.classList.contains("dragging")) fitGridImg(img, idx); });
     }
     window.addEventListener("resize", () => { clearTimeout(window.__rfT); window.__rfT = setTimeout(refitAllPhotos, 250); });
     function fitAlbumImg(img, idx) {
@@ -4492,6 +4523,7 @@
     function startAlbumAutoSlide() {
       if (albumTimer) clearInterval(albumTimer);
       const every = ({ "mau-1": 3400, "mau-6": 3200, "mau-9": 3200, "mau-10": 3600, "mau-12": 4200, "mau-13": 3200, "mau-16": 3400, "mau-18": 3800, "mau-19": 4200, "mau-20": 3400 })[tplId()] || 3000;   // Thanh Lịch: tự xoay nhanh hơn chút, như mẫu
+      if (/^mau-2[2-6]$/.test(tplId())) return;   // Tràn Viền: album dạng lưới, không tự chuyển ảnh (giữ nguyên ảnh đang chọn)
       albumTimer = setInterval(() => {
         if (!document.hidden && !document.querySelector(".modal-bg.open") && Date.now() - deckLastUserAt > 6000) stepDeck(1, true);
       }, every);
