@@ -2153,3 +2153,6 @@ html[data-tpl="mau-18"] #main-page-frame .polaroid-frame-crop { --auto-fill: .8;
 html[data-tpl="mau-18"] #main-page-frame .hero-invite::after { content: none; display: none; }
 /* Thiên Nga: hai chùm hoa quanh ảnh nhạt hơn cho hợp nền sáng */
 html[data-tpl="mau-18"] #main-page-frame .polaroid-box::before, html[data-tpl="mau-18"] #main-page-frame .polaroid-box::after { opacity: .78; filter: saturate(.7) brightness(1.08); }
+/* Thiên Nga: góc dưới trái ảnh đặt đôi thiên nga (thay cành hoa), màu nhạt nhẹ */
+html[data-tpl="mau-18"] #main-page-frame .polaroid-box::after { left: -12px; bottom: -40px; width: 62%; aspect-ratio: 820 / 399; background: url("mau/tn-doi.webp") center / contain no-repeat;
+  transform-origin: 50% 90%; animation: tnGlide 6s ease-in-out infinite; }
