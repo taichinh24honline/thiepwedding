@@ -2056,3 +2056,26 @@ html[data-tpl="mau-20"] #cover-splash .cover-invite-label, html[data-tpl="mau-20
 html[data-tpl="mau-20"] #main-page-frame .card-heading { font-family: 'Noto Serif Display', serif; font-weight: 500; letter-spacing: 4px; }
 html[data-tpl="mau-20"] #main-page-frame .big-couple-name { font-family: 'Great Vibes', cursive; font-weight: 400; text-transform: none; letter-spacing: 0; font-size: clamp(40px, 11.5vw, 48px); line-height: 1.1; color: #1d2552; }
 html[data-tpl="mau-20"] #main-page-frame .amp-symbol { font-family: 'Great Vibes', cursive; color: #b8963f; }
+
+/* ===== MẪU 16 · CHỮ VÀNG CHUẨN, VÀNG SÁNG (thay tông kem nhạt) ===== */
+/* tên cô dâu chú rể: ánh kim vàng sáng */
+html[data-tpl="mau-16"] #cover-splash .cover-names-serif, html[data-tpl="mau-16"] #main-page-frame .couple-title, html[data-tpl="mau-16"] #main-page-frame .big-couple-name {
+  background: linear-gradient(100deg, #ffc928 30%, #fff4b8 47%, #ffd23f 53%, #f5b316 70%) 0 0 / 260% 100%; -webkit-background-clip: text; background-clip: text;
+  color: #ffd23f; -webkit-text-fill-color: transparent; }
+html[data-tpl="mau-16"] :is(#cover-splash .cover-amp-small, #main-page-frame .couple-title .amp-gold, #main-page-frame .amp-symbol) { color: #ffd23f; -webkit-text-fill-color: #ffd23f; }
+/* các dòng chữ khác trên bìa & phần đầu */
+html[data-tpl="mau-16"] #cover-splash :is(.cover-kicker, .cover-date-label, .cover-date-row, .cover-invite-label, .cover-guest-name),
+html[data-tpl="mau-16"] #main-page-frame :is(.hero-kicker span, .hero-date-row, .hero-invite, .guest-tag, .site-credit) { color: #ffd23f; }
+/* tiêu đề & chữ trong các mục */
+html[data-tpl="mau-16"] #main-page-frame { --gold-ink: #ffd23f; --gold-deep: #ffd23f; --brown-ink: #ffd84f; --brown-soft: #ffcf3a; color: #ffd84f; }
+html[data-tpl="mau-16"] #main-page-frame .card-heading { color: #ffd23f; }
+html[data-tpl="mau-16"] #main-page-frame .cream-card, html[data-tpl="mau-16"] #main-page-frame .cream-card :is(p, span, div, small, li, label, strong, b, td, th, a:not(.rsvp-pill-btn)) { color: #ffd84f; }
+html[data-tpl="mau-16"] #main-page-frame .cream-card :is(h3, h4, strong, b, [class*="time"], [class*="name"], [class*="day"], [class*="date"], .cal-month, .cal-title, .amp-symbol) { color: #ffcf2e; }
+html[data-tpl="mau-16"] #main-page-frame .cream-card :is(small, .muted, [class*="label"], [class*="sub"], [class*="note"], [class*="lunar"], [class*="caption"], [class*="hint"]) { color: #ffdf73; }
+html[data-tpl="mau-16"] #main-page-frame .cream-card [style*="color"]:not(.rsvp-pill-btn):not(.qr-view-btn) { color: #ffdf73 !important; }
+html[data-tpl="mau-16"] #main-page-frame .cal-cell { color: #ffd84f; }
+html[data-tpl="mau-16"] #main-page-frame :is(#album-count, .deck-count, .deck-swipe-hint, .deck-swipe-hint *) { color: #ffd84f; }
+html[data-tpl="mau-16"] .wd-cd-box b { color: #ffd23f; }
+/* giữ nguyên chữ tối trên nút vàng, ô nhập & hộp hướng dẫn nền sáng */
+html[data-tpl="mau-16"] #main-page-frame .cream-card :is(.rsvp-pill-btn, .qr-view-btn, .cal-cell.heart-day), html[data-tpl="mau-16"] #main-page-frame .cream-card :is(.rsvp-pill-btn, .qr-view-btn) * { color: #6a0a0e; }
+html[data-tpl="mau-16"] #main-page-frame .gb-form :is(input, textarea, select) { color: #4a1a10; }
