@@ -9,7 +9,7 @@
   <script>
     // Chọn mẫu thiệp NGAY khi mở (trước khi vẽ trang): nhớ trên máy → tham số ?mau= → mặc định
     (function () {
-      var q = new URLSearchParams(location.search), id = (q.get("id") || "").trim(), ok = /^mau-([1-9]|1[0-9]|2[01])$/, t = "";
+      var q = new URLSearchParams(location.search), id = (q.get("id") || "").trim(), ok = /^mau-([1-9]|1[0-9]|2[0-6])$/, t = "";
       try { t = localStorage.getItem("tw_tpl_" + id) || ""; } catch (e) {}
       var m = (q.get("mau") || "").trim();
       if (!id || q.get("demo") === "1" || !ok.test(t)) t = ok.test(m) ? m : t;
@@ -1582,7 +1582,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=31" />
+  <link rel="stylesheet" href="mau-moi.css?v=32" />
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -1833,7 +1833,7 @@
         setText("splash-bride", shortName(c.bride) || "Vũ Hiền");
         setText("splash-date", (D < 10 ? "0" : "") + D + " tháng " + (M < 10 ? "0" : "") + M + ", " + Y);
         if (c.coverPhoto && /^https?:/.test(c.coverPhoto)) document.documentElement.style.setProperty("--cover-photo", 'url("' + String(c.coverPhoto).replace(/"/g, "%22") + '")');
-        if (c.templateId && /^mau-([1-9]|1[0-9]|2[01])$/.test(c.templateId)) document.documentElement.setAttribute("data-tpl", c.templateId);
+        if (c.templateId && /^mau-([1-9]|1[0-9]|2[0-6])$/.test(c.templateId)) document.documentElement.setAttribute("data-tpl", c.templateId);
         var sg = document.getElementById("splash-guest");
         if (sg) { sg.textContent = note; if (guest) { var gs = document.createElement("span"); gs.className = "cover-guest-name"; gs.textContent = guest; sg.appendChild(gs); } }
         sp.classList.remove("cover-pending");
@@ -1947,6 +1947,7 @@
 
     <section class="cream-card" data-sec="album">
       <h2 class="card-heading">ALBUM ẢNH</h2>
+      <div id="album-grid" class="album-grid"></div>
       <div class="deck-wrap">
         <div id="deck-viewport" class="deck-viewport"></div>
         <div id="deck-num" class="deck-num">1 / 4</div>
@@ -2730,7 +2731,12 @@
       ["mau-18", "Thiên Nga Bạch Kim", "linear-gradient(135deg,#ffffff,#c3cad4)"],
       ["mau-19", "Mẫu Đơn Thủy Mặc", "linear-gradient(135deg,#f3ece0,#b8213a)"],
       ["mau-20", "Pha Lê Dạ Tiệc", "linear-gradient(135deg,#0b0f26,#9fb6d8)"],
-      ["mau-21", "Rococo Hồng Vàng", "linear-gradient(135deg,#fbf3ec,#d98a9c)"]
+      ["mau-21", "Rococo Hồng Vàng", "linear-gradient(135deg,#fbf3ec,#d98a9c)"],
+      ["mau-22", "Tràn Viền · Rừng Xanh", "linear-gradient(135deg,#1f5a2e,#f4f1ea)"],
+      ["mau-23", "Tràn Viền · Đen Trắng", "linear-gradient(135deg,#111111,#f2f2f2)"],
+      ["mau-24", "Tràn Viền · Hoàng Hôn", "linear-gradient(135deg,#c8643c,#f6dcc0)"],
+      ["mau-25", "Tràn Viền · Navy Vàng", "linear-gradient(135deg,#14213d,#d4b062)"],
+      ["mau-26", "Tràn Viền · Phim Hồng", "linear-gradient(135deg,#f3c9cf,#fff7f5)"]
     ];
     function openTplModal() {
       if (isViewOnlyCard) return;
@@ -2895,6 +2901,11 @@
                 : T === "mau-19" ? ["#f1cd6e", "#e2b04a", "#fff1b8", "#b8213a"]
                 : T === "mau-20" ? ["#ffffff", "#dfe9ff", "#bcd0f5", "#fff3cf"]
                 : T === "mau-21" ? ["#f3c6cf", "#e8a3b2", "#fbe1e6", "#e9c97a", "#ffffff"]
+                : T === "mau-22" ? ["#2f6b3a", "#6f9b5a", "#a7c48a", "#ffffff"]
+                : T === "mau-23" ? ["#ffffff", "#e0e0e0", "#111111", "#9a9a9a"]
+                : T === "mau-24" ? ["#f2b38f", "#e48a63", "#f7d4b8", "#fff1e3", "#c8643c"]
+                : T === "mau-25" ? ["#e8c877", "#d4b062", "#fff3c9", "#ffffff"]
+                : T === "mau-26" ? ["#f6b9c4", "#f9d3d9", "#ffffff", "#eaa1b0"]
                 : T === "mau-8" ? ["#c7b3e6", "#b49ad8", "#e2d6f3", "#9f86c9", "#ffffff"]
                 : T === "mau-9" ? ["rgba(255,255,255,.9)", "#d7f0f7", "#bfe6f1"]
                 : ["#f4a3b3", "#e795a4", "#f7c9cf", "#d9708a", "#ffffff"];
@@ -3415,7 +3426,12 @@
       "mau-18": { branches: null, cover: null, leaves: ["#ffffff", "#f3f5f9", "#e4e8ef"] },
       "mau-19": { branches: null, cover: null, leaves: ["#f1cd6e", "#e2b04a", "#fff1b8", "#c9962f"] },
       "mau-20": { branches: null, cover: null, leaves: ["#ffffff", "#dfe9ff", "#bcd0f5", "#fff3cf"] },
-      "mau-21": { branches: null, cover: null, leaves: ["#f3c6cf", "#e8a3b2", "#fbe1e6", "#e9c97a"] }
+      "mau-21": { branches: null, cover: null, leaves: ["#f3c6cf", "#e8a3b2", "#fbe1e6", "#e9c97a"] },
+      "mau-22": { branches: null, cover: null, leaves: ["#2f6b3a", "#5c8f4a", "#a7c48a", "#e9efe0"] },
+      "mau-23": { branches: null, cover: null, leaves: ["#ffffff", "#d9d9d9", "#9a9a9a"] },
+      "mau-24": { branches: null, cover: null, leaves: ["#f2b38f", "#e48a63", "#f7d4b8", "#fff1e3"] },
+      "mau-25": { branches: null, cover: null, leaves: ["#e8c877", "#d4b062", "#fff3c9"] },
+      "mau-26": { branches: null, cover: null, leaves: ["#f6b9c4", "#f9d3d9", "#ffffff", "#eaa1b0"] }
     };
     function tplId() { const t = document.documentElement.getAttribute("data-tpl"); return TPL_DEFS[t] ? t : "mau-1"; }
     function tplDef() { return TPL_DEFS[tplId()]; }
@@ -4237,6 +4253,17 @@
       return off < 0 ? "hidden-left" : "hidden-right";
     }
 
+    // Album dạng lưới ảnh tràn viền (các mẫu Tràn Viền, khi khách xem thiệp)
+    let albumGridSig = "";
+    function renderAlbumGrid(list, crops) {
+      const box = document.getElementById("album-grid");
+      if (!box) return;
+      const sig = list.map((u) => String(u).length + ":" + String(u).slice(-24)).join("|");
+      if (sig === albumGridSig && box.children.length === list.length) return;
+      albumGridSig = sig;
+      box.innerHTML = list.map((src, i) =>
+        `<figure class="ag-item ag-${i % 6}"><img src="${esc(TW.safeSrc(src))}" alt="Album ảnh ${i + 1}" loading="lazy" decoding="async" draggable="false" /></figure>`).join("");
+    }
     function renderDeck(CFG = currentCfg) {
       const list = CFG.albumPhotos && CFG.albumPhotos.length ? CFG.albumPhotos : SAMPLE_PHOTOS;
       const crops = Array.isArray(CFG.albumCrops) ? CFG.albumCrops : [];
@@ -4267,6 +4294,7 @@
           if (img && !img.classList.contains("dragging") && img.dataset.fitKey !== key) { img.dataset.fitKey = key; fitAlbumImg(img, idx); }
         });
       }
+      renderAlbumGrid(list, crops);
       document.getElementById("deck-counter").textContent = `${activeSlide + 1}/${total}`;
       const num = document.getElementById("deck-num");
       if (num) num.textContent = `${activeSlide + 1} / ${total}`;
@@ -5754,7 +5782,7 @@
         };
       }
       const leaves = Array.from({ length: COUNT }, () => makeLeaf(true));
-      const SHAPE = () => ({ "mau-2": "confetti", "mau-3": "round", "mau-4": "heart", "mau-6": "diamond", "mau-8": "petal", "mau-9": "bubble", "mau-10": "dust", "mau-11": "dust", "mau-12": "petal", "mau-13": "petal", "mau-14": "pearl", "mau-15": "petal", "mau-16": "lpimg", "mau-17": "petal", "mau-18": "feather", "mau-19": "goldleaf", "mau-20": "star", "mau-21": "petal" })[tplId()] || "leaf";
+      const SHAPE = () => ({ "mau-2": "confetti", "mau-3": "round", "mau-4": "heart", "mau-6": "diamond", "mau-8": "petal", "mau-9": "bubble", "mau-10": "dust", "mau-11": "dust", "mau-12": "petal", "mau-13": "petal", "mau-14": "pearl", "mau-15": "petal", "mau-16": "lpimg", "mau-22": "leaf", "mau-23": "dust", "mau-24": "petal", "mau-25": "star", "mau-26": "heart", "mau-17": "petal", "mau-18": "feather", "mau-19": "goldleaf", "mau-20": "star", "mau-21": "petal" })[tplId()] || "leaf";
 
       // Long Phụng: hoa mai vàng & lá vàng thật (ảnh) rơi xen sao lấp lánh
       const LP_IMGS = tplId() === "mau-16" || IS_THUMB ? ["mau/lp-mai.webp", "mau/lp-ladon.webp"].map((src) => { const im = new Image(); im.src = src; return im; }) : [];
@@ -6027,7 +6055,7 @@
       window.addEventListener("message", (e) => {
         if (e.origin !== location.origin) return;
         const d = e.data || {};
-        if (d.tw === "play" && /^mau-([1-9]|1[0-9]|2[01])$/.test(d.mau)) thumbPlay(d.mau, String(d.id || "").trim());
+        if (d.tw === "play" && /^mau-([1-9]|1[0-9]|2[0-6])$/.test(d.mau)) thumbPlay(d.mau, String(d.id || "").trim());
         if (d.tw === "stop") { clearTimeout(thumbTimer); if (autoScrollRaf) cancelAnimationFrame(autoScrollRaf); autoScrollRaf = null; }
       });
       try { parent.postMessage({ tw: "ready" }, location.origin); } catch (_) {}
