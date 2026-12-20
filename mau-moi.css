@@ -2005,9 +2005,9 @@ html[data-tpl="mau-18"] #main-page-frame .card-heading::before { width: 104px; a
 
 /* ---------- MẪU 20 · PHA LÊ ---------- */
 html[data-tpl="mau-20"] #cover-splash { background: url("mau/pl-nen.webp") center / 100% 100% no-repeat, #0a1a5c; }
-html[data-tpl="mau-20"] body { background: transparent; }
-html[data-tpl="mau-20"] body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: url("mau/pl-nen.webp") center / 100% 100% no-repeat, #0a1a5c; }
-html[data-tpl="mau-20"] #main-page-frame { background: transparent; }
+/* nền trong thiệp cuộn theo chữ: dải lụa sáng ở đầu & cuối thiệp, giữa là nền xanh lấp lánh nối liền */
+html[data-tpl="mau-20"] #main-page-frame { background: url("mau/pl-nen-tren.webp") center top / 100% auto no-repeat, url("mau/pl-nen-duoi.webp") center bottom / 100% auto no-repeat,
+  url("mau/pl-nen-giua.webp") center top / 100% auto repeat-y, #071a5e; }
 /* đèn chùm pha lê: đung đưa, nến lập loè */
 html[data-tpl="mau-20"] #cover-splash > .tpl-hang .h1 { top: -36px; width: 262px; margin-left: -131px; aspect-ratio: 780 / 701; background: url("mau/pl-den-chum.webp") center top / contain no-repeat;
   filter: drop-shadow(0 0 22px rgba(255, 220, 150, .35)); transition: filter 1.2s ease; }
@@ -2032,3 +2032,27 @@ html[data-tpl="mau-20"] #main-page-frame .polaroid-card::after { content: ""; po
   background: url("mau/pl-khung.webp") center / 100% 100% no-repeat; animation: plFrameGlow 3.6s ease-in-out infinite alternate; }
 html[data-tpl="mau-20"] #main-page-frame .wax-seal-btn { bottom: -96px; z-index: 8; }
 html[data-tpl="mau-20"] #cover-splash .cover-invite-label { font-size: 17px; white-space: nowrap; }
+
+/* Pha Lê · mở thiệp: tung kim cương (bỏ lớp loé sáng hình chữ nhật) */
+html[data-tpl="mau-20"] #cover-splash.opening .splash-photo { animation: none; opacity: 0; }
+html[data-tpl="mau-20"] #cover-splash.opening .cover-card-shell { transform: scale(.9); opacity: 0; transition: transform .8s cubic-bezier(.4, 0, .2, 1), opacity .6s ease; transition-delay: .1s; }
+html[data-tpl="mau-20"] #cover-splash.opening .cover-card-shell::after { animation: none; }
+.burst-pl .pl-bloom { position: absolute; left: 50%; top: 52%; width: 120px; height: 95px; margin: -48px 0 0 -60px; background: url("mau/pl-kim-cuong.webp") center / contain no-repeat;
+  filter: drop-shadow(0 0 22px rgba(200, 225, 255, .95)); animation: plBloom 1.5s cubic-bezier(.2, .8, .3, 1) both; }
+@keyframes plBloom { 0% { transform: scale(.2) rotate(-20deg); opacity: 0; } 30% { transform: scale(1.15) rotate(0); opacity: 1; } 55% { transform: scale(1); opacity: 1; } 100% { transform: scale(2.4); opacity: 0; } }
+.burst-pl .tb-flow, .burst-pl .tb-spark { top: 52%; }
+.burst-pl .tb-flow { filter: drop-shadow(0 0 6px rgba(190, 215, 255, .9)); }
+.burst-pl .tb-spark { background: radial-gradient(circle, #ffffff 0 25%, rgba(190, 215, 255, .85) 40%, rgba(190, 215, 255, 0) 70%); box-shadow: none; width: 10px; height: 10px; margin: -5px 0 0 -5px; }
+
+/* Pha Lê · phông chữ mới: tên viết tay Great Vibes ánh bạc, tiêu đề Noto Serif Display, chữ phụ Cormorant */
+html[data-tpl="mau-20"] #cover-splash .cover-kicker, html[data-tpl="mau-20"] #main-page-frame .hero-kicker span { font-family: 'Cormorant Garamond', serif; font-weight: 700; letter-spacing: 5px; font-size: 11.5px; }
+html[data-tpl="mau-20"] #cover-splash .cover-names-serif, html[data-tpl="mau-20"] #main-page-frame .couple-title { font-family: 'Great Vibes', cursive; font-weight: 400; text-transform: none; letter-spacing: 0;
+  color: #f7f9ff; text-shadow: 0 0 14px rgba(150, 185, 255, .75), 0 2px 3px rgba(0, 10, 50, .5); line-height: 1.05; }
+html[data-tpl="mau-20"] #cover-splash .cover-names-serif { font-size: clamp(40px, 12vw, 48px); }
+html[data-tpl="mau-20"] #main-page-frame .couple-title { font-size: clamp(44px, 13vw, 54px); }
+html[data-tpl="mau-20"] #cover-splash .cover-amp-small, html[data-tpl="mau-20"] #main-page-frame .couple-title .amp-gold { font-family: 'Great Vibes', cursive; color: #f0d48e; font-size: 30px; text-shadow: 0 0 10px rgba(240, 212, 142, .5); }
+html[data-tpl="mau-20"] #cover-splash .cover-date-label, html[data-tpl="mau-20"] #main-page-frame .hero-date-row { font-family: 'Noto Serif Display', serif; font-weight: 600; letter-spacing: 3px; }
+html[data-tpl="mau-20"] #cover-splash .cover-invite-label, html[data-tpl="mau-20"] #main-page-frame .hero-invite { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 600; font-size: 20px; color: #f0d48e; letter-spacing: .5px; }
+html[data-tpl="mau-20"] #main-page-frame .card-heading { font-family: 'Noto Serif Display', serif; font-weight: 500; letter-spacing: 4px; }
+html[data-tpl="mau-20"] #main-page-frame .big-couple-name { font-family: 'Great Vibes', cursive; font-weight: 400; text-transform: none; letter-spacing: 0; font-size: clamp(40px, 11.5vw, 48px); line-height: 1.1; color: #1d2552; }
+html[data-tpl="mau-20"] #main-page-frame .amp-symbol { font-family: 'Great Vibes', cursive; color: #b8963f; }

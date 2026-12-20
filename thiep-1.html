@@ -1582,7 +1582,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=21" />
+  <link rel="stylesheet" href="mau-moi.css?v=22" />
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -2808,6 +2808,41 @@
       host.className = "golden-leaves-burst burst-" + T;
       if (T === "mau-5" || T === "mau-7" || T === "mau-12") return true;
       if (T === "mau-1") return false;
+      if (T === "mau-20") {
+        // Pha Lê: kim cương tung ra từ giữa khung pha lê, kèm tia sáng lấp lánh
+        host.className = "golden-leaves-burst burst-mau-16 burst-pl";
+        const flash = document.createElement("span");
+        flash.className = "pl-bloom";
+        host.appendChild(flash);
+        const n = 30;
+        for (let i = 0; i < n; i++) {
+          const el = document.createElement("span");
+          el.className = "tb-flow";
+          const a = (i / n) * Math.PI * 2 + (i % 3) * 0.19;
+          const dist = 44 + (i % 5) * 9;
+          el.style.setProperty("--img", 'url("mau/pl-kim-cuong.webp")');
+          el.style.setProperty("--w", (20 + (i % 4) * 9) + "px");
+          el.style.setProperty("--tx", (Math.cos(a) * dist).toFixed(1) + "vmax");
+          el.style.setProperty("--ty", (Math.sin(a) * dist * 0.92 + 6).toFixed(1) + "vmax");
+          el.style.setProperty("--r", ((i % 2 ? 1 : -1) * (120 + (i % 5) * 60)) + "deg");
+          el.style.setProperty("--s", (0.9 + (i % 4) * 0.15).toFixed(2));
+          el.style.setProperty("--d", (2.1 + (i % 5) * 0.15).toFixed(2) + "s");
+          el.style.setProperty("--dl", ((i % 6) * 0.04).toFixed(2) + "s");
+          host.appendChild(el);
+        }
+        for (let i = 0; i < 26; i++) {
+          const el = document.createElement("span");
+          el.className = "tb-spark";
+          const a = (i / 26) * Math.PI * 2 + 0.3;
+          el.style.setProperty("--tx", (Math.cos(a) * (28 + (i % 4) * 9)).toFixed(1) + "vmax");
+          el.style.setProperty("--ty", (Math.sin(a) * (28 + (i % 4) * 9)).toFixed(1) + "vmax");
+          el.style.setProperty("--d", (1.2 + (i % 5) * 0.15).toFixed(2) + "s");
+          el.style.setProperty("--dl", ((i % 6) * 0.04).toFixed(2) + "s");
+          host.appendChild(el);
+        }
+        setTimeout(() => { if (host.className.indexOf("burst-pl") > 0) host.innerHTML = ""; }, 3400);
+        return true;
+      }
       if (T === "mau-16") {
         // Long Phụng: hoa mẫu đơn, hoa mai, cành lá vàng bung nở từ giữa ra khắp màn hình
         const IM = ["lp-mau-don", "lp-mai", "lp-canhla2", "lp-hoa", "lp-nuhoa", "lp-ladon", "lp-mai", "lp-capla", "lp-hoa", "lp-ladon"];
@@ -2920,6 +2955,7 @@
 
     // Long Phụng: giải mã trước ảnh hoa lá bung khi mở thiệp → bấm mở không bị khựng
     function preloadOpenBurst() {
+      if (tplId() === "mau-20" && !preloadOpenBurst.done) { preloadOpenBurst.done = true; const im = new Image(); im.src = "mau/pl-kim-cuong.webp"; if (im.decode) im.decode().catch(() => {}); return; }
       if (tplId() !== "mau-16" || preloadOpenBurst.done) return;
       preloadOpenBurst.done = true;
       ["lp-mau-don", "lp-mai", "lp-canhla2", "lp-hoa", "lp-nuhoa", "lp-ladon", "lp-capla"].forEach((n) => {
