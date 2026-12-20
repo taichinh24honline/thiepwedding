@@ -6144,7 +6144,8 @@
       window.addEventListener("message", (e) => {
         if (e.origin !== location.origin) return;
         const d = e.data || {};
-        if (d.tw === "play" && /^mau-([1-9]|1[0-9]|2[0-6])$/.test(d.mau)) thumbPlay(d.mau, String(d.id || "").trim());
+        if (d.tw === "play" && /^mau-([1-9]|1[0-9]|2[0-6])$/.test(d.mau)) thumbPlay(d.mau, String(d.id || "").trim(), false, Number(d.hold) || 0);
+        if (d.tw === "cover" && /^mau-([1-9]|1[0-9]|2[0-6])$/.test(d.mau)) thumbPlay(d.mau, String(d.id || "").trim(), true);   // chỉ dựng sẵn bìa, chưa mở
         if (d.tw === "stop") { clearTimeout(thumbTimer); if (autoScrollRaf) cancelAnimationFrame(autoScrollRaf); autoScrollRaf = null; }
       });
       try { parent.postMessage({ tw: "ready" }, location.origin); } catch (_) {}
@@ -6152,7 +6153,7 @@
     // Mẫu nào admin đã chọn thiệp thật làm mẫu quảng bá thì chạy đúng thiệp đó (tải 1 lần rồi nhớ)
     const thumbCards = {};
     let thumbSeq = 0, thumbShown = "";
-    async function thumbPlay(mau, id) {
+    async function thumbPlay(mau, id, coverOnly, hold) {
       const seq = ++thumbSeq;
       clearTimeout(thumbTimer);
       if (autoScrollRaf) cancelAnimationFrame(autoScrollRaf);
@@ -6177,7 +6178,7 @@
       }
       // Báo trang chủ: bìa thiệp mới đã sẵn sàng → mới hiện ra (không lộ thiệp cũ)
       requestAnimationFrame(() => requestAnimationFrame(() => { try { parent.postMessage({ tw: "shown", mau }, location.origin); } catch (_) {} }));
-      thumbTimer = setTimeout(openWeddingCard, Number(new URLSearchParams(location.search).get("hold")) || 2200);
+      if (!coverOnly) thumbTimer = setTimeout(openWeddingCard, hold || Number(new URLSearchParams(location.search).get("hold")) || 2200);
     }
   
     // ---- Cành lá vàng: rải dọc hai bên thiệp, đung đưa theo cử động cuộn ----
