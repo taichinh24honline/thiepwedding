@@ -1593,7 +1593,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=33" />
+  <link rel="stylesheet" href="mau-moi.css?v=34" />
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -1899,7 +1899,7 @@
         <div class="washi-tape"></div>
         <div class="polaroid-card">
           <div class="polaroid-frame-crop">
-            <img id="cover-polaroid-img" alt="Ảnh chung cô dâu chú rể" />
+            <img id="cover-polaroid-img" alt="Ảnh chung cô dâu chú rể" onload="this.parentNode.style.setProperty('--ph','url(&quot;'+String(this.src).replace(/&quot;/g,'%22')+'&quot;)')" />
           </div>
         </div>
         <button class="wax-seal-btn" type="button" onclick="scrollToRsvp()" title="Gửi lời chúc">♥</button>
@@ -4270,11 +4270,19 @@
       const box = document.getElementById("album-grid");
       if (!box) return;
       const sig = list.map((u) => String(u).length + ":" + String(u).slice(-24)).join("|");
-      if (sig === albumGridSig && box.children.length === list.length) return;
-      albumGridSig = sig;
-      box.innerHTML = list.map((src, i) =>
-        `<figure class="ag-item ag-${i % 6}" style="--i:${i % 4}" onclick="openAgLightbox(${i})"><img src="${esc(TW.safeSrc(src))}" alt="Album ảnh ${i + 1}" loading="lazy" decoding="async" draggable="false" /></figure>`).join("");
-      agObserve(box);
+      if (!(sig === albumGridSig && box.children.length === list.length)) {
+        albumGridSig = sig;
+        box.innerHTML = list.map((src, i) =>
+          `<figure class="ag-item ag-${i % 6}" style="--i:${i % 4}" onclick="agTap(${i})"><i class="ag-fill" style="--ph:url(&quot;${esc(String(TW.safeSrc(src)).replace(/"/g, "%22"))}&quot;)"></i><img src="${esc(TW.safeSrc(src))}" alt="Album ảnh ${i + 1}" loading="lazy" decoding="async" draggable="false" /></figure>`).join("");
+        agObserve(box);
+      }
+      // Khi đang tạo thiệp: đánh dấu ảnh đang chọn (để Thay ảnh / Xoá ảnh)
+      Array.from(box.children).forEach((el, i) => el.classList.toggle("ag-sel", i === activeSlide));
+    }
+    // Bấm ảnh album: khách xem → mở toàn màn hình; đang tạo thiệp → chọn ảnh đó để thay/xoá
+    function agTap(i) {
+      if (document.body.classList.contains("view-only-mode")) return openAgLightbox(i);
+      activeSlide = i; renderDeck(currentCfg);
     }
     // Ảnh album hiện dần khi cuộn tới (mỗi mẫu một kiểu hiệu ứng, khai báo trong CSS qua lớp .ag-in)
     let agIO = null;
