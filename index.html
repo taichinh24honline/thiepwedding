@@ -2618,9 +2618,12 @@
     .twv-track { position: absolute; inset: 0; will-change: transform; }
     .twv-track.anim { transition: transform .38s cubic-bezier(.22,.7,.2,1); }
     .twv-panel { position: absolute; top: 50%; overflow: hidden; border-radius: 22px; background: #2a1520; box-shadow: 0 18px 50px rgba(0,0,0,.45); transform: translateY(-50%); }
-    .twv-panel .mini { inset: auto !important; left: 50% !important; top: 0 !important; width: 240px !important; height: 320px !important; transform-origin: 50% 0 !important; }
-    .twv-panel.side { opacity: .55; }
-    .twv-live { position: absolute; top: 50%; overflow: hidden; border-radius: 22px; transform: translateY(-50%); pointer-events: none; opacity: 0; transition: opacity .45s ease; will-change: transform; }
+    .twv-panel { background: linear-gradient(160deg, #3a1a28, #22101a); border: 1px solid rgba(255,233,201,.14); }
+    .twv-ph { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: rgba(255,233,201,.8); font-family: 'Playfair Display', serif; font-size: 22px; text-align: center; padding: 20px; }
+    .twv-spin { width: 28px; height: 28px; border-radius: 50%; border: 2px solid rgba(255,233,201,.2); border-top-color: #f3d9a4; animation: twvSpin .9s linear infinite; }
+    @keyframes twvSpin { to { transform: rotate(360deg); } }
+    .twv-panel.side { opacity: .5; }
+    .twv-live { position: absolute; top: 50%; overflow: hidden; border-radius: 22px; transform: translateY(-50%); pointer-events: none; opacity: 0; transition: opacity .3s ease; will-change: transform; background: #22101a; }
     .twv-live.anim { transition: transform .38s cubic-bezier(.22,.7,.2,1), opacity .45s ease; }
     .twv-live.snap { transition: none; }
     .twv-live.on { opacity: 1; }
@@ -2636,7 +2639,7 @@
   <script>
     (function () {
       let list = [], cur = 0, P = { w: 300, h: 520, gap: 18 }, frame = null, frameReady = false, playSeq = 0;
-      let autoT = 0, lastTouch = 0, liveOnT = 0, dragX = null, dragDx = 0, dragT0 = 0, busy = false;
+      let wantMau = "", autoT = 0, lastTouch = 0, liveOnT = 0, dragX = null, dragDx = 0, dragT0 = 0, busy = false;
       const $ = (id) => document.getElementById(id);
       const AUTO = 16000;
       function buildList() {
@@ -2655,8 +2658,6 @@
           const el = panels[k];
           el.style.width = w + "px"; el.style.height = h + "px";
           el.style.left = (W / 2 - w / 2 + (k - 1) * (w + P.gap)) + "px";
-          const m = el.querySelector(".mini");
-          if (m) { const sc = Math.max(w / 240, h / 320); m.style.transform = `translateX(-50%) scale(${sc.toFixed(4)})`; }
         }
         const lv = $("twv-live-wrap");
         lv.style.width = w + "px"; lv.style.height = h + "px"; lv.style.left = (W / 2 - w / 2) + "px";
@@ -2666,7 +2667,7 @@
         const panels = $("twv-track").children;
         for (let k = 0; k < 3; k++) {
           const it = list[mod(cur + k - 1)];
-          panels[k].innerHTML = tplThumb(it.tpl);
+          panels[k].innerHTML = `<div class="twv-ph"><span>${TW.esc(TPL_SHORT[it.tpl.templateId] || it.tpl.title)}</span>${k === 1 ? '<i class="twv-spin"></i>' : ""}</div>`;
           panels[k].classList.toggle("side", k !== 1);
         }
         const it = list[cur];
@@ -2680,14 +2681,16 @@
         $("twv-live-wrap").classList.remove("on");
         if (!frame || !frameReady) return;
         const it = list[cur], seq = ++playSeq;
+        wantMau = it.tpl.templateId;
         frame.contentWindow.postMessage({ tw: "play", mau: it.tpl.templateId, id: String(SHOWCASE[it.tpl.templateId] || "") }, location.origin);
-        liveOnT = setTimeout(() => { if (seq === playSeq && window.__twvOpen) $("twv-live-wrap").classList.add("on"); }, 650);
+        // chỉ hiện khi bìa thiệp mới đã vẽ xong (dự phòng 3 giây)
+        liveOnT = setTimeout(() => { if (seq === playSeq && window.__twvOpen) $("twv-live-wrap").classList.add("on"); }, 3000);
       }
       function ensureFrame() {
         if (frame) return;
         frame = document.createElement("iframe");
         frame.title = "Thiệp mẫu đang chạy"; frame.tabIndex = -1; frame.setAttribute("aria-hidden", "true"); frame.setAttribute("scrolling", "no");
-        frame.src = "thiep-1.html?view=1&demo=1&thumb=1&hold=1500&mau=" + encodeURIComponent(list[cur].tpl.templateId);
+        frame.src = "thiep-1.html?view=1&demo=1&thumb=1&hold=2600&mau=" + encodeURIComponent(list[cur].tpl.templateId);
         $("twv-live-wrap").appendChild(frame);
         frameReady = false;
         layout();
@@ -2695,6 +2698,11 @@
       window.addEventListener("message", (e) => {
         if (e.origin !== location.origin || !frame || e.source !== frame.contentWindow) return;
         if (e.data && e.data.tw === "ready") { frameReady = true; if (window.__twvOpen) play(); }
+        if (e.data && e.data.tw === "shown" && e.data.mau === wantMau && window.__twvOpen && dragX === null && !busy) {
+          clearTimeout(liveOnT);
+          const seq = playSeq;
+          liveOnT = setTimeout(() => { if (seq === playSeq && window.__twvOpen) $("twv-live-wrap").classList.add("on"); }, 150);
+        }
       });
       function armAuto() {
         clearTimeout(autoT);

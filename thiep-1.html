@@ -6175,6 +6175,8 @@
         renderAll(st, "");
         thumbShown = key;
       }
+      // Báo trang chủ: bìa thiệp mới đã sẵn sàng → mới hiện ra (không lộ thiệp cũ)
+      requestAnimationFrame(() => requestAnimationFrame(() => { try { parent.postMessage({ tw: "shown", mau }, location.origin); } catch (_) {} }));
       thumbTimer = setTimeout(openWeddingCard, Number(new URLSearchParams(location.search).get("hold")) || 2200);
     }
   
