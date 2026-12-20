@@ -1593,7 +1593,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=39" />
+  <link rel="stylesheet" href="mau-moi.css?v=43" />
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -2748,8 +2748,8 @@
       ["mau-20", "Pha Lê Dạ Tiệc", "linear-gradient(135deg,#0b0f26,#9fb6d8)"],
       ["mau-21", "Rococo Hồng Vàng", "linear-gradient(135deg,#fbf3ec,#d98a9c)"],
       ["mau-22", "Tràn Viền · Rừng Xanh", "linear-gradient(135deg,#1f5a2e,#f4f1ea)"],
-      ["mau-23", "Tràn Viền · Đen Trắng", "linear-gradient(135deg,#111111,#f2f2f2)"],
-      ["mau-24", "Tràn Viền · Hoàng Hôn", "linear-gradient(135deg,#c8643c,#f6dcc0)"],
+      ["mau-23", "Tràn Viền · Tạp Chí", "linear-gradient(135deg,#f3f1ec,#141414)"],
+      ["mau-24", "Tràn Viền · Giờ Vàng", "linear-gradient(135deg,#c8643c,#f6dcc0)"],
       ["mau-25", "Tràn Viền · Navy Vàng", "linear-gradient(135deg,#14213d,#d4b062)"],
       ["mau-26", "Tràn Viền · Phim Hồng", "linear-gradient(135deg,#f3c9cf,#fff7f5)"]
     ];
@@ -4548,7 +4548,14 @@
     let scrollCarry = 0;
     let manualUserHoldUntil = 0;
 
+    let autoScrollPos = null, autoScrollStuck = 0, autoScrollNoSub = false;
+    function autoScrollUnit() {
+      if (autoScrollNoSub) return 1;
+      const d = Math.min(3, Math.max(1, Math.round(window.devicePixelRatio || 1)));
+      return 1 / d;
+    }
     function startAutoScrollIfEnabled() {
+      autoScrollPos = null;
       if (autoScrollRaf) cancelAnimationFrame(autoScrollRaf);
       if (!autoScrollEnabled) return;
       const splash = document.getElementById("cover-splash");
@@ -4566,11 +4573,21 @@
         if (now > manualUserHoldUntil) {
           const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
           if (maxScroll > 0 && window.scrollY < maxScroll - 2) {
+            // Trượt theo điểm ảnh thật của màn hình (1/3 px trên iPhone) → êm, không giật từng nấc 1px
             scrollCarry += (dt * (IS_THUMB ? 95 : 24)) / 1000;
-            const step = Math.floor(scrollCarry);
-            if (step >= 1) { scrollCarry -= step; window.scrollBy(0, step); }
+            const unit = autoScrollUnit();
+            const step = Math.floor(scrollCarry / unit) * unit;
+            if (step >= unit) {
+              const y0 = window.scrollY;
+              window.scrollTo(0, autoScrollPos == null || Math.abs(autoScrollPos - y0) > 2 ? y0 + step : autoScrollPos + step);
+              autoScrollPos = (autoScrollPos == null || Math.abs(autoScrollPos - y0) > 2 ? y0 : autoScrollPos) + step;
+              scrollCarry -= step;
+              // trình duyệt không nhận lẻ điểm ảnh → quay về bước 1px
+              if (unit < 1 && window.scrollY === y0 && ++autoScrollStuck > 6) autoScrollNoSub = true;
+              else if (window.scrollY !== y0) autoScrollStuck = 0;
+            }
           }
-        } else scrollCarry = 0;
+        } else { scrollCarry = 0; autoScrollPos = null; }
         autoScrollRaf = requestAnimationFrame(tick);
       }
       autoScrollRaf = requestAnimationFrame(tick);
