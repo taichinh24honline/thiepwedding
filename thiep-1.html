@@ -1593,7 +1593,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=46" />
+  <link rel="stylesheet" href="mau-moi.css?v=47" />
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -4570,14 +4570,18 @@
     let scrollCarry = 0;
     let manualUserHoldUntil = 0;
 
-    let autoScrollPos = null, autoScrollStuck = 0, autoScrollNoSub = false;
-    function autoScrollUnit() {
-      if (autoScrollNoSub) return 1;
-      const d = Math.min(3, Math.max(1, Math.round(window.devicePixelRatio || 1)));
-      return 1 / d;
+    // Tự cuộn êm: trang cuộn theo số nguyên điểm ảnh (iPhone chỉ nhận số nguyên), phần lẻ còn lại bù bằng dịch chuyển GPU
+    // → chữ & ảnh trôi liên tục, không nhảy từng nấc 1px (hết cảm giác "chợp chợp")
+    let autoScrollPos = null;
+    function autoScrollShift(px) {
+      const fr = document.getElementById("main-page-frame");
+      if (!fr) return;
+      if (px > 0.01) { fr.style.transform = `translate3d(0, ${(-px).toFixed(3)}px, 0)`; fr.style.willChange = "transform"; }
+      else if (fr.style.transform) { fr.style.transform = ""; fr.style.willChange = ""; }
     }
     function startAutoScrollIfEnabled() {
       autoScrollPos = null;
+      autoScrollShift(0);
       if (autoScrollRaf) cancelAnimationFrame(autoScrollRaf);
       if (!autoScrollEnabled) return;
       const splash = document.getElementById("cover-splash");
@@ -4586,7 +4590,7 @@
       let lastTs = performance.now();
       function tick(now) {
         if (!autoScrollEnabled || document.hidden || document.querySelector(".modal-bg.open")) {
-          lastTs = now;
+          lastTs = now; autoScrollPos = null; autoScrollShift(0);
           autoScrollRaf = requestAnimationFrame(tick);
           return;
         }
@@ -4594,22 +4598,15 @@
         lastTs = now;
         if (now > manualUserHoldUntil) {
           const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-          if (maxScroll > 0 && window.scrollY < maxScroll - 2) {
-            // Trượt theo điểm ảnh thật của màn hình (1/3 px trên iPhone) → êm, không giật từng nấc 1px
-            scrollCarry += (dt * (IS_THUMB ? 95 : 24)) / 1000;
-            const unit = autoScrollUnit();
-            const step = Math.floor(scrollCarry / unit) * unit;
-            if (step >= unit) {
-              const y0 = window.scrollY;
-              window.scrollTo(0, autoScrollPos == null || Math.abs(autoScrollPos - y0) > 2 ? y0 + step : autoScrollPos + step);
-              autoScrollPos = (autoScrollPos == null || Math.abs(autoScrollPos - y0) > 2 ? y0 : autoScrollPos) + step;
-              scrollCarry -= step;
-              // trình duyệt không nhận lẻ điểm ảnh → quay về bước 1px
-              if (unit < 1 && window.scrollY === y0 && ++autoScrollStuck > 6) autoScrollNoSub = true;
-              else if (window.scrollY !== y0) autoScrollStuck = 0;
-            }
-          }
-        } else { scrollCarry = 0; autoScrollPos = null; }
+          const y = window.scrollY;
+          if (maxScroll > 0 && y < maxScroll - 2) {
+            if (autoScrollPos == null || Math.abs(autoScrollPos - y) > 2) autoScrollPos = y;   // khách tự cuộn → bắt nhịp lại
+            autoScrollPos += (dt * (IS_THUMB ? 95 : 24)) / 1000;
+            const iy = Math.floor(autoScrollPos);
+            if (iy !== Math.floor(y)) window.scrollTo(0, iy);
+            autoScrollShift(autoScrollPos - window.scrollY);
+          } else { autoScrollPos = null; autoScrollShift(0); }
+        } else { autoScrollPos = null; autoScrollShift(0); }
         autoScrollRaf = requestAnimationFrame(tick);
       }
       autoScrollRaf = requestAnimationFrame(tick);
@@ -4624,6 +4621,7 @@
         showToastBar("Đã bật tự động trượt thiệp");
       } else {
         if (autoScrollRaf) cancelAnimationFrame(autoScrollRaf);
+        autoScrollPos = null; autoScrollShift(0);
         showToastBar("Đã tắt tự động trượt thiệp");
       }
     }
@@ -6079,7 +6077,7 @@
         const back = document.createElement("a");
         back.href = "index.html";
         back.textContent = "←"; back.setAttribute("aria-label", "Quay lại chọn mẫu");
-        back.style.cssText = "position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:10px;z-index:90;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:rgba(85,70,60,.82);color:#fbf7f0;font:600 18px system-ui,sans-serif;text-decoration:none;backdrop-filter:blur(6px);";
+        back.style.cssText = "position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:10px;z-index:90;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:rgba(85,70,60,.82);color:#fbf7f0;font:600 18px system-ui,sans-serif;text-decoration:none;";
         document.body.appendChild(back);
       }
 
@@ -6199,7 +6197,7 @@
         const d = e.data || {};
         if (d.tw === "play" && /^mau-([1-9]|1[0-9]|2[0-6])$/.test(d.mau)) thumbPlay(d.mau, String(d.id || "").trim(), false, Number(d.hold) || 0);
         if (d.tw === "cover" && /^mau-([1-9]|1[0-9]|2[0-6])$/.test(d.mau)) thumbPlay(d.mau, String(d.id || "").trim(), true);   // chỉ dựng sẵn bìa, chưa mở
-        if (d.tw === "stop") { clearTimeout(thumbTimer); if (autoScrollRaf) cancelAnimationFrame(autoScrollRaf); autoScrollRaf = null; }
+        if (d.tw === "stop") { clearTimeout(thumbTimer); if (autoScrollRaf) cancelAnimationFrame(autoScrollRaf); autoScrollRaf = null; autoScrollShift(0); }
       });
       try { parent.postMessage({ tw: "ready" }, location.origin); } catch (_) {}
     }
@@ -6209,7 +6207,7 @@
     async function thumbPlay(mau, id, coverOnly, hold) {
       const seq = ++thumbSeq;
       clearTimeout(thumbTimer);
-      if (autoScrollRaf) cancelAnimationFrame(autoScrollRaf);
+      if (autoScrollRaf) cancelAnimationFrame(autoScrollRaf); autoScrollShift(0);
       autoScrollRaf = null;
       let pub = null;
       if (id) {
