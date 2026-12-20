@@ -1528,7 +1528,7 @@
       transition: transform .95s cubic-bezier(.2, .8, .16, 1), opacity .6s ease; box-shadow: 0 14px 26px rgba(60, 40, 20, .24), 0 0 0 1px rgba(201, 162, 79, .55); }
     html[data-tpl="mau-1"] #deck-viewport .deck-card .dk-shade { transition: opacity .95s ease; }
     html[data-tpl="mau-1"] body.view-only-mode #deck-viewport .deck-card img { scale: 1; transition: scale 4.2s cubic-bezier(.25, .6, .3, 1); }
-    html[data-tpl="mau-1"] body.view-only-mode #deck-viewport .deck-card.active img { scale: 1.08; }
+    html[data-tpl="mau-1"] body.view-only-mode #deck-viewport .deck-card.active img { scale: 1; }   /* không phóng to ảnh album (tránh cắt góc ảnh) */
     html[data-tpl="mau-1"] #deck-viewport .deck-card::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: inherit;
       background: linear-gradient(105deg, transparent 32%, rgba(255, 248, 228, .5) 48%, rgba(255, 248, 228, 0) 64%); transform: translate3d(-130%, 0, 0); }
     html[data-tpl="mau-1"] #deck-viewport .deck-card.active::after { transform: translate3d(130%, 0, 0); transition: transform 1.5s cubic-bezier(.4, 0, .2, 1) .45s; }
@@ -1572,7 +1572,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=15" />
+  <link rel="stylesheet" href="mau-moi.css?v=17" />
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -3114,6 +3114,57 @@
       return { fw, fh, rw, rh, fit: Math.min(1, fw / rw, fh / rh) };
     }
     // Giới hạn thu phóng & vị trí để mép ảnh không bao giờ bị kéo vào trong khung
+    // Hệ số thu nhỏ lớn nhất để TOÀN BỘ ảnh (cả 4 góc) nằm trọn trong khung — tính cả khung tròn, bầu dục, bo góc lớn, hình thoi
+    function parseClipLen(v, total) {
+      v = String(v).trim();
+      let m = v.match(/^calc\(\s*100%\s*-\s*([\d.]+)px\s*\)$/);
+      if (m) return total - parseFloat(m[1]);
+      m = v.match(/^calc\(\s*([\d.]+)%\s*\+\s*([\d.]+)px\s*\)$/);
+      if (m) return total * parseFloat(m[1]) / 100 + parseFloat(m[2]);
+      if (/%$/.test(v)) return total * parseFloat(v) / 100;
+      return parseFloat(v) || 0;
+    }
+    function shapeFitScale(img, g) {
+      g = g || coverGeometry(img);
+      if (!g) return 1;
+      const fr = img.parentElement;
+      if (!fr) return g.fit;
+      const key = g.fw + "x" + g.fh + ":" + img.naturalWidth + "x" + img.naturalHeight;
+      if (img._sfKey === key) return img._sf;
+      const cs = getComputedStyle(fr), W = fr.clientWidth || g.fw, H = fr.clientHeight || g.fh;
+      // khung của ảnh: phần bên trong viền của thẻ chứa ảnh
+      let rx = 0, ry = 0;
+      ["TopLeft", "TopRight", "BottomLeft", "BottomRight"].forEach((k) => {
+        const parts = String(cs["border" + k + "Radius"] || "0").split(" ");
+        const a = parseClipLen(parts[0], W), b = parseClipLen(parts[1] || parts[0], H);
+        rx = Math.max(rx, Math.min(W / 2, a)); ry = Math.max(ry, Math.min(H / 2, b));
+      });
+      let poly = null;
+      const cp = String(cs.clipPath || "");
+      const pm = cp.match(/^polygon\((.*)\)$/);
+      if (pm) poly = pm[1].split(/,(?![^()]*\))/).map((pt) => { const q = pt.trim().split(/\s+(?![^()]*\))/); return [parseClipLen(q[0], W), parseClipLen(q[1], H)]; });
+      const inPoly = (x, y) => { let ins = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [xi, yi] = poly[i], [xj, yj] = poly[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) ins = !ins; } return ins; };
+      // khung có mặt nạ (sóng, viền mờ): mẫu khai báo phần thấy rõ qua --fit-w / --fit-h (tỉ lệ), --fit-ellipse
+      const kw = parseFloat(cs.getPropertyValue("--fit-w")) || 1, kh = parseFloat(cs.getPropertyValue("--fit-h")) || 1;
+      if (cs.getPropertyValue("--fit-ellipse").trim() === "1") { rx = W / 2 * kw; ry = H / 2 * kh; }
+      const ok = (s) => {
+        const px = s * g.rw / 2, py = s * g.rh / 2, hw = W / 2 * kw, hh = H / 2 * kh;
+        if (px > hw + 0.5 || py > hh + 0.5) return false;
+        const ax = Math.min(rx, hw), ay = Math.min(ry, hh);
+        if (ax > 1 && ay > 1 && px > hw - ax && py > hh - ay) {
+          const dx = (px - (hw - ax)) / ax, dy = (py - (hh - ay)) / ay;
+          if (dx * dx + dy * dy > 1.0001) return false;
+        }
+        if (poly && poly.length > 2) {
+          for (const [sx, sy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) if (!inPoly(hw + sx * (px - 0.5), hh + sy * (py - 0.5))) return false;
+        }
+        return true;
+      };
+      let lo = g.fit * 0.3, hi = g.fit;
+      if (ok(hi)) lo = hi; else for (let i = 0; i < 22; i++) { const mid = (lo + hi) / 2; if (ok(mid)) lo = mid; else hi = mid; }
+      img._sfKey = key; img._sf = Number(lo.toFixed(3));
+      return img._sf;
+    }
     function clampCropToImage(img, crop) {
       const c = {
         scale: Number((crop && crop.scale) || 1),
@@ -3122,7 +3173,8 @@
       };
       const g = coverGeometry(img);
       if (!g) return c;
-      c.scale = Number(Math.min(2.8, Math.max(g.fit, c.scale)).toFixed(3));
+      // cho thu nhỏ tới mức thấy đủ 4 góc ảnh kể cả trong khung tròn / bo góc (trước đây chặn ở mức vừa cạnh khung → góc ảnh vẫn bị cắt)
+      c.scale = Number(Math.min(2.8, Math.max(Math.min(g.fit, shapeFitScale(img, g)) * 0.92, c.scale)).toFixed(3));
       const mx = Math.max(0, ((g.rw * c.scale - g.fw) / 2 / g.fw) * 100);
       const my = Math.max(0, ((g.rh * c.scale - g.fh) / 2 / g.fh) * 100);
       c.x = Math.round(Math.max(-mx, Math.min(mx, c.x)) * 10) / 10;
@@ -3144,7 +3196,7 @@
       const g = coverGeometry(img);
       if (isAutoCrop(crop)) {
         if (!g) return crop || null;
-        return { scale: Number(g.fit.toFixed(3)), x: 0, y: 0, v: 2, auto: true };
+        return { scale: shapeFitScale(img, g), x: 0, y: 0, v: 2, auto: true };   // đủ cả 4 góc ảnh, kể cả khung tròn / bo góc
       }
       if (crop.v === 2) return crop;
       const s = Number(crop.scale) || 1, x = Number(crop.x) || 0, y = Number(crop.y) || 0;
@@ -3448,10 +3500,12 @@
       let lastTapAt = 0;
       function toggleFitWhole() {
         const g = coverGeometry(imgEl);
-        if (!g || g.fit > 0.995) return;
+        if (!g) return;
+        const whole = shapeFitScale(imgEl, g);                // đủ cả 4 góc ảnh trong khung (kể cả khung tròn)
+        if (whole > 0.995) return;
         const c = getCrop() || { scale: 1, x: 0, y: 0 };
-        const isFit = Math.abs(Number(c.scale || 1) - g.fit) < 0.03;
-        const next = isFit ? clampCropToImage(imgEl, { scale: 1, x: 0, y: 0 }) : { scale: Number(g.fit.toFixed(3)), x: 0, y: 0, v: 2, auto: true };
+        const isFit = Math.abs(Number(c.scale || 1) - whole) < 0.03;
+        const next = isFit ? clampCropToImage(imgEl, { scale: 1, x: 0, y: 0 }) : { scale: whole, x: 0, y: 0, v: 2, auto: true };
         imgEl.style.transition = "transform 0.35s ease";
         setCrop(next);
         applyLiveTransform(next);

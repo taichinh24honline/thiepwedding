@@ -1941,3 +1941,7 @@ html[data-tpl="mau-16"] #cover-splash.opening :is(.tpl-hang span, .tpl-doors spa
 /* Long Phụng: không đặt cành lá ở mép màn hình */
 html[data-tpl="mau-16"] .tpl-edge, html[data-tpl="mau-16"] #main-page-frame .gold-branch { display: none !important; }
 html[data-tpl="mau-16"] body::before, html[data-tpl="mau-16"] body::after { content: none !important; display: none !important; }
+
+/* Khung ảnh có mặt nạ: báo phần thấy rõ để khi thu nhỏ / chạm 2 lần ảnh nằm trọn bên trong */
+html[data-tpl="mau-9"] #main-page-frame .polaroid-frame-crop { --fit-h: .72; }
+html[data-tpl="mau-18"] #main-page-frame .polaroid-frame-crop { --fit-ellipse: 1; --fit-w: .86; --fit-h: .86; }
