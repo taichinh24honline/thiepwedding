@@ -1582,7 +1582,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=25" />
+  <link rel="stylesheet" href="mau-moi.css?v=29" />
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -3256,6 +3256,14 @@
       const g = coverGeometry(img);
       if (isAutoCrop(crop)) {
         if (!g) return crop || null;
+        // khung viền mờ (mẫu khai báo --auto-fill): ảnh lấp khung nhưng luôn giữ ≥ --auto-fill phần ảnh mỗi chiều, ưu tiên giữ phần đầu
+        const fr = img.parentElement, fcs = fr ? getComputedStyle(fr) : null;
+        const af = fcs ? parseFloat(fcs.getPropertyValue("--auto-fill")) : NaN;
+        if (af > 0 && af < 1) {
+          const s1 = Number(Math.min(1, g.fit / af).toFixed(3));
+          const over = (s1 * g.rh - g.fh) / 2 / g.fh * 100;
+          return { scale: s1, x: 0, y: over > 0 ? Math.round(over * 0.7 * 10) / 10 : 0, v: 2, auto: true };
+        }
         return { scale: shapeFitScale(img, g), x: 0, y: 0, v: 2, auto: true };   // đủ cả 4 góc ảnh, kể cả khung tròn / bo góc
       }
       if (crop.v === 2) return crop;
