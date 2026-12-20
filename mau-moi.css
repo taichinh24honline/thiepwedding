@@ -2151,3 +2151,5 @@ html[data-tpl="mau-18"] #main-page-frame .polaroid-frame-crop { aspect-ratio: 5 
 html[data-tpl="mau-18"] #main-page-frame .polaroid-frame-crop { --auto-fill: .8; }
 /* Thiên Nga: bỏ nét kẻ ngang đôi tim phía trên ảnh */
 html[data-tpl="mau-18"] #main-page-frame .hero-invite::after { content: none; display: none; }
+/* Thiên Nga: hai chùm hoa quanh ảnh nhạt hơn cho hợp nền sáng */
+html[data-tpl="mau-18"] #main-page-frame .polaroid-box::before, html[data-tpl="mau-18"] #main-page-frame .polaroid-box::after { opacity: .78; filter: saturate(.7) brightness(1.08); }
