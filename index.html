@@ -656,7 +656,6 @@
     .mini-mau-24 .mc-a { font-family: 'Allura', cursive; color: #ffd6b4; }
     .mini-mau-24 .mc-d { font-family: 'Josefin Sans', sans-serif; font-size: 9.5px; letter-spacing: 3px; }
     .mini-mau-25 { background: linear-gradient(180deg, transparent 50%, #14213d 60%), url("https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=70") center top / 100% 62% no-repeat, #14213d; place-items: end center; }
-    .mini-mau-25::before { content: ""; position: absolute; left: 8px; right: 8px; top: 8px; height: calc(62% - 16px); border: 1px solid rgba(212,176,98,.85); }
     .mini-mau-25 .mc { color: #f3dfa6; padding-bottom: 22px; }
     .mini-mau-25 .mc-k { font-family: 'Cormorant Garamond', serif; color: #d4b062; letter-spacing: 3px; }
     .mini-mau-25 .mc-n { font-family: 'Playfair Display', serif; font-style: italic; font-size: 20px; line-height: 1.2; }
@@ -1202,7 +1201,7 @@
           <p class="tw-hero-desc">Tạo thiệp cưới cá nhân hoá chỉ trong 5 phút,<br />chia sẻ dễ dàng qua Zalo, Facebook, Messenger…</p>
           <div class="tw-hero-btns">
             <a class="tw-btn tw-btn-main" href="#mau-thiep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4V2M15 16v-2M8 9h2M20 9h2M17.8 11.8L19 13M17.8 6.2L19 5M3 21l9-9M12.2 6.2L11 5"/></svg>Tạo thiệp ngay</a>
-            <a id="hero-sample" class="tw-btn tw-btn-line" href="thiep-1.html?view=1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Xem mẫu thiệp</a>
+            <a id="hero-sample" class="tw-btn tw-btn-line" href="#mau-thiep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Xem mẫu thiệp</a>
           </div>
         </div>
         <div class="tw-hero-photo"><img src="mau/tc-hero.webp" alt="Cô dâu chú rể" width="494" height="350" fetchpriority="high" /></div>
@@ -1823,8 +1822,6 @@
       renderReviews();
       const sp = document.getElementById("tw-stat-price");
       if (sp && P && P.le) sp.textContent = Math.round(P.le.price / 1000) + "k";
-      const hs = document.getElementById("hero-sample");
-      if (hs && TEMPLATE_LIST[0]) hs.href = sampleLink(TEMPLATE_LIST[0]);
       // Thay link "Xem mẫu" bằng thiệp thật admin đã chọn (nếu có)
       if (TW.getShowcase) TW.getShowcase().then((m) => {
         SHOWCASE = m || {};
@@ -1832,7 +1829,6 @@
           const t = TEMPLATE_LIST.find((x) => x.templateId === a.dataset.sample);
           if (t) a.href = sampleLink(t);
         });
-        if (hs && TEMPLATE_LIST[0]) hs.href = sampleLink(TEMPLATE_LIST[0]);
       });
       document.getElementById("footer-year").textContent = new Date().getFullYear();
       // Quay lại sau khi đăng nhập: mở luôn mẫu đã chọn
@@ -2034,9 +2030,23 @@
         if (e.origin !== location.origin || !live || e.source !== live.contentWindow) return;
         if (e.data && e.data.tw === "ready") { liveReady = true; if (liveOn) liveNext(); }
       });
+      // Chống giật: khách vừa chạm/bấm thì tạm dừng thiệp chạy thử, 6 giây không chạm mới chạy lại
+      let liveVisible = false, liveHoldUntil = performance.now() + 2500, liveResumeT = 0;
+      const liveTryStart = () => {
+        clearTimeout(liveResumeT);
+        const wait = liveHoldUntil - performance.now();
+        if (wait > 0) { liveResumeT = setTimeout(liveTryStart, wait + 30); return; }
+        if (liveVisible && !document.hidden && !document.getElementById("showcase-view").classList.contains("hidden")) liveStart();
+      };
+      document.addEventListener("pointerdown", () => {
+        liveHoldUntil = performance.now() + 6000;
+        if (liveOn) liveStop(false);
+        liveTryStart();
+      }, { passive: true, capture: true });
       if ("IntersectionObserver" in window) {
         new IntersectionObserver((en) => {
-          if (en[0].isIntersecting && !document.hidden) liveStart(); else liveStop(true);
+          liveVisible = en[0].isIntersecting;
+          if (liveVisible && !document.hidden) liveTryStart(); else { clearTimeout(liveResumeT); liveStop(true); }
         }, { threshold: 0.15 }).observe(box);
       }
       // Đang cuộn thì ẩn khung, dừng cuộn mới chạy tiếp ở ô đang thấy
