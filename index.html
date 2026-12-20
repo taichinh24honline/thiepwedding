@@ -670,25 +670,28 @@
     .mini-mau-26 .mc-n { font-family: 'Allura', cursive; font-size: 32px; line-height: 1; text-shadow: 0 2px 10px rgba(120,40,60,.5); }
     .mini-mau-26 .mc-a { font-family: 'Allura', cursive; color: #ffd3dc; }
     .mini-mau-26 .mc-d { font-family: 'Josefin Sans', sans-serif; font-size: 9.5px; letter-spacing: 3px; }
-    /* bố cục mới 23–26 (khớp thiệp thật) */
-    .mini-mau-23 { background: url("mau/anh-mau-1-nho.webp") 50% 6% / cover no-repeat; background-size: 80% 55%; background-position: right top; background-color: #f3f1ec; filter: none; place-items: end start; }
-    .mini-mau-23::before { -webkit-text-stroke: 1px #141414; font-size: 38px; top: 10px; left: 6px; }
-    .mini-mau-23 .mc { text-align: left; color: #141414; padding: 0 0 20px 16px; }
-    .mini-mau-23 .mc-d { border-top-color: #141414; }
+    /* bố cục tràn viền mới (khớp thiệp thật) */
+    .mini-mau-23 { background: linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 26%, rgba(0,0,0,0) 48%, rgba(0,0,0,.72) 100%), url("mau/anh-mau-1-nho.webp") center 8% / cover no-repeat; filter: none; place-items: end end; }
+    .mini-mau-23::before { content: "WEDDING"; writing-mode: horizontal-tb; transform: none; left: 0; right: 0; top: 10px; text-align: center; font-size: 30px; letter-spacing: 6px; color: #fff; -webkit-text-stroke: 0; }
+    .mini-mau-23 .mc { text-align: right; color: #fff; padding: 0 14px 18px 0; }
+    .mini-mau-23 .mc-d { border-top-color: rgba(255,255,255,.7); }
     .mini-mau-24 { background: linear-gradient(180deg, rgba(255,196,120,.25) 0%, rgba(224,120,78,0) 35%, rgba(224,120,78,.9) 56%, #e0784e 58%, #a8464a 80%, #4e2341 100%), url("mau/anh-mau-1-nho.webp") center 6% / 100% auto no-repeat, #e0784e; place-items: end center; }
     .mini-mau-24 .mc::before { top: auto; bottom: 100%; width: 70px; height: 35px; margin-left: -35px; border: 0; border-radius: 70px 70px 0 0; background: radial-gradient(circle at 50% 100%, #fff7dc, #ffd27a 40%, #ff9a52 75%, rgba(255,140,80,0)); box-shadow: 0 0 26px 8px rgba(255,190,110,.5); margin-bottom: 6px; }
     .mini-mau-24 .mc { padding-bottom: 18px; }
-    .mini-mau-25 { background: linear-gradient(180deg, #14213d 0 34%, rgba(20,33,61,0) 34% 68%, #14213d 68%), url("mau/anh-mau-1-nho.webp") center 30% / cover no-repeat, #14213d; place-items: stretch center; }
+    .mini-mau-25 { background: linear-gradient(180deg, #14213d 0%, rgba(20,33,61,.9) 20%, rgba(20,33,61,0) 42%, rgba(20,33,61,0) 58%, rgba(20,33,61,.9) 80%, #14213d 100%), url("mau/anh-mau-1-nho.webp") center 8% / cover no-repeat, #14213d; place-items: stretch center; }
     .mini-mau-25 .mc { position: absolute; inset: 0; width: auto; max-width: none; display: flex; flex-direction: column; align-items: center; padding: 16px 10px 14px; }
     .mini-mau-25 .mc-n { font-size: 17px; line-height: 1.1; }
     .mini-mau-25 .mc-d { margin-top: auto; }
-    .mini-mau-26 { background: radial-gradient(120% 90% at 50% 20%, #fff3f5 0%, #f8dde3 60%, #efc6cf 100%); place-items: end center; }
-    .mini-mau-26 .mb1 { left: 50%; top: 18px; width: 128px; height: 156px; margin-left: -70px; background: url("mau/anh-mau-1-nho.webp") center 8% / cover; border: 6px solid #fff; border-bottom-width: 24px; transform: rotate(-4deg); box-shadow: 0 8px 18px rgba(120,40,60,.25); }
-    .mini-mau-26 .mc { color: #c76b7e; padding-bottom: 14px; }
-    .mini-mau-26 .mc-k { color: #b05a6d; }
-    .mini-mau-26 .mc-n { font-size: 26px; text-shadow: none; }
-    .mini-mau-26 .mc-a { color: #e9a0b0; }
-    .mini-mau-26 .mc-d { color: #5a3a40; }
+    .mini-mau-26 { background: repeating-linear-gradient(180deg, transparent 0 6px, rgba(255,240,244,.92) 6px 13px, transparent 13px 19px) left 5px top 0 / 7px 100% repeat-y,
+      repeating-linear-gradient(180deg, transparent 0 6px, rgba(255,240,244,.92) 6px 13px, transparent 13px 19px) right 5px top 0 / 7px 100% repeat-y,
+      linear-gradient(90deg, rgba(28,20,22,.82) 0 17px, transparent 17px calc(100% - 17px), rgba(28,20,22,.82) calc(100% - 17px)),
+      radial-gradient(90% 60% at 50% 55%, rgba(60,15,30,.45), rgba(60,15,30,.1) 70%), url("mau/anh-mau-1-nho.webp") center 8% / cover no-repeat; place-items: center; }
+    .mini-mau-26 .mb1 { display: none; }
+    .mini-mau-26 .mc { color: #fff; padding-bottom: 0; }
+    .mini-mau-26 .mc-k { color: #fff; }
+    .mini-mau-26 .mc-n { font-size: 26px; text-shadow: 0 0 14px rgba(233,140,165,.75); }
+    .mini-mau-26 .mc-a { color: #ffd3dc; }
+    .mini-mau-26 .mc-d { color: #fff; }
     .mini-mau-17 { background: radial-gradient(70% 50% at 50% 45%, #3a0a12, #170608 65%, #0b0304); }
     .mini-mau-17 .mb1 { inset: 0; background: url("mau/hn-goc-tl.webp") left -8px top -6px / 150px auto no-repeat, url("mau/hn-goc-br.webp") right -8px bottom -6px / 150px auto no-repeat; z-index: 2; }
     .mini-mau-17 .mc { width: 64%; padding: 16px 8px 18px; color: #f1cf86; background: linear-gradient(160deg, #23090e, #0f0506); box-shadow: 0 0 0 1px #c9a24f, inset 0 0 0 4px #120607, inset 0 0 0 5px rgba(201,162,79,.7); }
