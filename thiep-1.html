@@ -4598,7 +4598,7 @@
 
     // Tự cuộn êm: trang cuộn theo số nguyên điểm ảnh (iPhone chỉ nhận số nguyên), phần lẻ còn lại bù bằng dịch chuyển GPU
     // → chữ & ảnh trôi liên tục, không nhảy từng nấc 1px (hết cảm giác "chợp chợp")
-    let autoScrollPos = null;
+    let autoScrollPos = null, autoSetY = null;
     function autoScrollShift(px) {
       const fr = document.getElementById("main-page-frame");
       if (!fr) return;
@@ -4629,7 +4629,7 @@
             if (autoScrollPos == null || Math.abs(autoScrollPos - y) > 2) autoScrollPos = y;   // khách tự cuộn → bắt nhịp lại
             autoScrollPos += (dt * (IS_THUMB ? 95 : 24)) / 1000;
             const iy = Math.floor(autoScrollPos);
-            if (iy !== Math.floor(y)) window.scrollTo(0, iy);
+            if (iy !== Math.floor(y)) { autoSetY = iy; window.scrollTo(0, iy); } else autoSetY = Math.floor(y);
             autoScrollShift(autoScrollPos - window.scrollY);
           } else { autoScrollPos = null; autoScrollShift(0); }
         } else { autoScrollPos = null; autoScrollShift(0); }
@@ -4652,8 +4652,18 @@
       }
     }
 
-    window.addEventListener("touchstart", () => { manualUserHoldUntil = performance.now() + 2600; }, { passive: true });
-    window.addEventListener("wheel", () => { manualUserHoldUntil = performance.now() + 2600; }, { passive: true });
+    // LỖI GIẬT KHI VUỐT: trước đây chỉ tạm dừng tự cuộn 2,6 giây kể từ lúc chạm tay. Vuốt lâu hơn, hoặc trang còn đang
+    // trôi theo đà sau khi nhấc tay, thì tự cuộn chạy lại và "giành" vị trí cuộn với ngón tay → trang giật lên giật xuống.
+    // Nay: còn chạm / còn vuốt / trang còn trôi theo đà → tự cuộn đứng yên; dừng hẳn 2,6 giây mới chạy tiếp.
+    const holdAuto = () => { manualUserHoldUntil = performance.now() + 2600; };
+    window.addEventListener("touchstart", holdAuto, { passive: true });
+    window.addEventListener("touchmove", holdAuto, { passive: true });
+    window.addEventListener("touchend", holdAuto, { passive: true });
+    window.addEventListener("wheel", holdAuto, { passive: true });
+    window.addEventListener("scroll", () => {
+      // cuộn không phải do tự cuộn gây ra (ngón tay hoặc trang đang trôi theo đà) → giữ tự cuộn đứng yên
+      if (autoSetY === null || Math.abs(window.scrollY - autoSetY) > 2) manualUserHoldUntil = Math.max(manualUserHoldUntil, performance.now() + 1500);
+    }, { passive: true });
 
     let cropTargetType = "cover";
     function openCropModal(type) {
@@ -5896,7 +5906,8 @@
     // Dự phòng: lướt quá nhanh / cuối trang → hiện nốt mọi khối đã tới hoặc đã đi qua
     let txSweepT = 0;
     function txSweep() {
-      if (!txObserver || txSweepT) return;
+      if (!txObserver) return;
+      clearTimeout(txSweepT);
       txSweepT = setTimeout(() => {
         txSweepT = 0;
         const H = innerHeight, atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
@@ -5905,7 +5916,7 @@
             el.classList.add("tx-in"); if (txObserver) txObserver.unobserve(el);
           }
         });
-      }, 160);
+      }, 220);
     }
     function resetTextReveal(clear) {
       if (txObserver) { txObserver.disconnect(); txObserver = null; }
