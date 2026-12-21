@@ -1595,7 +1595,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=50" />
+  <link rel="stylesheet" href="mau-moi.css?v=51" />
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -3465,7 +3465,7 @@
       const pb = getComputedStyle(frame).backgroundColor;
       const tr = pb.replace(/rgba?\(([^)]+)\)/, (m, v) => "rgba(" + v.split(",").slice(0, 3).join(",") + ",0)");
       frame.querySelectorAll(":scope > section[data-sec], :scope > .hero-section").forEach((el) => {
-        if (el.dataset.tvEdge) { el.style.backgroundImage = ""; delete el.dataset.tvEdge; }
+        if (el.dataset.tvEdge) { el.style.backgroundImage = ""; el.style.backgroundColor = ""; delete el.dataset.tvEdge; }
         if (!on) return;
         const cs = getComputedStyle(el), bgi = cs.backgroundImage, bgc = cs.backgroundColor;
         const has = (bgi && bgi !== "none") || (bgc && bgc !== "rgba(0, 0, 0, 0)" && bgc !== "transparent" && bgc !== pb);
@@ -3473,7 +3473,14 @@
         const edge = el.classList.contains("hero-section")
           ? `linear-gradient(180deg, ${tr} 0, ${tr} calc(100% - 56px), ${pb} 100%)`
           : `linear-gradient(180deg, ${pb} 0, ${tr} 46px, ${tr} calc(100% - 46px), ${pb} 100%)`;
-        el.style.backgroundImage = edge + (bgi && bgi !== "none" ? ", " + bgi : "");
+        // Nền màu đặc được vẽ thành dải chuyển màu (mép = đúng màu nền trang) và bỏ màu nền đặc:
+        // tránh vệt 1 điểm ảnh lộ ra ở mép khối khi mép rơi vào giữa điểm ảnh (vệt kẻ ngang)
+        const solid = bgc && bgc !== "rgba(0, 0, 0, 0)" && bgc !== "transparent" && bgc !== pb;
+        const base = !solid ? "" : el.classList.contains("hero-section")
+          ? `, linear-gradient(180deg, ${bgc} 0, ${bgc} calc(100% - 56px), ${pb} 100%)`
+          : `, linear-gradient(180deg, ${pb} 0, ${bgc} 46px, ${bgc} calc(100% - 46px), ${pb} 100%)`;
+        el.style.backgroundImage = edge + (bgi && bgi !== "none" ? ", " + bgi : "") + base;
+        if (solid) el.style.backgroundColor = "transparent";
         el.dataset.tvEdge = "1";
       });
     }

@@ -2967,3 +2967,5 @@ html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="m
 /* bỏ vệt sáng 1px ở mép ảnh (nền sáng của khung lộ ra ở mép lẻ điểm ảnh) */
 html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"],[data-tpl="mau-26"]) #main-page-frame :is(.polaroid-frame-crop, .polaroid-card, .polaroid-box) { background: transparent !important; box-shadow: none !important; border: 0 !important; }
 html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"],[data-tpl="mau-26"]) #main-page-frame .polaroid-frame-crop::after { bottom: -1px !important; }
+/* Tràn Viền: bỏ đường viền 1px giữa các khối (gây vệt kẻ ngang) */
+html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"],[data-tpl="mau-26"]) #main-page-frame > :is(section[data-sec], .hero-section) { border-top: 0 !important; border-bottom: 0 !important; }
