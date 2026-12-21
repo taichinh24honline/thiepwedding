@@ -9,7 +9,7 @@
   <script>
     // Chọn mẫu thiệp NGAY khi mở (trước khi vẽ trang): nhớ trên máy → tham số ?mau= → mặc định
     (function () {
-      var q = new URLSearchParams(location.search), id = (q.get("id") || "").trim(), ok = /^mau-([1-9]|1[0-9]|2[0-6])$/, t = "";
+      var q = new URLSearchParams(location.search), id = (q.get("id") || "").trim(), ok = /^mau-([1-9]|1[0-9]|2[0-7])$/, t = "";
       try { t = localStorage.getItem("tw_tpl_" + id) || ""; } catch (e) {}
       var m = (q.get("mau") || "").trim();
       if (!id || q.get("demo") === "1" || !ok.test(t)) t = ok.test(m) ? m : t;
@@ -1595,7 +1595,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=61" />
+  <link rel="stylesheet" href="mau-moi.css?v=64" />
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -1782,6 +1782,59 @@
     <div class="tpl-doors" aria-hidden="true"><span class="dl"><i></i></span><span class="dr"><i></i></span></div>
     <div class="tpl-hang" aria-hidden="true"><span class="h1"></span><span class="h2"></span></div>
 
+    <!-- ===== MẪU 27 · VƯỜN HỒNG PHONG THƯ: bìa phong thư sáp vàng, nơ lụa hồng ===== -->
+    <div class="hp-cover" aria-hidden="true">
+      <div class="hp-brand"><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M20 25 C10 18 4 13.5 4 8.6 C4 5 6.6 2.6 9.8 2.6 C12.4 2.6 14.6 4 16 6.4" fill="none" stroke="#b81f48" stroke-width="2.2" stroke-linecap="round"/><path d="M20 25 C30 18 36 13.5 36 8.6 C36 5 33.4 2.6 30.2 2.6 C27.6 2.6 25.4 4 24 6.4" fill="none" stroke="#e46b8c" stroke-width="2.2" stroke-linecap="round"/><circle cx="17" cy="15" r="4.6" fill="none" stroke="#c9a24f" stroke-width="1.6"/><circle cx="23" cy="15" r="4.6" fill="none" stroke="#c9a24f" stroke-width="1.6"/></svg><span>Thiệp<b>Wedding</b></span></div>
+      <i class="hp-rose hp-r-tl"></i><i class="hp-rose hp-r-tr"></i><i class="hp-rose hp-r-bl"></i><i class="hp-rose hp-r-br"></i>
+      <div class="hp-env" onclick="openWeddingCard()">
+        <svg class="hp-env-svg" viewBox="0 0 300 330" aria-hidden="true">
+          <defs>
+            <linearGradient id="hpPaper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff9fa"/><stop offset=".55" stop-color="#fdebef"/><stop offset="1" stop-color="#f7d6de"/></linearGradient>
+            <linearGradient id="hpFlap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffafb"/><stop offset="1" stop-color="#fbe2e8"/></linearGradient>
+            <linearGradient id="hpGoldLine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d9b46a"/><stop offset=".5" stop-color="#f6e2a8"/><stop offset="1" stop-color="#c79a45"/></linearGradient>
+            <filter id="hpSoft" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#b8506c" flood-opacity=".22"/></filter>
+          </defs>
+          <g filter="url(#hpSoft)">
+            <path d="M18 120 L150 34 L282 120 L282 316 Q282 324 274 324 L26 324 Q18 324 18 316 Z" fill="url(#hpPaper)"/>
+          </g>
+          <path class="hp-flap" d="M18 120 L150 34 L282 120 L150 214 Z" fill="url(#hpFlap)" stroke="url(#hpGoldLine)" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M18 316 L130 222 M282 316 L170 222" stroke="url(#hpGoldLine)" stroke-width="1.2" fill="none" opacity=".8"/>
+          <path d="M18 120 L150 34 L282 120 L282 316 Q282 324 274 324 L26 324 Q18 324 18 316 Z" fill="none" stroke="url(#hpGoldLine)" stroke-width="1.6"/>
+        </svg>
+        <div class="hp-env-title"><span>Thiệp Mời</span><b>Đám Cưới</b><i aria-hidden="true"></i></div>
+        <svg class="hp-bow" viewBox="0 0 220 230" aria-hidden="true">
+          <defs>
+            <linearGradient id="hpSatin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd3de"/><stop offset=".45" stop-color="#f4a6b9"/><stop offset=".7" stop-color="#ffc9d6"/><stop offset="1" stop-color="#e88aa3"/></linearGradient>
+            <linearGradient id="hpSatin2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8b6c6"/><stop offset=".5" stop-color="#ffd9e2"/><stop offset="1" stop-color="#e98ca5"/></linearGradient>
+          </defs>
+          <path d="M96 118 C70 150 52 186 40 226 L62 222 L70 236 C80 196 96 160 112 128 Z" fill="url(#hpSatin2)"/>
+          <path d="M112 124 C128 160 150 190 176 218 L184 198 L200 204 C176 176 152 150 124 118 Z" fill="url(#hpSatin2)"/>
+          <path d="M104 112 C80 70 34 52 14 74 C2 88 14 120 44 128 C66 134 90 126 104 118 Z" fill="url(#hpSatin)"/>
+          <path d="M104 112 C80 84 50 76 34 88" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
+          <path d="M114 112 C136 70 182 52 202 74 C214 88 202 120 172 128 C150 134 126 126 114 118 Z" fill="url(#hpSatin)"/>
+          <path d="M116 112 C140 84 170 76 186 88" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
+          <ellipse cx="109" cy="116" rx="15" ry="13" fill="#f19ab0"/><ellipse cx="105" cy="111" rx="6" ry="4" fill="#fff" opacity=".45"/>
+        </svg>
+        <div class="hp-seal" aria-hidden="true"><svg viewBox="0 0 100 100">
+          <defs>
+            <radialGradient id="hpWax" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#f7dc9a"/><stop offset=".45" stop-color="#d9a64e"/><stop offset=".8" stop-color="#b67f2c"/><stop offset="1" stop-color="#8f5f1c"/></radialGradient>
+            <radialGradient id="hpWax2" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#f3cf83"/><stop offset="1" stop-color="#b88231"/></radialGradient>
+          </defs>
+          <path d="M50 4 C60 6 64 2 72 8 C80 13 86 12 90 22 C95 30 98 36 96 46 C95 56 99 62 93 72 C88 80 86 88 76 92 C66 96 60 99 50 97 C40 99 32 96 24 91 C15 86 10 82 7 72 C2 62 4 56 4 46 C3 36 6 28 11 21 C16 12 22 10 30 7 C38 3 42 5 50 4 Z" fill="url(#hpWax)"/>
+          <circle cx="50" cy="50" r="31" fill="url(#hpWax2)" stroke="#a87226" stroke-opacity=".6" stroke-width="1.5"/>
+          <circle cx="50" cy="50" r="26" fill="none" stroke="#f9e3a8" stroke-opacity=".7" stroke-width="1"/>
+          <path d="M50 66 C38 57 32 51 32 43.5 C32 38.5 35.6 35 40.2 35 C44 35 47 37 50 41 C53 37 56 35 59.8 35 C64.4 35 68 38.5 68 43.5 C68 51 62 57 50 66 Z" fill="#c18a35" stroke="#8a5c1c" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M40 40 C37 41 36 44 37 47" stroke="#f9e3a8" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".8"/>
+        </svg></div>
+      </div>
+      <div class="hp-cover-txt">
+        <span id="hp-cover-note">Trân trọng kính mời</span>
+        <b id="hp-cover-guest">Quý Gia Đình, Anh Chị và Bạn Bè</b>
+        <span>đến dự Lễ Thành Hôn của chúng tôi</span>
+      </div>
+      <button class="hp-open-btn" type="button" onclick="openWeddingCard()"><span>Mở Thiệp</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <i class="hp-chev" aria-hidden="true"></i>
+    </div>
     <div class="cover-card-shell">
       <div class="cover-branch cb-tl" aria-hidden="true"><img src="canh-la-2.webp" alt="" decoding="async" draggable="false"></div>
       <div class="cover-branch cb-br" aria-hidden="true"><img src="canh-la-1.webp" alt="" decoding="async" draggable="false"></div>
@@ -1846,7 +1899,7 @@
         setText("splash-bride", shortName(c.bride) || "Vũ Hiền");
         setText("splash-date", (D < 10 ? "0" : "") + D + " tháng " + (M < 10 ? "0" : "") + M + ", " + Y);
         if (c.coverPhoto && /^https?:/.test(c.coverPhoto)) document.documentElement.style.setProperty("--cover-photo", 'url("' + String(c.coverPhoto).replace(/"/g, "%22") + '")');
-        if (c.templateId && /^mau-([1-9]|1[0-9]|2[0-6])$/.test(c.templateId)) document.documentElement.setAttribute("data-tpl", c.templateId);
+        if (c.templateId && /^mau-([1-9]|1[0-9]|2[0-7])$/.test(c.templateId)) document.documentElement.setAttribute("data-tpl", c.templateId);
         var sg = document.getElementById("splash-guest");
         if (sg) { sg.textContent = note; if (guest) { var gs = document.createElement("span"); gs.className = "cover-guest-name"; gs.textContent = guest; sg.appendChild(gs); } }
         sp.classList.remove("cover-pending");
@@ -1915,6 +1968,20 @@
       <div class="photo-guide-banner edit-only">
         <strong>Hướng dẫn sửa ảnh:</strong> Bấm <strong>Thay ảnh mới</strong> để đổi ảnh • <strong>Kéo 1 ngón</strong> để dịch ảnh • <strong>Chụm 2 ngón</strong> để phóng to/thu nhỏ.
       </div>
+      <div class="hp-hero hp-only" aria-label="Thông tin thiệp">
+        <div class="hp-hero-kick hp-tx"><span>Thiệp Mời</span><b>Đám Cưới</b></div>
+        <div class="hp-hero-names hp-tx"><span id="hp-n-groom">Mạnh Hùng</span><i aria-hidden="true">♥</i><span id="hp-n-bride">Vũ Hiền</span></div>
+        <div class="hp-hero-date hp-tx">
+          <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="5" width="22" height="20" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 11h22" stroke="currentColor" stroke-width="1.8"/><path d="M9 3v4.5M19 3v4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><g fill="currentColor"><circle cx="9" cy="15" r="1.3"/><circle cx="14" cy="15" r="1.3"/><circle cx="19" cy="15" r="1.3"/><circle cx="9" cy="20" r="1.3"/><circle cx="14" cy="20" r="1.3"/><circle cx="19" cy="20" r="1.3"/></g></svg>
+          <div><span id="hp-h-wd">Thứ Bảy</span><b id="hp-h-date">03.01.2026</b><em id="hp-h-lunar"></em></div>
+        </div>
+        <div class="hp-cd hp-tx" id="hp-cd">
+          <div class="hp-cd-title">Đếm ngược đến ngày trọng đại</div>
+          <div class="hp-cd-row"><div><b id="hp-cd-d">00</b><span>Ngày</span></div><div><b id="hp-cd-h">00</b><span>Giờ</span></div><div><b id="hp-cd-m">00</b><span>Phút</span></div><div><b id="hp-cd-s">00</b><span>Giây</span></div></div>
+          <div class="hp-cd-done" hidden></div>
+        </div>
+        <i class="hp-chev hp-chev-in" aria-hidden="true"></i>
+      </div>
       <input id="cover-photo-file-inp" type="file" accept="image/*" style="display:none;" onchange="handlePhotoFileSelected(event, 'cover')" />
     </header>
 
@@ -1959,7 +2026,9 @@
     </section>
 
     <section class="cream-card" data-sec="album">
+      <i class="hp-heart hp-only-i" aria-hidden="true"></i>
       <h2 class="card-heading">ALBUM ẢNH</h2>
+      <div class="hp-sub hp-only-i hp-tx">Khoảnh khắc hạnh phúc</div>
       <div id="album-grid" class="album-grid"></div>
       <div class="deck-wrap">
         <div id="deck-viewport" class="deck-viewport"></div>
@@ -1983,6 +2052,7 @@
         </div>
         <input id="album-add-file-inp" type="file" accept="image/*" multiple style="display:none;" onchange="handleAlbumAdd(event)" />
       </div>
+      <div id="hp-album-mini" class="hp-album-mini hp-only-i hp-tx"></div>
       <div id="album-video" class="album-video" hidden>
         <div class="vid-title">Video cưới</div>
         <div class="vid-frame"><iframe id="album-video-frame" title="Video cưới" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
@@ -2069,11 +2139,16 @@
     </section>
 
     <section class="cream-card" data-sec="gift">
+      <i class="hp-heart hp-only-i" aria-hidden="true"></i>
       <h2 class="card-heading">HỘP QUÀ MỪNG CƯỚI</h2>
+      <p class="hp-gift-txt hp-only-i hp-tx">Nếu không thể đến chung vui,<br/>quý vị có thể gửi lời chúc mừng<br/>đến chúng tôi qua tài khoản sau:</p>
       <div id="gift-cards"></div>
+      <div id="hp-gift" class="hp-gift hp-only-i hp-tx"></div>
+      <div class="hp-thanks hp-only-i hp-tx">Cảm ơn Quý vị<br/>đã luôn yêu thương và chúc phúc<br/>cho chúng tôi! <i aria-hidden="true">♥</i></div>
     </section>
 
     <section id="guestbook" class="cream-card guestbook" data-sec="guestbook">
+      <div class="hp-gb-orn hp-only-i" aria-hidden="true"></div>
       <h2 class="card-heading">SỔ LƯU BÚT</h2>
       <div class="gb-sub">Gửi đôi lời chúc phúc đến cô dâu &amp; chú rể</div>
       <form class="gb-form" onsubmit="event.preventDefault(); postWish();">
@@ -2084,6 +2159,53 @@
       <div id="gb-count" class="gb-count"></div>
       <div id="gb-list" class="gb-list"></div>
       <button id="gb-more" class="gb-more" type="button" hidden onclick="loadWishes(true)">Xem thêm lời chúc</button>
+    </section>
+
+    <!-- ===== MẪU 27 · các phần riêng (chỉ hiện khi dùng mẫu Vườn Hồng) ===== -->
+    <section class="hp-sec hp-only" id="hp-story" data-sec="story">
+      <div class="hp-head"><i class="hp-heart" aria-hidden="true"></i><h2 class="card-heading">Our Love Story</h2><div class="hp-sub hp-tx">Câu chuyện tình yêu</div></div>
+      <div class="hp-story-hint edit-only">✏️ Chạm vào chữ để sửa câu chuyện · chạm vào ảnh tròn để đổi ảnh</div>
+      <div id="hp-story-list" class="hp-story-list"></div>
+      <div class="hp-story-tools edit-only"><button class="edit-photo-chip" type="button" onclick="hpStoryAdd()">＋ Thêm kỷ niệm</button></div>
+      <input id="hp-story-file" type="file" accept="image/*" style="display:none;" onchange="hpStoryPhoto(event)" />
+    </section>
+
+    <section class="hp-sec hp-only" id="hp-video" data-sec="video">
+      <div class="hp-head"><i class="hp-heart" aria-hidden="true"></i><h2 class="card-heading">Video Kỷ Niệm</h2><div class="hp-sub hp-tx">Hành trình yêu thương</div></div>
+      <div class="hp-vid hp-tx">
+        <iframe id="hp-video-frame" title="Video kỷ niệm" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy" hidden></iframe>
+        <div id="hp-video-poster" class="hp-vid-poster" onclick="hpVideoTap()"><i class="hp-play" aria-hidden="true"></i><span id="hp-video-note"></span></div>
+      </div>
+      <div id="hp-vid-thumbs" class="hp-vid-thumbs hp-tx"></div>
+      <svg class="hp-clap" viewBox="0 0 64 56" aria-hidden="true"><rect x="4" y="20" width="56" height="32" rx="4" fill="#d6345e"/><path d="M4 20 L60 20 L60 10 L4 10 Z" fill="#2b1a20"/><path d="M10 10 L16 20 M22 10 L28 20 M34 10 L40 20 M46 10 L52 20" stroke="#fff" stroke-width="3.4"/><path d="M4 10 L56 2" stroke="#2b1a20" stroke-width="8" stroke-linecap="round"/><path d="M12 6.8 L17 13 M24 5.2 L29 11.4 M36 3.6 L41 9.8" stroke="#fff" stroke-width="3"/><path d="M16 30 h32 M16 38 h22" stroke="#ffc5d3" stroke-width="3" stroke-linecap="round"/></svg>
+    </section>
+
+    <section class="hp-sec hp-only" id="hp-events" data-sec="events">
+      <div class="hp-head"><i class="hp-heart" aria-hidden="true"></i><h2 class="card-heading">Thông Tin Lễ Cưới</h2></div>
+      <div id="hp-ev-cards" class="hp-ev-cards"></div>
+      <div class="hp-place hp-tx">
+        <svg viewBox="0 0 24 32" aria-hidden="true"><path d="M12 31 C12 31 2 18.5 2 11.5 A10 10 0 0 1 22 11.5 C22 18.5 12 31 12 31 Z" fill="#c2264f"/><circle cx="12" cy="11.5" r="4" fill="#fff"/></svg>
+        <div><span class="hp-place-k">Địa điểm tổ chức</span><b id="hp-place-name"></b><span id="hp-place-addr"></span></div>
+      </div>
+    </section>
+
+    <section class="hp-sec hp-only" id="hp-family" data-sec="fam27">
+      <div class="hp-head"><i class="hp-heart" aria-hidden="true"></i><h2 class="card-heading">Thông Tin Gia Đình</h2></div>
+      <div class="hp-fam hp-tx"><div class="hp-pill">Nhà Trai</div><div class="hp-fam-box" id="hp-fam-groom"></div></div>
+      <div class="hp-fam-orn" aria-hidden="true"><i></i><b>❦</b><i></i></div>
+      <div class="hp-fam hp-tx"><div class="hp-pill">Nhà Gái</div><div class="hp-fam-box" id="hp-fam-bride"></div></div>
+      <div class="hp-hy hp-tx" aria-hidden="true"><svg viewBox="0 0 120 120"><g fill="none" stroke="#c98a8f" stroke-width="1.6" stroke-linecap="round"><path d="M60 108 C30 106 12 84 12 58 C12 38 24 22 40 14"/><path d="M60 108 C90 106 108 84 108 58 C108 38 96 22 80 14"/></g><g fill="#d9a0a6"><ellipse cx="18" cy="80" rx="3.4" ry="7" transform="rotate(-40 18 80)"/><ellipse cx="13" cy="62" rx="3.2" ry="6.6" transform="rotate(-10 13 62)"/><ellipse cx="17" cy="44" rx="3" ry="6.2" transform="rotate(20 17 44)"/><ellipse cx="28" cy="28" rx="3" ry="6" transform="rotate(45 28 28)"/><ellipse cx="34" cy="96" rx="3.4" ry="7" transform="rotate(-62 34 96)"/><ellipse cx="102" cy="80" rx="3.4" ry="7" transform="rotate(40 102 80)"/><ellipse cx="107" cy="62" rx="3.2" ry="6.6" transform="rotate(10 107 62)"/><ellipse cx="103" cy="44" rx="3" ry="6.2" transform="rotate(-20 103 44)"/><ellipse cx="92" cy="28" rx="3" ry="6" transform="rotate(-45 92 28)"/><ellipse cx="86" cy="96" rx="3.4" ry="7" transform="rotate(62 86 96)"/></g></svg><b>囍</b></div>
+    </section>
+
+    <section class="hp-sec hp-only" id="hp-rsvp" data-sec="rsvp27">
+      <div class="hp-head"><i class="hp-heart" aria-hidden="true"></i><h2 class="card-heading">Xác Nhận Tham Dự</h2></div>
+      <p class="hp-rsvp-txt hp-tx">Quý vị vui lòng xác nhận<br/>sự hiện diện để gia đình chúng tôi<br/>chuẩn bị chu đáo hơn!</p>
+      <button class="hp-btn hp-btn-yes hp-tx" type="button" onclick="hpRsvp(true)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#b81f48" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Sẽ tham dự</button>
+      <button class="hp-btn hp-btn-no hp-tx" type="button" onclick="hpRsvp(false)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="#b81f48" stroke-width="2.4" stroke-linecap="round"/></svg>Không tham dự</button>
+      <form id="hp-rsvp-form" class="hp-rsvp-form" hidden onsubmit="event.preventDefault(); hpRsvpSend();">
+        <input id="hp-rsvp-name" type="text" maxlength="60" placeholder="Nhập tên của bạn…" autocomplete="name" />
+        <button id="hp-rsvp-send" type="submit">Gửi xác nhận</button>
+      </form>
     </section>
 
     <a class="site-credit" data-sec="credit" href="https://www.thiepwedding.com" target="_blank" rel="noopener">www.thiepwedding.com</a>
@@ -2099,6 +2221,22 @@
   <div class="floating-controls">
     <button id="autoscroll-toggle" class="fab-btn active-mode" type="button" onclick="toggleAutoScroll()" title="Tự động trượt thiệp">⇅</button>
     <button id="music-toggle" class="fab-btn" type="button" onclick="toggleMusicNote()" title="Bật / tắt nhạc nền">♪</button>
+  </div>
+
+  <!-- Mẫu 27: nút menu & danh mục các phần -->
+  <button id="hp-menu-btn" class="hp-menu-btn" type="button" aria-label="Danh mục" onclick="hpMenu(true)"><i></i><i></i><i></i></button>
+  <div id="hp-menu" class="hp-menu" onclick="if (event.target === this) hpMenu(false)">
+    <nav class="hp-menu-box">
+      <button type="button" class="hp-menu-x" onclick="hpMenu(false)" aria-label="Đóng">✕</button>
+      <a href="#" data-go="hero">Thiệp mời</a>
+      <a href="#" data-go="story">Câu chuyện tình yêu</a>
+      <a href="#" data-go="album">Album ảnh cưới</a>
+      <a href="#" data-go="video">Video kỷ niệm</a>
+      <a href="#" data-go="events">Thông tin lễ cưới</a>
+      <a href="#" data-go="fam27">Thông tin gia đình</a>
+      <a href="#" data-go="rsvp27">Xác nhận tham dự</a>
+      <a href="#" data-go="gift">Mừng cưới online</a>
+    </nav>
   </div>
 
   <div id="edit-bar" class="bottom-checkout-bar edit-only">
@@ -2753,7 +2891,8 @@
       ["mau-23", "Tràn Viền · Tạp Chí", "linear-gradient(135deg,#f3f1ec,#141414)"],
       ["mau-24", "Tràn Viền · Giờ Vàng", "linear-gradient(135deg,#c8643c,#f6dcc0)"],
       ["mau-25", "Tràn Viền · Navy Vàng", "linear-gradient(135deg,#14213d,#d4b062)"],
-      ["mau-26", "Tràn Viền · Phim Hồng", "linear-gradient(135deg,#f3c9cf,#fff7f5)"]
+      ["mau-26", "Tràn Viền · Phim Hồng", "linear-gradient(135deg,#f3c9cf,#fff7f5)"],
+      ["mau-27", "Vườn Hồng Phong Thư", "linear-gradient(135deg,#fde4ea,#c2264f)"]
     ];
     function openTplModal() {
       if (isViewOnlyCard) return;
@@ -2923,6 +3062,7 @@
                 : T === "mau-24" ? ["#f2b38f", "#e48a63", "#f7d4b8", "#fff1e3", "#c8643c"]
                 : T === "mau-25" ? ["#e8c877", "#d4b062", "#fff3c9", "#ffffff"]
                 : T === "mau-26" ? ["#f6b9c4", "#f9d3d9", "#ffffff", "#eaa1b0"]
+                : T === "mau-27" ? ["#f4a3b8", "#f8c6d3", "#ffffff", "#e9809c", "#c2264f"]
                 : T === "mau-8" ? ["#c7b3e6", "#b49ad8", "#e2d6f3", "#9f86c9", "#ffffff"]
                 : T === "mau-9" ? ["rgba(255,255,255,.9)", "#d7f0f7", "#bfe6f1"]
                 : ["#f4a3b3", "#e795a4", "#f7c9cf", "#d9708a", "#ffffff"];
@@ -3172,7 +3312,7 @@
         }
       }
       // Các ô bố / mẹ / địa chỉ riêng và vị trí ghim bản đồ (không có trong mẫu gốc)
-      ["mapPin", "dadGroom", "momGroom", "addrGroom", "dadBride", "momBride", "addrBride", "videoUrl"].forEach((k) => {
+      ["mapPin", "dadGroom", "momGroom", "addrGroom", "dadBride", "momBride", "addrBride", "videoUrl", "story", "ev27"].forEach((k) => {
         if (draft[k] !== undefined) state[k] = draft[k];
       });
       // Thiệp mới (có ô riêng): bỏ trống bố mẹ thì giữ trống, không hiện tên mẫu
@@ -3453,7 +3593,8 @@
       "mau-23": { branches: null, cover: null, leaves: ["#ffffff", "#d9d9d9", "#9a9a9a"] },
       "mau-24": { branches: null, cover: null, leaves: ["#f2b38f", "#e48a63", "#f7d4b8", "#fff1e3"] },
       "mau-25": { branches: null, cover: null, leaves: ["#e8c877", "#d4b062", "#fff3c9"] },
-      "mau-26": { branches: null, cover: null, leaves: ["#f6b9c4", "#f9d3d9", "#ffffff", "#eaa1b0"] }
+      "mau-26": { branches: null, cover: null, leaves: ["#f6b9c4", "#f9d3d9", "#ffffff", "#eaa1b0"] },
+      "mau-27": { branches: null, cover: null, leaves: ["#f4a3b8", "#f8c6d3", "#ffffff", "#e9809c"] }
     };
     function tplId() { const t = document.documentElement.getAttribute("data-tpl"); return TPL_DEFS[t] ? t : "mau-1"; }
     function tplDef() { return TPL_DEFS[tplId()]; }
@@ -3660,7 +3801,360 @@
         showFrameGestureHint(document.querySelector(".polaroid-frame-crop"));
         showFrameGestureHint(document.querySelector("#deck-viewport .deck-card.active"));
       }
+      render27(CFG, GUEST_NAME);
     }
+
+    // =====================================================================
+    // MẪU 27 · VƯỜN HỒNG PHONG THƯ — các phần riêng: câu chuyện tình yêu (sửa trực tiếp), video, lễ cưới, gia đình…
+    // =====================================================================
+    const HP_STORY_DEF = [
+      { title: "Gặp nhau", time: "Năm 2019", text: "Tại nơi làm việc, chúng tôi bắt đầu quen biết..." },
+      { title: "Yêu nhau", time: "2020 - 2025", text: "Cùng nhau vượt qua nhiều vui buồn, và luôn đồng hành..." },
+      { title: "Về chung nhà", time: "", text: "Và hôm nay, chúng tôi quyết định cùng nhau xây dựng một gia đình hạnh phúc!" }
+    ];
+    const HP_WD = ["Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
+    function hpIsTpl() { return document.documentElement.getAttribute("data-tpl") === "mau-27"; }
+    function hpCanEdit() { return !isViewOnlyCard && !document.body.classList.contains("preview-mode") && !document.body.classList.contains("view-only-mode"); }
+    function hpLunarShort(v) {
+      const m = /ngày\s*(\d{1,2})\s*tháng\s*(\d{1,2})/i.exec(String(v || ""));
+      return m ? `${m[1].padStart(2, "0")}/${m[2].padStart(2, "0")} Âm lịch` : "";
+    }
+    function hpStory(CFG) {
+      const yy = String(CFG.date || "2026").slice(0, 4);
+      const src = Array.isArray(CFG.story) && CFG.story.length ? CFG.story : HP_STORY_DEF.map((x, i) => ({ ...x, time: i === 2 ? yy : x.time }));
+      return src.slice(0, 6);
+    }
+    // Ô chữ sửa được: data-ed="story.0.title" → ghi thẳng vào thiệp; chạm để sửa khi đang tạo thiệp
+    function hpEd(path, value, ph, multi) {
+      return `<span class="hp-ed${multi ? " hp-ml" : ""}" data-ed="${path}" data-ph="${esc(ph || "")}">${esc(value || "")}</span>`;
+    }
+    function hpRenderStory(CFG) {
+      const list = document.getElementById("hp-story-list");
+      if (!list) return;
+      const items = hpStory(CFG), photos = Array.isArray(CFG.albumPhotos) && CFG.albumPhotos.length ? CFG.albumPhotos : SAMPLE_PHOTOS;
+      list.innerHTML = items.map((it, i) => {
+        const ph = it.photo || photos[(i + 1) % photos.length] || SAMPLE_PHOTOS[(i + 1) % 5];
+        return `<div class="hp-st hp-tx" style="--k:${i}">
+          <div class="hp-st-ph" onclick="hpStoryPick(${i})"><img src="${esc(TW.safeSrc(ph))}" alt="Kỷ niệm ${i + 1}" loading="lazy" decoding="async" draggable="false"/></div>
+          <div class="hp-st-line" aria-hidden="true"><i></i></div>
+          <div class="hp-st-tx">
+            <b>${hpEd(`story.${i}.title`, it.title, "Tiêu đề")}</b>
+            <em>${hpEd(`story.${i}.time`, it.time, "Thời gian")}</em>
+            <p>${hpEd(`story.${i}.text`, it.text, "Viết câu chuyện…", true)}</p>
+          </div>
+          ${items.length > 1 ? `<button class="hp-st-del edit-only" type="button" onclick="hpStoryDel(${i})" aria-label="Xoá kỷ niệm này">✕</button>` : ""}
+        </div>`;
+      }).join("");
+      hpArmEditable(list);
+    }
+    function hpStoryEnsure() {
+      if (!Array.isArray(currentCfg.story) || !currentCfg.story.length) currentCfg.story = hpStory(currentCfg).map((x) => ({ ...x }));
+      return currentCfg.story;
+    }
+    function hpSaveSoon() {
+      clearTimeout(hpSaveSoon.t);
+      hpSaveSoon.t = setTimeout(() => { persistStateNow(currentCfg); syncCardToServer(currentCfg, { silent: true }); }, 900);
+    }
+    function hpStoryAdd() {
+      if (!hpCanEdit()) return;
+      const st = hpStoryEnsure();
+      if (st.length >= 6) return showToastBar("Tối đa 6 kỷ niệm");
+      st.push({ title: "Kỷ niệm mới", time: "", text: "" });
+      hpRenderStory(currentCfg); hpSaveSoon();
+      const eds = document.querySelectorAll('#hp-story-list [data-ed$=".text"]');
+      const last = eds[eds.length - 1]; if (last) setTimeout(() => last.focus(), 50);
+    }
+    function hpStoryDel(i) {
+      if (!hpCanEdit()) return;
+      const st = hpStoryEnsure();
+      if (st.length <= 1) return;
+      if (!confirm("Xoá kỷ niệm này?")) return;
+      st.splice(i, 1);
+      hpRenderStory(currentCfg); hpSaveSoon();
+    }
+    let hpPickIdx = 0;
+    function hpStoryPick(i) {
+      if (!hpCanEdit()) return;
+      hpPickIdx = i;
+      const inp = document.getElementById("hp-story-file"); inp.value = ""; inp.click();
+    }
+    function hpStoryPhoto(ev) {
+      const file = ev && ev.target && ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const r = new FileReader();
+      r.onload = async () => {
+        const url = await compressImageDataUrl(String(r.result || ""), 720, 0.8);
+        if (!url) return;
+        hpStoryEnsure()[hpPickIdx].photo = url;
+        hpRenderStory(currentCfg);
+        persistStateNow(currentCfg); syncCardToServer(currentCfg, { silent: true });
+        showToastBar("Đã đổi ảnh kỷ niệm");
+      };
+      r.readAsDataURL(file);
+    }
+    function hpArmEditable(root) {
+      const can = hpCanEdit();
+      root.querySelectorAll("[data-ed]").forEach((el) => {
+        if (can) {
+          try { el.contentEditable = "plaintext-only"; } catch (_) { el.contentEditable = "true"; }
+          if (el.contentEditable !== "plaintext-only") el.contentEditable = "true";
+          el.spellcheck = false;
+        } else el.removeAttribute("contenteditable");
+      });
+    }
+    function hpSetPath(path, val) {
+      const [k, i, f] = path.split(".");
+      if (k === "story") { const st = hpStoryEnsure(); if (st[+i]) st[+i][f] = val; }
+      else if (k === "ev27") {
+        if (!Array.isArray(currentCfg.ev27)) currentCfg.ev27 = [{}, {}];
+        currentCfg.ev27[+i] = { ...(currentCfg.ev27[+i] || {}), [f]: val };
+      }
+    }
+    document.addEventListener("input", (e) => {
+      const el = e.target && e.target.closest && e.target.closest("[data-ed]");
+      if (!el || !hpCanEdit()) return;
+      hpSetPath(el.dataset.ed, el.innerText.replace(/\u00a0/g, " ").replace(/\n{3,}/g, "\n\n").trim());
+      hpSaveSoon();
+    });
+    document.addEventListener("keydown", (e) => {
+      const el = e.target && e.target.closest && e.target.closest("[data-ed]");
+      if (el && e.key === "Enter" && !el.classList.contains("hp-ml")) { e.preventDefault(); el.blur(); }
+    });
+    document.addEventListener("focusin", (e) => {
+      const el = e.target && e.target.closest && e.target.closest("[data-ed]");
+      if (el && !hpCanEdit()) el.blur();
+    });
+    document.addEventListener("paste", (e) => {
+      const el = e.target && e.target.closest && e.target.closest("[data-ed]");
+      if (!el || el.contentEditable === "plaintext-only") return;
+      e.preventDefault();
+      const t = (e.clipboardData || window.clipboardData).getData("text");
+      document.execCommand("insertText", false, t);
+    });
+
+    function hpRenderEvents(CFG, d) {
+      const box = document.getElementById("hp-ev-cards");
+      if (!box) return;
+      const ov = Array.isArray(CFG.ev27) ? CFG.ev27 : [];
+      const ls = hpLunarShort(CFG.lunar);
+      const defs = [
+        { title: "Lễ Dạm Ngõ", time: "", date: d.dot, lunar: ls ? `(${ls})` : "" },
+        { title: "Lễ Thành Hôn", time: `${CFG.time || "18:00"} - ${d.wd}`, date: d.dot, lunar: ls ? `(${ls})` : "" }
+      ];
+      const v = (i, f) => (ov[i] && typeof ov[i][f] === "string") ? ov[i][f] : defs[i][f];
+      const rings = `<svg viewBox="0 0 48 32" aria-hidden="true"><defs><linearGradient id="hpRing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e46b8c"/><stop offset="1" stop-color="#a3173d"/></linearGradient></defs><circle cx="18" cy="18" r="11" fill="none" stroke="url(#hpRing)" stroke-width="3"/><circle cx="30" cy="18" r="11" fill="none" stroke="url(#hpRing)" stroke-width="3"/><path d="M30 3 l3 3 -3 3 -3-3z" fill="#e46b8c"/></svg>`;
+      box.innerHTML = defs.map((_, i) => `<div class="hp-ev hp-tx">${rings}
+        <b>${hpEd(`ev27.${i}.title`, v(i, "title"), "Tên lễ")}</b>
+        <span class="hp-ev-t">${hpEd(`ev27.${i}.time`, v(i, "time"), "Giờ")}</span>
+        <strong>${hpEd(`ev27.${i}.date`, v(i, "date"), "Ngày")}</strong>
+        <small>${hpEd(`ev27.${i}.lunar`, v(i, "lunar"), "Âm lịch")}</small></div>`).join("");
+      hpArmEditable(box);
+      const venue = String(CFG.venue || "").trim(), c = venue.indexOf(",");
+      document.getElementById("hp-place-name").textContent = c > 0 ? venue.slice(0, c).trim() : venue;
+      document.getElementById("hp-place-addr").textContent = c > 0 ? venue.slice(c + 1).trim() : "";
+    }
+    function hpRenderFamily(CFG) {
+      const sampleOk = (isDemoView && !isShowcaseView) || !CFG.cardId;
+      const side = (key, fbNames) => {
+        const p = parseParentBlock(CFG["parent" + key], sampleOk ? fbNames : "", "");
+        const nm = String(p.names || "").split(/\s*[—–-]\s*/);
+        const dad = (CFG["dad" + key] || "").trim() || (nm[0] || "").trim();
+        const mom = (CFG["mom" + key] || "").trim() || (nm[1] || "").trim();
+        const addr = (CFG["addr" + key] || "").trim() || p.city || "";
+        const home = `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15 L16 5 L28 15" fill="none" stroke="#c98a8f" stroke-width="1.8" stroke-linejoin="round"/><path d="M7 13 V27 H25 V13" fill="none" stroke="#c98a8f" stroke-width="1.8"/><path d="M13 27 V19 H19 V27" fill="none" stroke="#c98a8f" stroke-width="1.6"/><circle cx="16" cy="10.5" r="1.6" fill="#c98a8f"/></svg>`;
+        return `<div class="hp-fam-row">${home}<div>
+          ${dad ? `<div><span>Ông:</span> <b>${esc(dad)}</b></div>` : ""}
+          ${mom ? `<div><span>Bà:</span> <b>${esc(mom)}</b></div>` : ""}
+          ${!dad && !mom ? `<div class="hp-muted">Thông tin bố mẹ sẽ hiện ở đây</div>` : ""}
+          ${addr ? `<div class="hp-fam-addr">Địa chỉ: ${esc(addr)}</div>` : ""}</div></div>`;
+      };
+      document.getElementById("hp-fam-groom").innerHTML = side("Groom", "Trần Quốc Hưng — Nguyễn Thị Hồng");
+      document.getElementById("hp-fam-bride").innerHTML = side("Bride", "Lê Văn Thành — Phạm Thị Lan");
+    }
+    function hpRenderVideo(CFG) {
+      const sec = document.getElementById("hp-video"), fr = document.getElementById("hp-video-frame"), po = document.getElementById("hp-video-poster");
+      if (!sec) return;
+      const id = youtubeId(CFG.videoUrl);
+      const albumFr = document.getElementById("album-video-frame");
+      if (id && hpIsTpl()) {
+        const src = `https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1&modestbranding=1`;
+        if (fr.getAttribute("src") !== src) fr.setAttribute("src", src);
+        fr.hidden = false; po.hidden = true;
+        if (albumFr) albumFr.removeAttribute("src");   // video đã hiện ở mục Video Kỷ Niệm, không tải 2 lần
+      } else {
+        fr.hidden = true; fr.removeAttribute("src"); po.hidden = false;
+        po.style.setProperty("--ph", `url("${String(TW.safeSrc(CFG.coverPhoto || SAMPLE_PHOTOS[0])).replace(/"/g, "%22")}")`);
+        document.getElementById("hp-video-note").textContent = hpCanEdit() ? "Thêm link YouTube ở ✏️ Sửa thông tin để hiện video cưới" : "Video cưới của bạn sẽ phát tại đây";
+      }
+      // khách xem thiệp thật chưa có video → ẩn mục này
+      sec.classList.toggle("hp-none", !id && isViewOnlyCard && !isDemoView);
+      const photos = (Array.isArray(CFG.albumPhotos) && CFG.albumPhotos.length ? CFG.albumPhotos : SAMPLE_PHOTOS);
+      document.getElementById("hp-vid-thumbs").innerHTML = [1, 2, 3].map((k) => photos[k % photos.length]).map((u, k) =>
+        `<span${k === 2 ? ' class="pl"' : ""}><img src="${esc(TW.safeSrc(u))}" alt="" loading="lazy" decoding="async" draggable="false"/></span>`).join("");
+    }
+    function hpVideoTap() {
+      if (hpCanEdit()) { try { openInfoEditor(); } catch (_) {} return; }
+      showToastBar(isDemoView ? "Đây là thiệp mẫu — video cưới của bạn sẽ phát tại đây" : "Chưa có video");
+    }
+    function hpAlbumMini() {
+      const box = document.getElementById("hp-album-mini");
+      if (!box || !hpIsTpl() || !currentCfg) return;
+      const photos = Array.isArray(currentCfg.albumPhotos) && currentCfg.albumPhotos.length ? currentCfg.albumPhotos : SAMPLE_PHOTOS;
+      if (photos.length < 2) { box.innerHTML = ""; return; }
+      const n = Math.min(3, photos.length - 1), out = [];
+      for (let k = 1; k <= n; k++) { const i = (activeSlide + k) % photos.length; out.push(`<span class="m${k}" onclick="hpAlbumGo(${i})"><img src="${esc(TW.safeSrc(photos[i]))}" alt="Ảnh ${i + 1}" loading="lazy" decoding="async" draggable="false"/></span>`); }
+      box.innerHTML = out.join("");
+    }
+    function hpAlbumGo(i) {
+      const photos = currentCfg.albumPhotos || [];
+      const d = (i - activeSlide + photos.length) % photos.length;
+      if (d) stepDeck(d, false);
+    }
+    function hpRenderGift(CFG) {
+      const box = document.getElementById("hp-gift");
+      if (!box) return;
+      const sampleOk = (isDemoView && !isShowcaseView) || !CFG.cardId;
+      const sides = [
+        { k: "groom", lab: "Chú rể", bank: CFG.bankGroom, acc: String(CFG.accGroom || ""), holder: CFG.holderGroom, qr: CFG.qrGroom || "" },
+        { k: "bride", lab: "Cô dâu", bank: CFG.bankBride, acc: String(CFG.accBride || ""), holder: CFG.holderBride, qr: CFG.qrBride || "" }
+      ];
+      const both = sides.every((s) => s.acc || s.qr);
+      const cur = both ? Math.min(1, Math.max(0, hpRenderGift.i || 0)) : (sides[0].acc || sides[0].qr || !(sides[1].acc || sides[1].qr) ? 0 : 1);
+      const g = sides[cur];
+      const qr = g.qr || buildFallbackVietQrUrl(g.bank, g.acc, g.holder);
+      const sampleQr = `<svg viewBox="0 0 29 29" shape-rendering="crispEdges" aria-label="Mã QR mẫu">${(() => {
+        let r = "", seed = 7;
+        const fin = (x, y) => `<path d="M${x} ${y}h7v7h-7z M${x + 1} ${y + 1}v5h5v-5z" fill="#111" fill-rule="evenodd"/><rect x="${x + 2}" y="${y + 2}" width="3" height="3" fill="#111"/>`;
+        for (let y = 0; y < 29; y++) for (let x = 0; x < 29; x++) {
+          if ((x < 8 && y < 8) || (x > 20 && y < 8) || (x < 8 && y > 20)) continue;
+          seed = (seed * 9301 + 49297) % 233280; if (seed / 233280 < 0.48) r += `<rect x="${x}" y="${y}" width="1" height="1" fill="#111"/>`;
+        }
+        return r + fin(0, 0) + fin(22, 0) + fin(0, 22);
+      })()}</svg>`;
+      const code = qr ? `<img src="${esc(qr)}" alt="Mã QR mừng cưới" loading="lazy" decoding="async"/>` : sampleOk ? sampleQr : `<div class="hp-qr-empty">Chưa có mã QR</div>`;
+      box.innerHTML = `
+        <div class="hp-gift-tabs"${sides.every((s) => s.acc || s.qr) ? "" : " hidden"}>${sides.map((s, i) => `<button type="button" class="${i === cur ? "on" : ""}" onclick="hpRenderGift.i=${i};hpRenderGift(currentCfg)">${s.lab}</button>`).join("")}</div>
+        <div class="hp-qr" onclick="openQrModalByIndex(${cur})">${code}<i class="hp-qr-heart" aria-hidden="true">♥</i></div>
+        <div class="hp-bank">
+          <div class="hp-bank-name"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L21 6 V11 C21 16.5 17 20.5 12 22 C7 20.5 3 16.5 3 11 V6 Z" fill="#1c8b3c"/><path d="M8 11.5 L11 14.5 L16.5 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>${esc(g.bank || "Ngân hàng")}</div>
+          <div>Chủ tài khoản: <b>${esc(g.holder || "")}</b></div>
+          <div>Số tài khoản: <b>${esc(g.acc) || (isShowcaseView ? "(ẩn trên thiệp mẫu)" : sampleOk ? "1234 5678 90" : "Chưa nhập")}</b></div>
+          ${g.acc || (sampleOk && !isShowcaseView) ? `<button class="hp-copy" type="button" data-acc="${esc(g.acc)}" onclick="${g.acc ? "copyText(this.dataset.acc)" : "showToastBar('Đây là thiệp mẫu — thiệp thật sẽ sao chép số tài khoản của bạn')"}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="2"/></svg>Sao chép số tài khoản</button>` : ""}
+        </div>`;
+    }
+    // Xác nhận tham dự ngay trong thiệp: chọn Sẽ / Không tham dự → nhập tên → gửi
+    let hpAttend = "";
+    function hpRsvp(yes) {
+      hpAttend = yes ? "Sẽ tham dự" : "Không tham dự";
+      document.querySelector("#hp-rsvp .hp-btn-yes").classList.toggle("on", yes);
+      document.querySelector("#hp-rsvp .hp-btn-no").classList.toggle("on", !yes);
+      const f = document.getElementById("hp-rsvp-form"), n = document.getElementById("hp-rsvp-name");
+      f.hidden = false;
+      if (!n.value) { try { n.value = localStorage.getItem("tw_gb_name") || (document.getElementById("gb-name") || {}).value || ""; } catch (_) {} }
+      setTimeout(() => { if (!n.value) n.focus(); }, 120);
+    }
+    async function hpRsvpSend() {
+      const name = document.getElementById("hp-rsvp-name").value.trim();
+      if (!name) return showToastBar("Vui lòng nhập tên của bạn");
+      if (!isViewOnlyCard || isDemoView) return showToastBar(isDemoView ? "Đây là thiệp mẫu. Thiệp thật sẽ lưu xác nhận của khách" : "Đây là bản xem thử. Khách sẽ gửi được sau khi thiệp được kích hoạt");
+      const btn = document.getElementById("hp-rsvp-send");
+      btn.disabled = true;
+      try {
+        await TW.submitRsvp(currentCfg.cardId, name, hpAttend || "Sẽ tham dự", "");
+        try { localStorage.setItem("tw_gb_name", name); } catch (_) {}
+        document.getElementById("hp-rsvp-form").hidden = true;
+        showToastBar(`Cảm ơn ${name} đã xác nhận ♥`);
+      } catch (err) { console.error(err); showToastBar("Chưa gửi được, vui lòng thử lại"); }
+      finally { btn.disabled = false; }
+    }
+    // Gửi lời chúc (mẫu 27): ô nhập 1 dòng như thiết kế; chưa có tên thì hiện ô tên
+    document.addEventListener("submit", (e) => {
+      if (!hpIsTpl() || !e.target.classList || !e.target.classList.contains("gb-form")) return;
+      const nm = document.getElementById("gb-name");
+      if (nm && !nm.value.trim()) {
+        try { nm.value = localStorage.getItem("tw_gb_name") || document.getElementById("hp-rsvp-name").value || ""; } catch (_) {}
+        if (!nm.value.trim()) { e.target.classList.add("hp-need-name"); setTimeout(() => nm.focus(), 60); }
+      }
+    }, true);
+    function hpMenu(open) {
+      const m = document.getElementById("hp-menu");
+      if (m) m.classList.toggle("open", !!open);
+    }
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest && e.target.closest("#hp-menu [data-go]");
+      if (!a) return;
+      e.preventDefault(); hpMenu(false);
+      const splash = document.getElementById("cover-splash");
+      const go = () => {
+        const el = document.querySelector(`#main-page-frame > [data-sec="${a.dataset.go}"]`);
+        if (el) { manualUserHoldUntil = performance.now() + 6000; el.scrollIntoView({ behavior: "smooth", block: "start" }); }
+      };
+      if (splash && !splash.classList.contains("hidden")) { openWeddingCard(); setTimeout(go, 1500); } else go();
+    });
+    // Đếm ngược ở đầu thiệp (chỉ chạy khi đang thấy)
+    const hpCountdown = (() => {
+      let timer = 0, target = 0, vis = true;
+      const pad = (n) => String(n).padStart(2, "0");
+      function tick() {
+        const box = document.getElementById("hp-cd");
+        if (!box || !target) return;
+        const diff = target - Date.now(), done = box.querySelector(".hp-cd-done");
+        if (diff <= 0) {
+          const days = Math.floor(-diff / 86400000);
+          box.classList.add("done"); done.hidden = false;
+          done.textContent = days < 1 ? "Hôm nay là ngày vui của chúng mình!" : `Đã về chung một nhà được ${days} ngày`;
+          clearInterval(timer); timer = 0; return;
+        }
+        box.classList.remove("done"); done.hidden = true;
+        const s = Math.floor(diff / 1000);
+        document.getElementById("hp-cd-d").textContent = Math.floor(s / 86400) > 99 ? String(Math.floor(s / 86400)) : pad(Math.floor(s / 86400));
+        document.getElementById("hp-cd-h").textContent = pad(Math.floor(s % 86400 / 3600));
+        document.getElementById("hp-cd-m").textContent = pad(Math.floor(s % 3600 / 60));
+        document.getElementById("hp-cd-s").textContent = pad(s % 60);
+      }
+      function start() { if (!timer && vis && target && hpIsTpl() && !document.hidden) { tick(); timer = setInterval(tick, 1000); } }
+      function stop() { clearInterval(timer); timer = 0; }
+      document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
+      const box = document.getElementById("hp-cd");
+      if (box && window.IntersectionObserver) new IntersectionObserver((es) => { vis = es[0].isIntersecting; vis ? start() : stop(); }, { rootMargin: "100px" }).observe(box);
+      return { set(cfg) {
+        const [y, m, d] = String(cfg.date || "2026-01-03").split("-").map(Number);
+        const [hh, mm] = String(cfg.time || "18:00").split(":").map(Number);
+        target = y && m && d ? new Date(y, m - 1, d, hh || 0, mm || 0).getTime() : 0;
+        // Thiệp mẫu: ngày mẫu đã qua thì đếm tới cùng ngày năm sau (để khách xem thấy bảng đếm ngược)
+        if (target && isDemoView && !isShowcaseView) { const t = new Date(target); while (t.getTime() < Date.now()) t.setFullYear(t.getFullYear() + 1); target = t.getTime(); }
+        stop(); tick(); start();
+      } };
+    })();
+    function render27(CFG, GUEST_NAME) {
+      const on = hpIsTpl();
+      document.documentElement.classList.toggle("hp-on", on);
+      if (!on) { const f = document.getElementById("hp-video-frame"); if (f) { f.hidden = true; f.removeAttribute("src"); } return; }
+      const [Y, M, D] = String(CFG.date || "2026-01-03").split("-").map((x) => parseInt(x, 10));
+      const dt = new Date(Y || 2026, (M || 1) - 1, D || 3);
+      const d = { wd: HP_WD[dt.getDay()], dot: `${String(D || 3).padStart(2, "0")}.${String(M || 1).padStart(2, "0")}.${Y || 2026}` };
+      // bìa
+      document.getElementById("hp-cover-note").textContent = (CFG.coverNote || "Trân trọng kính mời").trim();
+      document.getElementById("hp-cover-guest").textContent = GUEST_NAME || "Quý Gia Đình, Anh Chị và Bạn Bè";
+      // đầu thiệp
+      document.getElementById("hp-n-groom").textContent = shortPair(CFG.groom) || "Mạnh Hùng";
+      document.getElementById("hp-n-bride").textContent = shortPair(CFG.bride) || "Vũ Hiền";
+      document.getElementById("hp-h-wd").textContent = d.wd;
+      document.getElementById("hp-h-date").textContent = d.dot;
+      const ls = hpLunarShort(CFG.lunar);
+      document.getElementById("hp-h-lunar").textContent = ls ? `(Nhằm ngày ${ls})` : "";
+      hpCountdown.set(CFG);
+      hpRenderStory(CFG);
+      hpRenderVideo(CFG);
+      hpRenderEvents(CFG, d);
+      hpRenderFamily(CFG);
+      hpRenderGift(CFG);
+      hpAlbumMini();
+    }
+    (function hpWatchDeck() {
+      const c = document.getElementById("deck-counter");
+      if (c && window.MutationObserver) new MutationObserver(() => hpAlbumMini()).observe(c, { childList: true, characterData: true, subtree: true });
+    })();
 
 
     function attachDirectDrag(imgEl, getCrop, setCrop, onCommit) {
@@ -5928,7 +6422,7 @@
       ".card-heading", ".family-grid > div", ".family-divider", ".ceremony-lead", ".big-couple-name", ".amp-symbol",
       ".ceremony-place-line", ".time-center-big", ".date-row", ".year-text", ".lunar-text", ".reception-slots > div",
       ".calendar-panel", ".card-footer-actions", ".venue-text", ".map-box", ".map-links", ".dress-sub", ".color-dots",
-      ".schedule-row", ".gift-card-item", ".gb-sub", ".gb-form", ".gb-count"
+      ".schedule-row", ".gift-card-item", ".gb-sub", ".gb-form", ".gb-count", ".hp-tx"
     ].map((x) => "#main-page-frame " + x).join(",");
     const TX_HEAD = ".card-heading, .couple-title, .big-couple-name";
     let txObserver = null;
@@ -6022,7 +6516,7 @@
         };
       }
       const leaves = Array.from({ length: COUNT }, () => makeLeaf(true));
-      const SHAPE = () => ({ "mau-2": "confetti", "mau-3": "round", "mau-4": "heart", "mau-6": "diamond", "mau-8": "petal", "mau-9": "bubble", "mau-10": "dust", "mau-11": "dust", "mau-12": "petal", "mau-13": "petal", "mau-14": "pearl", "mau-15": "petal", "mau-16": "lpimg", "mau-22": "leaf", "mau-23": "dust", "mau-24": "petal", "mau-25": "star", "mau-26": "heart", "mau-17": "petal", "mau-18": "feather", "mau-19": "goldleaf", "mau-20": "star", "mau-21": "petal" })[tplId()] || "leaf";
+      const SHAPE = () => ({ "mau-2": "confetti", "mau-3": "round", "mau-4": "heart", "mau-6": "diamond", "mau-8": "petal", "mau-9": "bubble", "mau-10": "dust", "mau-11": "dust", "mau-12": "petal", "mau-13": "petal", "mau-14": "pearl", "mau-15": "petal", "mau-16": "lpimg", "mau-22": "leaf", "mau-23": "dust", "mau-24": "petal", "mau-25": "star", "mau-26": "heart", "mau-27": "petal", "mau-17": "petal", "mau-18": "feather", "mau-19": "goldleaf", "mau-20": "star", "mau-21": "petal" })[tplId()] || "leaf";
 
       // Long Phụng: hoa mai vàng & lá vàng thật (ảnh) rơi xen sao lấp lánh
       const LP_IMGS = tplId() === "mau-16" || IS_THUMB ? ["mau/lp-mai.webp", "mau/lp-ladon.webp"].map((src) => { const im = new Image(); im.src = src; return im; }) : [];
@@ -6302,8 +6796,8 @@
       window.addEventListener("message", (e) => {
         if (e.origin !== location.origin) return;
         const d = e.data || {};
-        if (d.tw === "play" && /^mau-([1-9]|1[0-9]|2[0-6])$/.test(d.mau)) { document.documentElement.classList.remove("tw-paused"); thumbPlay(d.mau, String(d.id || "").trim(), false, Number(d.hold) || 0); }
-        if (d.tw === "cover" && /^mau-([1-9]|1[0-9]|2[0-6])$/.test(d.mau)) thumbPlay(d.mau, String(d.id || "").trim(), true);   // chỉ dựng sẵn bìa, chưa mở
+        if (d.tw === "play" && /^mau-([1-9]|1[0-9]|2[0-7])$/.test(d.mau)) { document.documentElement.classList.remove("tw-paused"); thumbPlay(d.mau, String(d.id || "").trim(), false, Number(d.hold) || 0); }
+        if (d.tw === "cover" && /^mau-([1-9]|1[0-9]|2[0-7])$/.test(d.mau)) thumbPlay(d.mau, String(d.id || "").trim(), true);   // chỉ dựng sẵn bìa, chưa mở
         if (d.tw === "stop") { document.documentElement.classList.add("tw-paused"); clearTimeout(thumbTimer); if (autoScrollRaf) cancelAnimationFrame(autoScrollRaf); autoScrollRaf = null; autoScrollShift(0); }
       });
       try { parent.postMessage({ tw: "ready" }, location.origin); } catch (_) {}
@@ -6493,7 +6987,7 @@
       var q = new URLSearchParams(location.search);
       if (q.get("demo") !== "1" || q.get("view") !== "1" || q.get("thumb") === "1") return;
       var t = document.documentElement.getAttribute("data-tpl") || q.get("mau") || "";
-      if (!/^mau-([1-9]|1[0-9]|2[0-6])$/.test(t)) return;
+      if (!/^mau-([1-9]|1[0-9]|2[0-7])$/.test(t)) return;
       var st = document.createElement("style");
       st.textContent = '.tw-make-cta{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9000;display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:999px;background:linear-gradient(135deg,#8a2a4a,#6d1f3a);color:#fff;font:700 15px/1.2 "Be Vietnam Pro",system-ui,sans-serif;text-decoration:none;white-space:nowrap;box-shadow:0 8px 24px rgba(60,10,30,.35),0 0 0 2px rgba(255,255,255,.75);opacity:0;pointer-events:none}' +
         '.tw-make-cta.show{opacity:1;pointer-events:auto;animation:twCtaIn .6s ease 1.4s both}' +
