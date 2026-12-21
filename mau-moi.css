@@ -3352,7 +3352,7 @@ html[data-tpl="mau-27"] #main-page-frame .hero-edit-chips, html[data-tpl="mau-27
 .hp-st-ph { position: relative; aspect-ratio: 1; border-radius: 50%; padding: 5px; background: #fff; box-shadow: 0 0 0 2px #f2bccb, 0 10px 22px rgba(163,23,61,.18); overflow: hidden; }
 .hp-st-in { display: block; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; position: relative; background: #fbe3ea; isolation: isolate; }
 .hp-st-in::before { content: ""; position: absolute; inset: -12%; z-index: -1; background: var(--ph, none) center / cover no-repeat; filter: blur(10px) saturate(1.05); opacity: .85; }
-.hp-st-ph img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; display: block; transform-origin: center center; }
+.hp-st-ph img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; display: block; transform-origin: center center; }
 .hp-st-ph img.hp-cropped { object-position: 50% 50%; }
 .hp-st-chg { position: absolute; left: 50%; bottom: 9%; z-index: 2; transform: translateX(-50%); padding: 3px 10px; border: 0; border-radius: 99px; background: rgba(163,23,61,.82); color: #fff; font: 600 11px system-ui, sans-serif; white-space: nowrap; cursor: pointer; }
 body.view-only-mode .hp-st-chg, body.preview-mode .hp-st-chg { display: none !important; }

@@ -1595,7 +1595,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=77" />
+  <link rel="stylesheet" href="mau-moi.css?v=78" />
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -3842,7 +3842,7 @@
     function hpStoryDefCrop(img) {
       const g = coverGeometry(img);
       if (!g) return { scale: 1, x: 0, y: 0, v: 2, m: 1 };
-      return { scale: 1, x: 0, y: Math.round(25 * Math.max(0, g.rh - g.fh) / g.fh * 10) / 10, v: 2, m: 1 };   // = vị trí mặc định (giữ phần đầu)
+      return { scale: 1, x: 0, y: Math.round(50 * Math.max(0, g.rh - g.fh) / g.fh * 10) / 10, v: 2, m: 1 };   // = vị trí mặc định: canh sát mép trên ảnh (giữ trọn đầu)
     }
     // Ảnh khách tự tải lên: mặc định hiện ĐẦY ĐỦ cả ảnh trong khung tròn (chỗ trống lấp bằng ảnh mờ), sau đó kéo / chụm để căn
     function hpStoryAuto(img, it) {
