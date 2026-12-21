@@ -1595,7 +1595,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=76" />
+  <link rel="stylesheet" href="mau-moi.css?v=77" />
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -2934,6 +2934,32 @@
       host.className = "golden-leaves-burst burst-" + T;
       if (T === "mau-5" || T === "mau-7" || T === "mau-12") return true;
       if (T === "mau-1") return false;
+      if (T === "mau-27") {
+        // Vườn Hồng: cánh hoa hồng tung ra từ con dấu sáp trên phong thư rồi bay lả tả xuống
+        const g = document.querySelector("#cover-splash .hp-seal-glow");
+        const r = g ? g.getBoundingClientRect() : null;
+        host.style.setProperty("--ox", (r && r.width ? r.left + r.width / 2 : innerWidth / 2) + "px");
+        host.style.setProperty("--oy", (r && r.width ? r.top + r.height / 2 : innerHeight * 0.45) + "px");
+        const flash = document.createElement("span"); flash.className = "vh-flash"; host.appendChild(flash);
+        const n = 46;
+        for (let i = 0; i < n; i++) {
+          const el = document.createElement("span");
+          el.className = "vh-petal" + (i % 4 === 0 ? " img" : "") + (i % 3 === 1 ? " pale" : i % 3 === 2 ? " deep" : "");
+          const a = (i / n) * Math.PI * 2 + (i % 5) * 0.21;
+          const dist = 26 + ((i * 7) % 11) * 3.4;
+          el.style.setProperty("--tx", (Math.cos(a) * dist).toFixed(1) + "vmax");
+          el.style.setProperty("--ty", (Math.sin(a) * dist * 0.85 - 6).toFixed(1) + "vmax");
+          el.style.setProperty("--fx", ((i % 2 ? 1 : -1) * (4 + (i % 5) * 2.5)).toFixed(1) + "vmax");
+          el.style.setProperty("--fy", (26 + (i % 6) * 7) + "vmax");
+          el.style.setProperty("--r", ((i % 2 ? 1 : -1) * (200 + (i % 7) * 70)) + "deg");
+          el.style.setProperty("--w", (13 + (i % 5) * 4) + "px");
+          el.style.setProperty("--d", (2.6 + (i % 6) * 0.22).toFixed(2) + "s");
+          el.style.setProperty("--dl", ((i % 8) * 0.035).toFixed(3) + "s");
+          host.appendChild(el);
+        }
+        setTimeout(() => { if (host.className.indexOf("burst-mau-27") > 0) host.innerHTML = ""; }, 4400);
+        return true;
+      }
       if (T === "mau-20") {
         // Pha Lê: kim cương tung ra từ giữa khung pha lê, kèm tia sáng lấp lánh
         host.className = "golden-leaves-burst burst-mau-16 burst-pl";

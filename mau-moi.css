@@ -3552,3 +3552,18 @@ html[data-tpl="mau-27"] #main-page-frame .polaroid-box > .hp-veil { display: blo
   background: linear-gradient(180deg, rgba(252,228,236,.8) 0%, rgba(252,228,236,.25) 5%, rgba(252,228,236,0) 10%); }
 html[data-tpl="mau-27"] #main-page-frame .hp-hero::before { display: none; }
 html[data-tpl="mau-27"] #main-page-frame .hp-hero { margin-top: -54px; }
+/* mẫu 27 · mở thiệp: cánh hoa hồng tung ra từ con dấu sáp rồi rơi lả tả */
+.burst-mau-27 { z-index: 96; overflow: hidden; }
+.burst-mau-27 .vh-flash { position: absolute; left: var(--ox); top: var(--oy); width: 60vmax; height: 60vmax; margin: -30vmax 0 0 -30vmax; border-radius: 50%; background: radial-gradient(circle, rgba(255,248,236,.95) 0%, rgba(255,214,226,.55) 22%, rgba(255,214,226,0) 60%); animation: vhFlash 1.4s cubic-bezier(.2, .7, .3, 1) both; will-change: transform, opacity; }
+@keyframes vhFlash { 0% { opacity: 0; transform: scale(.15); } 25% { opacity: 1; } 100% { opacity: 0; transform: scale(1.3); } }
+.burst-mau-27 .vh-petal { position: absolute; left: var(--ox); top: var(--oy); width: var(--w); height: calc(var(--w) * 1.25); margin: calc(var(--w) * -.62) 0 0 calc(var(--w) * -.5); border-radius: 80% 10% 80% 20% / 70% 20% 80% 30%; background: radial-gradient(120% 90% at 30% 25%, #fff2f5 0%, #f9c3d2 38%, #ef8fab 80%, #e27497 100%); box-shadow: inset -2px -3px 5px rgba(196,60,100,.25); opacity: 0; will-change: transform, opacity; animation: vhPetal var(--d) cubic-bezier(.2, .7, .35, 1) var(--dl) both; }
+.burst-mau-27 .vh-petal.pale { background: radial-gradient(120% 90% at 30% 25%, #ffffff 0%, #fde1e8 45%, #f6b8c9 100%); }
+.burst-mau-27 .vh-petal.deep { background: radial-gradient(120% 90% at 30% 25%, #ffd9e3 0%, #ef8fab 45%, #d4507a 100%); }
+.burst-mau-27 .vh-petal.img { border-radius: 0; box-shadow: none; background: url("mau/vh-canh.webp") center / contain no-repeat; height: var(--w); width: calc(var(--w) * 1.4); }
+@keyframes vhPetal {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(0deg) scale(.3); }
+  10% { opacity: 1; }
+  40% { opacity: 1; transform: translate3d(var(--tx), var(--ty), 0) rotate(calc(var(--r) * .45)) scale(1); }
+  100% { opacity: 0; transform: translate3d(calc(var(--tx) + var(--fx)), calc(var(--ty) + var(--fy)), 0) rotate(var(--r)) scale(.9); }
+}
+@media (prefers-reduced-motion: reduce) { .burst-mau-27 .vh-petal, .burst-mau-27 .vh-flash { animation-duration: .01s; } }
