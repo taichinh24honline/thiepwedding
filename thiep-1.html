@@ -6097,11 +6097,18 @@
         ctx.restore();
       }
 
-      let last = performance.now();
+      let last = performance.now(), leafSleep = false;
+      const leafWake = () => {
+        if (!leafSleep || document.hidden || document.documentElement.classList.contains("tw-paused")) return;
+        leafSleep = false; last = performance.now(); requestAnimationFrame(frame);
+      };
+      new MutationObserver(leafWake).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+      document.addEventListener("visibilitychange", leafWake);
       function frame(now) {
         // Lá rơi chậm → vẽ 30 khung/giây là đủ, nhường sức cho album và cuộn trang
         if (now - last < 30) { requestAnimationFrame(frame); return; }
-        if (document.hidden || document.documentElement.classList.contains("tw-paused")) { last = now; requestAnimationFrame(frame); return; }
+        // Thiệp đang ẩn/tạm dừng (khung xem mẫu bên cạnh, tab ẩn) → ngừng hẳn vòng vẽ, không chiếm máy; hiện lại thì chạy tiếp
+        if (document.hidden || document.documentElement.classList.contains("tw-paused")) { leafSleep = true; return; }
         const dt = Math.min(0.05, (now - last) / 1000);
         last = now;
         ctx.clearRect(0, 0, W, H);
