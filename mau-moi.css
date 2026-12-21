@@ -3546,3 +3546,8 @@ html[data-tpl="mau-27"] #main-page-frame .gb-item:last-child { border-radius: 0 
 html[data-tpl="mau-27"] #main-page-frame .gb-item:only-child { border-radius: 14px !important; }
 .hp-gift-tabs[hidden] { display: none; }
 html[data-tpl="mau-27"] #main-page-frame .gb-list { gap: 0 !important; display: block !important; }
+/* mẫu 27 · ảnh cưới chính: viền hồng hoà tan vào ảnh + bó hoa hồng phía dưới như thiết kế */
+html[data-tpl="mau-27"] #main-page-frame .polaroid-box > .hp-veil { display: block; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(252,228,236,.8) 0%, rgba(252,228,236,.25) 5%, rgba(252,228,236,0) 10%); }
+html[data-tpl="mau-27"] #main-page-frame .hp-hero::before { display: none; }
+html[data-tpl="mau-27"] #main-page-frame .hp-hero { margin-top: -54px; }
