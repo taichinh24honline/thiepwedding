@@ -3181,3 +3181,13 @@ html[data-tpl="mau-24"] #main-page-frame .album-grid .ag-item + .ag-item { margi
 html[data-tpl="mau-24"] .ag-dots { color: #c8643c; }
 /* album trượt ngang: ảnh luôn rõ khi vuốt tới (không mờ dần từng ảnh), chỉ thu nhẹ khi hiện lần đầu */
 html[data-tpl="mau-24"] .album-grid .ag-item { opacity: 1 !important; }
+
+/* ===== GIỜ VÀNG: album thu nhỏ xếp gọn trong 1 màn hình — ảnh nhỏ tràn viền, đúng tỉ lệ gốc, không cắt =====
+   ít ảnh: 2 cột · từ 5 ảnh: 3 cột · từ 13 ảnh: 4 cột; bấm ảnh để xem to toàn màn hình */
+html[data-tpl="mau-24"] #main-page-frame .album-grid { display: block !important; overflow: visible !important; scroll-snap-type: none !important; column-count: 2; column-gap: 3px; padding: 0 !important; }
+html[data-tpl="mau-24"] #main-page-frame .album-grid:has(.ag-item:nth-child(5)) { column-count: 3; }
+html[data-tpl="mau-24"] #main-page-frame .album-grid:has(.ag-item:nth-child(13)) { column-count: 4; }
+html[data-tpl="mau-24"] #main-page-frame .album-grid .ag-item { flex: none !important; width: 100% !important; break-inside: avoid; margin: 0 0 3px !important; scroll-snap-align: none !important; border-radius: 0 !important; }
+html[data-tpl="mau-24"] #main-page-frame .album-grid .ag-item img { width: 100% !important; height: auto !important; }
+html[data-tpl="mau-24"] .album-grid .ag-item { opacity: 0 !important; transition: opacity .9s ease calc(var(--i) * .1s) !important; }
+html[data-tpl="mau-24"] .album-grid .ag-item.ag-in { opacity: 1 !important; }
