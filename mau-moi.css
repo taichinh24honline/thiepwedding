@@ -3350,7 +3350,12 @@ html[data-tpl="mau-27"] #main-page-frame .hero-edit-chips, html[data-tpl="mau-27
 .hp-story-list { position: relative; display: flex; flex-direction: column; gap: 26px; max-width: 380px; margin: 6px auto 0; text-align: left; }
 .hp-st { position: relative; display: grid; grid-template-columns: 42% 26px 1fr; align-items: center; gap: 8px; }
 .hp-st-ph { position: relative; aspect-ratio: 1; border-radius: 50%; padding: 5px; background: #fff; box-shadow: 0 0 0 2px #f2bccb, 0 10px 22px rgba(163,23,61,.18); overflow: hidden; }
-.hp-st-ph img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; border-radius: 50%; display: block; }
+.hp-st-in { display: block; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; position: relative; background: #fbe3ea; }
+.hp-st-ph img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; display: block; transform-origin: center center; }
+.hp-st-ph img.hp-cropped { object-position: 50% 50%; }
+.hp-st-chg { position: absolute; left: 50%; bottom: 9%; z-index: 2; transform: translateX(-50%); padding: 3px 10px; border: 0; border-radius: 99px; background: rgba(163,23,61,.82); color: #fff; font: 600 11px system-ui, sans-serif; white-space: nowrap; cursor: pointer; }
+body.view-only-mode .hp-st-chg, body.preview-mode .hp-st-chg { display: none !important; }
+body:not(.view-only-mode):not(.preview-mode) .hp-st-ph img { touch-action: none; cursor: grab; }
 .hp-st-line { position: relative; align-self: stretch; }
 .hp-st-line::before { content: ""; position: absolute; left: 50%; top: -26px; bottom: -26px; width: 2px; margin-left: -1px; background: linear-gradient(180deg, rgba(214,64,106,.15), #e6869f 20%, #e6869f 80%, rgba(214,64,106,.15)); }
 .hp-st:first-child .hp-st-line::before { top: 12%; }
@@ -3364,8 +3369,8 @@ html[data-tpl="mau-27"] #main-page-frame .hero-edit-chips, html[data-tpl="mau-27
 .hp-ev .hp-ev-t:has(> .hp-ed:empty:not([contenteditable])) { display: none; }
 body:not(.view-only-mode):not(.preview-mode) .hp-ed[contenteditable] { display: inline-block; min-width: 40px; padding: 1px 4px; margin: -1px -4px; border-radius: 6px; background: rgba(255,255,255,.55); box-shadow: inset 0 0 0 1px rgba(194,38,79,.28); cursor: text; }
 body:not(.view-only-mode):not(.preview-mode) .hp-ed[contenteditable]:focus { background: #fff; box-shadow: inset 0 0 0 2px var(--hp-rose); }
-body:not(.view-only-mode):not(.preview-mode) .hp-st-ph { cursor: pointer; }
-body:not(.view-only-mode):not(.preview-mode) .hp-st-ph::after { content: "Đổi ảnh"; position: absolute; left: 50%; bottom: 10%; transform: translateX(-50%); padding: 2px 8px; border-radius: 99px; background: rgba(163,23,61,.78); color: #fff; font: 600 10.5px system-ui, sans-serif; }
+
+
 .hp-st-del { position: absolute; right: -6px; top: -10px; width: 26px; height: 26px; border: 0; border-radius: 50%; background: #fff; color: var(--hp-deep); box-shadow: 0 2px 8px rgba(163,23,61,.25); font-size: 12px; cursor: pointer; }
 .hp-story-hint { margin: -10px auto 16px; max-width: 340px; padding: 8px 12px; border-radius: 12px; background: rgba(255,255,255,.7); color: var(--hp-deep); font: 500 12.5px/1.45 system-ui, sans-serif; }
 .hp-story-tools { margin-top: 20px; }
