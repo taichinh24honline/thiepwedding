@@ -3167,3 +3167,17 @@ html[data-tpl="mau-24"] .album-grid .ag-item img { scale: 1.06; transition: scal
 html[data-tpl="mau-24"] .album-grid .ag-item.ag-in { opacity: 1; }
 html[data-tpl="mau-24"] .album-grid .ag-item.ag-in img { scale: 1; }
 html[data-tpl="mau-24"] .album-grid .ag-item { overflow: hidden; }
+
+/* ===== GIỜ VÀNG: album gọn — ảnh tràn hết bề ngang, VUỐT NGANG xem từng ảnh (10 ảnh vẫn chỉ cao bằng 1 ảnh) ===== */
+html[data-tpl="mau-24"] #main-page-frame .album-grid { display: flex !important; overflow-x: auto !important; overflow-y: hidden; scroll-snap-type: x mandatory !important; gap: 0 !important; padding: 0 !important; align-items: center; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+html[data-tpl="mau-24"] #main-page-frame .album-grid::-webkit-scrollbar { display: none; }
+html[data-tpl="mau-24"] #main-page-frame .album-grid .ag-item { flex: 0 0 100% !important; width: 100% !important; scroll-snap-align: start !important; scroll-snap-stop: always; margin: 0 !important; -webkit-mask-image: none !important; mask-image: none !important; }
+html[data-tpl="mau-24"] #main-page-frame .album-grid .ag-item + .ag-item { margin-top: 0 !important; }
+.ag-dots { display: flex; align-items: center; justify-content: center; gap: 7px; padding: 14px 16px 4px; }
+.ag-dots[hidden] { display: none; }
+.ag-dots i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: .28; transition: opacity .4s ease, transform .4s ease; }
+.ag-dots i.on { opacity: .9; transform: scale(1.3); }
+.ag-dots b { margin-left: 8px; font: 600 12px/1 'Montserrat', sans-serif; letter-spacing: 1px; opacity: .7; }
+html[data-tpl="mau-24"] .ag-dots { color: #c8643c; }
+/* album trượt ngang: ảnh luôn rõ khi vuốt tới (không mờ dần từng ảnh), chỉ thu nhẹ khi hiện lần đầu */
+html[data-tpl="mau-24"] .album-grid .ag-item { opacity: 1 !important; }

@@ -1595,7 +1595,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=57" />
+  <link rel="stylesheet" href="mau-moi.css?v=58" />
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -4327,6 +4327,7 @@
           `<figure class="ag-item ag-${i % 6}" style="--i:${i % 4}" onclick="agTap(${i})"><i class="ag-fill" style="--ph:url(&quot;${esc(String(TW.safeSrc(src)).replace(/"/g, "%22"))}&quot;)"></i><img src="${esc(TW.safeSrc(src))}" alt="Album ảnh ${i + 1}" loading="lazy" decoding="async" draggable="false" /></figure>`).join("");
         agObserve(box);
       }
+      agCarousel(box, list.length);
       // Khi đang tạo thiệp: đánh dấu ảnh đang chọn (để Thay ảnh / Xoá ảnh / kéo chụm chỉnh ảnh)
       Array.from(box.children).forEach((el, i) => {
         el.classList.toggle("ag-sel", i === activeSlide);
@@ -4342,6 +4343,32 @@
           );
         }
       });
+    }
+    // Album dạng trượt ngang (Giờ Vàng): chấm & số thứ tự ảnh, tự chuyển ảnh nhẹ nhàng khi khách đang xem
+    let agCarT = 0, agCarHold = 0;
+    function agCarousel(box, n) {
+      let dots = document.getElementById("ag-dots");
+      const isCar = getComputedStyle(box).overflowX === "auto" && n > 1;
+      if (!isCar) { if (dots) dots.hidden = true; clearInterval(agCarT); return; }
+      if (!dots) {
+        dots = document.createElement("div"); dots.id = "ag-dots"; dots.className = "ag-dots";
+        box.after(dots);
+        box.addEventListener("scroll", () => {
+          const i = Math.round(box.scrollLeft / Math.max(1, box.clientWidth));
+          dots.querySelectorAll("i").forEach((d, k) => d.classList.toggle("on", k === i));
+          const c = dots.querySelector("b"); if (c) c.textContent = (i + 1) + " / " + box.children.length;
+        }, { passive: true });
+        ["touchstart", "pointerdown", "wheel"].forEach((ev) => box.addEventListener(ev, () => { agCarHold = Date.now() + 7000; }, { passive: true }));
+      }
+      dots.hidden = false;
+      dots.innerHTML = Array.from({ length: n }, (_, k) => `<i class="${k === 0 ? "on" : ""}"></i>`).join("") + `<b>1 / ${n}</b>`;
+      clearInterval(agCarT);
+      agCarT = setInterval(() => {
+        if (document.hidden || Date.now() < agCarHold || !document.body.classList.contains("view-only-mode")) return;
+        const r = box.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+        const i = Math.round(box.scrollLeft / Math.max(1, box.clientWidth));
+        box.scrollTo({ left: ((i + 1) % box.children.length) * box.clientWidth, behavior: "smooth" });
+      }, 4500);
     }
     // Căn ảnh album lưới theo vị trí/thu phóng đã lưu (mặc định hiện trọn cả ảnh)
     function fitGridImg(img, idx) {
