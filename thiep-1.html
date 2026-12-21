@@ -1595,7 +1595,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=75" />
+  <link rel="stylesheet" href="mau-moi.css?v=76" />
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -3799,7 +3799,7 @@
       list.innerHTML = items.map((it, i) => {
         const ph = it.photo || photos[(i + 1) % photos.length] || SAMPLE_PHOTOS[(i + 1) % 5];
         return `<div class="hp-st hp-tx" style="--k:${i}">
-          <div class="hp-st-ph"><span class="hp-st-in"><img class="${it.crop ? "hp-cropped" : ""}" data-i="${i}" src="${esc(TW.safeSrc(ph))}" alt="Kỷ niệm ${i + 1}" loading="lazy" decoding="async" draggable="false"/></span><button class="hp-st-chg edit-only" type="button" onclick="hpStoryPick(${i})">Đổi ảnh</button></div>
+          <div class="hp-st-ph"><span class="hp-st-in" style="--ph:url(&quot;${esc(String(TW.safeSrc(ph)).replace(/"/g, "%22"))}&quot;)"><img class="${it.crop ? "hp-cropped" : ""}" data-i="${i}" src="${esc(TW.safeSrc(ph))}" alt="Kỷ niệm ${i + 1}" loading="lazy" decoding="async" draggable="false"/></span><button class="hp-st-chg edit-only" type="button" onclick="hpStoryPick(${i})">Đổi ảnh</button></div>
           <div class="hp-st-line" aria-hidden="true"><i></i></div>
           <div class="hp-st-tx">
             <b>${hpEd(`story.${i}.title`, it.title, "Tiêu đề")}</b>
@@ -3818,16 +3818,21 @@
       if (!g) return { scale: 1, x: 0, y: 0, v: 2, m: 1 };
       return { scale: 1, x: 0, y: Math.round(25 * Math.max(0, g.rh - g.fh) / g.fh * 10) / 10, v: 2, m: 1 };   // = vị trí mặc định (giữ phần đầu)
     }
+    // Ảnh khách tự tải lên: mặc định hiện ĐẦY ĐỦ cả ảnh trong khung tròn (chỗ trống lấp bằng ảnh mờ), sau đó kéo / chụm để căn
+    function hpStoryAuto(img, it) {
+      if (!it || !it.photo || SAMPLE_PHOTOS.includes(it.photo)) return null;
+      return normHeroCrop(img, null);
+    }
     function hpStoryImg(img, i, it) {
       const apply = () => {
-        const c = it && it.crop;
+        const c = (it && it.crop) || hpStoryAuto(img, it);
         if (c) { img.classList.add("hp-cropped"); img.style.transform = cropTransform(img, c); }
         else { img.classList.remove("hp-cropped"); img.style.transform = ""; }
       };
-      apply();
+      if (img.complete && img.naturalWidth) apply(); else { apply(); img.addEventListener("load", apply, { once: true }); }
       if (!hpCanEdit()) return;
       attachDirectDrag(img,
-        () => { const st = Array.isArray(currentCfg.story) ? currentCfg.story[i] : null; return (st && st.crop) || hpStoryDefCrop(img); },
+        () => { const st = Array.isArray(currentCfg.story) ? currentCfg.story[i] : null; return (st && st.crop) || hpStoryAuto(img, st) || hpStoryDefCrop(img); },
         (c) => { const st = hpStoryEnsure(); if (st[i]) st[i].crop = c; img.classList.add("hp-cropped"); },
         () => { persistStateNow(currentCfg); syncCardToServer(currentCfg, { silent: true }); showToastBar(`Đã lưu vị trí ảnh kỷ niệm #${i + 1}`); });
     }
@@ -3867,12 +3872,12 @@
       if (!file) return;
       const r = new FileReader();
       r.onload = async () => {
-        const url = await compressImageDataUrl(String(r.result || ""), 720, 0.8);
+        const url = await compressImageDataUrl(String(r.result || ""), 1000, 0.82);
         if (!url) return;
         const st = hpStoryEnsure()[hpPickIdx]; st.photo = url; delete st.crop;
         hpRenderStory(currentCfg);
         persistStateNow(currentCfg); syncCardToServer(currentCfg, { silent: true });
-        showToastBar("Đã đổi ảnh kỷ niệm");
+        showToastBar("Đã đổi ảnh — kéo / chụm trên ảnh tròn để căn khung");
       };
       r.readAsDataURL(file);
     }

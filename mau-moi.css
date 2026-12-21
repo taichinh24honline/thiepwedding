@@ -3350,7 +3350,8 @@ html[data-tpl="mau-27"] #main-page-frame .hero-edit-chips, html[data-tpl="mau-27
 .hp-story-list { position: relative; display: flex; flex-direction: column; gap: 26px; max-width: 380px; margin: 6px auto 0; text-align: left; }
 .hp-st { position: relative; display: grid; grid-template-columns: 42% 26px 1fr; align-items: center; gap: 8px; }
 .hp-st-ph { position: relative; aspect-ratio: 1; border-radius: 50%; padding: 5px; background: #fff; box-shadow: 0 0 0 2px #f2bccb, 0 10px 22px rgba(163,23,61,.18); overflow: hidden; }
-.hp-st-in { display: block; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; position: relative; background: #fbe3ea; }
+.hp-st-in { display: block; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; position: relative; background: #fbe3ea; isolation: isolate; }
+.hp-st-in::before { content: ""; position: absolute; inset: -12%; z-index: -1; background: var(--ph, none) center / cover no-repeat; filter: blur(10px) saturate(1.05); opacity: .85; }
 .hp-st-ph img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; display: block; transform-origin: center center; }
 .hp-st-ph img.hp-cropped { object-position: 50% 50%; }
 .hp-st-chg { position: absolute; left: 50%; bottom: 9%; z-index: 2; transform: translateX(-50%); padding: 3px 10px; border: 0; border-radius: 99px; background: rgba(163,23,61,.82); color: #fff; font: 600 11px system-ui, sans-serif; white-space: nowrap; cursor: pointer; }
@@ -3389,13 +3390,13 @@ html[data-tpl="mau-27"] #main-page-frame [data-sec="album"] .album-grid { displa
 html[data-tpl="mau-27"] #main-page-frame [data-sec="album"] .photo-guide-banner, html[data-tpl="mau-27"] #main-page-frame [data-sec="album"] .album-tools { order: 4; }
 html[data-tpl="mau-27"] body.view-only-mode #main-page-frame [data-sec="album"] .deck-controls { display: flex !important; }
 html[data-tpl="mau-27"] #main-page-frame [data-sec="album"] .deck-num, html[data-tpl="mau-27"] #main-page-frame [data-sec="album"] .deck-dots, html[data-tpl="mau-27"] #main-page-frame [data-sec="album"] .deck-swipe-hint { display: none !important; }
-html[data-tpl="mau-27"] #main-page-frame .hp-album-mini { order: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 6px 4px; }
+html[data-tpl="mau-27"] #main-page-frame .hp-album-mini { order: 2; display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 10px; margin: 16px 6px 4px; }
 .hp-album-mini span { display: block; padding: 4px; background: #fff; border-radius: 6px; box-shadow: 0 10px 20px rgba(163,23,61,.18); overflow: hidden; cursor: pointer; }
-.hp-album-mini span img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 25%; border-radius: 3px; }
+.hp-album-mini span img { display: block; width: 100%; height: auto; border-radius: 3px; }
 .hp-album-mini .m1 { transform: rotate(-3deg); }
 .hp-album-mini .m2 { transform: rotate(2.5deg) translateY(10px); }
 .hp-album-mini .m3 { grid-column: 1 / -1; width: 62%; margin: -6px auto 0; transform: rotate(-1.5deg); }
-.hp-album-mini .m3 img { aspect-ratio: 5 / 4; }
+
 html[data-tpl="mau-27"] #main-page-frame [data-sec="album"] .deck-controls { order: 3; justify-content: center; gap: 18px; margin-top: 22px !important; }
 html[data-tpl="mau-27"] #main-page-frame [data-sec="album"] .deck-arrow { width: 38px !important; height: 38px !important; border-radius: 50% !important; background: #fff !important; color: var(--hp-deep) !important; border: 0 !important; box-shadow: 0 4px 12px rgba(163,23,61,.18) !important; font-size: 22px !important; line-height: 1 !important; }
 html[data-tpl="mau-27"] #main-page-frame [data-sec="album"] .deck-count { font: 500 16px 'Lora', serif !important; color: var(--hp-ink) !important; letter-spacing: 1px; }
