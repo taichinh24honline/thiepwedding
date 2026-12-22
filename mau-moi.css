@@ -3567,3 +3567,5 @@ html[data-tpl="mau-27"] #main-page-frame .hp-hero { margin-top: -54px; }
   100% { opacity: 0; transform: translate3d(calc(var(--tx) + var(--fx)), calc(var(--ty) + var(--fy)), 0) rotate(var(--r)) scale(.9); }
 }
 @media (prefers-reduced-motion: reduce) { .burst-mau-27 .vh-petal, .burst-mau-27 .vh-flash { animation-duration: .01s; } }
+/* Tạp Chí: ngày cưới ở đầu thiệp nằm trên nền tối → chữ & biểu tượng lịch màu trắng cho rõ */
+html[data-tpl="mau-23"] #main-page-frame .hero-section > .hero-date-row, html[data-tpl="mau-23"] #main-page-frame .hero-section > .hero-date-row * { color: #fff !important; -webkit-text-fill-color: #fff !important; }
