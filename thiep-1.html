@@ -1595,7 +1595,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=86" />
+  <link rel="stylesheet" href="mau-moi.css?v=87" />
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -4164,7 +4164,7 @@
     function render27(CFG, GUEST_NAME) {
       const on = hpIsTpl();
       document.documentElement.classList.toggle("hp-on", on);
-      if (!on) { const f = document.getElementById("hp-video-frame"); if (f) { f.hidden = true; f.removeAttribute("src"); } if (document.documentElement.getAttribute("data-tpl") === "mau-28") hpRenderStory(CFG); return; }
+      if (!on) { const f = document.getElementById("hp-video-frame"); if (f) { f.hidden = true; f.removeAttribute("src"); } if (/^mau-(2[2-6]|28)$/.test(document.documentElement.getAttribute("data-tpl") || "")) hpRenderStory(CFG); return; }
       const [Y, M, D] = String(CFG.date || "2026-01-03").split("-").map((x) => parseInt(x, 10));
       const dt = new Date(Y || 2026, (M || 1) - 1, D || 3);
       const d = { wd: HP_WD[dt.getDay()], dot: `${String(D || 3).padStart(2, "0")}.${String(M || 1).padStart(2, "0")}.${Y || 2026}` };
