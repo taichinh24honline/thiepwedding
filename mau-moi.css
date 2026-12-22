@@ -4115,3 +4115,11 @@ html[data-tpl="mau-29"] .m29-tlph { position: absolute; z-index: 0; right: 0; wi
   transform: translate3d(105%, 0, 0); transition: transform 1.6s cubic-bezier(.2, .75, .2, 1) .15s; }
 html[data-tpl="mau-29"] .m29-tlph.m29-show { transform: none; }
 @media (prefers-reduced-motion: reduce) { html[data-tpl="mau-29"] .m29-tlph { transform: none; transition: none; } }
+/* ---------- MẪU 29 · tràn viền: khung thiệp sát mép màn hình; ảnh lịch trình trượt ra từ sau tờ lịch trình ---------- */
+html[data-tpl="mau-29"] #main-page-frame { padding-left: 0 !important; padding-right: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
+html[data-tpl="mau-29"] #main-page-frame .album-grid { margin: 0 -22px; padding: 0 !important; column-gap: 4px; }
+html[data-tpl="mau-29"] #main-page-frame .album-grid .ag-item { margin-bottom: 4px; }
+html[data-tpl="mau-29"] #main-page-frame .album-grid::before { padding: 18px 14px 16px; }
+html[data-tpl="mau-29"] .m29-couple { margin-left: -22px; margin-right: -22px; }
+html[data-tpl="mau-29"] .m29-tlph { transform: translate3d(-100%, 0, 0); transition: transform 1.8s cubic-bezier(.25, .7, .2, 1) .2s; }
+html[data-tpl="mau-29"] .m29-tlph.m29-show { transform: none; }
