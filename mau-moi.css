@@ -4050,3 +4050,68 @@ html[data-tpl="mau-29"] #main-page-frame > :is([data-sec="dress"], [data-sec="al
 html[data-tpl="mau-29"] #main-page-frame > #hp-story::before { background: url("mau/m29-rach.svg") center bottom / 100% 124px no-repeat, url("mau/m29-tulip-do.svg") center 4px / 112px auto no-repeat, url("mau/m29-giay.webp") left bottom 20px / 420px 150px repeat-x, #fff; }
 html[data-tpl="mau-29"] #main-page-frame > [data-sec="credit"]::before { background: url("mau/m29-rach.svg") center bottom / 100% 124px no-repeat, url("mau/m29-tulip-bo.svg") center 92px / 170px auto no-repeat, url("mau/m29-giay.webp") left bottom 20px / 420px 150px repeat-x; }
 html[data-tpl="mau-29"] #main-page-frame > [data-sec="credit"] { width: 100% !important; max-width: none !important; align-self: stretch !important; box-sizing: border-box; }
+
+/* ---------- MẪU 29 · bố cục sát bản chụp: lời mời + ngày giờ + địa điểm gọn một khối, xác nhận tham dự ngay trong thiệp ---------- */
+html[data-tpl="mau-29"] #main-page-frame > :is([data-sec="party"], [data-sec="venue"], [data-sec="gift"]) { display: none !important; }
+html[data-tpl="mau-29"] #main-page-frame [data-sec="family"] .ceremony-announce { display: none; }
+html[data-tpl="mau-29"] #main-page-frame .hero-invite { display: none; }
+html[data-tpl="mau-29"] #main-page-frame > #m29-info { order: 15; }
+html[data-tpl="mau-29"] #main-page-frame > #m29-rsvp { order: 70; }
+html[data-tpl="mau-29"] #main-page-frame > .m29-sec { position: relative; padding: 10px 22px 34px; text-align: center; font-family: var(--m29-serif); color: #111; }
+html[data-tpl="mau-29"] .m29-invite { margin: 6px 0 0; font-size: 18px; line-height: 1.45; letter-spacing: .2px; }
+html[data-tpl="mau-29"] .m29-invite b { color: var(--m29-brown); font-weight: 700; }
+html[data-tpl="mau-29"] .m29-names { margin: 26px -8px 0; font: 400 clamp(40px, 11.6vw, 50px)/1.15 var(--m29-script); color: var(--m29-navy); }
+html[data-tpl="mau-29"] .m29-time { margin-top: 24px; font-size: 22px; letter-spacing: .3px; font-variant-numeric: lining-nums; }
+html[data-tpl="mau-29"] .m29-date { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 4px; }
+html[data-tpl="mau-29"] .m29-date span { flex: 0 0 auto; min-width: 104px; padding: 6px 4px; border-top: 1.5px solid #111; border-bottom: 1.5px solid #111; font-size: 19px; font-variant-numeric: lining-nums; }
+html[data-tpl="mau-29"] .m29-date b { font: 400 84px/1 var(--m29-serif); color: var(--m29-brown); font-variant-numeric: lining-nums; }
+html[data-tpl="mau-29"] .m29-lunar { margin-top: 6px; font-style: italic; font-size: 17px; text-transform: none; }
+html[data-tpl="mau-29"] .m29-lunar:empty { display: none; }
+html[data-tpl="mau-29"] .m29-place-k { margin-top: 26px; font-size: 20px; }
+html[data-tpl="mau-29"] .m29-place { margin-top: 6px; font-size: 30px; line-height: 1.2; color: var(--m29-brown); text-transform: uppercase; }
+html[data-tpl="mau-29"] .m29-addr { margin-top: 8px; font-size: 17px; line-height: 1.45; }
+html[data-tpl="mau-29"] .m29-addr:empty { display: none; }
+html[data-tpl="mau-29"] .m29-dir { display: inline-flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 18px; color: var(--m29-brown); text-decoration: none; }
+html[data-tpl="mau-29"] .m29-dir svg { width: 24px; height: 32px; }
+html[data-tpl="mau-29"] .m29-dir span { font-size: 17px; letter-spacing: .3px; color: #111; }
+html[data-tpl="mau-29"] .m29-forward { margin-top: 30px; font: 400 clamp(38px, 11vw, 46px)/1.15 var(--m29-script); color: var(--m29-navy); }
+html[data-tpl="mau-29"] .m29-btn { display: inline-block; margin-top: 26px; padding: 13px 34px; min-width: 240px; border: 1.5px solid var(--m29-brown); border-radius: 999px; background: var(--m29-brown); color: #fff; font: 500 17px var(--m29-serif); letter-spacing: .5px; cursor: pointer; }
+html[data-tpl="mau-29"] .m29-btn.m29-o { background: #fff; color: var(--m29-brown); font-weight: 700; }
+html[data-tpl="mau-29"] .m29-btn.m29-wide { display: block; width: 100%; margin-top: 12px; font-weight: 700; font-size: 18px; }
+html[data-tpl="mau-29"] #main-page-frame > #m29-rsvp::before { content: ""; display: block; height: 150px; margin: -10px -22px 16px; background: url("mau/m29-rach.svg") center bottom / 100% 124px no-repeat, url("mau/m29-giay.webp") left bottom 20px / 420px 130px repeat-x; }
+html[data-tpl="mau-29"] .m29-note { margin: 0 4px 18px; font-size: 18px; line-height: 1.4; color: var(--m29-soft); }
+html[data-tpl="mau-29"] .m29-form input { display: block; width: 100%; box-sizing: border-box; margin: 0 0 12px; padding: 12px 18px; border: 1.5px solid #111; border-radius: 26px; background: #fff; font: 400 17px var(--m29-serif); color: #111; outline: none; }
+html[data-tpl="mau-29"] .m29-form input::placeholder { color: #8a7f86; }
+/* lịch trình: tờ giấy nhàu bên trái, ảnh cưới bên phải; bỏ phần dress code cho giống bản chụp */
+html[data-tpl="mau-29"] #main-page-frame [data-sec="dress"] > :is(.card-heading:not([style*="margin-top"]), .dress-sub, .color-dots) { display: none !important; }
+html[data-tpl="mau-29"] #main-page-frame > [data-sec="dress"] { padding: 30px 0 40px !important; background: url("mau/m29-giay.webp") left 0 top 0 / 60% auto repeat-y; }
+html[data-tpl="mau-29"] #main-page-frame > [data-sec="dress"]::after { content: ""; position: absolute; right: 0; top: 330px; bottom: 70px; width: 40%; background: var(--m29-tlph, none) center 30% / cover no-repeat; box-shadow: -6px 6px 14px rgba(0, 0, 0, .12); }
+html[data-tpl="mau-29"] #main-page-frame [data-sec="dress"] .card-heading[style*="margin-top"] { width: 60%; margin: 0 0 8px !important; }
+html[data-tpl="mau-29"] #main-page-frame [data-sec="dress"] .card-heading[style*="margin-top"]::after { font-size: 50px !important; }
+html[data-tpl="mau-29"] #main-page-frame [data-sec="dress"] .schedule-list { width: 60%; margin: 0; padding: 6px 8px 10px; background: none; box-shadow: none; }
+html[data-tpl="mau-29"] #main-page-frame [data-sec="dress"] .schedule-row { font-size: 13px; }
+html[data-tpl="mau-29"] #main-page-frame [data-sec="dress"] .schedule-title { font-size: 13px; }
+/* lời chúc: khung danh sách liền một khối, kẻ nét đứt */
+html[data-tpl="mau-29"] #main-page-frame .gb-sub { font-size: 18px !important; color: var(--m29-soft) !important; line-height: 1.4; }
+html[data-tpl="mau-29"] #main-page-frame .gb-list { border: 1px solid var(--m29-line); border-radius: 26px; padding: 6px 22px; background: #fff; }
+html[data-tpl="mau-29"] #main-page-frame .gb-item { border: 0 !important; border-bottom: 1px dashed #bbb !important; border-radius: 0 !important; margin: 0 !important; padding: 14px 0 !important; background: none !important; text-align: left; }
+html[data-tpl="mau-29"] #main-page-frame .gb-item:last-child { border-bottom: 0 !important; }
+html[data-tpl="mau-29"] #main-page-frame .gb-send { width: 100%; font-size: 18px; font-weight: 700; padding: 13px 0; }
+html[data-tpl="mau-29"] #main-page-frame > section[data-sec="dress"] { background: url("mau/m29-giay.webp") left 0 top 0 / 60% auto repeat-y !important; }
+/* ---------- MẪU 29 · lịch trình như bản chụp: tờ giấy nhàu bên trái có khoét bán nguyệt, ảnh cô dâu chú rể trượt ra từ phía sau ---------- */
+html[data-tpl="mau-29"] #main-page-frame > section[data-sec="dress"] { background: #fff !important; padding: 30px 0 60px !important; overflow: hidden; isolation: isolate; }
+html[data-tpl="mau-29"] #main-page-frame > section[data-sec="dress"]::after { content: ""; position: absolute; z-index: 1; left: 0; top: 262px; bottom: 40px; width: 60%; right: auto;
+  background: linear-gradient(270deg, rgba(0, 0, 0, .13), rgba(0, 0, 0, 0) 12px), url("mau/m29-giay.webp") left top / 420px auto repeat, #f3f2f0; box-shadow: none;
+  -webkit-mask: radial-gradient(circle 34px at 100% 56%, transparent 33px, #000 34.5px); mask: radial-gradient(circle 34px at 100% 56%, transparent 33px, #000 34.5px); }
+html[data-tpl="mau-29"] #main-page-frame [data-sec="dress"] > :is(.card-heading, .schedule-list) { position: relative; z-index: 2; }
+html[data-tpl="mau-29"] #main-page-frame [data-sec="dress"] .card-heading[style*="margin-top"] { width: 60%; margin: 14px 0 6px !important; }
+html[data-tpl="mau-29"] #main-page-frame [data-sec="dress"] .schedule-list { width: 60%; padding: 4px 6px 20px; }
+html[data-tpl="mau-29"] #main-page-frame [data-sec="dress"] .schedule-list::before { top: 4px; bottom: 20px; border-left-width: 1.6px; }
+html[data-tpl="mau-29"] #main-page-frame [data-sec="dress"] .schedule-time { font-size: 17px; border-bottom-width: 1.6px; }
+html[data-tpl="mau-29"] #main-page-frame [data-sec="dress"] .schedule-title { font-size: 15px; line-height: 1.75; }
+html[data-tpl="mau-29"] #main-page-frame [data-sec="dress"] .schedule-title::after { width: 40px; height: 36px; }
+html[data-tpl="mau-29"] #main-page-frame [data-sec="dress"] .schedule-row { margin-bottom: 14px; }
+html[data-tpl="mau-29"] .m29-tlph { position: absolute; z-index: 0; right: 0; width: 48%; top: 400px; bottom: 100px; background: #eee center 30% / cover no-repeat;
+  transform: translate3d(105%, 0, 0); transition: transform 1.6s cubic-bezier(.2, .75, .2, 1) .15s; }
+html[data-tpl="mau-29"] .m29-tlph.m29-show { transform: none; }
+@media (prefers-reduced-motion: reduce) { html[data-tpl="mau-29"] .m29-tlph { transform: none; transition: none; } }

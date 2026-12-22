@@ -1595,7 +1595,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=89" />
+  <link rel="stylesheet" href="mau-moi.css?v=91" />
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -2173,6 +2173,30 @@
       <form id="hp-rsvp-form" class="hp-rsvp-form" hidden onsubmit="event.preventDefault(); hpRsvpSend();">
         <input id="hp-rsvp-name" type="text" maxlength="60" placeholder="Nhập tên của bạn…" autocomplete="name" />
         <button id="hp-rsvp-send" type="submit">Gửi xác nhận</button>
+      </form>
+    </section>
+
+    <!-- ===== MẪU 29 · phần riêng: lời mời + ngày giờ + địa điểm, xác nhận tham dự ngay trong thiệp ===== -->
+    <section id="m29-info" class="m29-sec m29-only" data-sec="m29info">
+      <p class="m29-invite">THÂN MỜI <b>QUÝ KHÁCH</b> ĐẾN DỰ LỄ THÀNH HÔN CỦA CHÚNG TÔI!</p>
+      <div id="m29-names2" class="m29-names">Mạnh Hùng &amp; Vũ Hiền</div>
+      <div id="m29-time" class="m29-time">18 GIỜ 00, THỨ BẢY</div>
+      <div class="m29-date"><span id="m29-mon">THÁNG 01</span><b id="m29-day">03</b><span id="m29-yr">NĂM 2026</span></div>
+      <div id="m29-lunar" class="m29-lunar"></div>
+      <div class="m29-place-k">Địa điểm</div>
+      <div id="m29-place" class="m29-place">Trung Tâm Tổ Chức Sự Kiện</div>
+      <div id="m29-addr" class="m29-addr"></div>
+      <a id="m29-dir" class="m29-dir" target="_blank" rel="noopener"><svg viewBox="0 0 24 32" aria-hidden="true"><path d="M12 31s-10-11-10-18.5a10 10 0 0 1 20 0C22 20 12 31 12 31z" fill="currentColor"/><circle cx="12" cy="12" r="4.2" fill="#fff"/></svg><span>CHỈ ĐƯỜNG</span></a>
+      <div class="m29-forward">Hẹn gặp bạn trong ngày vui!</div>
+      <button class="m29-btn" type="button" onclick="document.getElementById('m29-rsvp').scrollIntoView({ behavior: 'smooth', block: 'center' })">XÁC NHẬN THAM DỰ</button>
+    </section>
+    <section id="m29-rsvp" class="m29-sec m29-only" data-sec="m29rsvp">
+      <p class="m29-note">Vui lòng xác nhận sự tham dự của bạn để chúng mình chuẩn bị đón tiếp một cách chu đáo nhất.</p>
+      <form class="m29-form" onsubmit="event.preventDefault(); m29RsvpSend();">
+        <input id="m29-rn" type="text" maxlength="60" placeholder="Họ và tên *" autocomplete="name" />
+        <input id="m29-rc" type="number" min="1" max="50" inputmode="numeric" placeholder="Số người tham dự" />
+        <button id="m29-rs" class="m29-btn m29-wide" type="submit">GỬI</button>
+        <button class="m29-btn m29-wide m29-o" type="button" onclick="openQrModalByIndex(0)">GỬI QUÀ MỪNG CƯỚI</button>
       </form>
     </section>
 
@@ -4238,6 +4262,19 @@
         if (on() && target) { tick(); timer = setInterval(tick, 1000); }
       } };
     })();
+    async function m29RsvpSend() {
+      const name = document.getElementById("m29-rn").value.trim(), cnt = document.getElementById("m29-rc").value.trim();
+      if (!name) { document.getElementById("m29-rn").focus(); return showToastBar("Vui lòng nhập họ và tên"); }
+      if (!isViewOnlyCard || isDemoView) return showToastBar(isDemoView ? "Đây là thiệp mẫu. Thiệp thật sẽ lưu xác nhận của khách" : "Đây là bản xem thử. Khách sẽ gửi được sau khi thiệp được kích hoạt");
+      const btn = document.getElementById("m29-rs"); btn.disabled = true;
+      try {
+        await TW.submitRsvp(currentCfg.cardId, name, "Sẽ tham dự", cnt ? `Số người tham dự: ${cnt}` : "");
+        try { localStorage.setItem("tw_gb_name", name); } catch (_) {}
+        document.getElementById("m29-rn").value = ""; document.getElementById("m29-rc").value = "";
+        showToastBar(`Cảm ơn ${name} đã xác nhận ♥`);
+      } catch (err) { console.error(err); showToastBar("Chưa gửi được, vui lòng thử lại"); }
+      finally { btn.disabled = false; }
+    }
     function render29(CFG) {
       if (document.documentElement.getAttribute("data-tpl") !== "mau-29") { m29Countdown.set({ date: "" }); return; }
       const ini = (n) => { const w = String(n || "").trim().split(/\s+/).filter(Boolean); return (w[w.length - 1] || "").charAt(0).toUpperCase(); };
@@ -4248,6 +4285,23 @@
       document.getElementById("m29-date").textContent = `${D || "03"}.${M || "01"}.${Y || "2026"}`;
       document.getElementById("m29-names").textContent = `${last(CFG.groom) || "Hùng"} & ${last(CFG.bride) || "Hiền"}`;
       m29Countdown.set(CFG);
+      // lời mời, ngày giờ, địa điểm (một khối gọn như thiết kế)
+      const WD = ["CHỦ NHẬT", "THỨ HAI", "THỨ BA", "THỨ TƯ", "THỨ NĂM", "THỨ SÁU", "THỨ BẢY"];
+      const dt = new Date(+Y || 2026, (+M || 1) - 1, +D || 3);
+      const [th, tm] = String(CFG.time || "18:00").split(":");
+      document.getElementById("m29-names2").textContent = `${shortPair(CFG.groom) || "Mạnh Hùng"} & ${shortPair(CFG.bride) || "Vũ Hiền"}`;
+      document.getElementById("m29-time").textContent = `${(th || "18").padStart(2, "0")} GIỜ ${(tm || "00").padStart(2, "0")}, ${WD[dt.getDay()]}`;
+      document.getElementById("m29-mon").textContent = `THÁNG ${M || "01"}`;
+      document.getElementById("m29-day").textContent = D || "03";
+      document.getElementById("m29-yr").textContent = `NĂM ${Y || "2026"}`;
+      const lun = ((document.getElementById("party-lunar") || {}).textContent || "").trim();
+      document.getElementById("m29-lunar").textContent = lun;
+      const vl = ((document.getElementById("venue-line") || {}).textContent || "").trim();
+      const cut = vl.indexOf(",");
+      document.getElementById("m29-place").textContent = cut > 0 ? vl.slice(0, cut).trim() : (vl || "Tư gia nhà gái");
+      document.getElementById("m29-addr").textContent = cut > 0 ? vl.slice(cut + 1).trim() : "";
+      const dir = document.getElementById("gmap-dir"), md = document.getElementById("m29-dir");
+      if (dir && md) md.href = dir.href || "#";
       const photos = Array.isArray(CFG.albumPhotos) && CFG.albumPhotos.length ? CFG.albumPhotos : SAMPLE_PHOTOS;
       const ph = (i) => esc(TW.safeSrc(photos[i % photos.length] || SAMPLE_PHOTOS[i % 5]));
       const plane = `<svg class="m29-plane" viewBox="-16 -18 32 36" aria-hidden="true"><path d="M0 -3 L-4 -3 L-14 -16 L-10 -16 L2 -3 L12 -3 C16 -3 17 3 12 3 L2 3 L-10 16 L-14 16 L-4 3 L0 3 L-8 3 L-12 8 L-14 8 L-12 0 L-14 -8 L-12 -8 L-8 -3Z" fill="currentColor"/></svg>`;
@@ -4259,6 +4313,17 @@
         <div class="m29-who m29-who-1"><em>Chú rể</em><b>${esc(shortPair(CFG.groom) || "Mạnh Hùng")}</b></div>
         <figure class="m29-pp m29-pp-2"><img src="${ph(3)}" alt="" loading="lazy" decoding="async"></figure>
         <div class="m29-who m29-who-2"><em>Cô dâu</em><b>${esc(shortPair(CFG.bride) || "Vũ Hiền")}</b></div>`;
+      const dress = document.querySelector('#main-page-frame > [data-sec="dress"]');
+      if (dress) {
+        // ảnh cô dâu chú rể nằm sau tờ lịch trình, trượt ra khi khách lướt tới
+        let tp = dress.querySelector(".m29-tlph");
+        if (!tp) { tp = document.createElement("div"); tp.className = "m29-tlph m29-only"; tp.setAttribute("aria-hidden", "true"); dress.appendChild(tp); }
+        tp.style.backgroundImage = `url("${String(TW.safeSrc(photos[4 % photos.length] || SAMPLE_PHOTOS[4])).replace(/"/g, "%22")}")`;
+        if (!dress.dataset.m29io && window.IntersectionObserver) {
+          dress.dataset.m29io = "1";
+          new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { const t = e.target.querySelector(".m29-tlph"); if (t) t.classList.add("m29-show"); } }), { threshold: 0.35 }).observe(dress);
+        }
+      }
     }
     (function hpWatchDeck() {
       const c = document.getElementById("deck-counter");
