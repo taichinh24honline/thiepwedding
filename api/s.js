@@ -22,8 +22,8 @@ const esc = (t) => String(t || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 function page(res, target, meta, cache) {
   const html = `<!doctype html><html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="/favicon.png" type="image/png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.png?v=2" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <title>${esc(meta.title)}</title>
 <meta name="description" content="${esc(meta.desc)}">
 <meta property="og:type" content="website">
