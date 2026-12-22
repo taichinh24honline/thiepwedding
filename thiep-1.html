@@ -3511,6 +3511,20 @@
         // "important" để thắng cỡ chữ !important của từng mẫu (vd. mẫu tràn viền) — nếu không, tên dài vẫn tràn ra ngoài
         el.style.setProperty("font-size", (parseFloat(getComputedStyle(el).fontSize) * k).toFixed(1) + "px", "important");
       });
+      // Tên chú rể & cô dâu luôn CÙNG cỡ chữ: tên nào phải thu nhỏ thì tên kia nhỏ theo cho cân đối
+      [["#groom-full-name", "#bride-full-name"], ["#splash-groom", "#splash-bride"]].forEach(([a, b]) => {
+        const x = document.querySelector(a), y = document.querySelector(b);
+        if (!x || !y || !x.clientWidth || !y.clientWidth) return;
+        const fx = parseFloat(getComputedStyle(x).fontSize), fy = parseFloat(getComputedStyle(y).fontSize);
+        if (Math.abs(fx - fy) < 0.5) return;
+        const m = Math.min(fx, fy).toFixed(1) + "px";
+        x.style.setProperty("font-size", m, "important"); y.style.setProperty("font-size", m, "important");
+      });
+      const nms = document.querySelectorAll("#top-couple-title .nm");
+      if (nms.length === 2 && nms[0].clientWidth && nms[1].clientWidth) {
+        const f0 = parseFloat(getComputedStyle(nms[0]).fontSize), f1 = parseFloat(getComputedStyle(nms[1]).fontSize);
+        if (Math.abs(f0 - f1) >= 0.5) { const m = Math.min(f0, f1).toFixed(1) + "px"; nms.forEach((n) => n.style.setProperty("font-size", m, "important")); }
+      }
     }
     window.addEventListener("resize", () => { clearTimeout(window.__fnT); window.__fnT = setTimeout(fitNames, 150); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitNames());
