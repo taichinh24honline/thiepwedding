@@ -3574,3 +3574,4 @@ html[data-tpl] body #main-page-frame .tx, html[data-tpl] body #main-page-frame .
 html[data-tpl] body #main-page-frame .tx.tx-h, html[data-tpl] body #main-page-frame .tx.tx-h.tx-in { transition-duration: 2.2s !important; }
 html[data-tpl="mau-27"] body #main-page-frame .tx.hp-write, html[data-tpl="mau-27"] body #main-page-frame .tx.hp-write.tx-in, html[data-tpl="mau-27"] body #main-page-frame .tx.tx-h, html[data-tpl="mau-27"] body #main-page-frame .tx.tx-h.tx-in { transition-duration: 2.6s !important; transition-timing-function: cubic-bezier(.4, .1, .3, 1) !important; }
 @media (prefers-reduced-motion: reduce) { html[data-tpl] body #main-page-frame .tx, html[data-tpl] body #main-page-frame .tx.tx-in { transition-duration: .6s !important; } }
+.hp-brand img { width: auto; height: 30px; display: block; }
