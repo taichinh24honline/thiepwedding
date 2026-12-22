@@ -778,7 +778,8 @@
     .tw-brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--w);
       font-family: 'Playfair Display', serif; font-weight: 600; font-size: 22px; letter-spacing: -.2px; white-space: nowrap; }
     .tw-heart { width: 28px; height: 26px; color: var(--w); flex: none; }
-    .tw-logo { height: 72px; width: auto; flex: none; display: block; margin: -6px 0; }
+    .tw-logo { height: 50px; width: auto; flex: none; display: block; }
+    .tw-logo-chu { height: 30px; width: auto; flex: none; display: block; }
     .tw-wm { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 600; letter-spacing: -.3px; }
     .tw-wm b { font-weight: 700; color: #8a1d3e; }
     .tw-wm i { font-style: italic; color: #d0466f; }
@@ -962,7 +963,17 @@
       .topbar.tw-top { min-height: 56px; }
       .tw-brand { font-size: 20px; }
       .tw-heart { width: 25px; height: 23px; }
-      .tw-logo { height: 64px; }
+      .tw-logo { height: 44px; }
+      .tw-logo-chu { height: 24px; }
+    }
+    @media (max-width: 460px) {
+      .tw-brand { gap: 5px; }
+      .tw-logo { height: 42px; }
+      .tw-logo-chu { height: 23px; }
+    }
+    @media (max-width: 374px) {
+      .tw-logo { height: 38px; }
+      .tw-logo-chu { height: 20px; }
       .tw-ghost, .acc-btn.tw-ghost { padding: 7px 11px; font-size: 12.5px; }
       .tw-hero { grid-template-columns: 1fr; min-height: 0; }
       .tw-hero-photo { position: absolute; right: 0; top: 0; bottom: 0; width: 56%; margin: 0; }
@@ -1223,7 +1234,7 @@
 </g>
   </defs></svg>
   <header class="topbar tw-top">
-    <a class="brand tw-brand" href="./" aria-label="ThiepWedding — trang chủ"><img class="tw-logo" src="logo-full.webp?v=3" alt="ThiepWedding.com" width="112" height="72" /><span id="brand-domain" hidden>thiepwedding.com</span></a>
+    <a class="brand tw-brand" href="./" aria-label="ThiepWedding — trang chủ"><img class="tw-logo" src="logo-bieu-tuong.webp?v=1" alt="" width="74" height="50" /><img class="tw-logo-chu" src="logo-chu.webp?v=1" alt="ThiepWedding.com" width="136" height="30" /><span id="brand-domain" hidden>thiepwedding.com</span></a>
     <nav class="tw-nav" id="tw-nav" aria-label="Menu">
       <a href="#top" onclick="twMenu(false)">Trang chủ</a>
       <a href="#mau-thiep" onclick="twMenu(false)">Mẫu thiệp</a>
