@@ -3569,3 +3569,8 @@ html[data-tpl="mau-27"] #main-page-frame .hp-hero { margin-top: -54px; }
 @media (prefers-reduced-motion: reduce) { .burst-mau-27 .vh-petal, .burst-mau-27 .vh-flash { animation-duration: .01s; } }
 /* Tạp Chí: ngày cưới ở đầu thiệp nằm trên nền tối → chữ & biểu tượng lịch màu trắng cho rõ */
 html[data-tpl="mau-23"] #main-page-frame .hero-section > .hero-date-row, html[data-tpl="mau-23"] #main-page-frame .hero-section > .hero-date-row * { color: #fff !important; -webkit-text-fill-color: #fff !important; }
+/* ===== HIỆU ỨNG CHỮ CHẬM & MỀM HƠN (tất cả 27 mẫu) — giữ nguyên kiểu hiệu ứng riêng của từng mẫu, chỉ kéo dài thời gian & làm đường chuyển động đều, êm ===== */
+html[data-tpl] body #main-page-frame .tx, html[data-tpl] body #main-page-frame .tx.tx-in { transition-duration: 1.7s !important; transition-timing-function: cubic-bezier(.25, .6, .3, 1) !important; }
+html[data-tpl] body #main-page-frame .tx.tx-h, html[data-tpl] body #main-page-frame .tx.tx-h.tx-in { transition-duration: 2.2s !important; }
+html[data-tpl="mau-27"] body #main-page-frame .tx.hp-write, html[data-tpl="mau-27"] body #main-page-frame .tx.hp-write.tx-in, html[data-tpl="mau-27"] body #main-page-frame .tx.tx-h, html[data-tpl="mau-27"] body #main-page-frame .tx.tx-h.tx-in { transition-duration: 2.6s !important; transition-timing-function: cubic-bezier(.4, .1, .3, 1) !important; }
+@media (prefers-reduced-motion: reduce) { html[data-tpl] body #main-page-frame .tx, html[data-tpl] body #main-page-frame .tx.tx-in { transition-duration: .6s !important; } }

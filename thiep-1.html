@@ -1595,7 +1595,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=79" />
+  <link rel="stylesheet" href="mau-moi.css?v=80" />
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -6456,7 +6456,7 @@
         let k = 0;
         ents.forEach((e) => {
           if (!e.isIntersecting) return;
-          e.target.style.setProperty("--tx-delay", Math.min(k++, 8) * 120 + "ms");
+          e.target.style.setProperty("--tx-delay", Math.min(k++, 8) * 200 + "ms");
           e.target.classList.add("tx-in");
           txObserver.unobserve(e.target);
         });
