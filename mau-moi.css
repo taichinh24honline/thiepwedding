@@ -3860,7 +3860,7 @@ html[data-tpl="mau-29"] .m29-only { display: block; }
 html[data-tpl="mau-29"] {
   --m29-brown: #5b2a14; --m29-navy: #2d2a4a; --m29-ink: #1f1f1f; --m29-soft: #8a7f86; --m29-line: #c9b3a8;
   --m29-script: 'Corinthia', 'Great Vibes', cursive; --m29-serif: 'EB Garamond', 'Cormorant Garamond', serif;
-  --m29-crum: url("mau/m29-giay.webp") center / 420px auto repeat, #f3f2f0;
+  --m29-crum: url("mau/m29-giay-trang.webp") center / 420px auto repeat, #f3f2f0;
   --hp-deep: #5b2a14; --hp-rose: #5b2a14; --hp-pink: #8a4a2e; --hp-ink: #1f1f1f; --hp-txt: #2a2a2a; --hp-soft: #f3f2f0;
 }
 html[data-tpl="mau-29"], html[data-tpl="mau-29"] body { background: #fff; }
@@ -4046,9 +4046,9 @@ html[data-tpl="mau-29"] #main-page-frame .m29-title { animation: m29Write 1.8s c
 html[data-tpl="mau-29"] #cover-splash .splash-photo { bottom: 24%; }
 html[data-tpl="mau-29"] #cover-splash .cover-card-shell { margin-bottom: 3.5vh; padding: 20px 18px 22px; }
 html[data-tpl="mau-29"] .m29-who-2 { width: 36%; top: 300px; }
-html[data-tpl="mau-29"] #main-page-frame > :is([data-sec="dress"], [data-sec="album"])::before { background: url("mau/m29-rach.svg") center bottom / 100% 124px no-repeat, url("mau/m29-tulip-trang.svg") center 0 / 116px auto no-repeat, url("mau/m29-giay.webp") left bottom 20px / 420px 150px repeat-x, #fff; }
-html[data-tpl="mau-29"] #main-page-frame > #hp-story::before { background: url("mau/m29-rach.svg") center bottom / 100% 124px no-repeat, url("mau/m29-tulip-do.svg") center 4px / 112px auto no-repeat, url("mau/m29-giay.webp") left bottom 20px / 420px 150px repeat-x, #fff; }
-html[data-tpl="mau-29"] #main-page-frame > [data-sec="credit"]::before { background: url("mau/m29-rach.svg") center bottom / 100% 124px no-repeat, url("mau/m29-tulip-bo.svg") center 92px / 170px auto no-repeat, url("mau/m29-giay.webp") left bottom 20px / 420px 150px repeat-x; }
+html[data-tpl="mau-29"] #main-page-frame > :is([data-sec="dress"], [data-sec="album"])::before { background: url("mau/m29-rach.svg") center bottom / 100% 124px no-repeat, url("mau/m29-tulip-trang.svg") center 0 / 116px auto no-repeat, url("mau/m29-giay-trang.webp") left bottom 20px / 420px 150px repeat-x, #fff; }
+html[data-tpl="mau-29"] #main-page-frame > #hp-story::before { background: url("mau/m29-rach.svg") center bottom / 100% 124px no-repeat, url("mau/m29-tulip-do.svg") center 4px / 112px auto no-repeat, url("mau/m29-giay-trang.webp") left bottom 20px / 420px 150px repeat-x, #fff; }
+html[data-tpl="mau-29"] #main-page-frame > [data-sec="credit"]::before { background: url("mau/m29-rach.svg") center bottom / 100% 124px no-repeat, url("mau/m29-tulip-bo.svg") center 92px / 170px auto no-repeat, url("mau/m29-giay-trang.webp") left bottom 20px / 420px 150px repeat-x; }
 html[data-tpl="mau-29"] #main-page-frame > [data-sec="credit"] { width: 100% !important; max-width: none !important; align-self: stretch !important; box-sizing: border-box; }
 
 /* ---------- MẪU 29 · bố cục sát bản chụp: lời mời + ngày giờ + địa điểm gọn một khối, xác nhận tham dự ngay trong thiệp ---------- */
@@ -4078,13 +4078,13 @@ html[data-tpl="mau-29"] .m29-forward { margin-top: 30px; font: 400 clamp(38px, 1
 html[data-tpl="mau-29"] .m29-btn { display: inline-block; margin-top: 26px; padding: 13px 34px; min-width: 240px; border: 1.5px solid var(--m29-brown); border-radius: 999px; background: var(--m29-brown); color: #fff; font: 500 17px var(--m29-serif); letter-spacing: .5px; cursor: pointer; }
 html[data-tpl="mau-29"] .m29-btn.m29-o { background: #fff; color: var(--m29-brown); font-weight: 700; }
 html[data-tpl="mau-29"] .m29-btn.m29-wide { display: block; width: 100%; margin-top: 12px; font-weight: 700; font-size: 18px; }
-html[data-tpl="mau-29"] #main-page-frame > #m29-rsvp::before { content: ""; display: block; height: 150px; margin: -10px -22px 16px; background: url("mau/m29-rach.svg") center bottom / 100% 124px no-repeat, url("mau/m29-giay.webp") left bottom 20px / 420px 130px repeat-x; }
+html[data-tpl="mau-29"] #main-page-frame > #m29-rsvp::before { content: ""; display: block; height: 150px; margin: -10px -22px 16px; background: url("mau/m29-rach.svg") center bottom / 100% 124px no-repeat, url("mau/m29-giay-trang.webp") left bottom 20px / 420px 130px repeat-x; }
 html[data-tpl="mau-29"] .m29-note { margin: 0 4px 18px; font-size: 18px; line-height: 1.4; color: var(--m29-soft); }
 html[data-tpl="mau-29"] .m29-form input { display: block; width: 100%; box-sizing: border-box; margin: 0 0 12px; padding: 12px 18px; border: 1.5px solid #111; border-radius: 26px; background: #fff; font: 400 17px var(--m29-serif); color: #111; outline: none; }
 html[data-tpl="mau-29"] .m29-form input::placeholder { color: #8a7f86; }
 /* lịch trình: tờ giấy nhàu bên trái, ảnh cưới bên phải; bỏ phần dress code cho giống bản chụp */
 html[data-tpl="mau-29"] #main-page-frame [data-sec="dress"] > :is(.card-heading:not([style*="margin-top"]), .dress-sub, .color-dots) { display: none !important; }
-html[data-tpl="mau-29"] #main-page-frame > [data-sec="dress"] { padding: 30px 0 40px !important; background: url("mau/m29-giay.webp") left 0 top 0 / 60% auto repeat-y; }
+html[data-tpl="mau-29"] #main-page-frame > [data-sec="dress"] { padding: 30px 0 40px !important; background: url("mau/m29-giay-trang.webp") left 0 top 0 / 60% auto repeat-y; }
 html[data-tpl="mau-29"] #main-page-frame > [data-sec="dress"]::after { content: ""; position: absolute; right: 0; top: 330px; bottom: 70px; width: 40%; background: var(--m29-tlph, none) center 30% / cover no-repeat; box-shadow: -6px 6px 14px rgba(0, 0, 0, .12); }
 html[data-tpl="mau-29"] #main-page-frame [data-sec="dress"] .card-heading[style*="margin-top"] { width: 60%; margin: 0 0 8px !important; }
 html[data-tpl="mau-29"] #main-page-frame [data-sec="dress"] .card-heading[style*="margin-top"]::after { font-size: 50px !important; }
@@ -4097,11 +4097,11 @@ html[data-tpl="mau-29"] #main-page-frame .gb-list { border: 1px solid var(--m29-
 html[data-tpl="mau-29"] #main-page-frame .gb-item { border: 0 !important; border-bottom: 1px dashed #bbb !important; border-radius: 0 !important; margin: 0 !important; padding: 14px 0 !important; background: none !important; text-align: left; }
 html[data-tpl="mau-29"] #main-page-frame .gb-item:last-child { border-bottom: 0 !important; }
 html[data-tpl="mau-29"] #main-page-frame .gb-send { width: 100%; font-size: 18px; font-weight: 700; padding: 13px 0; }
-html[data-tpl="mau-29"] #main-page-frame > section[data-sec="dress"] { background: url("mau/m29-giay.webp") left 0 top 0 / 60% auto repeat-y !important; }
+html[data-tpl="mau-29"] #main-page-frame > section[data-sec="dress"] { background: url("mau/m29-giay-trang.webp") left 0 top 0 / 60% auto repeat-y !important; }
 /* ---------- MẪU 29 · lịch trình như bản chụp: tờ giấy nhàu bên trái có khoét bán nguyệt, ảnh cô dâu chú rể trượt ra từ phía sau ---------- */
 html[data-tpl="mau-29"] #main-page-frame > section[data-sec="dress"] { background: #fff !important; padding: 30px 0 60px !important; overflow: hidden; isolation: isolate; }
 html[data-tpl="mau-29"] #main-page-frame > section[data-sec="dress"]::after { content: ""; position: absolute; z-index: 1; left: 0; top: 262px; bottom: 40px; width: 60%; right: auto;
-  background: linear-gradient(270deg, rgba(0, 0, 0, .13), rgba(0, 0, 0, 0) 12px), url("mau/m29-giay.webp") left top / 420px auto repeat, #f3f2f0; box-shadow: none;
+  background: linear-gradient(270deg, rgba(0, 0, 0, .13), rgba(0, 0, 0, 0) 12px), url("mau/m29-giay-trang.webp") left top / 420px auto repeat, #f3f2f0; box-shadow: none;
   -webkit-mask: radial-gradient(circle 34px at 100% 56%, transparent 33px, #000 34.5px); mask: radial-gradient(circle 34px at 100% 56%, transparent 33px, #000 34.5px); }
 html[data-tpl="mau-29"] #main-page-frame [data-sec="dress"] > :is(.card-heading, .schedule-list) { position: relative; z-index: 2; }
 html[data-tpl="mau-29"] #main-page-frame [data-sec="dress"] .card-heading[style*="margin-top"] { width: 60%; margin: 14px 0 6px !important; }
@@ -4125,7 +4125,7 @@ html[data-tpl="mau-29"] .m29-tlph { transform: translate3d(-100%, 0, 0); transit
 html[data-tpl="mau-29"] .m29-tlph.m29-show { transform: none; }
 /* ---------- MẪU 29 · phông như bản chụp: chữ ký mảnh (Babylonica) + chữ có chân kiểu Times (Tinos); nền trắng sáng; chữ viết tay không bị cắt ---------- */
 html[data-tpl="mau-29"] { --m29-script: 'Babylonica', 'Corinthia', cursive; --m29-serif: 'Tinos', 'Times New Roman', Times, serif;
-  --m29-crum: url("mau/m29-giay.webp") center / 420px auto repeat, #f2f3f4; }
+  --m29-crum: url("mau/m29-giay-trang.webp") center / 420px auto repeat, #f2f3f4; }
 html[data-tpl="mau-29"] #main-page-frame .m29-title { line-height: 1.35; padding: 0 10px; animation-name: m29Write2; }
 @keyframes m29Write2 { from { clip-path: inset(-40% 100% -60% -10%); opacity: .3; } to { clip-path: inset(-40% -10% -60% -10%); opacity: 1; } }
 html[data-tpl="mau-29"] #main-page-frame :is(.card-heading::after, .m29-names, .m29-forward) { line-height: 1.35; }
@@ -4140,3 +4140,5 @@ html[data-tpl="mau-29"] .m29-names { font-size: clamp(34px, 9.6vw, 44px); text-w
 html[data-tpl="mau-29"] .m29-couple .m29-plane { top: 168px; right: 3%; }
 html[data-tpl="mau-29"] .m29-who-1 { left: 55%; right: 4%; top: 86px; }
 html[data-tpl="mau-29"] .m29-who b { font-size: 20px; }
+html[data-tpl="mau-29"] { --m29-crum: url("mau/m29-giay-trang.webp") center / 420px auto repeat, #f6f7f8; }
+html[data-tpl="mau-29"] .m29-mono em { left: 12px; right: 10px; bottom: 4px; font-size: clamp(24px, 7vw, 30px); line-height: 1.25; overflow: hidden; text-overflow: clip; }
