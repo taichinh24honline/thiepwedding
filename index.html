@@ -718,6 +718,12 @@
     .mini-mau-27 .mc-n { font-size: 21px; }
     .mini-mau-27 .mc-a { font-size: 15px; color: #e46b8c; }
     .mini-mau-27 .mc-d { display: none; }
+    .mini-mau-28 { background: url("mau/tl-bo.svg") right -40px bottom -40px / 62% auto no-repeat, url("mau/tl-bo.svg") left -34px top -34px / 50% auto no-repeat, url("mau/tl-giay.webp") center / 220px auto, #f6eee2; }
+    .mini-mau-28 .mc { width: 70%; padding: 30px 8px 22px; color: #b3262f; border-radius: 3px; background: linear-gradient(180deg,#fffdf8,#faf3e8); box-shadow: 0 0 0 1px rgba(160,120,90,.16), 0 10px 22px rgba(90,55,35,.16); }
+    .mini-mau-28 .mc-k { color: #8a6a55; font-family: 'Be Vietnam Pro', sans-serif; letter-spacing: 2.5px; }
+    .mini-mau-28 .mc-n { font-family: 'Dancing Script', cursive; font-weight: 600; font-size: 27px; color: #b3262f; }
+    .mini-mau-28 .mc-a { font-family: 'Cormorant Garamond', serif; font-style: italic; color: #8a6a55; }
+    .mini-mau-28 .mc-d { font-size: 11px; letter-spacing: 2px; color: #5b3a2e; }
     .mini-mau-17 { background: radial-gradient(70% 50% at 50% 45%, #3a0a12, #170608 65%, #0b0304); }
     .mini-mau-17 .mb1 { inset: 0; background: url("mau/hn-goc-tl.webp") left -8px top -6px / 150px auto no-repeat, url("mau/hn-goc-br.webp") right -8px bottom -6px / 150px auto no-repeat; z-index: 2; }
     .mini-mau-17 .mc { width: 64%; padding: 16px 8px 18px; color: #f1cf86; background: linear-gradient(160deg, #23090e, #0f0506); box-shadow: 0 0 0 1px #c9a24f, inset 0 0 0 4px #120607, inset 0 0 0 5px rgba(201,162,79,.7); }
@@ -1654,7 +1660,9 @@
       { id: "m26", templateId: "mau-26", target: "thiep-1.html", badge: "Mẫu 26 • Tràn Viền", title: "Tràn Viền · Phim Hồng",
         desc: "Ảnh kẹp giữa dải phim có lỗ, mở thiệp dải phim kéo ra; album từng khung phim so le có số thứ tự." },
       { id: "m27", templateId: "mau-27", target: "thiep-1.html", badge: "Mẫu 27 • Mới", title: "Vườn Hồng Phong Thư",
-        desc: "Bìa phong thư sáp vàng nơ lụa hồng giữa vườn hoa hồng; câu chuyện tình yêu sửa trực tiếp, video kỷ niệm, mừng cưới online." }
+        desc: "Bìa phong thư sáp vàng nơ lụa hồng giữa vườn hoa hồng; câu chuyện tình yêu sửa trực tiếp, video kỷ niệm, mừng cưới online." },
+      { id: "m28", templateId: "mau-28", target: "thiep-1.html", badge: "Mẫu 28 • Mới", title: "Tulip Giấy Thơm",
+        desc: "Nền giấy kem, hoa tulip đỏ trắng, lá thư dấu sáp đỏ; ảnh in dán băng keo giấy, câu chuyện tình yêu sửa trực tiếp." }
     ];
 
     const MUSIC_LIBRARY = [
@@ -1984,8 +1992,8 @@
     // Lưới mẫu hiện ảnh tĩnh cho nhẹ máy; thiệp chạy thật nằm trong khu "Xem mẫu thiệp" (đã dựng sẵn)
     window.__noLive = true;
     const TPL_SHORT = { "mau-1": "Thanh Lịch", "mau-2": "Truyền Thống", "mau-3": "Tự Nhiên", "mau-4": "Lãng Mạn", "mau-5": "Tối Giản",
-      "mau-6": "Art Deco", "mau-7": "Thư Tay", "mau-8": "Oải Hương", "mau-9": "Biển Xanh", "mau-10": "Đen Vàng", "mau-11": "Ngọc Lục Bảo", "mau-12": "Ruy Băng Lụa", "mau-13": "Mẫu Đơn", "mau-14": "Ngọc Trai", "mau-15": "Sen Vàng", "mau-16": "Long Phụng", "mau-17": "Hồng Nhung", "mau-18": "Thiên Nga", "mau-19": "Thủy Mặc", "mau-20": "Pha Lê", "mau-21": "Rococo", "mau-22": "Rừng Xanh", "mau-23": "Tạp Chí", "mau-24": "Giờ Vàng", "mau-25": "Navy Vàng", "mau-26": "Phim Hồng", "mau-27": "Vườn Hồng" };
-    const TPL_ORDER = ["mau-22", "mau-23", "mau-24", "mau-25", "mau-26", "mau-27", "mau-16", "mau-17", "mau-20", "mau-2", "mau-11", "mau-1", "mau-21", "mau-13", "mau-4", "mau-18", "mau-15", "mau-3", "mau-19", "mau-14", "mau-5", "mau-12", "mau-10", "mau-6", "mau-8", "mau-7", "mau-9"];
+      "mau-6": "Art Deco", "mau-7": "Thư Tay", "mau-8": "Oải Hương", "mau-9": "Biển Xanh", "mau-10": "Đen Vàng", "mau-11": "Ngọc Lục Bảo", "mau-12": "Ruy Băng Lụa", "mau-13": "Mẫu Đơn", "mau-14": "Ngọc Trai", "mau-15": "Sen Vàng", "mau-16": "Long Phụng", "mau-17": "Hồng Nhung", "mau-18": "Thiên Nga", "mau-19": "Thủy Mặc", "mau-20": "Pha Lê", "mau-21": "Rococo", "mau-22": "Rừng Xanh", "mau-23": "Tạp Chí", "mau-24": "Giờ Vàng", "mau-25": "Navy Vàng", "mau-26": "Phim Hồng", "mau-27": "Vườn Hồng", "mau-28": "Tulip Giấy" };
+    const TPL_ORDER = ["mau-22", "mau-23", "mau-24", "mau-25", "mau-26", "mau-27", "mau-28", "mau-16", "mau-17", "mau-20", "mau-2", "mau-11", "mau-1", "mau-21", "mau-13", "mau-4", "mau-18", "mau-15", "mau-3", "mau-19", "mau-14", "mau-5", "mau-12", "mau-10", "mau-6", "mau-8", "mau-7", "mau-9"];
     // Mẫu chưa có ảnh chụp sẵn: vẽ bìa thu nhỏ bằng HTML (dùng đúng phông chữ của mẫu)
     const TPL_HAS_IMG = {};   // tất cả ô mẫu vẽ bằng HTML (đúng tên mẫu Mạnh Hùng & Vũ Hiền)
     function tplThumb(tpl) {
