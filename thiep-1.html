@@ -3500,7 +3500,7 @@
     function fitNames() {
       const els = document.querySelectorAll("#splash-groom, #splash-bride, #top-couple-title .nm, #groom-full-name, #bride-full-name");
       els.forEach((el) => {
-        el.style.fontSize = ""; el.style.whiteSpace = "nowrap";
+        el.style.removeProperty("font-size"); el.style.whiteSpace = "nowrap";
         if (el.classList.contains("nm")) el.style.display = "block";
         const w = el.clientWidth;
         if (!w) return;                                      // đang ẩn → đo lại khi hiện
@@ -3508,11 +3508,14 @@
         if (need <= w + 1) return;
         const k = w / need * 0.97;
         if (k < 0.58) { el.style.whiteSpace = ""; return; }  // tên quá dài: cho xuống dòng còn hơn chữ quá nhỏ
-        el.style.fontSize = (parseFloat(getComputedStyle(el).fontSize) * k).toFixed(1) + "px";
+        // "important" để thắng cỡ chữ !important của từng mẫu (vd. mẫu tràn viền) — nếu không, tên dài vẫn tràn ra ngoài
+        el.style.setProperty("font-size", (parseFloat(getComputedStyle(el).fontSize) * k).toFixed(1) + "px", "important");
       });
     }
     window.addEventListener("resize", () => { clearTimeout(window.__fnT); window.__fnT = setTimeout(fitNames, 150); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitNames());
+    // phông chữ tải xong muộn (mạng chậm) → đo lại cho tên vừa 1 dòng
+    if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", () => { clearTimeout(window.__fnF); window.__fnF = setTimeout(fitNames, 60); });
 
     // Số căn ảnh tính theo "lấp đầy khung" (scale 1 = vừa phủ kín khung). Ảnh khung thiệp hiển thị kiểu contain → đổi ra hệ số thật
     function cropTransform(img, crop) {
