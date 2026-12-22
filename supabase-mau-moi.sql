@@ -10,7 +10,7 @@ begin
   select coalesce(nullif(payload->>'templateId', ''), 'mau-1') into t
     from public.wedding_cards where id = p_card and status = 'paid';
   if t is null then raise exception 'not found'; end if;
-  if t !~ '^mau-([1-9]|1[0-9]|2[0-8])$' then t := 'mau-1'; end if;
+  if t !~ '^mau-([1-9]|1[0-9]|2[0-9])$' then t := 'mau-1'; end if;
   insert into public.wedding_showcase(template_id, card_id) values (t, p_card)
   on conflict (template_id) do update set card_id = excluded.card_id, updated_at = now();
   return jsonb_build_object('ok', true, 'template', t);

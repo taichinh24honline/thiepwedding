@@ -9,7 +9,7 @@
   <script>
     // Chọn mẫu thiệp NGAY khi mở (trước khi vẽ trang): nhớ trên máy → tham số ?mau= → mặc định
     (function () {
-      var q = new URLSearchParams(location.search), id = (q.get("id") || "").trim(), ok = /^mau-([1-9]|1[0-9]|2[0-8])$/, t = "";
+      var q = new URLSearchParams(location.search), id = (q.get("id") || "").trim(), ok = /^mau-([1-9]|1[0-9]|2[0-9])$/, t = "";
       try { t = localStorage.getItem("tw_tpl_" + id) || ""; } catch (e) {}
       var m = (q.get("mau") || "").trim();
       if (!id || q.get("demo") === "1" || !ok.test(t)) t = ok.test(m) ? m : t;
@@ -1595,7 +1595,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=88" />
+  <link rel="stylesheet" href="mau-moi.css?v=89" />
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -1862,7 +1862,7 @@
         setText("splash-bride", shortName(c.bride) || "Vũ Hiền");
         setText("splash-date", (D < 10 ? "0" : "") + D + " tháng " + (M < 10 ? "0" : "") + M + ", " + Y);
         if (c.coverPhoto && /^https?:/.test(c.coverPhoto)) document.documentElement.style.setProperty("--cover-photo", 'url("' + String(c.coverPhoto).replace(/"/g, "%22") + '")');
-        if (c.templateId && /^mau-([1-9]|1[0-9]|2[0-8])$/.test(c.templateId)) document.documentElement.setAttribute("data-tpl", c.templateId);
+        if (c.templateId && /^mau-([1-9]|1[0-9]|2[0-9])$/.test(c.templateId)) document.documentElement.setAttribute("data-tpl", c.templateId);
         var sg = document.getElementById("splash-guest");
         if (sg) { sg.textContent = note; if (guest) { var gs = document.createElement("span"); gs.className = "cover-guest-name"; gs.textContent = guest; sg.appendChild(gs); } }
         sp.classList.remove("cover-pending");
@@ -1921,6 +1921,7 @@
           </div>
         </div>
         <i class="hp-veil hp-only-i" aria-hidden="true"></i>
+        <div class="m29-mono m29-only" aria-hidden="true"><b id="m29-a">H</b><b id="m29-b">V</b><span id="m29-date">03.01.2026</span><em id="m29-names">Hùng &amp; Hiền</em></div>
         <button class="wax-seal-btn" type="button" onclick="scrollToRsvp()" title="Gửi lời chúc">♥</button>
       </div>
       <div class="hero-edit-chips edit-only">
@@ -1946,6 +1947,8 @@
         </div>
         <i class="hp-chev hp-chev-in" aria-hidden="true"></i>
       </div>
+      <div id="m29-cd" class="m29-cd m29-only"><div><b id="m29-cd-d">00</b><span>Ngày</span></div><i>:</i><div><b id="m29-cd-h">00</b><span>Giờ</span></div><i>:</i><div><b id="m29-cd-m">00</b><span>Phút</span></div><i>:</i><div><b id="m29-cd-s">00</b><span>Giây</span></div><p class="m29-cd-done" hidden></p></div>
+      <div class="m29-title m29-only">Ngày chung đôi</div>
       <input id="cover-photo-file-inp" type="file" accept="image/*" style="display:none;" onchange="handlePhotoFileSelected(event, 'cover')" />
     </header>
 
@@ -2128,6 +2131,7 @@
     <!-- ===== MẪU 27 · các phần riêng (chỉ hiện khi dùng mẫu Vườn Hồng) ===== -->
     <section class="hp-sec hp-only" id="hp-story" data-sec="story">
       <div class="hp-head"><i class="hp-heart" aria-hidden="true"></i><h2 class="card-heading">Our Love Story</h2><div class="hp-sub hp-tx">Câu chuyện tình yêu</div></div>
+      <div id="m29-couple" class="m29-couple m29-only"></div>
       <div class="hp-story-hint edit-only">✏️ Chạm vào chữ để sửa câu chuyện · kéo 1 ngón / chụm 2 ngón trên ảnh<span class="hp-h27"> tròn</span> để căn khung · bấm “Đổi ảnh” để thay ảnh</div>
       <div id="hp-story-list" class="hp-story-list"></div>
       <div class="hp-story-tools edit-only"><button class="edit-photo-chip" type="button" onclick="hpStoryAdd()">＋ Thêm kỷ niệm</button></div>
@@ -2857,7 +2861,8 @@
       ["mau-25", "Tràn Viền · Navy Vàng", "linear-gradient(135deg,#14213d,#d4b062)"],
       ["mau-26", "Tràn Viền · Phim Hồng", "linear-gradient(135deg,#f3c9cf,#fff7f5)"],
       ["mau-27", "Vườn Hồng Phong Thư", "linear-gradient(135deg,#fde4ea,#c2264f)"],
-      ["mau-28", "Tulip Giấy Thơm", "linear-gradient(135deg,#f6eee2,#b3262f)"]
+      ["mau-28", "Tulip Giấy Thơm", "linear-gradient(135deg,#f6eee2,#b3262f)"],
+      ["mau-29", "Tulip Giấy Rách", "linear-gradient(135deg,#ffffff,#5b2a14)"]
     ];
     function openTplModal() {
       if (isViewOnlyCard) return;
@@ -3055,6 +3060,7 @@
                 : T === "mau-26" ? ["#f6b9c4", "#f9d3d9", "#ffffff", "#eaa1b0"]
                 : T === "mau-27" ? ["#f4a3b8", "#f8c6d3", "#ffffff", "#e9809c", "#c2264f"]
                 : T === "mau-28" ? ["#c22a33", "#e65a5f", "#ffffff", "#f7c3c0", "#b3262f"]
+                : T === "mau-29" ? ["#c4471f", "#e36a3a", "#ffffff", "#f3e7df", "#5b2a14"]
                 : T === "mau-8" ? ["#c7b3e6", "#b49ad8", "#e2d6f3", "#9f86c9", "#ffffff"]
                 : T === "mau-9" ? ["rgba(255,255,255,.9)", "#d7f0f7", "#bfe6f1"]
                 : ["#f4a3b3", "#e795a4", "#f7c9cf", "#d9708a", "#ffffff"];
@@ -3146,7 +3152,7 @@
 
       clearTimeout(splashTimers[0]); clearTimeout(splashTimers[1]); clearTimeout(splashTimers[2]);
       const T = tplId();
-      const openDelay = T === "mau-2" ? 450 : T === "mau-5" ? 350 : T === "mau-4" ? 650 : T === "mau-7" ? 250 : T === "mau-10" ? 500 : T === "mau-11" || T === "mau-12" || T === "mau-15" ? 300 : T === "mau-13" ? 400 : T === "mau-16" || T === "mau-20" ? 350 : T === "mau-17" || T === "mau-21" || T === "mau-28" ? 300 : T === "mau-18" ? 250 : T === "mau-19" ? 200 : 850;
+      const openDelay = T === "mau-2" ? 450 : T === "mau-5" ? 350 : T === "mau-4" ? 650 : T === "mau-7" ? 250 : T === "mau-10" ? 500 : T === "mau-11" || T === "mau-12" || T === "mau-15" ? 300 : T === "mau-13" ? 400 : T === "mau-16" || T === "mau-20" ? 350 : T === "mau-17" || T === "mau-21" || T === "mau-28" || T === "mau-29" ? 300 : T === "mau-18" ? 250 : T === "mau-19" ? 200 : 850;
       splashTimers[0] = setTimeout(() => {
         splash.classList.add("opening");
         startTextReveal();
@@ -3604,7 +3610,8 @@
       "mau-25": { branches: null, cover: null, leaves: ["#e8c877", "#d4b062", "#fff3c9"] },
       "mau-26": { branches: null, cover: null, leaves: ["#f6b9c4", "#f9d3d9", "#ffffff", "#eaa1b0"] },
       "mau-27": { branches: null, cover: null, leaves: ["#f4a3b8", "#f8c6d3", "#ffffff", "#e9809c"] },
-      "mau-28": { branches: null, cover: null, leaves: ["#c22a33", "#e65a5f", "#ffffff", "#f7c3c0"] }
+      "mau-28": { branches: null, cover: null, leaves: ["#c22a33", "#e65a5f", "#ffffff", "#f7c3c0"] },
+      "mau-29": { branches: null, cover: null, leaves: ["#c4471f", "#e36a3a", "#ffffff", "#efe6de"] }
     };
     function tplId() { const t = document.documentElement.getAttribute("data-tpl"); return TPL_DEFS[t] ? t : "mau-1"; }
     function tplDef() { return TPL_DEFS[tplId()]; }
@@ -3822,6 +3829,15 @@
       { title: "Yêu nhau", time: "2020 - 2025", text: "Cùng nhau vượt qua nhiều vui buồn, và luôn đồng hành..." },
       { title: "Về chung nhà", time: "", text: "Và hôm nay, chúng tôi quyết định cùng nhau xây dựng một gia đình hạnh phúc!" }
     ];
+    // Mẫu 29: câu chuyện mẫu có mốc thời gian (khách chạm vào chữ để sửa)
+    const HP_STORY_DEF29 = [
+      { title: "Lần đầu gặp gỡ", time: "12/03/2019", text: "Một chiều mưa, hai người cùng trú dưới mái hiên quán cà phê nhỏ. Anh cho em mượn chiếc ô, em hẹn hôm sau sẽ trả — và câu chuyện bắt đầu từ đó." },
+      { title: "Những tin nhắn đầu tiên", time: "20/10/2019", text: "Từ lời hỏi thăm vu vơ đến những cuộc trò chuyện kéo dài tới khuya. Mỗi tối, cả hai đều mong đến lúc được nhắn cho nhau." },
+      { title: "Chính thức hẹn hò", time: "14/02/2020", text: "Một bó tulip đỏ và lời tỏ tình hơi vụng về đúng ngày Valentine. Em gật đầu, anh cười rạng rỡ như đứa trẻ." },
+      { title: "Chuyến đi đầu tiên", time: "05/08/2023", text: "Cùng nhau ra biển, ngắm bình minh trên cát. Khoảnh khắc ấy cả hai hiểu rằng: chỉ cần ở bên nhau là đủ bình yên." },
+      { title: "Lời cầu hôn", time: "24/12/2025", text: "Dưới ánh đèn Giáng sinh lung linh, anh quỳ xuống với chiếc nhẫn nhỏ. Em nói “Đồng ý” trong nước mắt hạnh phúc." },
+      { title: "Về chung một nhà", time: "", text: "Và hôm nay, chúng mình chính thức về chung một nhà. Cảm ơn bạn đã đến và cùng chia vui với chúng mình!" }
+    ];
     const HP_WD = ["Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
     function hpIsTpl() { return document.documentElement.getAttribute("data-tpl") === "mau-27"; }
     function hpCanEdit() { return !isViewOnlyCard && !document.body.classList.contains("preview-mode") && !document.body.classList.contains("view-only-mode"); }
@@ -3831,7 +3847,11 @@
     }
     function hpStory(CFG) {
       const yy = String(CFG.date || "2026").slice(0, 4);
-      const src = Array.isArray(CFG.story) && CFG.story.length ? CFG.story : HP_STORY_DEF.map((x, i) => ({ ...x, time: i === 2 ? yy : x.time }));
+      const t29 = document.documentElement.getAttribute("data-tpl") === "mau-29";
+      const dd = String(CFG.date || "2026-01-03").split("-").reverse().join("/");
+      const src = Array.isArray(CFG.story) && CFG.story.length ? CFG.story
+        : t29 ? HP_STORY_DEF29.map((x, i) => ({ ...x, time: i === HP_STORY_DEF29.length - 1 ? dd : x.time }))
+        : HP_STORY_DEF.map((x, i) => ({ ...x, time: i === 2 ? yy : x.time }));
       return src.slice(0, 6);
     }
     // Ô chữ sửa được: data-ed="story.0.title" → ghi thẳng vào thiệp; chạm để sửa khi đang tạo thiệp
@@ -4164,7 +4184,7 @@
     function render27(CFG, GUEST_NAME) {
       const on = hpIsTpl();
       document.documentElement.classList.toggle("hp-on", on);
-      if (!on) { const f = document.getElementById("hp-video-frame"); if (f) { f.hidden = true; f.removeAttribute("src"); } if (/^mau-(2[2-6]|28)$/.test(document.documentElement.getAttribute("data-tpl") || "")) hpRenderStory(CFG); return; }
+      if (!on) { const f = document.getElementById("hp-video-frame"); if (f) { f.hidden = true; f.removeAttribute("src"); } if (/^mau-(2[2-6]|28|29)$/.test(document.documentElement.getAttribute("data-tpl") || "")) hpRenderStory(CFG); render29(CFG); return; }
       const [Y, M, D] = String(CFG.date || "2026-01-03").split("-").map((x) => parseInt(x, 10));
       const dt = new Date(Y || 2026, (M || 1) - 1, D || 3);
       const d = { wd: HP_WD[dt.getDay()], dot: `${String(D || 3).padStart(2, "0")}.${String(M || 1).padStart(2, "0")}.${Y || 2026}` };
@@ -4185,6 +4205,60 @@
       hpRenderFamily(CFG);
       hpRenderGift(CFG);
       hpAlbumMini();
+    }
+    // ===== MẪU 29 · TULIP GIẤY RÁCH: chữ lồng trên ảnh, đếm ngược, ảnh chú rể / cô dâu ở phần câu chuyện =====
+    const m29Countdown = (() => {
+      let timer = 0, target = 0;
+      const pad = (n) => String(n).padStart(2, "0");
+      const on = () => document.documentElement.getAttribute("data-tpl") === "mau-29";
+      function tick() {
+        const box = document.getElementById("m29-cd");
+        if (!box || !target || !on()) { clearInterval(timer); timer = 0; return; }
+        const diff = target - Date.now(), done = box.querySelector(".m29-cd-done");
+        if (diff <= 0) {
+          const days = Math.floor(-diff / 86400000);
+          box.classList.add("done"); done.hidden = false;
+          done.textContent = days < 1 ? "Hôm nay là ngày vui của chúng mình!" : `Đã về chung một nhà được ${days} ngày`;
+          clearInterval(timer); timer = 0; return;
+        }
+        box.classList.remove("done"); done.hidden = true;
+        const s = Math.floor(diff / 1000), d = Math.floor(s / 86400);
+        document.getElementById("m29-cd-d").textContent = d > 99 ? String(d) : pad(d);
+        document.getElementById("m29-cd-h").textContent = pad(Math.floor(s % 86400 / 3600));
+        document.getElementById("m29-cd-m").textContent = pad(Math.floor(s % 3600 / 60));
+        document.getElementById("m29-cd-s").textContent = pad(s % 60);
+      }
+      document.addEventListener("visibilitychange", () => { if (document.hidden) { clearInterval(timer); timer = 0; } else if (on() && target && !timer) { tick(); timer = setInterval(tick, 1000); } });
+      return { set(cfg) {
+        const [y, m, d] = String(cfg.date || "2026-01-03").split("-").map(Number);
+        const [hh, mm] = String(cfg.time || "18:00").split(":").map(Number);
+        target = y && m && d ? new Date(y, m - 1, d, hh || 0, mm || 0).getTime() : 0;
+        if (target && isDemoView && !isShowcaseView) { const t = new Date(target); while (t.getTime() < Date.now()) t.setFullYear(t.getFullYear() + 1); target = t.getTime(); }
+        clearInterval(timer); timer = 0;
+        if (on() && target) { tick(); timer = setInterval(tick, 1000); }
+      } };
+    })();
+    function render29(CFG) {
+      if (document.documentElement.getAttribute("data-tpl") !== "mau-29") { m29Countdown.set({ date: "" }); return; }
+      const ini = (n) => { const w = String(n || "").trim().split(/\s+/).filter(Boolean); return (w[w.length - 1] || "").charAt(0).toUpperCase(); };
+      const last = (n) => { const w = String(n || "").trim().split(/\s+/).filter(Boolean); return w[w.length - 1] || ""; };
+      const [Y, M, D] = String(CFG.date || "2026-01-03").split("-");
+      document.getElementById("m29-a").textContent = ini(CFG.groom) || "H";
+      document.getElementById("m29-b").textContent = ini(CFG.bride) || "V";
+      document.getElementById("m29-date").textContent = `${D || "03"}.${M || "01"}.${Y || "2026"}`;
+      document.getElementById("m29-names").textContent = `${last(CFG.groom) || "Hùng"} & ${last(CFG.bride) || "Hiền"}`;
+      m29Countdown.set(CFG);
+      const photos = Array.isArray(CFG.albumPhotos) && CFG.albumPhotos.length ? CFG.albumPhotos : SAMPLE_PHOTOS;
+      const ph = (i) => esc(TW.safeSrc(photos[i % photos.length] || SAMPLE_PHOTOS[i % 5]));
+      const plane = `<svg class="m29-plane" viewBox="-16 -18 32 36" aria-hidden="true"><path d="M0 -3 L-4 -3 L-14 -16 L-10 -16 L2 -3 L12 -3 C16 -3 17 3 12 3 L2 3 L-10 16 L-14 16 L-4 3 L0 3 L-8 3 L-12 8 L-14 8 L-12 0 L-14 -8 L-12 -8 L-8 -3Z" fill="currentColor"/></svg>`;
+      const box = document.getElementById("m29-couple");
+      if (box) box.innerHTML = `
+        <svg class="m29-loop" viewBox="0 0 360 150" preserveAspectRatio="none" aria-hidden="true"><path d="M70 140 C 60 40, 150 20, 220 34 S 350 40, 330 130" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="5 5"/></svg>
+        ${plane}
+        <figure class="m29-pp m29-pp-1"><img src="${ph(2)}" alt="" loading="lazy" decoding="async"></figure>
+        <div class="m29-who m29-who-1"><em>Chú rể</em><b>${esc(shortPair(CFG.groom) || "Mạnh Hùng")}</b></div>
+        <figure class="m29-pp m29-pp-2"><img src="${ph(3)}" alt="" loading="lazy" decoding="async"></figure>
+        <div class="m29-who m29-who-2"><em>Cô dâu</em><b>${esc(shortPair(CFG.bride) || "Vũ Hiền")}</b></div>`;
     }
     (function hpWatchDeck() {
       const c = document.getElementById("deck-counter");
@@ -6562,7 +6636,7 @@
         };
       }
       const leaves = Array.from({ length: COUNT }, () => makeLeaf(true));
-      const SHAPE = () => ({ "mau-2": "confetti", "mau-3": "round", "mau-4": "heart", "mau-6": "diamond", "mau-8": "petal", "mau-9": "bubble", "mau-10": "dust", "mau-11": "dust", "mau-12": "petal", "mau-13": "petal", "mau-14": "pearl", "mau-15": "petal", "mau-16": "lpimg", "mau-22": "leaf", "mau-23": "dust", "mau-24": "petal", "mau-25": "star", "mau-26": "heart", "mau-27": "petal", "mau-17": "petal", "mau-18": "feather", "mau-19": "goldleaf", "mau-20": "star", "mau-21": "petal", "mau-28": "petal" })[tplId()] || "leaf";
+      const SHAPE = () => ({ "mau-2": "confetti", "mau-3": "round", "mau-4": "heart", "mau-6": "diamond", "mau-8": "petal", "mau-9": "bubble", "mau-10": "dust", "mau-11": "dust", "mau-12": "petal", "mau-13": "petal", "mau-14": "pearl", "mau-15": "petal", "mau-16": "lpimg", "mau-22": "leaf", "mau-23": "dust", "mau-24": "petal", "mau-25": "star", "mau-26": "heart", "mau-27": "petal", "mau-17": "petal", "mau-18": "feather", "mau-19": "goldleaf", "mau-20": "star", "mau-21": "petal", "mau-28": "petal", "mau-29": "petal" })[tplId()] || "leaf";
 
       // Long Phụng: hoa mai vàng & lá vàng thật (ảnh) rơi xen sao lấp lánh
       const LP_IMGS = tplId() === "mau-16" || IS_THUMB ? ["mau/lp-mai.webp", "mau/lp-ladon.webp"].map((src) => { const im = new Image(); im.src = src; return im; }) : [];
@@ -6842,8 +6916,8 @@
       window.addEventListener("message", (e) => {
         if (e.origin !== location.origin) return;
         const d = e.data || {};
-        if (d.tw === "play" && /^mau-([1-9]|1[0-9]|2[0-8])$/.test(d.mau)) { document.documentElement.classList.remove("tw-paused"); thumbPlay(d.mau, String(d.id || "").trim(), false, Number(d.hold) || 0); }
-        if (d.tw === "cover" && /^mau-([1-9]|1[0-9]|2[0-8])$/.test(d.mau)) thumbPlay(d.mau, String(d.id || "").trim(), true);   // chỉ dựng sẵn bìa, chưa mở
+        if (d.tw === "play" && /^mau-([1-9]|1[0-9]|2[0-9])$/.test(d.mau)) { document.documentElement.classList.remove("tw-paused"); thumbPlay(d.mau, String(d.id || "").trim(), false, Number(d.hold) || 0); }
+        if (d.tw === "cover" && /^mau-([1-9]|1[0-9]|2[0-9])$/.test(d.mau)) thumbPlay(d.mau, String(d.id || "").trim(), true);   // chỉ dựng sẵn bìa, chưa mở
         if (d.tw === "stop") { document.documentElement.classList.add("tw-paused"); clearTimeout(thumbTimer); if (autoScrollRaf) cancelAnimationFrame(autoScrollRaf); autoScrollRaf = null; autoScrollShift(0); }
       });
       try { parent.postMessage({ tw: "ready" }, location.origin); } catch (_) {}
@@ -7033,7 +7107,7 @@
       var q = new URLSearchParams(location.search);
       if (q.get("demo") !== "1" || q.get("view") !== "1" || q.get("thumb") === "1") return;
       var t = document.documentElement.getAttribute("data-tpl") || q.get("mau") || "";
-      if (!/^mau-([1-9]|1[0-9]|2[0-8])$/.test(t)) return;
+      if (!/^mau-([1-9]|1[0-9]|2[0-9])$/.test(t)) return;
       var st = document.createElement("style");
       st.textContent = '.tw-make-cta{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9000;display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:999px;background:linear-gradient(135deg,#8a2a4a,#6d1f3a);color:#fff;font:700 15px/1.2 "Be Vietnam Pro",system-ui,sans-serif;text-decoration:none;white-space:nowrap;box-shadow:0 8px 24px rgba(60,10,30,.35),0 0 0 2px rgba(255,255,255,.75);opacity:0;pointer-events:none}' +
         '.tw-make-cta.show{opacity:1;pointer-events:auto;animation:twCtaIn .6s ease 1.4s both}' +
