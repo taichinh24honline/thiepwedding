@@ -111,6 +111,15 @@
     .acc.off { opacity: .92; background: #fbf8f5; }
     .acc.off .acc-stats { color: var(--muted); }
     .fold-btn { width: 100%; margin-top: 16px; background: transparent; border: 1px dashed var(--line); border-radius: 14px; padding: 12px; font-size: 14px; font-weight: 700; color: var(--muted); }
+    .trial-box { margin: 0 0 14px; padding: 14px 16px; border-radius: 16px; background: #fff4d6; border: 1.5px solid #e8c45c; }
+    .trial-box h3 { margin: 0 0 8px; font-size: 16px; color: #7a5200; }
+    .trial-box ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .trial-box li { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: #fffaf0; border-radius: 10px; padding: 8px 10px; font-size: 13px; }
+    .trial-box li .nm { font-weight: 700; overflow-wrap: anywhere; }
+    .trial-box li .tl { font-size: 12px; color: #8a6200; }
+    .trial-box li.end .tl { color: var(--err); }
+    .trial-tag { display: inline-block; margin-top: 4px; padding: 2px 8px; border-radius: 99px; background: #fff1c7; color: #7a5200; font-size: 11.5px; font-weight: 700; }
+    .trial-tag.end { background: #fde2e2; color: #b42318; }
     .sec-title { font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .6px; margin: 18px 2px 4px; }
     .mini-btn { border: 1px solid var(--line); background: #fff; color: var(--dark); border-radius: 8px; padding: 5px 9px; font-size: 12px; font-weight: 600; white-space: nowrap; }
 
@@ -267,7 +276,8 @@
 
     let adminKey = "";
     let tab = "draft";
-    const cache = { draft: [], paid: [], acc: [], loose: [], cancelled: [] };
+    const cache = { draft: [], paid: [], acc: [], loose: [], cancelled: [], trials: [] };
+    let trialErr = "";
     let loadingNow = false;
 
     /* ---------- mã bí mật ---------- */
@@ -404,9 +414,14 @@
       document.getElementById("count-paid").textContent = cache.paid.length;
       document.getElementById("count-acc").textContent = cache.acc.filter((a) => !a.cancelled).length;
       document.getElementById("count-cancelled").textContent = cache.cancelled.length;
-      document.getElementById("sub-line").textContent = cache.draft.length
-        ? `${cache.draft.length} đơn đang chờ duyệt` : "Không có đơn chờ duyệt";
+      const nTrial = (cache.trials || []).filter((t) => new Date(t.trial_until) > Date.now()).length;
+      document.getElementById("sub-line").textContent = (cache.draft.length
+        ? `${cache.draft.length} đơn đang chờ duyệt` : "Không có đơn chờ duyệt") + (nTrial ? ` · 🎁 ${nTrial} thiệp đang dùng thử` : "");
       if (tab === "acc") return renderAccounts(flashId);
+      renderList(flashId);
+      if (tab === "draft") document.getElementById("list").insertAdjacentHTML("afterbegin", trialBox());
+    }
+    function renderList(flashId) {
 
       const q = parseRef(document.getElementById("ref").value).toUpperCase();
       const rows = cache[tab].filter((r) => !q || [r.ma_don, r.id, r.chu_re, r.co_dau].some((x) => String(x || "").toUpperCase().includes(q)));
@@ -439,6 +454,7 @@
             <div class="code">${esc(r.ma_don)}</div>
             ${tab === "paid" && showOf(r.id) ? `<div class="show-tag">★ Đang quảng bá · ${esc(tplLabel(showOf(r.id)))}</div>` : ""}
             <div class="names">${names}</div>
+            ${tab === "draft" && trialOf(r.id) ? (() => { const x = trialText(trialOf(r.id)); return `<div class="trial-tag${x.on ? "" : " end"}">${esc(x.t)}</div>`; })() : ""}
             <div class="meta">Cưới ${esc(fmtDate(r.ngay_cuoi))} • ${esc(when)}</div>
             <div class="meta"><span class="id">${esc(r.id)}</span></div>
           </div>
@@ -452,7 +468,34 @@
     let accErr = "", cancelErr = "";
     const PLAN_NAME = { le: "Gói Cơ Bản", caocap: "Gói Cao Cấp", vip: "Gói Trọn Gói", studio: "Gói Studio (cũ)" };
     const vnd = (n) => Number(n || 0).toLocaleString("vi-VN") + "đ";
+    // Dùng thử: tra theo ID thiệp
+    function trialOf(id) { return (cache.trials || []).find((t) => t.id === id) || null; }
+    function trialText(t) {
+      if (!t) return null;
+      const end = new Date(t.trial_until), left = end - Date.now();
+      const hm = end.toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" }) + " " + end.toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit" });
+      if (left > 0) {
+        const h = Math.floor(left / 3600000), d = Math.floor(h / 24);
+        return { on: true, t: `🎁 Đang dùng thử · còn ${d ? d + " ngày " + (h % 24) + " giờ" : h ? h + " giờ" : Math.max(1, Math.round(left / 60000)) + " phút"} (đến ${hm})` };
+      }
+      return { on: false, t: `⌛ Hết hạn dùng thử ${ago(t.trial_until)} · chưa thanh toán` };
+    }
+    function trialBox() {
+      if (trialErr) return /does not exist|PGRST202|chưa có chức năng|admin_list_trials/i.test(trialErr)
+        ? `<div class="trial-box"><h3>🎁 Thiệp dùng thử</h3><div class="meta">Hãy chạy đoạn SQL <b>supabase-dung-thu-quan-tri.sql</b> trên Supabase để xem khách đang dùng thử.</div></div>` : "";
+      const on = cache.trials.filter((t) => new Date(t.trial_until) > Date.now());
+      const end = cache.trials.filter((t) => new Date(t.trial_until) <= Date.now());
+      if (!on.length && !end.length) return "";
+      const li = (t) => { const x = trialText(t); const nm = [t.groom, t.bride].filter(Boolean).map(esc).join(" &amp; ") || "(chưa nhập tên)";
+        return `<li class="${x.on ? "" : "end"}"><div><div class="nm">${nm}</div><div class="tl">${esc(x.t)}</div><div class="meta"><span class="id">${esc(t.id)}</span></div></div>
+          <button class="mini-btn" type="button" data-act="copy-edit" data-id="${esc(t.id)}">🔑 Link sửa</button></li>`; };
+      return `<div class="trial-box"><h3>🎁 ${on.length} thiệp đang dùng thử${end.length ? ` · ${end.length} vừa hết hạn` : ""}</h3>
+        <ul>${on.map(li).join("")}${end.map(li).join("")}</ul>
+        <div class="meta" style="margin-top:8px">Khách dùng thử chưa trả tiền — khi khách chuyển khoản, đơn sẽ tự duyệt hoặc hiện ở « Chờ duyệt ».</div></div>`;
+    }
     function expiryText(c) {
+      const tr = c.status !== "paid" ? trialText(trialOf(c.id)) : null;
+      if (tr) return { t: tr.t, off: !tr.on, trial: tr.on };
       if (c.status !== "paid") return { t: "đã khoá", off: true };
       if (!c.expires_at) return { t: "vĩnh viễn", off: false };
       const d = new Date(c.expires_at), left = (d - Date.now()) / 86400000;
@@ -461,7 +504,7 @@
     function cardLine(c, withBtn) {
       const nm = [c.groom, c.bride].filter(Boolean).map(esc).join(" &amp; ") || "(chưa nhập tên)";
       const ex = expiryText(c);
-      return `<li><div><div class="nm">${nm}</div><div class="ex${ex.off ? " off" : ""}">${esc(PLAN_NAME[c.plan] || "—")} · ${esc(ex.t)}</div></div>
+      return `<li><div><div class="nm">${nm}</div><div class="ex${ex.off ? " off" : ""}">${ex.trial ? "" : esc(PLAN_NAME[c.plan] || "—") + " · "}${esc(ex.t)}</div></div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
           <button class="mini-btn" type="button" data-act="copy-edit" data-id="${esc(c.id)}">🔑 Link sửa</button>
           ${c.status === "paid" ? `<button class="mini-btn" type="button" data-act="unlock-names" data-id="${esc(c.id)}">Mở sửa tên</button>` : ""}
@@ -500,8 +543,11 @@
         const RK = { le: 1, studio: 1, caocap: 2, vip: 3 };
         const bp = (a.cards || []).reduce((m, c) => (RK[c.plan] || 0) > (RK[m] || 0) ? c.plan : m, a.plan === "studio" || a.plan === "vip" ? a.plan : "le");
         const cards = (a.cards || []).length ? `<ul class="acc-cards">${a.cards.map((c) => cardLine(c, false)).join("")}</ul>` : "";
+        const hasTrial = (a.cards || []).some((c) => c.status !== "paid" && (trialText(trialOf(c.id)) || {}).on);
+        const badge = hasTrial && !Number(a.paid_total || 0) ? `<span class="plan-badge" style="background:#fff1c7;color:#7a5200">🎁 Đang dùng thử</span>`
+          : `<span class="plan-badge plan-${esc(bp)}">${bp === "vip" ? "👑 " : ""}${esc(PLAN_NAME[bp] || bp)}</span>`;
         return `<div class="acc${a.id === flashId ? " flash" : ""}">
-          <div class="acc-head"><span class="plan-badge plan-${esc(bp)}">${bp === "vip" ? "👑 " : ""}${esc(PLAN_NAME[bp] || bp)}</span>
+          <div class="acc-head">${badge}
             <span class="acc-stats"><b>${esc(cr)}</b>${Number(a.paid_cards || 0)} thiệp · đã trả <b>${esc(vnd(a.paid_total))}</b></span></div>
           <div class="meta" style="margin-top:6px">Mã đơn: ${(a.orders || []).map(esc).join(", ") || "—"} · cập nhật ${esc(ago(a.updated_at))}</div>
           <div class="meta"><span class="id">${esc(a.id)}</span></div>
@@ -523,7 +569,7 @@
         html += `<div class="sec-title">Thiệp không có tài khoản (duyệt tay)</div>
           <div class="acc"><ul class="acc-cards" style="margin:0">${loose.map((c) => cardLine(c, true)).join("")}</ul></div>`;
       }
-      list.innerHTML = html;
+      list.innerHTML = trialBox() + html;
     }
 
     let devAcc = "";
@@ -664,12 +710,14 @@
       const btn = document.getElementById("btn-refresh");
       btn.classList.add("spin");
       try {
-        const [d, p, a, x] = await Promise.all([
+        const [d, p, a, x, tr] = await Promise.all([
           call("admin_list_cards", { p_status: "draft" }),
           call("admin_list_cards", { p_status: "paid" }),
           call("admin_list_accounts", {}).catch((e) => { if (e.message === "BAD_KEY") throw e; accErr = e.message; return null; }),
-          call("admin_list_cards", { p_status: "cancelled" }).catch(() => [])
+          call("admin_list_cards", { p_status: "cancelled" }).catch(() => []),
+          call("admin_list_trials", {}).catch((e) => { if (e.message === "BAD_KEY") throw e; trialErr = e.message; return null; })
         ]);
+        if (Array.isArray(tr)) { trialErr = ""; cache.trials = tr; }
         cache.cancelled = x || [];
         if (a) { accErr = ""; cache.acc = a.accounts || []; cache.loose = a.cards || []; }
         // Thiệp bị khoá do huỷ gói không tính là "chờ duyệt"
