@@ -1008,7 +1008,8 @@
       .tw-hero-sub { font-size: 16px; margin: 4px 0 8px; }
       .tw-hero-desc { font-size: 12px; margin-bottom: 14px; line-height: 1.55; }
       .tw-hero-desc br { display: none; }
-      .tw-hero-btns { justify-content: flex-start; gap: 8px; flex-wrap: nowrap; }
+      .tw-hero-btns { display: grid; grid-template-columns: max-content max-content; justify-content: start; gap: 8px; }
+      .tw-hero-btns > #hero-guide { grid-column: 1 / -1; justify-self: start; }
       .tw-btn { padding: 10px 12px; font-size: 13px; border-radius: 10px; gap: 6px; white-space: nowrap; }
       .tw-btn svg { width: 16px; height: 16px; }
       .tw-stats > div { padding: 2px; }
@@ -1294,6 +1295,7 @@
           <div class="tw-hero-btns">
             <a class="tw-btn tw-btn-main" href="#mau-thiep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4V2M15 16v-2M8 9h2M20 9h2M17.8 11.8L19 13M17.8 6.2L19 5M3 21l9-9M12.2 6.2L11 5"/></svg>Tạo thiệp ngay</a>
             <a id="hero-sample" class="tw-btn tw-btn-line" href="#mau-thiep" onclick="twvOpen(0); return false;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Xem mẫu thiệp</a>
+            <a id="hero-guide" class="tw-btn tw-btn-line" href="huong-dan.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="14" height="14" rx="2.5"/><path d="M16 10l6-3.5v11L16 14"/></svg>Video hướng dẫn</a>
           </div>
         </div>
         <div class="tw-hero-photo"><img src="mau/tc-hero.webp" alt="Cô dâu chú rể" width="494" height="350" fetchpriority="high" /></div>
