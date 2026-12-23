@@ -4269,3 +4269,5 @@ html[data-tpl="mau-29"] #cover-splash :is(.cover-date-row, .cover-date-label) { 
 html[data-tpl="mau-29"] #cover-splash .cover-invite-label { font-size: 15px; margin: 4px 0 10px; }
 html[data-tpl="mau-29"] #cover-splash .open-card-cta { padding-top: 11px; padding-bottom: 11px; }
 html[data-tpl="mau-29"] #cover-splash.opening .cover-card-shell { transform: translate3d(-50%, 50px, 0); }
+/* MẪU 27 · Vườn Hồng: bỏ phần "Thông Tin Lễ Cưới" (theo yêu cầu) */
+html[data-tpl="mau-27"] #main-page-frame #hp-events, html[data-tpl="mau-27"] #main-page-frame > #hp-events, html[data-tpl="mau-27"] [data-go="events"] { display: none !important; }
