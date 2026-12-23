@@ -4268,7 +4268,7 @@
       if (!isViewOnlyCard || isDemoView) return showToastBar(isDemoView ? "Đây là thiệp mẫu. Thiệp thật sẽ lưu xác nhận của khách" : "Đây là bản xem thử. Khách sẽ gửi được sau khi thiệp được kích hoạt");
       const btn = document.getElementById("m29-rs"); btn.disabled = true;
       try {
-        await TW.submitRsvp(currentCfg.cardId, name, "Sẽ tham dự", cnt ? `Số người tham dự: ${cnt}` : "");
+        await TW.submitRsvp(currentCfg.cardId, name, cnt ? `Sẽ tham dự · ${cnt} người` : "Sẽ tham dự", "");
         try { localStorage.setItem("tw_gb_name", name); } catch (_) {}
         document.getElementById("m29-rn").value = ""; document.getElementById("m29-rc").value = "";
         showToastBar(`Cảm ơn ${name} đã xác nhận ♥`);
@@ -6128,7 +6128,7 @@
     function renderRsvps() {
       const body = document.getElementById("guestlist-body");
       if (!glRsvps.length) { body.textContent = "Chưa có khách nào xác nhận. Danh sách hiện ở đây khi khách bấm Xác nhận tham dự."; return; }
-      const going = glRsvps.filter((r) => r.attend === "Sẽ tham dự").length;
+      const going = glRsvps.filter((r) => /^Sẽ tham dự/.test(r.attend || "")).length;
       body.innerHTML = `<div style="margin-bottom:8px;color:#6e5e53;">${glRsvps.length} phản hồi • ${going} khách sẽ tham dự</div>` +
         glRsvps.map((r) => `
           <div style="border-top:1px solid rgba(122,102,88,.22);padding:8px 0;">
