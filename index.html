@@ -2726,6 +2726,9 @@
     .twv:not(.open) .twv-spin, .twv-panel:has(iframe.on) .twv-spin { animation: none; }
     .twv-panel iframe { position: absolute; left: 0; top: 0; width: 420px; border: 0; transform-origin: 0 0; pointer-events: none; background: transparent; opacity: 0; transition: opacity .25s ease; }
     .twv-panel iframe.on { opacity: 1; }
+    .twv-mini { position: absolute; left: 0; top: 0; width: 240px; height: 428px; transform-origin: 0 0; pointer-events: none; }
+    .twv-mini .mini { inset: 0; }
+    .twv-mini:not(:empty) + span, .twv-mini:not(:empty) ~ .twv-spin { display: none; }
     .twv-nav { position: absolute; top: 50%; z-index: 3; width: 42px; height: 42px; margin-top: -21px; border-radius: 50%; border: 1px solid rgba(255,255,255,.35); background: rgba(20,8,14,.45); color: #fff; font-size: 26px; line-height: 38px; cursor: pointer; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
     .twv-nav.prev { left: 8px; } .twv-nav.next { right: 8px; }
     .twv-bar { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 10px 16px 4px; }
@@ -2749,7 +2752,7 @@
       // ---- 3 khung thiệp dùng xoay vòng: vị trí -1 (trước), 0 (đang xem), +1 (sau)
       function makeSlot() {
         const el = document.createElement("div"); el.className = "twv-panel";
-        el.innerHTML = '<div class="twv-ph"><span></span><i class="twv-spin"></i></div>';
+        el.innerHTML = '<div class="twv-mini"></div><div class="twv-ph"><span></span><i class="twv-spin"></i></div>';
         const fr = document.createElement("iframe");
         fr.title = "Thiệp mẫu"; fr.tabIndex = -1; fr.setAttribute("aria-hidden", "true"); fr.setAttribute("scrolling", "no");
         el.appendChild(fr);
@@ -2764,12 +2767,21 @@
         S.fr.contentWindow.postMessage(S.mode === "play" ? { tw: "play", mau: S.want, id, hold: S.hold || 0 } : { tw: "cover", mau: S.want, id }, location.origin);
       }
       // giao mẫu cho khung: nếu khung đang hiện đúng mẫu đó thì giữ nguyên (không tải lại)
-      function assign(S, it, mode, hold) {
+      function assign(S, it, mode, hold, live) {
         const m = it.tpl.templateId;
         S.el.querySelector(".twv-ph span").textContent = nameOf(it);
-        if (S.want !== m) { S.fr.classList.remove("on"); S.shown = ""; }
+        const mini = S.el.querySelector(".twv-mini");
+        if (mini.dataset.m !== m) { mini.dataset.m = m; try { mini.innerHTML = typeof tplThumb === "function" ? tplThumb(it.tpl) : ""; } catch (_) { mini.innerHTML = ""; } }
+        if (!live) {
+          // Khung bên cạnh: không giữ thiệp chạy thật (iPhone dễ hết bộ nhớ khi 3 thiệp cùng chạy)
+          if (S.fr.getAttribute("src") && S.fr.getAttribute("src") !== "about:blank") { S.fr.classList.remove("on"); S.ready = false; S.shown = ""; S.want = ""; S.fr.src = "about:blank"; }
+          return;
+        }
+        const changed = S.want !== m;
+        if (changed) { S.fr.classList.remove("on"); S.shown = ""; }
         S.want = m; S.mode = mode; S.hold = hold || 0;
-        if (!S.fr.getAttribute("src")) S.fr.src = "thiep-1.html?view=1&demo=1&thumb=1&hold=2600&mau=" + encodeURIComponent(m);
+        // Đổi sang mẫu khác: tải lại khung thiệp mới tinh để giải phóng bộ nhớ của mẫu cũ (tránh điện thoại bị treo / "Không thể mở trang này")
+        if (!S.fr.getAttribute("src") || S.fr.getAttribute("src") === "about:blank" || changed) { S.ready = false; S.fr.src = "thiep-1.html?view=1&demo=1&thumb=1&hold=2600&mau=" + encodeURIComponent(m); }
         else send(S);
       }
       window.addEventListener("message", (e) => {
@@ -2797,12 +2809,13 @@
           S.el.style.left = (W / 2 - w / 2 + S.pos * (w + GAP)) + "px";
           S.el.classList.toggle("side", S.pos !== 0);
           S.fr.style.height = Math.ceil(h / s) + "px"; S.fr.style.transform = `scale(${s.toFixed(4)})`;
+          const mn = S.el.querySelector(".twv-mini"); if (mn) { const k = w / 240; mn.style.height = Math.ceil(h / k) + "px"; mn.style.transform = `scale(${k.toFixed(4)})`; }
         });
       }
       function refresh(hold) {
         slots.forEach((S) => {
           const it = list[mod(cur + S.pos)];
-          assign(S, it, S.pos === 0 && isOpen ? "play" : "cover", S.pos === 0 ? hold : 0);
+          assign(S, it, S.pos === 0 && isOpen ? "play" : "cover", S.pos === 0 ? hold : 0, S.pos === 0);
         });
         const it = list[cur];
         $("twv-name").textContent = nameOf(it);
