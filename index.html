@@ -255,6 +255,8 @@
     .field input[type="text"], .field input[type="date"], .field input[type="url"] {
       width: 100%; padding: 10px 12px; border: 1px solid #d8c8b6; border-radius: 10px; font-family: inherit; font-size: 13.5px; background: #fff;
     }
+    .field select.lang-sel { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid #d8c8b6; background: #fff; font-family: inherit; font-size: 15px; color: inherit; }
+    .lang-hint { margin: 6px 2px 0; font-size: 12.5px; color: var(--muted, #8a7a70); line-height: 1.45; }
     .field input[type="file"] {
       width: 100%; padding: 8px; border: 1px dashed #bfa98e; border-radius: 10px; background: #faf6f0; font-size: 12.5px;
     }
@@ -1382,6 +1384,25 @@
         <details class="sec" open>
           <summary><span class="sec-num">1</span><span class="sec-title">Thông tin cặp đôi &amp; chữ trên bìa thiệp</span><span class="sec-tag req">Bắt buộc</span></summary>
           <div class="sec-body form-grid">
+
+        <div class="field span-all">
+          <label>🌐 Ngôn ngữ thiệp (chữ khách nhìn thấy)</label>
+          <select id="f-lang" class="lang-sel">
+            <optgroup label="Ưu tiên">
+              <option value="vi" selected>Tiếng Việt</option>
+              <option value="zh">简体中文 — Tiếng Trung (Giản thể)</option>
+              <option value="tw">繁體中文 — Tiếng Trung (Phồn thể)</option>
+              <option value="en">English — Tiếng Anh</option>
+            </optgroup>
+            <optgroup label="Ngôn ngữ khác">
+              <option value="ko">한국어 — Tiếng Hàn</option>
+              <option value="ja">日本語 — Tiếng Nhật</option>
+              <option value="th">ภาษาไทย — Tiếng Thái</option>
+              <option value="fr">Français — Tiếng Pháp</option>
+            </optgroup>
+          </select>
+          <p class="lang-hint">Các chữ có sẵn trên thiệp (Mở thiệp, Lịch trình, Xác nhận tham dự, ngày tháng…) tự đổi sang ngôn ngữ này khi khách xem. Tên, địa điểm và lời bạn tự viết giữ nguyên — hãy gõ bằng ngôn ngữ bạn muốn. Đổi lại được trong trang sửa thiệp.</p>
+        </div>
 
         <div class="field">
           <label>Tên Chú Rể</label>
@@ -2587,6 +2608,7 @@
         bride: document.getElementById("f-bride").value.trim(),
         guest: document.getElementById("f-guest").value.trim(),
         coverNote,
+        lang: (document.getElementById("f-lang") || {}).value || "vi",
         date: document.getElementById("f-date").value,
         time: document.getElementById("f-time").value.trim(),
         welcomeTime: document.getElementById("f-welcome").value.trim(),
