@@ -1595,7 +1595,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=97" />
+  <link rel="stylesheet" href="mau-moi.css?v=98" />
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -6597,7 +6597,7 @@
       const secs = document.querySelectorAll("#main-page-frame > section[data-sec]");
       const io = new IntersectionObserver((ents) => {
         ents.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("rv-in"); io.unobserve(e.target); } });
-      }, { rootMargin: "0px 0px -12% 0px" });
+      }, { rootMargin: /^mau-2[89]$/.test(document.documentElement.getAttribute("data-tpl") || "") ? "0px 0px -30% 0px" : "0px 0px -12% 0px" });
       secs.forEach((el) => { el.classList.add("rv"); io.observe(el); });
     })();
 
@@ -6611,6 +6611,8 @@
     ].map((x) => "#main-page-frame " + x).join(",");
     const TX_HEAD = ".card-heading, .couple-title, .big-couple-name";
     let txObserver = null;
+    // Mẫu 28, 29: chữ hiện khi lướt tới khoảng giữa màn hình (hơi trên giữa) chứ không phải sát mép dưới
+    const txLine = () => (/^mau-2[89]$/.test(document.documentElement.getAttribute("data-tpl") || "") ? 0.62 : 0);
     function startTextReveal() {
       if (!("IntersectionObserver" in window)) return;
       if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -6630,7 +6632,7 @@
           e.target.classList.add("tx-in");
           txObserver.unobserve(e.target);
         });
-      }, { rootMargin: "0px 0px -8% 0px", threshold: 0 });
+      }, { rootMargin: txLine() ? `0px 0px -${Math.round((1 - txLine()) * 100)}% 0px` : "0px 0px -8% 0px", threshold: 0 });
       // chờ bìa hé ra một chút rồi mới chạy phần đầu thiệp
       setTimeout(() => { if (txObserver) els.forEach((el) => txObserver.observe(el)); }, 280);
       window.addEventListener("scroll", txSweep, { passive: true });
@@ -6644,7 +6646,7 @@
         txSweepT = 0;
         const H = innerHeight, atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
         document.querySelectorAll("#main-page-frame .tx:not(.tx-in)").forEach((el) => {
-          if (atEnd || el.getBoundingClientRect().top < H * 0.96) {
+          if (atEnd || el.getBoundingClientRect().top < H * (txLine() || 0.96)) {
             el.classList.add("tx-in"); if (txObserver) txObserver.unobserve(el);
           }
         });
