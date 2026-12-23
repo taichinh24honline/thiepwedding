@@ -4161,8 +4161,8 @@ html[data-tpl="mau-29"] #main-page-frame > :is([data-sec="family"], [data-sec="d
   height: auto !important; aspect-ratio: 900 / 720; margin: -30px -22px 10px !important; background: url("mau/m29-chia5-do.webp") center top / 100% auto no-repeat !important; }
 html[data-tpl="mau-29"] #main-page-frame > :is([data-sec="dress"], [data-sec="album"])::before { background-image: url("mau/m29-chia5-trang.webp") !important; }
 html[data-tpl="mau-29"] #main-page-frame > section[data-sec="dress"]::before { margin: -30px 0 10px !important; }
-html[data-tpl="mau-29"] #main-page-frame > section[data-sec="dress"]::after { top: calc(min(100vw, 480px) + 0px); }
-html[data-tpl="mau-29"] .m29-tlph { top: calc(min(100vw, 480px) + 130px); }
+html[data-tpl="mau-29"] #main-page-frame > section[data-sec="dress"]::after { top: calc(min(100vw, 480px) * 0.8); }
+html[data-tpl="mau-29"] .m29-tlph { top: calc(min(100vw, 480px) * 0.8 + 130px); }
 html[data-tpl="mau-29"] #main-page-frame > [data-sec="credit"]::before { height: auto !important; padding-bottom: 80%; background: url("mau/m29-chia5-bo.webp") center bottom / 100% auto no-repeat !important; }
 html[data-tpl="mau-29"] #main-page-frame > #m29-rsvp::before { height: auto !important; aspect-ratio: 900 / 400; background: url("mau/m29-chia4-rach.webp") center top / 100% auto no-repeat !important; }
 html[data-tpl="mau-29"] #main-page-frame > :is([data-sec="dress"], [data-sec="album"], #m29-none)::before { background-image: url("mau/m29-chia5-trang.webp") !important; }
