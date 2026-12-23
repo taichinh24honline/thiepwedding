@@ -4158,11 +4158,12 @@ html[data-tpl="mau-29"] #hp-story .hp-st-tx b { font-size: 21px; font-weight: 60
 html[data-tpl="mau-29"] .m29-forward { font-size: clamp(32px, 8.8vw, 40px); text-wrap: balance; }
 /* ---------- MẪU 29 · hoa tulip thật hơn mọc từ mép giấy rách (ảnh dựng sẵn: giấy nhàu + hoa + giấy rách có xơ & bóng cuộn) ---------- */
 html[data-tpl="mau-29"] #main-page-frame > :is([data-sec="family"], [data-sec="dress"], #hp-story, [data-sec="album"])::before {
-  height: auto !important; aspect-ratio: 1 / 1; margin: -30px -22px 10px !important; background: url("mau/m29-chia-do.webp") center top / 100% auto no-repeat !important; }
-html[data-tpl="mau-29"] #main-page-frame > :is([data-sec="dress"], [data-sec="album"])::before { background-image: url("mau/m29-chia-trang.webp") !important; }
+  height: auto !important; aspect-ratio: 1 / 1; margin: -30px -22px 10px !important; background: url("mau/m29-chia2-do.webp") center top / 100% auto no-repeat !important; }
+html[data-tpl="mau-29"] #main-page-frame > :is([data-sec="dress"], [data-sec="album"])::before { background-image: url("mau/m29-chia2-trang.webp") !important; }
 html[data-tpl="mau-29"] #main-page-frame > section[data-sec="dress"]::before { margin: -30px 0 10px !important; }
 html[data-tpl="mau-29"] #main-page-frame > section[data-sec="dress"]::after { top: calc(min(100vw, 480px) + 0px); }
 html[data-tpl="mau-29"] .m29-tlph { top: calc(min(100vw, 480px) + 130px); }
-html[data-tpl="mau-29"] #main-page-frame > [data-sec="credit"]::before { height: auto !important; padding-bottom: 100%; background: url("mau/m29-chia-bo.webp") center bottom / 100% auto no-repeat !important; }
-html[data-tpl="mau-29"] #main-page-frame > #m29-rsvp::before { height: auto !important; aspect-ratio: 900 / 330; background: url("mau/m29-chia-rach.webp") center top / 100% auto no-repeat !important; }
-html[data-tpl="mau-29"] #main-page-frame > :is([data-sec="dress"], [data-sec="album"], #m29-none)::before { background-image: url("mau/m29-chia-trang.webp") !important; }
+html[data-tpl="mau-29"] #main-page-frame > [data-sec="credit"]::before { height: auto !important; padding-bottom: 100%; background: url("mau/m29-chia2-bo.webp") center bottom / 100% auto no-repeat !important; }
+html[data-tpl="mau-29"] #main-page-frame > #m29-rsvp::before { height: auto !important; aspect-ratio: 900 / 330; background: url("mau/m29-chia2-rach.webp") center top / 100% auto no-repeat !important; }
+html[data-tpl="mau-29"] #main-page-frame > :is([data-sec="dress"], [data-sec="album"], #m29-none)::before { background-image: url("mau/m29-chia2-trang.webp") !important; }
+html[data-tpl="mau-29"] #main-page-frame #hp-story .card-heading::after { font-size: clamp(34px, 10vw, 44px) !important; text-wrap: balance; }
