@@ -4261,7 +4261,7 @@ html[data-tpl="mau-28"] #main-page-frame .card-heading.tx.tx-in::after { transfo
 html[data-tpl="mau-29"] #main-page-frame > :is([data-sec="family"], #m29-none)::before { aspect-ratio: 900 / 660 !important; background-image: url("mau/m29-chia5-giay.webp") !important; }
 /* MẪU 29 · bìa: ảnh cưới full màn hình, ô trắng gọn dịch xuống sát đáy để không che mặt */
 html[data-tpl="mau-29"] #cover-splash .splash-photo { bottom: 0 !important; }
-html[data-tpl="mau-29"] #cover-splash .cover-card-shell { position: absolute !important; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); margin: 0 !important; transform: translateX(-50%);
+html[data-tpl="mau-29"] #cover-splash .cover-card-shell { position: absolute !important; left: 50%; bottom: calc(10vh + env(safe-area-inset-bottom, 0px)); margin: 0 !important; transform: translateX(-50%);
   width: min(300px, 82vw); padding: 14px 16px 16px !important; }
 html[data-tpl="mau-29"] #cover-splash .cover-names-serif { font-size: clamp(36px, 10.5vw, 44px); line-height: 1; }
 html[data-tpl="mau-29"] #cover-splash .cover-amp-small { font-size: 26px; margin: 0 auto; }
