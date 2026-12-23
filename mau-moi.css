@@ -4271,3 +4271,13 @@ html[data-tpl="mau-29"] #cover-splash .open-card-cta { padding-top: 11px; paddin
 html[data-tpl="mau-29"] #cover-splash.opening .cover-card-shell { transform: translate3d(-50%, 50px, 0); }
 /* MẪU 27 · Vườn Hồng: bỏ phần "Thông Tin Lễ Cưới" (theo yêu cầu) */
 html[data-tpl="mau-27"] #main-page-frame #hp-events, html[data-tpl="mau-27"] #main-page-frame > #hp-events, html[data-tpl="mau-27"] [data-go="events"] { display: none !important; }
+/* MẪU 29 · chữ dưới đồng hồ đếm ngược: luôn nằm dưới số */
+html[data-tpl="mau-29"] .m29-cd > div > span { display: block; margin-top: 2px; }
+/* MẪU 29 · ô chữ lồng kiểu tạp chí: chữ đầu to (nâu) + chữ sau (đen) lệch thấp, ngày đè ngang thân chữ, tên viết tay tràn mép trái */
+html[data-tpl="mau-29"] .hero-section .m29-mono { --u: calc(min(64vw, 262px) / 690); left: 22%; right: auto; bottom: 26px; width: calc(var(--u) * 690); height: calc(var(--u) * 455); }
+html[data-tpl="mau-29"] .hero-section .m29-mono b { font-family: 'Tinos', 'Times New Roman', serif !important; font-weight: 700 !important; line-height: 1; top: auto; }
+html[data-tpl="mau-29"] .hero-section .m29-mono #m29-a { left: auto; right: calc(var(--u) * 322); bottom: calc(var(--u) * 165 - var(--u) * 355 * .216); font-size: calc(var(--u) * 355); color: var(--m29-brown); }
+html[data-tpl="mau-29"] .hero-section .m29-mono #m29-b { left: calc(var(--u) * 482); translate: -50% 0; bottom: calc(var(--u) * 50 - var(--u) * 310 * .216); font-size: calc(var(--u) * 310); color: #000; }
+html[data-tpl="mau-29"] .hero-section .m29-mono span { z-index: 2; left: calc(var(--u) * 436); right: auto; top: calc(var(--u) * 312); padding: calc(var(--u) * 4) calc(var(--u) * 6); background: #fff; font-family: 'Tinos', 'Times New Roman', serif; font-size: calc(var(--u) * 44); line-height: 1; letter-spacing: 0; color: #111; }
+html[data-tpl="mau-29"] .hero-section .m29-mono em { z-index: 3; left: calc(var(--u) * 26); right: auto; bottom: calc(var(--u) * 26); overflow: visible; max-width: calc(var(--u) * 420); font-family: var(--m29-script); font-size: calc(var(--u) * 92); line-height: 1.1; color: #111; }
+html[data-tpl="mau-29"] .hero-section .m29-mono { overflow: hidden; }

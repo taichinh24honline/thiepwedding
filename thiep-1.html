@@ -1595,7 +1595,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=106" />
+  <link rel="stylesheet" href="mau-moi.css?v=110" />
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -2706,11 +2706,11 @@
       map: "https://maps.app.goo.gl/b97zhXpfKXjyJgDi6",
       bankGroom: "Vietcombank",
       accGroom: "",
-      holderGroom: "NGUYỄN HOÀNG NAM",
+      holderGroom: "",
       qrGroom: "",
       bankBride: "Techcombank",
       accBride: "",
-      holderBride: "TRẦN THẢO VY",
+      holderBride: "",
       qrBride: "",
       musicId: "50-nam",
       musicFile: "50Namvesau.MP3",
@@ -3340,6 +3340,13 @@
       // Thiệp mới (có ô riêng): bỏ trống bố mẹ thì giữ trống, không hiện tên mẫu
       if ("dadGroom" in draft || "momGroom" in draft) state.parentGroom = draft.parentGroom || "";
       if ("dadBride" in draft || "momBride" in draft) state.parentBride = draft.parentBride || "";
+    }
+
+    // Chủ tài khoản bỏ trống → mặc định là tên chú rể / cô dâu (viết hoa), tránh hiện tên người khác gây hiểu nhầm
+    function holderOf(CFG, side) {
+      let h = String((side === "groom" ? CFG.holderGroom : CFG.holderBride) || "").trim();
+      if (h === "NGUYỄN HOÀNG NAM" || h === "TRẦN THẢO VY") h = ""; // tên mẫu cũ còn lưu trong thiệp đã tạo
+      return h || String((side === "groom" ? CFG.groom : CFG.bride) || "").trim().toLocaleUpperCase("vi");
     }
 
     function shortPair(full) {
@@ -4094,8 +4101,8 @@
       if (!box) return;
       const sampleOk = (isDemoView && !isShowcaseView) || !CFG.cardId;
       const sides = [
-        { k: "groom", lab: "Chú rể", bank: CFG.bankGroom, acc: String(CFG.accGroom || ""), holder: CFG.holderGroom, qr: CFG.qrGroom || "" },
-        { k: "bride", lab: "Cô dâu", bank: CFG.bankBride, acc: String(CFG.accBride || ""), holder: CFG.holderBride, qr: CFG.qrBride || "" }
+        { k: "groom", lab: "Chú rể", bank: CFG.bankGroom, acc: String(CFG.accGroom || ""), holder: holderOf(CFG, "groom"), qr: CFG.qrGroom || "" },
+        { k: "bride", lab: "Cô dâu", bank: CFG.bankBride, acc: String(CFG.accBride || ""), holder: holderOf(CFG, "bride"), qr: CFG.qrBride || "" }
       ];
       const both = sides.every((s) => s.acc || s.qr);
       const cur = both ? Math.min(1, Math.max(0, hpRenderGift.i || 0)) : (sides[0].acc || sides[0].qr || !(sides[1].acc || sides[1].qr) ? 0 : 1);
@@ -4284,6 +4291,18 @@
       document.getElementById("m29-b").textContent = ini(CFG.bride) || "V";
       document.getElementById("m29-date").textContent = `${D || "03"}.${M || "01"}.${Y || "2026"}`;
       document.getElementById("m29-names").textContent = `${last(CFG.groom) || "Hùng"} & ${last(CFG.bride) || "Hiền"}`;
+      // Tên dài: thu nhỏ chữ cho nằm gọn trong ô trắng
+      (function fitNames() {
+        const em = document.getElementById("m29-names"), box = em && em.parentElement;
+        if (!em || !box) return;
+        em.style.fontSize = "";
+        requestAnimationFrame(() => {
+          let fs = parseFloat(getComputedStyle(em).fontSize) || 30, n = 0;
+          const maxW = box.clientWidth * 0.5;
+          while (em.scrollWidth > maxW && fs > 14 && n++ < 30) { fs -= 1; em.style.fontSize = fs + "px"; }
+        });
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (!em.dataset.fit) { em.dataset.fit = 1; fitNames(); } });
+      })();
       m29Countdown.set(CFG);
       // lời mời, ngày giờ, địa điểm (một khối gọn như thiết kế)
       const WD = ["CHỦ NHẬT", "THỨ HAI", "THỨ BA", "THỨ TƯ", "THỨ NĂM", "THỨ SÁU", "THỨ BẢY"];
@@ -6311,8 +6330,8 @@
 
     function initGifts(CFG) {
       giftEntries = [
-        { key: "groom", title: `Nhà Trai — ${CFG.groom}`, bank: CFG.bankGroom, acc: CFG.accGroom, holder: CFG.holderGroom, qrImage: CFG.qrGroom || "" },
-        { key: "bride", title: `Nhà Gái — ${CFG.bride}`, bank: CFG.bankBride, acc: CFG.accBride, holder: CFG.holderBride, qrImage: CFG.qrBride || "" }
+        { key: "groom", title: `Nhà Trai — ${CFG.groom}`, bank: CFG.bankGroom, acc: CFG.accGroom, holder: holderOf(CFG, "groom"), qrImage: CFG.qrGroom || "" },
+        { key: "bride", title: `Nhà Gái — ${CFG.bride}`, bank: CFG.bankBride, acc: CFG.accBride, holder: holderOf(CFG, "bride"), qrImage: CFG.qrBride || "" }
       ];
       document.getElementById("gift-cards").innerHTML = giftEntries.map((g, idx) => {
         const acc = String(g.acc || "");

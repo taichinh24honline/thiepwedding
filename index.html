@@ -1482,14 +1482,14 @@
           </div>
         </details>
         <details class="sec">
-          <summary><span class="sec-num">5</span><span class="sec-title">Ảnh chung cô dâu chú rể &amp; Album 10 ảnh</span><span class="sec-tag ">Nên có</span></summary>
+          <summary><span class="sec-num">5</span><span class="sec-title">Ảnh chung cô dâu chú rể &amp; Album 10 ảnh</span><span class="sec-tag req">Bắt buộc</span></summary>
           <div class="sec-body form-grid">
 
         <div class="field span-all">
           <div class="photo-upload-card">
             <div class="photo-card-head">
               <span class="photo-card-title">A. Ảnh chung cô dâu chú rể (Ảnh bìa Polaroid đầu trang)</span>
-              <span id="cover-status-pill" class="photo-pill-count">Chưa chọn (dùng ảnh mẫu)</span>
+              <span id="cover-status-pill" class="photo-pill-count">Chưa chọn (bắt buộc)</span>
             </div>
             <p class="photo-card-desc">Chọn 1 ảnh chung đẹp nhất của hai bạn để hiển thị trên khung Polaroid nghiêng kèm băng keo &amp; dấu sáp.</p>
             <input id="f-cover-photo" type="file" accept="image/*" onchange="onUploadCoverPhoto(event)" />
@@ -2369,11 +2369,11 @@
       if (coverPhotoData) {
         img.src = coverPhotoData;
         box.classList.add("has-img");
-        pill.textContent = "Đã chọn 1 ảnh chung";
+        pill.textContent = "Đã chọn 1 ảnh chung"; pill.style.background = ""; pill.style.color = "";
       } else {
         img.src = "";
         box.classList.remove("has-img");
-        pill.textContent = "Chưa chọn (dùng ảnh mẫu)";
+        pill.textContent = "Chưa chọn (bắt buộc)";
       }
     }
 
@@ -2540,6 +2540,16 @@
       }
       if (TW.badName && (TW.badName(document.getElementById("f-groom").value) || TW.badName(document.getElementById("f-bride").value))) {
         return setStatus(TW.BAD_NAMES_MSG);
+      }
+      if (!coverPhotoData) {
+        // Bắt buộc tải ảnh chung (ảnh bìa) — tránh thiệp hiện ảnh mẫu của người khác
+        const inp = document.getElementById("f-cover-photo");
+        const sec = inp && inp.closest("details");
+        if (sec) sec.open = true;
+        const pill = document.getElementById("cover-status-pill");
+        if (pill) { pill.textContent = "⚠ Chưa chọn ảnh — bắt buộc"; pill.style.background = "#fde2e2"; pill.style.color = "#b42318"; }
+        if (inp) (inp.closest(".photo-upload-card") || inp.parentElement || inp).scrollIntoView({ behavior: "smooth", block: "center" });
+        return setStatus("Vui lòng tải lên ảnh chung (ảnh bìa) của cô dâu chú rể ở mục 5 trước khi tạo thiệp.");
       }
       if (btn) btn.disabled = true;
       showCreateProgress();
