@@ -329,7 +329,9 @@
     "codauchure","churecodau","chong","khach","khachmoi",
     "abc","abcd","xyz","test","demo","thiepmau","sample","none","null"];
   function normName(t) {
-    return String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[đĐ]/g, "d").toLowerCase().replace(/[^a-z0-9]/g, "");
+    // Giữ cả chữ Trung / Hàn / Nhật / Thái…; chỉ bỏ dấu tiếng Việt, khoảng trắng và dấu câu (giống máy chủ)
+    return String(t || "").toLowerCase().replace(/[đ]/g, "d").replace(/[œ]/g, "o").replace(/[æ]/g, "a").normalize("NFD").replace(/[\u0300-\u036f]/g, "").normalize("NFC")
+      .replace(/[\s!-\/:-@\[-`{-~·•…–—‘’“”。，、・！？（）《》「」]/g, "");
   }
   function badName(t) {
     const n = normName(t);
