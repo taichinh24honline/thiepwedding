@@ -4259,3 +4259,13 @@ html[data-tpl="mau-28"] #main-page-frame .card-heading.tx.tx-in::after { transfo
 }
 /* MẪU 29 · đoạn chuyển đầu (Ngày chung đôi → Nhà trai/Nhà gái): dải giấy nhàu + mép rách như mẫu */
 html[data-tpl="mau-29"] #main-page-frame > :is([data-sec="family"], #m29-none)::before { aspect-ratio: 900 / 660 !important; background-image: url("mau/m29-chia5-giay.webp") !important; }
+/* MẪU 29 · bìa: ảnh cưới full màn hình, ô trắng gọn dịch xuống sát đáy để không che mặt */
+html[data-tpl="mau-29"] #cover-splash .splash-photo { bottom: 0 !important; }
+html[data-tpl="mau-29"] #cover-splash .cover-card-shell { position: absolute !important; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); margin: 0 !important; transform: translateX(-50%);
+  width: min(300px, 82vw); padding: 14px 16px 16px !important; }
+html[data-tpl="mau-29"] #cover-splash .cover-names-serif { font-size: clamp(36px, 10.5vw, 44px); line-height: 1; }
+html[data-tpl="mau-29"] #cover-splash .cover-amp-small { font-size: 26px; margin: 0 auto; }
+html[data-tpl="mau-29"] #cover-splash :is(.cover-date-row, .cover-date-label) { font-size: 13px; margin-top: 6px; }
+html[data-tpl="mau-29"] #cover-splash .cover-invite-label { font-size: 15px; margin: 4px 0 10px; }
+html[data-tpl="mau-29"] #cover-splash .open-card-cta { padding-top: 11px; padding-bottom: 11px; }
+html[data-tpl="mau-29"] #cover-splash.opening .cover-card-shell { transform: translate3d(-50%, 50px, 0); }
