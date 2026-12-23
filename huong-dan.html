@@ -94,15 +94,11 @@
   <div class="sticky"><a class="btn" href="./#mau-thiep">✨ Tạo thiệp ngay</a></div>
 
   <script>
-    // Hiện ảnh bìa trước, bấm mới tải video YouTube (trang mở nhanh hơn)
+    // Nhúng thẳng video YouTube: khách bấm ▶ một lần là phát luôn
     document.querySelectorAll(".vid[data-yt]").forEach(function (box) {
       var id = box.getAttribute("data-yt"), title = box.getAttribute("data-title");
-      box.innerHTML = '<button type="button" aria-label="Phát video: ' + title + '"><img src="https://i.ytimg.com/vi/' + id + '/hqdefault.jpg" alt="" loading="lazy" />' +
-        '<span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></span></button>';
-      box.querySelector("button").addEventListener("click", function () {
-        box.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&playsinline=1&rel=0" title="' + title +
-          '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
-      });
+      box.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?playsinline=1&rel=0" title="' + title +
+        '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>';
     });
   </script>
   <script src="zalo.js" defer></script>
