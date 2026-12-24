@@ -76,6 +76,7 @@ module.exports = async function handler(req, res) {
   if (cd) u.set("cd", cd);
   if (p.date) u.set("ngay", p.date);
   if (p.coverNote) u.set("loi", String(p.coverNote).trim());
+  if (p.nick) u.set("nick", String(p.nick).trim().slice(0, 24));
   // Giữ tham số người gửi thêm vào (vd. ?khach=Anh Ba)
   for (const k of Object.keys(q)) if (k !== "slug" && !u.has(k)) u.set(k, String(q[k]));
   const target = "/thiep-1.html?" + u.toString();
@@ -99,9 +100,18 @@ module.exports = async function handler(req, res) {
   const guest = String(kName || (!p._trialUntil && q.khach) || p.guest || "").trim();
   const note = String(p.coverNote || "Trân trọng kính mời").trim();
   const image = p.ogImage || (/^https?:/.test(p.coverPhoto || "") ? p.coverPhoto : "");
+  // Thiệp tiệc (mẫu 30–44): thôi nôi · sinh nhật · sự kiện
+  const n = parseInt(String(p.templateId || "").replace(/^mau-/, ""), 10);
+  const kind = n >= 30 && n <= 34 ? "tn" : n >= 35 && n <= 39 ? "sn" : n >= 40 && n <= 44 ? "sk" : "";
+  const nm = String(p.groom || "").trim(), nick = String(p.nick || "").trim();
+  const title = kind === "tn" ? `Mừng thôi nôi bé ${nick || cr || nm}`
+    : kind === "sn" ? `Happy Birthday — ${nm}`
+    : kind === "sk" ? `${String(p.evType || "Thư mời").trim()} — ${nm}`
+    : "Wedding Invitation — " + (pair || "Thiệp Cưới");
+  const what = kind === "tn" ? " quý khách đến dự tiệc thôi nôi của bé" : kind === "sn" ? " bạn đến dự tiệc sinh nhật" : kind === "sk" ? " Quý khách đến tham dự" : " quý khách đến dự lễ cưới";
   page(res, target, {
-    title: "Wedding Invitation — " + (pair || "Thiệp Cưới"),
-    desc: [guest ? `${note}: ${guest}` : note + " quý khách đến dự lễ cưới", dateTxt, p.venue].filter(Boolean).join(" · "),
+    title,
+    desc: [guest ? `${note}: ${guest}` : note + what, dateTxt, p.venue].filter(Boolean).join(" · "),
     image,
     jpg: !!p.ogImage,
     url: "https://" + (req.headers && req.headers.host ? req.headers.host : "thiepwedding.com") + "/" + slug
