@@ -819,6 +819,10 @@
     .tw-nav { display: flex; gap: 30px; margin: 0 auto; }
     .tw-nav a { color: #4a3940; text-decoration: none; font-size: 14.5px; font-weight: 500; padding: 6px 0; border-bottom: 2px solid transparent; }
     .tw-nav a:hover { color: var(--w); border-bottom-color: var(--w); }
+    .tw-nav a { white-space: nowrap; }
+    @media (max-width: 1280px) and (min-width: 901px) { .tw-nav { gap: 16px; } .tw-nav a { font-size: 13.5px; } }
+    @media (max-width: 1100px) and (min-width: 901px) { .tw-nav { gap: 13px; } .tw-nav a[href="#top"], .tw-nav a[href="dieu-khoan.html"] { display: none; } }
+    @media (max-width: 1010px) and (min-width: 901px) { .tw-nav { gap: 11px; } .tw-nav a { font-size: 13px; } .tw-nav a[href="#huong-dan"] { display: none; } }
     .tw-actions { display: flex; align-items: center; gap: 10px; }
     .tw-ghost, .acc-btn.tw-ghost { margin: 0; padding: 9px 16px; border-radius: 10px; border: 1.5px solid var(--w); background: #fff; color: var(--w); font-size: 13.5px; font-weight: 600; }
     .tw-cta-top { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 10px; background: var(--w);
@@ -900,6 +904,29 @@
     .la-fb { background: #1877f2; border-color: #1877f2; color: #fff; }
     .la-skip { margin-top: 12px; border: 0; background: none; font: inherit; font-size: 13.5px; color: #8a7a7f; text-decoration: underline; cursor: pointer; padding: 6px; }
     .tw-tpl-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+    .pt-f { display: none !important; }
+    html[data-fk="tn"] .pt-f[data-k~="tn"], html[data-fk="sn"] .pt-f[data-k~="sn"], html[data-fk="sk"] .pt-f[data-k~="sk"] { display: block !important; }
+    html[data-fk="tn"] .wd-f, html[data-fk="sn"] .wd-f, html[data-fk="sk"] .wd-f { display: none !important; }
+    .tw-cat-tabs { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin: -4px auto 20px; }
+    .tw-cat-tab { display: inline-flex; align-items: center; gap: 7px; padding: 10px 18px; border-radius: 999px; border: 1.5px solid rgba(138, 29, 62, .25); background: #fff; color: #6e1531; font: inherit; font-size: 14.5px; font-weight: 600; cursor: pointer; transition: background .2s, color .2s; }
+    .tw-cat-tab .ic { font-size: 16px; line-height: 1; }
+    .tw-cat-tab.on { background: linear-gradient(180deg, #9b2448, #6e1531); color: #fff; border-color: transparent; box-shadow: 0 8px 18px rgba(138, 29, 62, .25); }
+    .tw-tpl-img > img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; display: block; }
+    .tw-cats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 18px 0 4px; }
+    .tw-cat { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 16px 8px 14px; border-radius: 16px; background: #fff; text-decoration: none; color: #3d2a31; box-shadow: 0 8px 22px rgba(110, 21, 49, .08); border: 1px solid rgba(138, 29, 62, .1); transition: transform .2s; }
+    .tw-cat:hover { transform: translateY(-2px); }
+    .tw-cat-ic { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: #f7e3e2; color: #8a1d3e; margin-bottom: 4px; }
+    .tw-cat-ic svg { width: 25px; height: 25px; }
+    .tw-cat b { font-size: 14.5px; font-weight: 700; }
+    .tw-cat small { font-size: 12px; color: #8a7880; text-align: center; line-height: 1.3; }
+    @media (max-width: 640px) {
+      .tw-cats { gap: 7px; }
+      .tw-cat { padding: 12px 4px 10px; border-radius: 14px; }
+      .tw-cat-ic { width: 38px; height: 38px; } .tw-cat-ic svg { width: 21px; height: 21px; }
+      .tw-cat b { font-size: 12.5px; } .tw-cat small { font-size: 10.5px; }
+      .tw-cat-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+      .tw-cat-tab { justify-content: center; padding: 10px 8px; font-size: 13.5px; }
+    }
     .tw-tpl { background: #fffaf9; border-radius: 16px; overflow: hidden; box-shadow: 0 12px 28px rgba(110, 21, 49, .1); display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s; }
     .tw-tpl:hover { transform: translateY(-3px); box-shadow: 0 18px 36px rgba(110, 21, 49, .16); }
     .tw-tpl-img { display: block; position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: var(--blush-2); }
@@ -1271,7 +1298,10 @@
     <a class="brand tw-brand" href="./" aria-label="ThiepWedding — trang chủ"><img class="tw-logo" src="logo-bieu-tuong.webp?v=1" alt="" width="74" height="50" /><img class="tw-logo-chu" src="logo-chu.webp?v=1" alt="ThiepWedding.com" width="136" height="30" /><span id="brand-domain" hidden>thiepwedding.com</span></a>
     <nav class="tw-nav" id="tw-nav" aria-label="Menu">
       <a href="#top" onclick="twMenu(false)">Trang chủ</a>
-      <a href="#mau-thiep" onclick="twMenu(false)">Mẫu thiệp</a>
+      <a href="#mau-thiep" onclick="twMenu(false); return goCat('cuoi');">Thiệp cưới</a>
+      <a href="#thiep-sinh-nhat" onclick="twMenu(false); return goCat('sn');">Sinh nhật</a>
+      <a href="#thiep-su-kien" onclick="twMenu(false); return goCat('sk');">Sự kiện</a>
+      <a href="#thiep-thoi-noi" onclick="twMenu(false); return goCat('tn');">Thôi nôi</a>
       <a href="#price-box" onclick="twMenu(false)">Bảng giá</a>
       <a href="#huong-dan" onclick="twMenu(false)">Hướng dẫn</a>
       <a href="dieu-khoan.html">Điều khoản</a>
@@ -1306,6 +1336,13 @@
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.5"/></svg><b id="tw-stat-price">149k</b><span>Giá chỉ từ</span></div>
       </div>
 
+      <div class="tw-cats" aria-label="Các loại thiệp">
+        <a class="tw-cat" href="#mau-thiep" onclick="return goCat('cuoi')"><span class="tw-cat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M10 5l2-2 2 2-2 2z"/></svg></span><b>Thiệp cưới</b><small>29 mẫu</small></a>
+        <a class="tw-cat" href="#thiep-sinh-nhat" onclick="return goCat('sn')"><span class="tw-cat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h16M5 21v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7"/><path d="M5 16c1.5 1.2 3 1.2 4.5 0s3-1.2 4.5 0 3 1.2 4.5 0"/><path d="M12 12V8M12 5.5c-.8-.8-.8-1.7 0-2.5.8.8.8 1.7 0 2.5z"/></svg></span><b>Sinh nhật</b><small>5 mẫu sang trọng</small></a>
+        <a class="tw-cat" href="#thiep-su-kien" onclick="return goCat('sk')"><span class="tw-cat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l6-16 10 10z"/><path d="M14 4l1-2M18 7l2-1M17 3l-1 2M20 10l2 .5"/></svg></span><b>Sự kiện</b><small>Khai trương, hội nghị…</small></a>
+        <a class="tw-cat" href="#thiep-thoi-noi" onclick="return goCat('tn')"><span class="tw-cat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M9.5 8.5h.01M14.5 8.5h.01M10 11c1.2 1 2.8 1 4 0"/><path d="M7 14l-2 7h14l-2-7"/></svg></span><b>Thôi nôi</b><small>Mừng bé 1 tuổi</small></a>
+      </div>
+
       <div class="tw-feats">
         <div class="tw-feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><b>Tạo nhanh 5 phút</b><span>Dễ dàng, không cần kiến thức thiết kế</span></div>
         <div class="tw-feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg><b>Gửi mọi nơi</b><span>Chia sẻ qua Zalo, Facebook, Messenger…</span></div>
@@ -1317,8 +1354,14 @@
         <img class="tw-sprig l" src="mau/tc-nhanh-l.webp" alt="" aria-hidden="true" />
         <h2>Mẫu thiệp nổi bật</h2>
         <div class="tw-orn" aria-hidden="true"><i></i><svg class="tw-heart" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 20.5C5.3 15.2 2 11.7 2 7.6 2 4.5 4.4 2 7.4 2c1.9 0 3.6 1 4.6 2.6C13 3 14.7 2 16.6 2 19.6 2 22 4.5 22 7.6c0 4.1-3.3 7.6-10 12.9z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><i></i></div>
-        <p>Đa dạng phong cách – Phù hợp với mọi cặp đôi</p>
+        <p id="tw-cat-sub">Đa dạng phong cách – Phù hợp với mọi cặp đôi</p>
         <img class="tw-sprig r" src="mau/tc-nhanh-r.webp" alt="" aria-hidden="true" />
+      </div>
+      <div class="tw-cat-tabs" role="tablist" aria-label="Loại thiệp">
+        <button class="tw-cat-tab on" type="button" role="tab" aria-selected="true" data-cat="cuoi" onclick="setCat('cuoi')"><span class="ic">💍</span>Thiệp cưới</button>
+        <button class="tw-cat-tab" type="button" role="tab" aria-selected="false" data-cat="sn" onclick="setCat('sn')"><span class="ic">🎂</span>Thiệp sinh nhật</button>
+        <button class="tw-cat-tab" type="button" role="tab" aria-selected="false" data-cat="sk" onclick="setCat('sk')"><span class="ic">🎉</span>Thiệp sự kiện</button>
+        <button class="tw-cat-tab" type="button" role="tab" aria-selected="false" data-cat="tn" onclick="setCat('tn')"><span class="ic">🧸</span>Thiệp thôi nôi</button>
       </div>
       <div id="template-cards" class="tw-tpl-grid"></div>
 
@@ -1414,6 +1457,23 @@
           <label>Tên Cô Dâu</label>
           <input id="f-bride" type="text" placeholder="VD: Trần Vũ Hiền" />
         </div>
+        <div class="field pt-f" data-k="tn">
+          <label>Tên ở nhà của bé <span class="opt">(hiện to trên bìa, không bắt buộc)</span></label>
+          <input id="f-nick" type="text" maxlength="24" placeholder="VD: Bin, Na, Mochi" />
+        </div>
+        <div class="field pt-f" data-k="sk">
+          <label>Loại sự kiện <span class="opt">(dòng nhỏ phía trên tên)</span></label>
+          <input id="f-evType" type="text" maxlength="60" list="f-ev-list" placeholder="VD: Lễ Khai Trương" />
+          <datalist id="f-ev-list"><option value="Lễ Khai Trương"></option><option value="Hội nghị khách hàng"></option><option value="Hội thảo"></option><option value="Year End Party"></option><option value="Tiệc tất niên"></option><option value="Gala kỷ niệm thành lập"></option><option value="Đêm tri ân khách hàng"></option><option value="Lễ ra mắt sản phẩm"></option></datalist>
+        </div>
+        <div class="field pt-f" data-k="sn sk">
+          <label id="f-age-lab">Tuổi <span class="opt">(không bắt buộc)</span></label>
+          <input id="f-age" type="text" inputmode="numeric" maxlength="3" placeholder="VD: 30" />
+        </div>
+        <div class="field span-all pt-f" data-k="tn sn sk">
+          <label>Lời mời <span class="opt">(để trống sẽ dùng lời mời có sẵn của mẫu)</span></label>
+          <textarea id="f-ptMsg" rows="3" maxlength="400" style="width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--line, #e3d6d0);font:inherit;font-size:14px;resize:vertical"></textarea>
+        </div>
         <div class="field">
           <label>Ngày cưới</label>
           <input id="f-date" type="date" value="2026-01-03" />
@@ -1426,7 +1486,7 @@
           <label>Giờ đón khách</label>
           <input id="f-welcome" type="text" value="17:30" />
         </div>
-        <div class="field">
+        <div class="field wd-f">
           <label>Ngày âm lịch</label>
           <input id="f-lunar" type="text" placeholder="Tự điền khi chọn ngày cưới" />
         </div>
@@ -1436,7 +1496,7 @@
         </div>
           </div>
         </details>
-        <details class="sec">
+        <details class="sec wd-f">
           <summary><span class="sec-num">2</span><span class="sec-title">Thông tin gia đình hai bên</span><span class="sec-tag ">Tùy chọn</span></summary>
           <div class="sec-body form-grid">
 
@@ -1587,19 +1647,19 @@
           </div>
         </div>
 
-        <div class="field">
+        <div class="field wd-f">
           <label>Ngân hàng (Nhà Gái / Cô Dâu)</label>
           <input id="f-bank-bride" type="text" placeholder="VD: Techcombank" />
         </div>
-        <div class="field">
+        <div class="field wd-f">
           <label>Số tài khoản (Nhà Gái / Cô Dâu)</label>
           <input id="f-acc-bride" type="text" placeholder="VD: 9876543210" />
         </div>
-        <div class="field span-all">
+        <div class="field span-all wd-f">
           <label>Chủ tài khoản (Nhà Gái / Cô Dâu)</label>
           <input id="f-holder-bride" type="text" placeholder="VD: TRAN THAO VY" />
         </div>
-        <div class="field span-all">
+        <div class="field span-all wd-f">
           <div class="photo-upload-card">
             <div class="photo-card-head">
               <span class="photo-card-title">Mã QR Nhận Tiền — Nhà Gái / Cô Dâu</span>
@@ -1650,7 +1710,7 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.97.0"></script>
-  <script src="cloud.js?v=2"></script>
+  <script src="cloud.js?v=3"></script>
   <script src="zalo.js" defer></script>
   <script>
     const TEMPLATE_LIST = [
@@ -1711,13 +1771,46 @@
       { id: "m28", templateId: "mau-28", target: "thiep-1.html", badge: "Mẫu 28 • Mới", title: "Tulip Giấy Thơm",
         desc: "Nền giấy kem, hoa tulip đỏ trắng, lá thư dấu sáp đỏ; ảnh in dán băng keo giấy, câu chuyện tình yêu sửa trực tiếp." },
       { id: "m29", templateId: "mau-29", target: "thiep-1.html", badge: "Mẫu 29 • Mới", title: "Tulip Giấy Rách",
-        desc: "Ảnh cưới tràn màn hình với chữ lồng tên, giấy nhàu, hoa tulip mọc từ mép giấy rách; lịch trình biểu tượng, câu chuyện có mốc thời gian." }
+        desc: "Ảnh cưới tràn màn hình với chữ lồng tên, giấy nhàu, hoa tulip mọc từ mép giấy rách; lịch trình biểu tượng, câu chuyện có mốc thời gian." },
+      { id: "m30", templateId: "mau-30", target: "thiep-1.html", badge: "Mẫu 30 • Thôi Nôi", title: "Thôi Nôi · Mây Hồng",
+        desc: "Mây hồng, vòng hoa quanh ảnh bé, số 1 hoa đung đưa, bướm bay — dịu dàng cho bé gái." },
+      { id: "m31", templateId: "mau-31", target: "thiep-1.html", badge: "Mẫu 31 • Thôi Nôi", title: "Thôi Nôi · Bầu Trời Xanh",
+        desc: "Bầu trời xanh mây trôi, khinh khí cầu, tàu hoả đồ chơi — tươi vui cho bé trai." },
+      { id: "m32", templateId: "mau-32", target: "thiep-1.html", badge: "Mẫu 32 • Thôi Nôi", title: "Thôi Nôi · Vườn Thú Nhỏ",
+        desc: "Vòng lá xanh, hươu cao cổ, sư tử, voi con, thỏ trắng nhún nhảy quanh ảnh bé." },
+      { id: "m33", templateId: "mau-33", target: "thiep-1.html", badge: "Mẫu 33 • Thôi Nôi", title: "Thôi Nôi · Gấu Bông Vàng",
+        desc: "Tông vàng kem ấm áp, gấu bông, hộp quà, số 1 kim tuyến và sao lấp lánh rơi." },
+      { id: "m34", templateId: "mau-34", target: "thiep-1.html", badge: "Mẫu 34 • Thôi Nôi", title: "Thôi Nôi · Đu Quay Kẹo Ngọt",
+        desc: "Dây cờ đung đưa, đu quay ngựa gỗ, bánh kem, bóng bay bay lên — rực rỡ sắc màu." },
+      { id: "m35", templateId: "mau-35", target: "thiep-1.html", badge: "Mẫu 35 • Sinh Nhật", title: "Sinh Nhật · Ngà & Vàng",
+        desc: "Sắc ngà & ánh vàng champagne, khung chỉ mảnh, chữ Happy Birthday thanh lịch, bụi vàng lấp lánh." },
+      { id: "m36", templateId: "mau-36", target: "thiep-1.html", badge: "Mẫu 36 • Sinh Nhật", title: "Sinh Nhật · Đêm Ánh Sao",
+        desc: "Nền xanh đêm ánh sao, viền vàng nhạt — đêm tiệc sang trọng, sao nhấp nháy." },
+      { id: "m37", templateId: "mau-37", target: "thiep-1.html", badge: "Mẫu 37 • Sinh Nhật", title: "Sinh Nhật · Hồng Phấn",
+        desc: "Dịu dàng sắc hồng, hoa hồng nét mảnh ở góc, cánh hoa rơi nhẹ." },
+      { id: "m38", templateId: "mau-38", target: "thiep-1.html", badge: "Mẫu 38 • Sinh Nhật", title: "Sinh Nhật · Xanh Ngọc",
+        desc: "Ngọc lục bảo nhã nhặn, viền vàng đồng, hạt vàng lấp lánh." },
+      { id: "m39", templateId: "mau-39", target: "thiep-1.html", badge: "Mẫu 39 • Sinh Nhật", title: "Sinh Nhật · Ngọc Trai",
+        desc: "Ngọc trai & champagne, chuỗi ngọc trai, hạt ngọc bay lên mềm mại." },
+      { id: "m40", templateId: "mau-40", target: "thiep-1.html", badge: "Mẫu 40 • Sự Kiện", title: "Sự Kiện · Khai Trương",
+        desc: "Đỏ ruy băng cắt băng khai trương, chữ vàng kim, pháo giấy vàng — dành cho lễ khai trương." },
+      { id: "m41", templateId: "mau-41", target: "thiep-1.html", badge: "Mẫu 41 • Sự Kiện", title: "Sự Kiện · Hội Nghị",
+        desc: "Xanh navy chuyên nghiệp, đường nét hình học — dành cho hội nghị, hội thảo, sự kiện doanh nghiệp." },
+      { id: "m42", templateId: "mau-42", target: "thiep-1.html", badge: "Mẫu 42 • Sự Kiện", title: "Sự Kiện · Year End Party",
+        desc: "Đen bạc lấp lánh, quả cầu disco, đèn sân khấu — dành cho tiệc tất niên, Year End Party." },
+      { id: "m43", templateId: "mau-43", target: "thiep-1.html", badge: "Mẫu 43 • Sự Kiện", title: "Sự Kiện · Gala Kỷ Niệm",
+        desc: "Ngà vàng Art Deco, số năm kỷ niệm mạ vàng — dành cho gala, kỷ niệm thành lập." },
+      { id: "m44", templateId: "mau-44", target: "thiep-1.html", badge: "Mẫu 44 • Sự Kiện", title: "Sự Kiện · Tri Ân Khách Hàng",
+        desc: "Cực quang tím xanh, khung kính mờ hiện đại — dành cho đêm tri ân, ra mắt sản phẩm." }
     ];
 
     const MUSIC_LIBRARY = [
       { id: "50-nam", title: "50 Năm Về Sau", file: "nhac/50%20na%CC%86m%20ve%CC%82%CC%80%20sau.mp3", old: "50Namvesau.MP3" },
       { id: "em-dong-y", title: "Em Đồng Ý", file: "nhac/Em%20%C4%90o%CC%82%CC%80ng%20Y%CC%81%20(I%20Do).mp3", old: "Emdongy.MP3" },
       { id: "mot-doi", title: "Một Đời", file: "nhac/Mo%CC%A3%CC%82t%20%C4%90o%CC%9B%CC%80i.mp3", old: "Motdoi.MP3" },
+      { id: "n-sinh-nhat-piano", title: "Chúc Mừng Sinh Nhật (Piano)", file: "nhac/sinh-nhat-piano.mp3" },
+      { id: "n-thoi-noi-hop-nhac", title: "Hộp Nhạc Ru Bé", file: "nhac/thoi-noi-hop-nhac.mp3" },
+      { id: "n-da-tiec-sang-trong", title: "Dạ Tiệc Sang Trọng", file: "nhac/da-tiec-sang-trong.mp3" },
       { id: "none", title: "Không bật nhạc nền", file: "" }
     ];
 
@@ -1756,6 +1849,78 @@
       { t: "19:00", n: "Cắt bánh & nâng ly" },
       { t: "20:30", n: "Kết thúc tiệc" }
     ];
+
+    // ===== Form tạo thiệp theo loại: cưới / thôi nôi / sinh nhật / sự kiện =====
+    const PT_SCHEDULE = {
+      tn: [{ t: "17:30", n: "Đón khách" }, { t: "18:00", n: "Khai tiệc" }, { t: "18:30", n: "Bé thổi nến & cắt bánh" }, { t: "19:00", n: "Chụp ảnh lưu niệm cùng bé" }],
+      sn: [{ t: "18:30", n: "Đón khách & tiệc nhẹ" }, { t: "19:00", n: "Khai tiệc" }, { t: "19:30", n: "Cắt bánh & nâng ly" }, { t: "20:00", n: "Âm nhạc & giao lưu" }],
+      sk: [{ t: "08:00", n: "Đón khách" }, { t: "08:30", n: "Khai mạc" }, { t: "09:00", n: "Chương trình chính" }, { t: "11:00", n: "Tiệc chiêu đãi" }]
+    };
+    const PT_TIME = { cuoi: ["18:00", "17:30"], tn: ["18:00", "17:30"], sn: ["19:00", "18:30"], sk: ["08:30", "08:00"] };
+    const PT_EV = { "mau-40": "Lễ Khai Trương", "mau-41": "Hội nghị khách hàng", "mau-42": "Year End Party", "mau-43": "Gala kỷ niệm thành lập", "mau-44": "Đêm tri ân khách hàng" };
+    const FORM_TXT = {
+      "#f-groom": { tn: "Tên của bé", sn: "Tên người mừng sinh nhật", sk: "Tên sự kiện / chủ đề" },
+      "#f-bride": { tn: "Bố mẹ bé (người mời)", sn: "Người mời (thường là chính bạn)", sk: "Đơn vị tổ chức" },
+      "#f-date": { tn: "Ngày tổ chức", sn: "Ngày tổ chức", sk: "Ngày tổ chức" },
+      "#f-time": { tn: "Giờ khai tiệc", sn: "Giờ khai tiệc", sk: "Giờ khai mạc" },
+      "#f-venue": { tn: "Địa chỉ tổ chức", sn: "Địa chỉ tổ chức", sk: "Địa chỉ tổ chức" },
+      "#f-bank-groom": { tn: "Ngân hàng", sn: "Ngân hàng", sk: "Ngân hàng" },
+      "#f-acc-groom": { tn: "Số tài khoản", sn: "Số tài khoản", sk: "Số tài khoản" },
+      "#f-holder-groom": { tn: "Chủ tài khoản", sn: "Chủ tài khoản", sk: "Chủ tài khoản" }
+    };
+    const FORM_PH = {
+      "#f-groom": { tn: "VD: Nguyễn Minh Khang", sn: "VD: Lê Ngọc Anh", sk: "VD: Ánh Dương Showroom" },
+      "#f-bride": { tn: "VD: Anh Tuấn & Chị Lan", sn: "VD: Ngọc Anh", sk: "VD: Công ty TNHH Ánh Dương" }
+    };
+    const SEC_TXT = {   // tiêu đề mục theo thứ tự
+      0: { tn: "Thông tin bé & chữ trên bìa thiệp", sn: "Người mừng sinh nhật & chữ trên bìa thiệp", sk: "Thông tin sự kiện & chữ trên bìa thiệp" },
+      3: { tn: "Chương trình buổi tiệc", sn: "Chương trình buổi tiệc", sk: "Chương trình sự kiện" },
+      4: { tn: "Ảnh bìa của bé & Album 10 ảnh", sn: "Ảnh bìa & Album 10 ảnh", sk: "Ảnh bìa (ảnh sự kiện / thương hiệu) & Album 10 ảnh" },
+      6: { tn: "Số tài khoản & Mã QR nhận quà mừng", sn: "Số tài khoản & Mã QR nhận quà mừng", sk: "Số tài khoản & Mã QR (không bắt buộc)" }
+    };
+    let formKind = "cuoi";
+    function setFormKind(tplId) {
+      const k = TW.kindOf(tplId), prev = formKind;
+      formKind = k;
+      document.documentElement.setAttribute("data-fk", k);
+      const setTxt = (el, txt) => {
+        if (!el) return;
+        const tn = [...el.childNodes].find((n) => n.nodeType === 3 && n.textContent.trim());
+        if (!tn) return;
+        if (!("orig" in el.dataset)) el.dataset.orig = tn.textContent;
+        tn.textContent = k === "cuoi" ? el.dataset.orig : txt;
+      };
+      Object.keys(FORM_TXT).forEach((sel) => { const inp = document.querySelector(sel); setTxt(inp && inp.closest(".field") && inp.closest(".field").querySelector("label"), FORM_TXT[sel][k]); });
+      Object.keys(FORM_PH).forEach((sel) => {
+        const inp = document.querySelector(sel); if (!inp) return;
+        if (!("ph" in inp.dataset)) inp.dataset.ph = inp.placeholder;
+        inp.placeholder = k === "cuoi" ? inp.dataset.ph : FORM_PH[sel][k];
+      });
+      const secs = document.querySelectorAll("#editor-view .form-sections > details.sec .sec-title");
+      Object.keys(SEC_TXT).forEach((i) => setTxt(secs[i], SEC_TXT[i][k]));
+      const TXT_SWAP = {
+        "A. Ảnh chung cô dâu chú rể (Ảnh bìa Polaroid đầu trang)": "A. Ảnh bìa (hiện ở bìa & đầu thiệp)",
+        "B. Album ảnh cưới (Tối đa 10 ảnh)": "B. Album ảnh (Tối đa 10 ảnh)",
+        "Mã QR Nhận Tiền — Nhà Trai / Chú Rể": "Mã QR nhận tiền"
+      };
+      document.querySelectorAll("#editor-view .photo-card-title").forEach((el) => {
+        if (!("orig" in el.dataset)) el.dataset.orig = el.textContent;
+        el.textContent = k !== "cuoi" && TXT_SWAP[el.dataset.orig] ? TXT_SWAP[el.dataset.orig] : el.dataset.orig;
+      });
+      const cd = document.querySelector("#f-cover-photo") && document.querySelector("#f-cover-photo").parentElement.querySelector(".photo-card-desc");
+      if (cd) { if (!("orig" in cd.dataset)) cd.dataset.orig = cd.innerHTML; cd.innerHTML = k === "cuoi" ? cd.dataset.orig : (k === "tn" ? "Chọn 1 ảnh đẹp nhất của bé — ảnh hiện ở bìa và đầu thiệp." : k === "sn" ? "Chọn 1 ảnh đẹp của người mừng sinh nhật — ảnh hiện ở đầu thiệp." : "Chọn 1 ảnh sự kiện, cửa hàng hoặc logo thương hiệu — ảnh hiện ở bìa và đầu thư mời."); }
+      const ag = document.getElementById("f-age-lab"); if (ag) ag.firstChild.textContent = k === "sk" ? "Kỷ niệm bao nhiêu năm " : "Tuổi ";
+      const ev = document.getElementById("f-evType"); if (ev && k === "sk" && (!ev.value.trim() || Object.values(PT_EV).includes(ev.value.trim()))) ev.value = PT_EV[tplId] || "";
+      // Lịch trình & giờ mặc định theo loại (chỉ khi khách chưa tự sửa)
+      const isDef = (list, ref) => JSON.stringify(list.map((x) => [x.t, x.n])) === JSON.stringify(ref.map((x) => [x.t, x.n]));
+      const prevDef = prev === "cuoi" ? DEFAULT_SCHEDULE : PT_SCHEDULE[prev];
+      if (prev !== k && isDef(scheduleItems, prevDef)) scheduleItems = (k === "cuoi" ? DEFAULT_SCHEDULE : PT_SCHEDULE[k]).map((x) => ({ ...x }));
+      const ft = document.getElementById("f-time"), fw = document.getElementById("f-welcome");
+      if (prev !== k && ft && fw && ft.value === PT_TIME[prev][0] && fw.value === PT_TIME[prev][1]) { ft.value = PT_TIME[k][0]; fw.value = PT_TIME[k][1]; }
+      if (k !== "cuoi") { const l = document.getElementById("f-lunar"); if (l) l.value = ""; }
+      const MUS = { cuoi: "50-nam", tn: "n-thoi-noi-hop-nhac", sn: "n-sinh-nhat-piano", sk: "n-da-tiec-sang-trong" };
+      if (prev !== k && selectedMusicId === MUS[prev]) { selectedMusicId = MUS[k]; try { renderMusicPicker(); } catch (_) {} }
+    }
 
     const MAX_ALBUM = 10;
     const DB_NAME = "WeddingCardDB";
@@ -1940,7 +2105,7 @@
       }).catch(() => {});
       renderReviews();
       const sp = document.getElementById("tw-stat-price");
-      if (sp && P && P.le) sp.textContent = Math.round(P.le.price / 1000) + "k";
+      if (sp && P && P.le) sp.textContent = Math.round(Math.min(P.le.price, (C.PARTY_PLAN && C.PARTY_PLAN.price) || P.le.price) / 1000) + "k";
       // Thay link "Xem mẫu" bằng thiệp thật admin đã chọn (nếu có)
       if (TW.getShowcase) TW.getShowcase().then((m) => {
         SHOWCASE = m || {};
@@ -2041,10 +2206,35 @@
     // Lưới mẫu hiện ảnh tĩnh cho nhẹ máy; thiệp chạy thật nằm trong khu "Xem mẫu thiệp" (đã dựng sẵn)
     window.__noLive = true;
     const TPL_SHORT = { "mau-1": "Thanh Lịch", "mau-2": "Truyền Thống", "mau-3": "Tự Nhiên", "mau-4": "Lãng Mạn", "mau-5": "Tối Giản",
-      "mau-6": "Art Deco", "mau-7": "Thư Tay", "mau-8": "Oải Hương", "mau-9": "Biển Xanh", "mau-10": "Đen Vàng", "mau-11": "Ngọc Lục Bảo", "mau-12": "Ruy Băng Lụa", "mau-13": "Mẫu Đơn", "mau-14": "Ngọc Trai", "mau-15": "Sen Vàng", "mau-16": "Long Phụng", "mau-17": "Hồng Nhung", "mau-18": "Thiên Nga", "mau-19": "Thủy Mặc", "mau-20": "Pha Lê", "mau-21": "Rococo", "mau-22": "Rừng Xanh", "mau-23": "Tạp Chí", "mau-24": "Giờ Vàng", "mau-25": "Navy Vàng", "mau-26": "Phim Hồng", "mau-27": "Vườn Hồng", "mau-28": "Tulip Giấy", "mau-29": "Giấy Rách" };
+      "mau-6": "Art Deco", "mau-7": "Thư Tay", "mau-8": "Oải Hương", "mau-9": "Biển Xanh", "mau-10": "Đen Vàng", "mau-11": "Ngọc Lục Bảo", "mau-12": "Ruy Băng Lụa", "mau-13": "Mẫu Đơn", "mau-14": "Ngọc Trai", "mau-15": "Sen Vàng", "mau-16": "Long Phụng", "mau-17": "Hồng Nhung", "mau-18": "Thiên Nga", "mau-19": "Thủy Mặc", "mau-20": "Pha Lê", "mau-21": "Rococo", "mau-22": "Rừng Xanh", "mau-23": "Tạp Chí", "mau-24": "Giờ Vàng", "mau-25": "Navy Vàng", "mau-26": "Phim Hồng", "mau-27": "Vườn Hồng", "mau-28": "Tulip Giấy", "mau-29": "Giấy Rách",
+      "mau-30": "Mây Hồng", "mau-31": "Bầu Trời Xanh", "mau-32": "Vườn Thú Nhỏ", "mau-33": "Gấu Bông Vàng", "mau-34": "Đu Quay Kẹo Ngọt",
+      "mau-35": "Ngà & Vàng", "mau-36": "Đêm Ánh Sao", "mau-37": "Hồng Phấn", "mau-38": "Xanh Ngọc", "mau-39": "Ngọc Trai",
+      "mau-40": "Khai Trương", "mau-41": "Hội Nghị", "mau-42": "Year End Party", "mau-43": "Gala Kỷ Niệm", "mau-44": "Tri Ân Khách Hàng" };
     const TPL_ORDER = ["mau-22", "mau-23", "mau-24", "mau-25", "mau-26", "mau-27", "mau-28", "mau-29", "mau-16", "mau-17", "mau-20", "mau-2", "mau-11", "mau-1", "mau-21", "mau-13", "mau-4", "mau-18", "mau-15", "mau-3", "mau-19", "mau-14", "mau-5", "mau-12", "mau-10", "mau-6", "mau-8", "mau-7", "mau-9"];
     // Mẫu chưa có ảnh chụp sẵn: vẽ bìa thu nhỏ bằng HTML (dùng đúng phông chữ của mẫu)
-    const TPL_HAS_IMG = {};   // tất cả ô mẫu vẽ bằng HTML (đúng tên mẫu Mạnh Hùng & Vũ Hiền)
+    const TPL_HAS_IMG = {};   // tất cả ô mẫu cưới vẽ bằng HTML (đúng tên mẫu Mạnh Hùng & Vũ Hiền)
+    for (let n = 30; n <= 44; n++) TPL_HAS_IMG["mau-" + n] = true;   // thiệp tiệc: ảnh chụp bìa thật
+    // ===== Danh mục: Thiệp cưới · Sinh nhật · Sự kiện · Thôi nôi =====
+    const CATS = [
+      { k: "cuoi", label: "Thiệp cưới", hash: "thiep-cuoi", sub: "Đa dạng phong cách – Phù hợp với mọi cặp đôi" },
+      { k: "sn", label: "Thiệp sinh nhật", hash: "thiep-sinh-nhat", sub: "Sang trọng, tinh tế – Happy Birthday thật đáng nhớ" },
+      { k: "sk", label: "Thiệp sự kiện", hash: "thiep-su-kien", sub: "Khai trương, hội nghị, Year End Party, gala, tri ân khách hàng" },
+      { k: "tn", label: "Thiệp thôi nôi", hash: "thiep-thoi-noi", sub: "Đáng yêu, rực rỡ – Mừng bé tròn 1 tuổi" }
+    ];
+    let curCat = "cuoi";
+    const catOf = (tpl) => TW.kindOf(tpl.templateId);
+    function setCat(k, scroll) {
+      if (!CATS.some((c) => c.k === k)) k = "cuoi";
+      curCat = k; window.__twCat = k;
+      document.querySelectorAll(".tw-cat-tab").forEach((b) => { const on = b.dataset.cat === k; b.classList.toggle("on", on); b.setAttribute("aria-selected", on ? "true" : "false"); });
+      const c = CATS.find((x) => x.k === k);
+      const sub = document.getElementById("tw-cat-sub"); if (sub) sub.textContent = c.sub;
+      renderTemplateCards();
+      if (window.twvReset) window.twvReset();
+      if (scroll) { const h = document.getElementById("mau-thiep"); if (h) h.scrollIntoView({ behavior: "smooth", block: "start" }); }
+      try { history.replaceState(null, "", location.pathname + location.search + (k === "cuoi" ? "" : "#" + c.hash)); } catch (_) {}
+    }
+    window.goCat = function (k) { setCat(k, true); return false; };
     function tplThumb(tpl) {
       if (TPL_HAS_IMG[tpl.templateId]) return `<img src="mau/tc-${TW.esc(tpl.templateId)}.webp" alt="Mẫu thiệp ${TW.esc(tpl.title)}" loading="lazy" width="360" height="600" />`;
       return `<div class="mini mini-${TW.esc(tpl.templateId)}" role="img" aria-label="Mẫu thiệp ${TW.esc(tpl.title)}"><span class="mb mb1"></span>
@@ -2052,7 +2242,7 @@
     }
     function renderTemplateCards() {
       const box = document.getElementById("template-cards");
-      const order = TEMPLATE_LIST.map((tpl, idx) => ({ tpl, idx }))
+      const order = TEMPLATE_LIST.map((tpl, idx) => ({ tpl, idx })).filter(({ tpl }) => catOf(tpl) === curCat)
         .sort((a, b) => (TPL_ORDER.indexOf(a.tpl.templateId) + 99) % 99 - (TPL_ORDER.indexOf(b.tpl.templateId) + 99) % 99);
       box.innerHTML = order.map(({ tpl, idx }) => `
         <article class="tw-tpl">
@@ -2307,6 +2497,7 @@
     function openEditorFor(idx) {
       maybeAskLogin(idx);
       activeTpl = TEMPLATE_LIST[idx] || TEMPLATE_LIST[0];
+      setFormKind(activeTpl.templateId);
       document.getElementById("active-badge").textContent = activeTpl.badge;
       document.getElementById("active-heading").textContent = `Nhập thông tin & tải ảnh — ${activeTpl.title}`;
       document.getElementById("showcase-view").classList.add("hidden");
@@ -2559,10 +2750,11 @@
         return setStatus("Vui lòng tích đồng ý Điều khoản & Chính sách dữ liệu trước khi tạo thiệp.");
       }
       if (!document.getElementById("f-groom").value.trim() || !document.getElementById("f-bride").value.trim()) {
-        return setStatus("Vui lòng nhập tên chú rể và cô dâu.");
+        return setStatus(formKind === "tn" ? "Vui lòng nhập tên của bé và tên bố mẹ bé." : formKind === "sn" ? "Vui lòng nhập tên người mừng sinh nhật và người mời."
+          : formKind === "sk" ? "Vui lòng nhập tên sự kiện và đơn vị tổ chức." : "Vui lòng nhập tên chú rể và cô dâu.");
       }
       if (TW.badName && (TW.badName(document.getElementById("f-groom").value) || TW.badName(document.getElementById("f-bride").value))) {
-        return setStatus(TW.BAD_NAMES_MSG);
+        return setStatus(formKind === "cuoi" ? TW.BAD_NAMES_MSG : "Vui lòng nhập đúng tên thật (không dùng chữ mẫu như \"Tên\", \"Test\"...).");
       }
       if (!coverPhotoData) {
         // Bắt buộc tải ảnh chung (ảnh bìa) — tránh thiệp hiện ảnh mẫu của người khác
@@ -2572,7 +2764,7 @@
         const pill = document.getElementById("cover-status-pill");
         if (pill) { pill.textContent = "⚠ Chưa chọn ảnh — bắt buộc"; pill.style.background = "#fde2e2"; pill.style.color = "#b42318"; }
         if (inp) (inp.closest(".photo-upload-card") || inp.parentElement || inp).scrollIntoView({ behavior: "smooth", block: "center" });
-        return setStatus("Vui lòng tải lên ảnh chung (ảnh bìa) của cô dâu chú rể ở mục 5 trước khi tạo thiệp.");
+        return setStatus(formKind === "cuoi" ? "Vui lòng tải lên ảnh chung (ảnh bìa) của cô dâu chú rể ở mục 5 trước khi tạo thiệp." : "Vui lòng tải lên ảnh bìa ở mục 5 trước khi tạo thiệp.");
       }
       if (btn) btn.disabled = true;
       showCreateProgress();
@@ -2596,7 +2788,7 @@
         .filter((row) => (row.t || "").trim() || (row.n || "").trim())
         .map((row) => ({
           t: (row.t || "").trim() || "18:00",
-          n: (row.n || "").trim() || "Chương trình tiệc cưới"
+          n: (row.n || "").trim() || (formKind === "cuoi" ? "Chương trình tiệc cưới" : "Chương trình")
         }))
         .filter((row) => row.n);
 
@@ -2614,16 +2806,20 @@
         date: document.getElementById("f-date").value,
         time: document.getElementById("f-time").value.trim(),
         welcomeTime: document.getElementById("f-welcome").value.trim(),
-        lunar: document.getElementById("f-lunar").value.trim(),
-        parentGroom: composeParent("groom"),
-        parentBride: composeParent("bride"),
+        lunar: formKind === "cuoi" ? document.getElementById("f-lunar").value.trim() : "",
+        nick: formKind === "tn" ? document.getElementById("f-nick").value.trim() : "",
+        evType: formKind === "sk" ? document.getElementById("f-evType").value.trim() : "",
+        age: formKind === "sn" || formKind === "sk" ? document.getElementById("f-age").value.replace(/[^\d]/g, "").slice(0, 3) : formKind === "tn" ? "1" : "",
+        ptMsg: formKind !== "cuoi" ? document.getElementById("f-ptMsg").value.trim() : "",
+        parentGroom: formKind === "cuoi" ? composeParent("groom") : "",
+        parentBride: formKind === "cuoi" ? composeParent("bride") : "",
         dadGroom: document.getElementById("f-dad-groom").value.trim(),
         momGroom: document.getElementById("f-mom-groom").value.trim(),
         addrGroom: document.getElementById("f-addr-groom").value.trim(),
         dadBride: document.getElementById("f-dad-bride").value.trim(),
         momBride: document.getElementById("f-mom-bride").value.trim(),
         addrBride: document.getElementById("f-addr-bride").value.trim(),
-        schedule: cleanSchedule.length ? cleanSchedule : DEFAULT_SCHEDULE,
+        schedule: cleanSchedule.length ? cleanSchedule : (formKind === "cuoi" ? DEFAULT_SCHEDULE : PT_SCHEDULE[formKind]),
         venue: document.getElementById("f-venue").value.trim(),
         map: document.getElementById("f-map").value.trim(),
         mapPin: (mapResolvedFor === document.getElementById("f-map").value.trim()) ? mapResolved : null,
@@ -2686,6 +2882,10 @@
     }
 
     renderTemplateCards();
+    (function () {
+      const c = CATS.find((x) => x.hash === location.hash.slice(1));
+      if (c && c.k !== "cuoi") setTimeout(() => setCat(c.k, true), 60);
+    })();
   </script>
   <script>
     // Chọn ngày cưới → tự điền ngày âm lịch (vẫn sửa tay được)
@@ -2778,7 +2978,8 @@
       let list = [], cur = 0, P = { w: 300, h: 520 }, slots = [], built = false;
       let autoT = 0, lastTouch = 0, dragX = null, dragDx = 0, dragT0 = 0, busy = false, isOpen = false;
       function buildList() {
-        list = TEMPLATE_LIST.map((tpl, idx) => ({ tpl, idx }))
+        const cat = window.__twCat || "cuoi";
+        list = TEMPLATE_LIST.map((tpl, idx) => ({ tpl, idx })).filter(({ tpl }) => TW.kindOf(tpl.templateId) === cat)
           .sort((a, b) => (TPL_ORDER.indexOf(a.tpl.templateId) + 99) % 99 - (TPL_ORDER.indexOf(b.tpl.templateId) + 99) % 99);
       }
       const mod = (i) => ((i % list.length) + list.length) % list.length;
@@ -2889,6 +3090,12 @@
       const idle = window.requestIdleCallback || ((f) => setTimeout(f, 1));
       window.addEventListener("load", () => setTimeout(() => idle(preload, { timeout: 2500 }), 1200));
       const n0 = (i) => mod(Number(i) || 0);
+      // Đổi danh mục (cưới / sinh nhật / sự kiện / thôi nôi) → danh sách xem mẫu theo danh mục đó
+      window.twvReset = function () {
+        if (!built) return;
+        buildList(); cur = 0;
+        if (!isOpen) { slots.forEach((S, k) => { S.pos = k - 1; }); refresh(0); }
+      };
       window.twvOpen = function (i) {
         build();
         if (!list.length) return;

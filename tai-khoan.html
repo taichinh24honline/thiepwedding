@@ -201,7 +201,7 @@
   <div id="toast" class="toast"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="cloud.js?v=2"></script>
+  <script src="cloud.js?v=3"></script>
   <script src="zalo.js" defer></script>
   <script>
     const esc = TW.esc, f = TW.fmtVnd, P = TW.CONFIG.PLANS;
@@ -260,9 +260,12 @@
         const days = c.expires_at ? Math.ceil((new Date(c.expires_at) - Date.now()) / 864e5) : null;
         const badge = !paid ? `<span class="badge draft">Bản nháp</span>`
           : days !== null && days <= 14 ? `<span class="badge soon">Còn ${Math.max(days, 0)} ngày</span>` : `<span class="badge">Đang hoạt động</span>`;
-        const store = !paid ? "" : (P[c.plan] || P.le).name + " · " + (c.expires_at ? `hiện đến ${fmtDate(c.expires_at)}` : "lưu vĩnh viễn");
-        return `<div class="card item"><div class="item-top"><div><div class="item-name">${esc(shortPair(c.groom))} &amp; ${esc(shortPair(c.bride))}</div>`
-          + `<div class="item-sub">${c.date ? "Cưới " + esc(c.date.split("-").reverse().join("/")) : ""}${store ? " · " + esc(store) : ""}</div></div>${badge}</div>`
+        const kd = TW.kindOf ? TW.kindOf(c.tpl) : "cuoi", party = kd !== "cuoi";
+        const store = !paid ? "" : (party && TW.CONFIG.PARTY_PLAN ? TW.CONFIG.PARTY_PLAN : P[c.plan] || P.le).name + " · " + (c.expires_at ? `hiện đến ${fmtDate(c.expires_at)}` : "lưu vĩnh viễn");
+        const nm = kd === "tn" ? `🧸 Thôi nôi bé ${esc(c.nick || shortPair(c.groom))}` : kd === "sn" ? `🎂 Sinh nhật ${esc(c.groom || "")}` : kd === "sk" ? `🎉 ${esc(c.groom || "")}`
+          : `${esc(shortPair(c.groom))} &amp; ${esc(shortPair(c.bride))}`;
+        return `<div class="card item"><div class="item-top"><div><div class="item-name">${nm}</div>`
+          + `<div class="item-sub">${c.date ? (party ? "Ngày " : "Cưới ") + esc(c.date.split("-").reverse().join("/")) : ""}${store ? " · " + esc(store) : ""}</div></div>${badge}</div>`
           + `<div class="item-actions"><a class="btn btn-sm" href="${esc(editLink(c))}">✏️ ${paid ? "Sửa thiệp" : "Tiếp tục sửa"}</a>`
           + (c.edit_key ? `<button class="btn btn-sm" type="button" onclick="openGl('${esc(c.id)}')">👥 Link khách mời</button>` : "")
           + (paid ? `<button class="btn btn-sm" type="button" data-link="${esc(guestLink(c))}" onclick="shareLink(this.dataset.link)">📤 Gửi thiệp</button>`

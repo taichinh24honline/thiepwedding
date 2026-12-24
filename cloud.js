@@ -34,6 +34,11 @@
       studio: { name: "Gói Studio (cũ)", price: 399000, store: "Lưu trữ 1 năm", cards: "Gói cũ", perks: [], hidden: true }
     },
     PLAN_ORDER: ["le", "caocap", "vip"],
+    // Thiệp tiệc (thôi nôi · sinh nhật · sự kiện — mẫu 30–44): 1 gói, giá riêng
+    PARTY_PLAN: { name: "Gói Thiệp Tiệc", price: 99000, list: 149000, store: "Hiện 1 năm",
+                  cards: "1 thiệp · hiện 1 năm",
+                  perks: ["1 thiệp thôi nôi / sinh nhật / sự kiện, hiện 1 năm", "Không giới hạn khách mời (link riêng từng người)",
+                          "Nhạc, hiệu ứng, bản đồ, album 10 ảnh", "Xác nhận tham dự, sổ lưu bút, xuất danh sách Excel"] },
     ALBUM_MAX: { le: 10, studio: 10, caocap: 30, vip: 60, draft: 60 },
 
     // Tài khoản NHẬN TIỀN của bạn (khách chuyển khoản vào đây)
@@ -332,6 +337,11 @@
     // Giữ cả chữ Trung / Hàn / Nhật / Thái…; chỉ bỏ dấu tiếng Việt, khoảng trắng và dấu câu (giống máy chủ)
     return String(t || "").toLowerCase().replace(/[đ]/g, "d").replace(/[œ]/g, "o").replace(/[æ]/g, "a").normalize("NFD").replace(/[\u0300-\u036f]/g, "").normalize("NFC")
       .replace(/[\s!-\/:-@\[-`{-~·•…–—‘’“”。，、・！？（）《》「」]/g, "");
+  }
+  // Loại thiệp theo mã mẫu: cuoi | tn (thôi nôi 30–34) | sn (sinh nhật 35–39) | sk (sự kiện 40–44)
+  function kindOf(id) {
+    const n = parseInt(String(id || "").replace(/^mau-/, ""), 10);
+    return n >= 30 && n <= 34 ? "tn" : n >= 35 && n <= 39 ? "sn" : n >= 40 && n <= 44 ? "sk" : "cuoi";
   }
   function badName(t) {
     const n = normName(t);
@@ -763,6 +773,6 @@
     siteBase,
     parseMapLink, isShortMapLink,
     countImages, deviceId, shortLink, slugBase, CONFIG, esc, safeSrc, newId, newKey, orderCode, getKey, setKey, withTimeout,
-    authProviders, authUser, authLabel, signInWith, sendLoginCode, verifyLoginCode, signOut, syncAuthAccount, attachCardToAccount, normPhone, uploadMusic, setCardSlug, cardOffer, publishTrial, guestList, guestAdd, guestDelete, getGuest, lunarText: LUNAR, normName, badName, sameCouple, NAMES_LOCKED_MSG, BAD_NAMES_MSG, saveCard, loadPublic, loadForEditor, submitRsvp, listRsvps, listWishes, hideWish, getShowcase, paymentQrUrl, paymentConfigured, zaloConfigured, cardStatus
+    authProviders, authUser, authLabel, signInWith, sendLoginCode, verifyLoginCode, signOut, syncAuthAccount, attachCardToAccount, normPhone, uploadMusic, setCardSlug, cardOffer, publishTrial, guestList, guestAdd, guestDelete, getGuest, lunarText: LUNAR, normName, badName, kindOf, sameCouple, NAMES_LOCKED_MSG, BAD_NAMES_MSG, saveCard, loadPublic, loadForEditor, submitRsvp, listRsvps, listWishes, hideWish, getShowcase, paymentQrUrl, paymentConfigured, zaloConfigured, cardStatus
   };
 })();

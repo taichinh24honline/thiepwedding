@@ -9,14 +9,19 @@
   <script>
     // Chọn mẫu thiệp NGAY khi mở (trước khi vẽ trang): nhớ trên máy → tham số ?mau= → mặc định
     (function () {
-      var q = new URLSearchParams(location.search), id = (q.get("id") || "").trim(), ok = /^mau-([1-9]|1[0-9]|2[0-9])$/, t = "";
+      var q = new URLSearchParams(location.search), id = (q.get("id") || "").trim(), ok = /^mau-([1-9]|[1-3][0-9]|4[0-4])$/, t = "";
       try { t = localStorage.getItem("tw_tpl_" + id) || ""; } catch (e) {}
       var m = (q.get("mau") || "").trim();
       if (!id || q.get("demo") === "1" || !ok.test(t)) t = ok.test(m) ? m : t;
       document.documentElement.setAttribute("data-tpl", ok.test(t) ? t : "mau-1");
+      var n = parseInt(String(document.documentElement.getAttribute("data-tpl")).slice(4), 10);
+      var kd = n >= 30 && n <= 34 ? "tn" : n >= 35 && n <= 39 ? "sn" : n >= 40 && n <= 44 ? "sk" : "cuoi";
+      document.documentElement.setAttribute("data-kind", kd);
+      if (kd !== "cuoi") document.documentElement.classList.add("pt");
       if (q.get("thumb") === "1") document.documentElement.classList.add("thumb");
     })();
   </script>
+  <script src="thiep-tiec.js?v=1"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
@@ -1597,6 +1602,7 @@
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
   <link rel="stylesheet" href="mau-moi.css?v=110" />
+  <link rel="stylesheet" href="thiep-tiec.css?v=1" />
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -1799,6 +1805,29 @@
       <button class="hp-open-btn" type="button" onclick="openWeddingCard()"><span>Mở Thiệp</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <i class="hp-chev" aria-hidden="true"></i>
     </div>
+    <!-- ===== THIỆP TIỆC (thôi nôi · sinh nhật · sự kiện): bìa riêng ===== -->
+    <div class="pt-cover" aria-hidden="true">
+      <div class="pt-cv-fx"></div>
+      <div class="pt-cv-deco"></div>
+      <div class="pt-cv-card">
+        <div class="pt-cv-kick"><span id="pt-cv-kick">Thiệp mời</span></div>
+        <div id="pt-cv-tag" class="pt-cv-tag"></div>
+        <div id="pt-cv-num" class="pt-cv-num"></div>
+        <div class="pt-cv-photo" onclick="openWeddingCard()"><div class="pt-cv-ph splash-photo-pt"></div></div>
+        <div id="pt-cv-title" class="pt-cv-title"></div>
+        <div id="pt-cv-name" class="pt-cv-name"></div>
+        <div id="pt-cv-sub" class="pt-cv-sub"></div>
+        <div class="pt-cv-rule"></div>
+        <p id="pt-cv-msg" class="pt-cv-msg"></p>
+        <div class="pt-cv-details">
+          <div id="pt-cv-guest" class="pt-cv-guest">Trân trọng kính mời</div>
+          <div id="pt-cv-date" class="pt-cv-date"></div>
+          <div id="pt-cv-meta" class="pt-cv-meta"></div>
+          <div id="pt-cv-place" class="pt-cv-place"></div>
+          <button class="pt-open" type="button" onclick="openWeddingCard()"><span id="pt-open-t">Mở thiệp</span></button>
+        </div>
+      </div>
+    </div>
     <div class="cover-card-shell">
       <div class="cover-branch cb-tl" aria-hidden="true"><img src="canh-la-2.webp" alt="" decoding="async" draggable="false"></div>
       <div class="cover-branch cb-br" aria-hidden="true"><img src="canh-la-1.webp" alt="" decoding="async" draggable="false"></div>
@@ -1863,9 +1892,10 @@
         setText("splash-bride", shortName(c.bride) || "Vũ Hiền");
         setText("splash-date", (D < 10 ? "0" : "") + D + " tháng " + (M < 10 ? "0" : "") + M + ", " + Y);
         if (c.coverPhoto && /^https?:/.test(c.coverPhoto)) document.documentElement.style.setProperty("--cover-photo", 'url("' + String(c.coverPhoto).replace(/"/g, "%22") + '")');
-        if (c.templateId && /^mau-([1-9]|1[0-9]|2[0-9])$/.test(c.templateId)) document.documentElement.setAttribute("data-tpl", c.templateId);
+        if (c.templateId && /^mau-([1-9]|[1-3][0-9]|4[0-4])$/.test(c.templateId)) document.documentElement.setAttribute("data-tpl", c.templateId);
         var sg = document.getElementById("splash-guest");
         if (sg) { sg.textContent = note; if (guest) { var gs = document.createElement("span"); gs.className = "cover-guest-name"; gs.textContent = guest; sg.appendChild(gs); } }
+        if (window.PT) PT.early(c);
         sp.classList.remove("cover-pending");
         return true;
       }
@@ -1873,7 +1903,7 @@
       try { shown = fill(JSON.parse(localStorage.getItem("tw_cover_" + id) || "null")); } catch (_) {}
       if (!shown && (qs.get("cr") || qs.get("cd"))) {
         // Link gửi khách có sẵn tên + ngày → hiện bìa ngay lần mở đầu tiên
-        shown = fill({ groom: qs.get("cr") || "", bride: qs.get("cd") || "", date: qs.get("ngay") || "", coverNote: qs.get("loi") || "" });
+        shown = fill({ groom: qs.get("cr") || "", bride: qs.get("cd") || "", date: qs.get("ngay") || "", coverNote: qs.get("loi") || "", nick: qs.get("nick") || "" });
       }
       if (!shown && !view) {
         try { shown = fill(JSON.parse(localStorage.getItem("wedding_draft_preview_" + id) || "null")); } catch (_) {}
@@ -1892,6 +1922,7 @@
   </script>
 
   <div id="main-page-frame" class="page-frame" data-theme="warm">
+    <div id="pt-fx" class="pt-fx" aria-hidden="true"></div>
     <svg class="leaf-svg-left" viewBox="0 0 100 240" fill="none">
       <path d="M22 230 C28 150, 46 85, 76 16" stroke="#7a6658" stroke-width="2"/>
       <ellipse cx="32" cy="180" rx="14" ry="7" transform="rotate(-35 32 180)" fill="#9c8878"/>
@@ -1905,8 +1936,11 @@
 
     <header class="hero-section" data-sec="hero">
       <div class="tpl-hang tpl-hang-hero" aria-hidden="true"><span class="h1"></span><span class="h2"></span></div>
+      <div id="pt-h-deco" class="pt-h-deco" aria-hidden="true"></div>
       <div class="hero-kicker"><span>Thiệp mời đám cưới</span></div>
+      <div id="pt-h-num" class="pt-h-num" aria-hidden="true"></div>
       <h1 id="top-couple-title" class="couple-title">Mạnh Hùng &amp; Vũ Hiền</h1>
+      <div id="pt-h-sub" class="pt-h-sub"></div>
       <div class="hero-date-row">
         <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="5" width="22" height="20" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 11h22" stroke="currentColor" stroke-width="1.6"/><path d="M9 3v4.5M19 3v4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><g fill="currentColor"><circle cx="9" cy="15" r="1.2"/><circle cx="14" cy="15" r="1.2"/><circle cx="19" cy="15" r="1.2"/><circle cx="9" cy="20" r="1.2"/><circle cx="14" cy="20" r="1.2"/></g></svg>
         <span id="top-cover-sub" class="cover-sub-line">03 tháng 01, 2026</span>
@@ -1952,6 +1986,13 @@
       <div class="m29-title m29-only">Ngày chung đôi</div>
       <input id="cover-photo-file-inp" type="file" accept="image/*" style="display:none;" onchange="handlePhotoFileSelected(event, 'cover')" />
     </header>
+
+    <section id="pt-intro" class="cream-card pt-sec" data-sec="ptintro">
+      <i class="pt-in-orn" aria-hidden="true"></i>
+      <h2 id="pt-in-h" class="card-heading">Lời mời</h2>
+      <p id="pt-in-msg" class="pt-in-msg"></p>
+      <div id="pt-in-host" class="pt-in-host"></div>
+    </section>
 
     <section class="cream-card" data-sec="family">
       <h2 class="card-heading">THÔNG TIN LỄ CƯỚI</h2>
@@ -2271,6 +2312,11 @@
         <div class="ie-lock-note" style="margin-top:6px">Đổi ngôn ngữ thì các chữ có sẵn trên thiệp (Mở thiệp, Lịch trình, Xác nhận tham dự…) tự dịch khi khách xem. Tên, địa điểm và lời bạn tự viết giữ nguyên — hãy gõ bằng ngôn ngữ bạn muốn. Bấm <b>Xem thiệp</b> để xem bản dịch.</div>
         <label>Tên chú rể<input id="ie-groom" type="text" maxlength="60" /></label>
         <label>Tên cô dâu<input id="ie-bride" type="text" maxlength="60" /></label>
+        <label class="pt-f" data-k="tn">Tên ở nhà của bé (hiện to trên bìa, không bắt buộc)<input id="ie-nick" type="text" maxlength="24" placeholder="VD: Bin, Na, Mochi" /></label>
+        <label class="pt-f" data-k="sk">Loại sự kiện (dòng nhỏ phía trên tên)<input id="ie-evType" type="text" maxlength="60" list="pt-ev-list" placeholder="VD: Lễ Khai Trương" /></label>
+        <datalist id="pt-ev-list"><option value="Lễ Khai Trương"></option><option value="Hội nghị khách hàng"></option><option value="Hội thảo"></option><option value="Year End Party"></option><option value="Tiệc tất niên"></option><option value="Gala kỷ niệm thành lập"></option><option value="Đêm tri ân khách hàng"></option><option value="Lễ ra mắt sản phẩm"></option></datalist>
+        <label id="ie-age-lab" class="pt-f" data-k="sn sk">Tuổi (không bắt buộc)<input id="ie-age" type="text" inputmode="numeric" maxlength="3" placeholder="VD: 30" /></label>
+        <label class="pt-f" data-k="tn sn sk">Lời mời<textarea id="ie-ptMsg" rows="3" maxlength="400"></textarea></label>
         <div id="ie-name-lock" class="ie-lock-note" hidden>🔒 Thiệp đã kích hoạt: tên cô dâu chú rể chỉ sửa được <b>lỗi nhỏ</b> (dấu, hoa/thường, 1–2 chữ cái). Cần đổi hẳn tên, hãy liên hệ hỗ trợ.</div>
         <label>Lời mời ở bìa<input id="ie-coverNote" type="text" maxlength="60" placeholder="Trân trọng kính mời" /></label>
         <div class="ie-lock-note" style="margin-top:8px">👥 Muốn mỗi khách thấy <b>đúng tên mình</b> trên thiệp? Tạo <b>link riêng cho từng khách</b> — sửa thiệp sau này các link vẫn giữ nguyên tên.
@@ -2283,9 +2329,9 @@
           <label>Giờ khai tiệc<input id="ie-time" type="time" /></label>
         </div>
         <label>Giờ đón khách<input id="ie-welcomeTime" type="time" /></label>
-        <label>Ngày âm lịch<input id="ie-lunar" type="text" maxlength="80" placeholder="Tự điền khi chọn ngày cưới" /></label>
+        <label class="wd-f">Ngày âm lịch<input id="ie-lunar" type="text" maxlength="80" placeholder="Tự điền khi chọn ngày cưới" /></label>
       </details>
-      <details class="info-sec">
+      <details class="info-sec wd-f">
         <summary>Gia đình hai bên</summary>
         <div class="info-group">Nhà trai</div>
         <div class="info-row2">
@@ -2318,14 +2364,16 @@
       </details>
       <details class="info-sec">
         <summary>Tài khoản nhận quà mừng</summary>
-        <div class="info-group">Nhà trai</div>
+        <div class="info-group wd-f">Nhà trai</div>
         <label>Ngân hàng<input id="ie-bankGroom" type="text" maxlength="40" /></label>
         <label>Số tài khoản<input id="ie-accGroom" type="text" inputmode="numeric" maxlength="30" /></label>
         <label>Chủ tài khoản<input id="ie-holderGroom" type="text" maxlength="60" /></label>
+        <div class="wd-f">
         <div class="info-group">Nhà gái</div>
         <label>Ngân hàng<input id="ie-bankBride" type="text" maxlength="40" /></label>
         <label>Số tài khoản<input id="ie-accBride" type="text" inputmode="numeric" maxlength="30" /></label>
         <label>Chủ tài khoản<input id="ie-holderBride" type="text" maxlength="60" /></label>
+        </div>
       </details>
       <div class="info-actions">
         <button class="copy-btn" type="button" onclick="closeInfoEditor()">Hủy</button>
@@ -2545,8 +2593,8 @@
   <div id="toast-bar" class="toast-msg"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.97.0"></script>
-  <script src="cloud.js?v=2"></script>
-  <script src="thiep-lang.js?v=4"></script>
+  <script src="cloud.js?v=3"></script>
+  <script src="thiep-lang.js?v=5"></script>
   <script src="zalo.js" defer></script>
   <script>
     const esc = TW.esc;
@@ -2653,6 +2701,9 @@
       { id: "50-nam", title: "50 Năm Về Sau", file: "nhac/50%20na%CC%86m%20ve%CC%82%CC%80%20sau.mp3", old: "50Namvesau.MP3" },
       { id: "em-dong-y", title: "Em Đồng Ý", file: "nhac/Em%20%C4%90o%CC%82%CC%80ng%20Y%CC%81%20(I%20Do).mp3", old: "Emdongy.MP3" },
       { id: "mot-doi", title: "Một Đời", file: "nhac/Mo%CC%A3%CC%82t%20%C4%90o%CC%9B%CC%80i.mp3", old: "Motdoi.MP3" },
+      { id: "n-sinh-nhat-piano", title: "Chúc Mừng Sinh Nhật (Piano)", file: "nhac/sinh-nhat-piano.mp3" },
+      { id: "n-thoi-noi-hop-nhac", title: "Hộp Nhạc Ru Bé", file: "nhac/thoi-noi-hop-nhac.mp3" },
+      { id: "n-da-tiec-sang-trong", title: "Dạ Tiệc Sang Trọng", file: "nhac/da-tiec-sang-trong.mp3" },
       { id: "none", title: "Tắt nhạc nền", file: "" }
     ];
 
@@ -2891,12 +2942,28 @@
       ["mau-26", "Tràn Viền · Phim Hồng", "linear-gradient(135deg,#f3c9cf,#fff7f5)"],
       ["mau-27", "Vườn Hồng Phong Thư", "linear-gradient(135deg,#fde4ea,#c2264f)"],
       ["mau-28", "Tulip Giấy Thơm", "linear-gradient(135deg,#f6eee2,#b3262f)"],
-      ["mau-29", "Tulip Giấy Rách", "linear-gradient(135deg,#ffffff,#5b2a14)"]
+      ["mau-29", "Tulip Giấy Rách", "linear-gradient(135deg,#ffffff,#5b2a14)"],
+      ["mau-30", "Thôi nôi · Mây Hồng", "linear-gradient(135deg,#fde4ec,#f48fb1)"],
+      ["mau-31", "Thôi nôi · Bầu Trời Xanh", "linear-gradient(135deg,#dff0ff,#5fa8e0)"],
+      ["mau-32", "Thôi nôi · Vườn Thú Nhỏ", "linear-gradient(135deg,#f5f1e1,#7fae6e)"],
+      ["mau-33", "Thôi nôi · Gấu Bông Vàng", "linear-gradient(135deg,#fff1d6,#c9983f)"],
+      ["mau-34", "Thôi nôi · Đu Quay Kẹo Ngọt", "linear-gradient(135deg,#fde4ec,#8cc8f2)"],
+      ["mau-35", "Sinh nhật · Ngà & Vàng", "linear-gradient(135deg,#fffaf1,#b58b50)"],
+      ["mau-36", "Sinh nhật · Đêm Ánh Sao", "linear-gradient(135deg,#34445a,#111923)"],
+      ["mau-37", "Sinh nhật · Hồng Phấn", "linear-gradient(135deg,#fffafa,#c58e91)"],
+      ["mau-38", "Sinh nhật · Xanh Ngọc", "linear-gradient(135deg,#f4f3e9,#263b32)"],
+      ["mau-39", "Sinh nhật · Ngọc Trai", "linear-gradient(135deg,#fffdf9,#c6a77c)"],
+      ["mau-40", "Sự kiện · Khai Trương", "linear-gradient(135deg,#b3141f,#f0c770)"],
+      ["mau-41", "Sự kiện · Hội Nghị", "linear-gradient(135deg,#0f2a4a,#7fd3ff)"],
+      ["mau-42", "Sự kiện · Year End Party", "linear-gradient(135deg,#0b0b10,#c0c4d6)"],
+      ["mau-43", "Sự kiện · Gala Kỷ Niệm", "linear-gradient(135deg,#fffaf0,#c9a45c)"],
+      ["mau-44", "Sự kiện · Tri Ân Khách Hàng", "linear-gradient(135deg,#170f2e,#c79bff)"]
     ];
     function openTplModal() {
       if (isViewOnlyCard) return;
       const cur = currentCfg.templateId || "mau-1";
-      document.getElementById("tpl-modal-list").innerHTML = TPL_NAMES.map(([id, name, sw]) =>
+      const sameKind = (id) => !window.PT || PT.kindOf(id) === PT.kindOf(cur);
+      document.getElementById("tpl-modal-list").innerHTML = TPL_NAMES.filter(([id]) => sameKind(id)).map(([id, name, sw]) =>
         `<button type="button" class="tpl-pick${id === cur ? " on" : ""}" onclick="chooseTemplate('${id}')"><span class="sw" style="background:${sw}"></span><span>${esc(name)}</span>${id === cur ? "<b>✓</b>" : ""}</button>`).join("");
       document.getElementById("tpl-modal").classList.add("open");
     }
@@ -3172,7 +3239,7 @@
         void heart.offsetWidth;
         heart.classList.add("twinkle-on-open");
       }
-      spawnGoldenLeavesOnOpen(tplId());
+      if (window.PT && PT.isParty()) PT.onOpen(); else spawnGoldenLeavesOnOpen(tplId());
       if (!IS_THUMB) {
         playOpenSfxById(currentCfg.openSfxId);
         const track = resolveTrackByIdOrFile(currentCfg.musicId, currentCfg.musicFile);
@@ -3181,7 +3248,7 @@
 
       clearTimeout(splashTimers[0]); clearTimeout(splashTimers[1]); clearTimeout(splashTimers[2]);
       const T = tplId();
-      const openDelay = T === "mau-2" ? 450 : T === "mau-5" ? 350 : T === "mau-4" ? 650 : T === "mau-7" ? 250 : T === "mau-10" ? 500 : T === "mau-11" || T === "mau-12" || T === "mau-15" ? 300 : T === "mau-13" ? 400 : T === "mau-16" || T === "mau-20" ? 350 : T === "mau-17" || T === "mau-21" || T === "mau-28" || T === "mau-29" ? 300 : T === "mau-18" ? 250 : T === "mau-19" ? 200 : 850;
+      const openDelay = window.PT && PT.isParty() ? 420 : T === "mau-2" ? 450 : T === "mau-5" ? 350 : T === "mau-4" ? 650 : T === "mau-7" ? 250 : T === "mau-10" ? 500 : T === "mau-11" || T === "mau-12" || T === "mau-15" ? 300 : T === "mau-13" ? 400 : T === "mau-16" || T === "mau-20" ? 350 : T === "mau-17" || T === "mau-21" || T === "mau-28" || T === "mau-29" ? 300 : T === "mau-18" ? 250 : T === "mau-19" ? 200 : 850;
       splashTimers[0] = setTimeout(() => {
         splash.classList.add("opening");
         startTextReveal();
@@ -3339,7 +3406,7 @@
         }
       }
       // Các ô bố / mẹ / địa chỉ riêng và vị trí ghim bản đồ (không có trong mẫu gốc)
-      ["mapPin", "dadGroom", "momGroom", "addrGroom", "dadBride", "momBride", "addrBride", "videoUrl", "story", "ev27"].forEach((k) => {
+      ["mapPin", "dadGroom", "momGroom", "addrGroom", "dadBride", "momBride", "addrBride", "videoUrl", "story", "ev27", "nick", "evType", "age", "ptMsg"].forEach((k) => {
         if (draft[k] !== undefined) state[k] = draft[k];
       });
       // Thiệp mới (có ô riêng): bỏ trống bố mẹ thì giữ trống, không hiện tên mẫu
@@ -3490,7 +3557,7 @@
     function syncCoverPhotos() {
       const cfg = currentCfg || {};
       const src = cfg.coverPhoto || SAMPLE_PHOTOS[0];
-      const els = [...document.querySelectorAll("#cover-splash .tpl-seal span, #cover-splash .splash-photo")].filter((el) => {
+      const els = [...document.querySelectorAll("#cover-splash .tpl-seal span, #cover-splash .splash-photo, #cover-splash .pt-cv-ph")].filter((el) => {
         if (el.offsetWidth <= 0) return false;
         const cs = getComputedStyle(el);
         if (cs.getPropertyValue("--cp").trim() === "1") return true;      // ảnh nằm ở lớp ::after (có ảnh mờ lấp nền)
@@ -3648,7 +3715,22 @@
       "mau-26": { branches: null, cover: null, leaves: ["#f6b9c4", "#f9d3d9", "#ffffff", "#eaa1b0"] },
       "mau-27": { branches: null, cover: null, leaves: ["#f4a3b8", "#f8c6d3", "#ffffff", "#e9809c"] },
       "mau-28": { branches: null, cover: null, leaves: ["#c22a33", "#e65a5f", "#ffffff", "#f7c3c0"] },
-      "mau-29": { branches: null, cover: null, leaves: ["#c4471f", "#e36a3a", "#ffffff", "#efe6de"] }
+      "mau-29": { branches: null, cover: null, leaves: ["#c4471f", "#e36a3a", "#ffffff", "#efe6de"] },
+      "mau-30": { branches: null, cover: null, leaves: null },
+      "mau-31": { branches: null, cover: null, leaves: null },
+      "mau-32": { branches: null, cover: null, leaves: null },
+      "mau-33": { branches: null, cover: null, leaves: null },
+      "mau-34": { branches: null, cover: null, leaves: null },
+      "mau-35": { branches: null, cover: null, leaves: null },
+      "mau-36": { branches: null, cover: null, leaves: null },
+      "mau-37": { branches: null, cover: null, leaves: null },
+      "mau-38": { branches: null, cover: null, leaves: null },
+      "mau-39": { branches: null, cover: null, leaves: null },
+      "mau-40": { branches: null, cover: null, leaves: null },
+      "mau-41": { branches: null, cover: null, leaves: null },
+      "mau-42": { branches: null, cover: null, leaves: null },
+      "mau-43": { branches: null, cover: null, leaves: null },
+      "mau-44": { branches: null, cover: null, leaves: null }
     };
     function tplId() { const t = document.documentElement.getAttribute("data-tpl"); return TPL_DEFS[t] ? t : "mau-1"; }
     function tplDef() { return TPL_DEFS[tplId()]; }
@@ -3686,6 +3768,7 @@
       id = TPL_DEFS[id] ? id : "mau-1";
       const changed = document.documentElement.getAttribute("data-tpl") !== id;
       document.documentElement.setAttribute("data-tpl", id);
+      if (window.PT) PT.apply(id);
       const d = TPL_DEFS[id];
       const tl = document.querySelector("#cover-splash .cb-tl img"), br = document.querySelector("#cover-splash .cb-br img");
       if (d.cover && tl && br) {
@@ -3725,7 +3808,7 @@
           const sameDay = t.getFullYear() === n.getFullYear() && t.getMonth() === n.getMonth() && t.getDate() === n.getDate();
           const days = Math.floor((now - target) / 86400000);
           box.classList.add("done");
-          box.querySelector(".wd-cd-done").textContent = sameDay ? "Hôm nay là ngày vui của chúng mình!" : `Đã về chung một nhà được ${days} ngày`;
+          box.querySelector(".wd-cd-done").textContent = window.PT && PT.isParty() ? PT.cdDone(sameDay, days) : sameDay ? "Hôm nay là ngày vui của chúng mình!" : `Đã về chung một nhà được ${days} ngày`;
           stop();
           return;
         }
@@ -3758,6 +3841,7 @@
         if (Array.isArray(CFG.albumPhotos)) CFG.albumPhotos = CFG.albumPhotos.map((u) => isOldSample(u) ? SAMPLE_PHOTOS[OLD_SAMPLE_PHOTOS.indexOf(u) % SAMPLE_PHOTOS.length] : u);
         if (isOldSample(CFG.coverPhoto)) CFG.coverPhoto = SAMPLE_PHOTOS[0];
       }
+      if (window.PT) PT.prep(CFG);
       currentCfg = CFG;
       applyTemplate(CFG.templateId || "mau-1", CFG);
       document.getElementById("main-page-frame").dataset.theme = CFG.theme || "warm";
@@ -3862,6 +3946,7 @@
         showFrameGestureHint(document.querySelector("#deck-viewport .deck-card.active"));
       }
       render27(CFG, GUEST_NAME);
+      if (window.PT) PT.render(CFG, GUEST_NAME);
       langSync();
     }
 
@@ -4533,6 +4618,7 @@
     function isProPlan(pl) { return pl === "caocap" || pl === "vip" || pl === "draft"; }
     function albumMax() { const M = TW.CONFIG.ALBUM_MAX || {}; return M[editPlanKey()] || 10; }
     function askUpgrade(feature) {
+      if (window.PT && PT.isParty()) { showToastBar(`${feature} chỉ có ở Gói Cao Cấp của thiệp cưới`); return; }
       if (!window.confirm(`${feature} dành cho Gói Cao Cấp / Trọn Gói.\n\nNâng cấp thiệp này? (chỉ trả phần chênh lệch)`)) return;
       openCheckoutModal();
       setTimeout(() => openUpgrade(), 300);
@@ -5510,7 +5596,7 @@
 
     // ===== SỬA THÔNG TIN THIỆP (tên, ngày giờ, gia đình, lịch trình, địa điểm, tài khoản) =====
     const IE_FIELDS = ["lang", "groom", "bride", "coverNote", "date", "time", "welcomeTime", "lunar",
-      "venue", "map", "videoUrl", "bankGroom", "accGroom", "holderGroom", "bankBride", "accBride", "holderBride"];
+      "venue", "map", "videoUrl", "bankGroom", "accGroom", "holderGroom", "bankBride", "accBride", "holderBride", "nick", "evType", "age", "ptMsg"];
     // "Bố — Mẹ • Địa chỉ"  <->  3 ô riêng
     function splitParent(raw) {
       const clean = String(raw || "").replace(/^ông\s*bà\s*/i, "").trim();
@@ -5588,6 +5674,7 @@
         document.getElementById("ie-addr" + side).value = p.addr;
       });
       document.getElementById("ie-name-lock").hidden = cardStatus !== "paid";
+      if (window.PT) PT.editor();
       const sch = Array.isArray(currentCfg.schedule) && currentCfg.schedule.length ? currentCfg.schedule : [{ t: "", n: "" }];
       document.getElementById("ie-schedule").innerHTML = sch.map(ieScheduleRowHtml).join("");
       document.getElementById("info-modal").classList.add("open");
@@ -5611,8 +5698,8 @@
       const btn = document.getElementById("ie-save");
       const v = {};
       IE_FIELDS.forEach((f) => { const el = document.getElementById("ie-" + f); if (el) v[f] = el.value.trim(); });
-      if (!v.groom || !v.bride) return showToastBar("Vui lòng nhập tên cô dâu và chú rể");
-      if (!v.date) return showToastBar("Vui lòng chọn ngày cưới");
+      if (!v.groom || !v.bride) return showToastBar(window.PT ? PT.msg("names", "Vui lòng nhập tên cô dâu và chú rể") : "Vui lòng nhập tên cô dâu và chú rể");
+      if (!v.date) return showToastBar(window.PT ? PT.msg("date", "Vui lòng chọn ngày cưới") : "Vui lòng chọn ngày cưới");
       // Thiệp đã kích hoạt (mọi gói): không đổi được tên cô dâu chú rể — chỉ sửa dấu (máy chủ cũng chặn)
       if (cardStatus === "paid" || cardTrialUntil) {
         const lk = cardNameLock || { groom: currentCfg.groom, bride: currentCfg.bride, unlocked: false };
@@ -5654,7 +5741,7 @@
         persistStateNow(currentCfg);
         try {
           localStorage.setItem("tw_cover_" + currentCfg.cardId, JSON.stringify({
-            groom: currentCfg.groom, bride: currentCfg.bride, date: currentCfg.date, coverNote: currentCfg.coverNote, guest: currentCfg.guest, templateId: currentCfg.templateId || "", coverPhoto: /^https?:/.test(currentCfg.coverPhoto || "") ? currentCfg.coverPhoto : ""
+            groom: currentCfg.groom, bride: currentCfg.bride, nick: currentCfg.nick || "", age: currentCfg.age || "", evType: currentCfg.evType || "", time: currentCfg.time || "", venue: currentCfg.venue || "", ptMsg: currentCfg.ptMsg || "", date: currentCfg.date, coverNote: currentCfg.coverNote, guest: currentCfg.guest, templateId: currentCfg.templateId || "", coverPhoto: /^https?:/.test(currentCfg.coverPhoto || "") ? currentCfg.coverPhoto : ""
           }));
         } catch (_) {}
         if (lastCreatedLink) {
@@ -5733,7 +5820,7 @@
       const track = resolveTrackByIdOrFile(currentCfg.musicId, currentCfg.musicFile);
       const [yy, mm, dd] = String(currentCfg.date || "").split("-");
       document.getElementById("checkout-summary").innerHTML =
-        `Thiệp <b>${esc(shortPair(currentCfg.groom))} &amp; ${esc(shortPair(currentCfg.bride))}</b>${dd ? ` · ${esc(dd)}/${esc(mm)}/${esc(yy)}` : ""} · ♪ ${esc(track.title)}`;
+        `Thiệp <b>${window.PT && PT.isParty() ? esc(PT.displayName(currentCfg)) : `${esc(shortPair(currentCfg.groom))} &amp; ${esc(shortPair(currentCfg.bride))}`}</b>${dd ? ` · ${esc(dd)}/${esc(mm)}/${esc(yy)}` : ""} · ♪ ${esc(track.title)}`;
       ckUpgrade = false;
       // Thiệp ĐÃ thanh toán / đang dùng thử: không hiện bảng giá — chỉ lấy lại link
       if (cardStatus === "paid" || trialActive()) {
@@ -5786,11 +5873,12 @@
     // ===== CHỌN GÓI: Cơ Bản / Cao Cấp / Trọn Gói (hoặc nâng cấp) =====
     let ckPlan = "caocap", ckAccount = null, ckOrder = null, ckUpgrade = false, ckOffer = null;
     function renderPlanChoices() {
-      const C = TW.CONFIG, P = C.PLANS, f = TW.fmtVnd;
+      const C = TW.CONFIG, party = !!(window.PT && PT.isParty() && C.PARTY_PLAN), P = party ? { le: C.PARTY_PLAN } : C.PLANS, f = TW.fmtVnd;
       const cur = PLAN_RANK[cardPlan] || 1, curKey = cardPlan === "caocap" || cardPlan === "vip" ? cardPlan : "le";
-      const ids = ckUpgrade ? C.PLAN_ORDER.filter((id) => PLAN_RANK[id] > cur) : C.PLAN_ORDER;
+      if (party) ckUpgrade = false;
+      const ids = party ? ["le"] : ckUpgrade ? C.PLAN_ORDER.filter((id) => PLAN_RANK[id] > cur) : C.PLAN_ORDER;
       if (!ids.includes(ckPlan)) ckPlan = ids.includes("caocap") ? "caocap" : ids[0];
-      const returning = !ckUpgrade && !!(ckOffer && ckOffer.returning);
+      const returning = !party && !ckUpgrade && !!(ckOffer && ckOffer.returning);
       document.getElementById("ck-plans").innerHTML = ids.map((id) => {
         const p = P[id];
         let price, tag = "";
@@ -5850,7 +5938,7 @@
       const btn = document.getElementById("btn-trial"), LABEL = "🎁 Dùng thử miễn phí 3 ngày";
       if (!currentEditKey || !currentCfg.cardId) return showToastBar("Thiếu khóa chỉnh sửa, hãy tạo thiệp từ trang chọn mẫu");
       if (TW.badName(currentCfg.groom) || TW.badName(currentCfg.bride)) { showToastBar(TW.BAD_NAMES_MSG); return openInfoEditor(); }
-      if (!window.confirm(`Xuất bản dùng thử 3 ngày?\n\nTên "${currentCfg.groom} & ${currentCfg.bride}" sẽ được khoá, không đổi được nữa.`)) return;
+      if (!window.confirm(`Xuất bản dùng thử 3 ngày?\n\nTên "${window.PT && PT.isParty() ? currentCfg.groom : currentCfg.groom + " & " + currentCfg.bride}" sẽ được khoá, không đổi được nữa.`)) return;
       if (!(await saveCardBeforeActivate(btn, LABEL))) return;
       btn.disabled = true; btn.textContent = "Đang xuất bản...";
       try {
@@ -6049,16 +6137,17 @@
         } catch (_) {}
       }
       if (cardStatus !== "paid") return;
-      const P = TW.CONFIG.PLANS, pl = P[cardPlan] || P.le, rank = PLAN_RANK[cardPlan] || 1;
-      document.getElementById("ck-acc-txt").innerHTML = `<b>${esc(pl.name)}</b>` + (cardPlan === "vip"
+      const party = !!(window.PT && PT.isParty() && TW.CONFIG.PARTY_PLAN);
+      const P = TW.CONFIG.PLANS, pl = party ? TW.CONFIG.PARTY_PLAN : P[cardPlan] || P.le, rank = party ? 3 : PLAN_RANK[cardPlan] || 1;
+      document.getElementById("ck-acc-txt").innerHTML = `<b>${esc(pl.name)}</b>` + (party ? "Hiện 1 năm" : cardPlan === "vip"
         ? "Nhắn Zalo để bên mình dựng thiệp giúp"
         : cardPlan === "caocap" ? "Lưu vĩnh viễn · kèm 2 thiệp cùng cặp đôi" : "Hiện 1 năm · nâng cấp để lưu vĩnh viễn");
       document.getElementById("btn-upgrade").hidden = rank >= 3;
-      document.getElementById("btn-set-slug").hidden = rank < 2;
+      document.getElementById("btn-set-slug").hidden = party || rank < 2;
       const z = document.getElementById("btn-zalo-help");
       z.hidden = !(cardPlan === "vip" && TW.zaloConfigured());
       if (!z.hidden) z.href = `https://zalo.me/${encodeURIComponent(TW.CONFIG.ZALO_PHONE)}`;
-      document.getElementById("btn-copy-account").hidden = !TW.getAccount() || rank < 2;
+      document.getElementById("btn-copy-account").hidden = !TW.getAccount() || party || rank < 2;
       box.hidden = false;
     }
     function stopPaymentWatch() {
@@ -6343,11 +6432,11 @@
       const cleanBank = encodeURIComponent((bankName || "").trim());
       const cleanAcc = encodeURIComponent((accNum || "").trim());
       if (!cleanBank || !cleanAcc) return "";
-      return `https://img.vietqr.io/image/${cleanBank}-${cleanAcc}-compact.png?addInfo=${encodeURIComponent(`MUNG CUOI ${holderName || ""}`.trim())}`;
+      return `https://img.vietqr.io/image/${cleanBank}-${cleanAcc}-compact.png?addInfo=${encodeURIComponent(`${window.PT && PT.isParty() ? "CHUC MUNG" : "MUNG CUOI"} ${holderName || ""}`.trim())}`;
     }
 
     function initGifts(CFG) {
-      giftEntries = [
+      giftEntries = window.PT && PT.kindOf(CFG.templateId) !== "cuoi" ? PT.giftEntries(CFG, holderOf) : [
         { key: "groom", title: `Nhà Trai — ${CFG.groom}`, bank: CFG.bankGroom, acc: CFG.accGroom, holder: holderOf(CFG, "groom"), qrImage: CFG.qrGroom || "" },
         { key: "bride", title: `Nhà Gái — ${CFG.bride}`, bank: CFG.bankBride, acc: CFG.accBride, holder: holderOf(CFG, "bride"), qrImage: CFG.qrBride || "" }
       ];
@@ -6377,7 +6466,7 @@
       document.getElementById("qr-modal-title").textContent = `Mã QR — ${entry.title}`;
       document.getElementById("qr-modal-sub").textContent = (customQrSrc || entry.qrImage)
         ? "Ảnh mã QR nhận tiền đã cài đặt"
-        : "Quét mã QR để gửi quà mừng cưới";
+        : window.PT && PT.isParty() ? "Quét mã QR để gửi quà mừng" : "Quét mã QR để gửi quà mừng cưới";
       if (qrSrc) {
         modalImg.src = qrSrc;
         modalImg.style.transform = formatCropTransform(crop);
@@ -6476,7 +6565,7 @@
       const stamp = `${yrStr || "2026"}${String(moStr || "1").padStart(2, "0")}${String(dyStr || "3").padStart(2, "0")}`;
       const body = [
         "BEGIN:VCALENDAR", "VERSION:2.0", "BEGIN:VEVENT",
-        `SUMMARY:${formatCoupleHeading(currentCfg.groom, currentCfg.bride)}`,
+        `SUMMARY:${window.PT && PT.isParty() ? PT.title(currentCfg) : formatCoupleHeading(currentCfg.groom, currentCfg.bride)}`,
         `DTSTART:${stamp}T110000Z`, `LOCATION:${currentCfg.venue}`,
         "END:VEVENT", "END:VCALENDAR"
       ].join("\r\n");
@@ -6485,7 +6574,7 @@
       link.href = URL.createObjectURL(blob);
       link.download = "lich-cuoi.ics";
       link.click();
-      showToastBar("Đã tải file lịch cưới");
+      showToastBar(window.PT && PT.isParty() ? "Đã tải file lịch" : "Đã tải file lịch cưới");
     }
 
     function scrollToRsvp() { document.getElementById("rsvp-anchor")?.scrollIntoView({ behavior: "smooth" }); }
@@ -6533,7 +6622,7 @@
     function renderWishes(newId) {
       const list = document.getElementById("gb-list");
       if (!list) return;
-      const items = gbIsLive() ? gbItems : (isDemoView ? GB_SAMPLES : []);
+      const items = gbIsLive() ? gbItems : (isDemoView ? (window.PT && PT.isParty() ? PT.gbSamples() : GB_SAMPLES) : []);
       document.getElementById("gb-count").textContent = items.length ? (gbIsLive() ? `${items.length}${document.getElementById("gb-more").hidden ? "" : "+"} lời chúc` : "Lời chúc mẫu") : "";
       if (!items.length) {
         list.innerHTML = `<div class="gb-empty">${gbIsLive() ? "Chưa có lời chúc nào — hãy là người đầu tiên gửi lời chúc!" : "Lời chúc của khách mời sẽ hiện ở đây khi thiệp được gửi đi."}</div>`;
@@ -7005,7 +7094,7 @@
       if (cardIdFromUrl && !isShowcase) {
         try {
           localStorage.setItem("tw_cover_" + cardIdFromUrl, JSON.stringify({
-            groom: state.groom, bride: state.bride, date: state.date, coverNote: state.coverNote, guest: state.guest, templateId: state.templateId || "", coverPhoto: /^https?:/.test(state.coverPhoto || "") ? state.coverPhoto : ""
+            groom: state.groom, bride: state.bride, nick: state.nick || "", age: state.age || "", evType: state.evType || "", time: state.time || "", venue: state.venue || "", ptMsg: state.ptMsg || "", date: state.date, coverNote: state.coverNote, guest: state.guest, templateId: state.templateId || "", coverPhoto: /^https?:/.test(state.coverPhoto || "") ? state.coverPhoto : ""
           }));
         } catch (_) {}
       }
@@ -7020,8 +7109,8 @@
       window.addEventListener("message", (e) => {
         if (e.origin !== location.origin) return;
         const d = e.data || {};
-        if (d.tw === "play" && /^mau-([1-9]|1[0-9]|2[0-9])$/.test(d.mau)) { document.documentElement.classList.remove("tw-paused"); thumbPlay(d.mau, String(d.id || "").trim(), false, Number(d.hold) || 0); }
-        if (d.tw === "cover" && /^mau-([1-9]|1[0-9]|2[0-9])$/.test(d.mau)) thumbPlay(d.mau, String(d.id || "").trim(), true);   // chỉ dựng sẵn bìa, chưa mở
+        if (d.tw === "play" && /^mau-([1-9]|[1-3][0-9]|4[0-4])$/.test(d.mau)) { document.documentElement.classList.remove("tw-paused"); thumbPlay(d.mau, String(d.id || "").trim(), false, Number(d.hold) || 0); }
+        if (d.tw === "cover" && /^mau-([1-9]|[1-3][0-9]|4[0-4])$/.test(d.mau)) thumbPlay(d.mau, String(d.id || "").trim(), true);   // chỉ dựng sẵn bìa, chưa mở
         if (d.tw === "stop") { document.documentElement.classList.add("tw-paused"); clearTimeout(thumbTimer); if (autoScrollRaf) cancelAnimationFrame(autoScrollRaf); autoScrollRaf = null; autoScrollShift(0); }
       });
       try { parent.postMessage({ tw: "ready" }, location.origin); } catch (_) {}
@@ -7211,7 +7300,7 @@
       var q = new URLSearchParams(location.search);
       if (q.get("demo") !== "1" || q.get("view") !== "1" || q.get("thumb") === "1") return;
       var t = document.documentElement.getAttribute("data-tpl") || q.get("mau") || "";
-      if (!/^mau-([1-9]|1[0-9]|2[0-9])$/.test(t)) return;
+      if (!/^mau-([1-9]|[1-3][0-9]|4[0-4])$/.test(t)) return;
       var st = document.createElement("style");
       st.textContent = '.tw-make-cta{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9000;display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:999px;background:linear-gradient(135deg,#8a2a4a,#6d1f3a);color:#fff;font:700 15px/1.2 "Be Vietnam Pro",system-ui,sans-serif;text-decoration:none;white-space:nowrap;box-shadow:0 8px 24px rgba(60,10,30,.35),0 0 0 2px rgba(255,255,255,.75);opacity:0;pointer-events:none}' +
         '.tw-make-cta.show{opacity:1;pointer-events:auto;animation:twCtaIn .6s ease 1.4s both}' +

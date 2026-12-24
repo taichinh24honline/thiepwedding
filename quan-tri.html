@@ -263,7 +263,7 @@
   <div id="toast" class="toast"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.97.0"></script>
-  <script src="cloud.js?v=2"></script>
+  <script src="cloud.js?v=3"></script>
   <script>
     const KEY_STORE = "tw_admin_key";
     const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -395,7 +395,10 @@
     /* ---------- Thiệp mẫu quảng bá trên trang chủ ---------- */
     let showcase = {};                       // { "mau-1": "thiep-…" }
     const TPL_TITLE = { "mau-1": "Cẩm Thạch", "mau-2": "Đỏ Song Hỷ", "mau-3": "Sage Hoa Lá", "mau-4": "Hồng Pastel", "mau-5": "Trắng Tối Giản",
-      "mau-6": "Navy Art Deco", "mau-7": "Thư Tay Kraft", "mau-8": "Tím Oải Hương", "mau-9": "Biển Xanh", "mau-10": "Đen Vàng Kim", "mau-11": "Ngọc Lục Bảo Hoàng Gia", "mau-12": "Hồng Phấn Ruy Băng", "mau-13": "Đỏ Rượu Mẫu Đơn", "mau-14": "Champagne Ngọc Trai", "mau-15": "Cung Đình Sen Vàng", "mau-16": "Long Phụng Hoàng Kim", "mau-17": "Hồng Nhung Hoàng Gia", "mau-18": "Thiên Nga Bạch Kim", "mau-19": "Mẫu Đơn Thủy Mặc", "mau-20": "Pha Lê Dạ Tiệc", "mau-21": "Rococo Hồng Vàng", "mau-22": "Tràn Viền · Rừng Xanh", "mau-23": "Tràn Viền · Tạp Chí", "mau-24": "Tràn Viền · Giờ Vàng", "mau-25": "Tràn Viền · Navy Vàng", "mau-26": "Tràn Viền · Phim Hồng", "mau-27": "Vườn Hồng Phong Thư", "mau-28": "Tulip Giấy Thơm", "mau-29": "Tulip Giấy Rách" };
+      "mau-6": "Navy Art Deco", "mau-7": "Thư Tay Kraft", "mau-8": "Tím Oải Hương", "mau-9": "Biển Xanh", "mau-10": "Đen Vàng Kim", "mau-11": "Ngọc Lục Bảo Hoàng Gia", "mau-12": "Hồng Phấn Ruy Băng", "mau-13": "Đỏ Rượu Mẫu Đơn", "mau-14": "Champagne Ngọc Trai", "mau-15": "Cung Đình Sen Vàng", "mau-16": "Long Phụng Hoàng Kim", "mau-17": "Hồng Nhung Hoàng Gia", "mau-18": "Thiên Nga Bạch Kim", "mau-19": "Mẫu Đơn Thủy Mặc", "mau-20": "Pha Lê Dạ Tiệc", "mau-21": "Rococo Hồng Vàng", "mau-22": "Tràn Viền · Rừng Xanh", "mau-23": "Tràn Viền · Tạp Chí", "mau-24": "Tràn Viền · Giờ Vàng", "mau-25": "Tràn Viền · Navy Vàng", "mau-26": "Tràn Viền · Phim Hồng", "mau-27": "Vườn Hồng Phong Thư", "mau-28": "Tulip Giấy Thơm", "mau-29": "Tulip Giấy Rách",
+      "mau-30": "Thôi nôi · Mây Hồng", "mau-31": "Thôi nôi · Bầu Trời Xanh", "mau-32": "Thôi nôi · Vườn Thú Nhỏ", "mau-33": "Thôi nôi · Gấu Bông Vàng", "mau-34": "Thôi nôi · Đu Quay Kẹo Ngọt",
+      "mau-35": "Sinh nhật · Ngà & Vàng", "mau-36": "Sinh nhật · Đêm Ánh Sao", "mau-37": "Sinh nhật · Hồng Phấn", "mau-38": "Sinh nhật · Xanh Ngọc", "mau-39": "Sinh nhật · Ngọc Trai",
+      "mau-40": "Sự kiện · Khai Trương", "mau-41": "Sự kiện · Hội Nghị", "mau-42": "Sự kiện · Year End Party", "mau-43": "Sự kiện · Gala Kỷ Niệm", "mau-44": "Sự kiện · Tri Ân Khách Hàng" };
     const tplLabel = (t) => (String(t).replace("mau-", "Mẫu ")) + (TPL_TITLE[t] ? " · " + TPL_TITLE[t] : "");
     function showOf(id) { return Object.keys(showcase).find((t) => showcase[t] === id) || ""; }
     function showBtn(id) {
