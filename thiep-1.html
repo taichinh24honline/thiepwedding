@@ -1085,6 +1085,25 @@
     .ck-acc-box .ck-acc-btns { display: flex; flex-direction: column; gap: 6px; }
     /* Khách mời */
     .gl-box { max-width: 460px; }
+    .gl-row select.gl-lang { border: 1px solid rgba(122,102,88,.3); background: #fff; border-radius: 999px; padding: 4px 6px; font: inherit; font-size: 12px; color: #6e5e53; max-width: 74px; }
+    .gl-newlang { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 8px; font-size: 12.5px; color: #6e5e53; }
+    .gl-newlang select { border: 1px solid rgba(122,102,88,.3); border-radius: 999px; padding: 5px 8px; font: inherit; font-size: 12.5px; background: #fff; }
+    .ie-langs-box { margin-top: 10px; padding: 10px 11px; border-radius: 12px; background: #fbf8f3; border: 1px dashed rgba(122,102,88,.35); }
+    .ie-langs-h { font-size: 12.5px; font-weight: 600; color: #55463c; line-height: 1.45; }
+    .ie-langs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .ie-lang-chip { display: inline-flex !important; margin: 0 !important; cursor: pointer; }
+    .ie-lang-chip input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+    .ie-lang-chip span { padding: 6px 11px; border-radius: 999px; border: 1px solid rgba(122,102,88,.3); background: #fff; font-size: 12.5px; color: #55463c; }
+    .ie-lang-chip input:checked + span { background: #85622f; border-color: #85622f; color: #fff; }
+    .ie-langs-n { font-size: 11.5px; color: #8c7b70; margin-top: 7px; line-height: 1.5; }
+    #tw-langsw { position: fixed; top: calc(12px + env(safe-area-inset-top, 0px)); right: 12px; z-index: 96; font-family: 'Be Vietnam Pro', system-ui, sans-serif; }
+    #tw-langsw[hidden] { display: none; }
+    #tw-langsw .tls-btn { display: inline-flex; align-items: center; gap: 5px; height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.6); background: rgba(30,24,20,.55); color: #fff; font: 600 13px inherit; font-family: inherit; cursor: pointer; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 6px 16px rgba(0,0,0,.18); }
+    #tw-langsw .tls-btn span { font-size: 15px; }
+    #tw-langsw .tls-menu { display: none; position: absolute; right: 0; top: 42px; min-width: 150px; padding: 6px; border-radius: 14px; background: #fff; box-shadow: 0 14px 34px rgba(0,0,0,.22); }
+    #tw-langsw.open .tls-menu { display: grid; gap: 2px; }
+    #tw-langsw .tls-menu button { text-align: left; border: 0; background: none; padding: 10px 12px; border-radius: 10px; font: 600 14px inherit; font-family: inherit; color: #3f332b; cursor: pointer; }
+    #tw-langsw .tls-menu button.on { background: #f3ece3; color: #85622f; }
     .gl-sec { margin-top: 14px; padding: 12px; border-radius: 14px; background: #fbf8f3; border: 1px solid rgba(122,102,88,.18); }
     .gl-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 14px; color: #55463c; }
     .gl-head .copy-btn { padding: 6px 12px; border-radius: 999px; font-size: 12px; white-space: nowrap; }
@@ -2309,6 +2328,11 @@
       <details class="info-sec" open>
         <summary>Cô dâu &amp; chú rể</summary>
         <label>🌐 Ngôn ngữ thiệp (chữ khách nhìn thấy)<select id="ie-lang"></select></label>
+        <div class="ie-langs-box">
+          <div class="ie-langs-h">🌍 Khách mời nhiều quốc tịch? Chọn thêm các tiếng khách được tự đổi trên thiệp</div>
+          <div id="ie-langs" class="ie-langs"></div>
+          <div class="ie-langs-n">Chọn từ 2 tiếng trở lên → thiệp hiện nút <b>🌐</b> ở góc để khách tự bấm đổi tiếng. Khi tạo link riêng cho từng khách, bạn cũng chọn được tiếng cho mỗi người.</div>
+        </div>
         <div class="ie-lock-note" style="margin-top:6px">Đổi ngôn ngữ thì các chữ có sẵn trên thiệp (Mở thiệp, Lịch trình, Xác nhận tham dự…) tự dịch khi khách xem. Tên, địa điểm và lời bạn tự viết giữ nguyên — hãy gõ bằng ngôn ngữ bạn muốn. Bấm <b>Xem thiệp</b> để xem bản dịch.</div>
         <label>Tên chú rể<input id="ie-groom" type="text" maxlength="60" /></label>
         <label>Tên cô dâu<input id="ie-bride" type="text" maxlength="60" /></label>
@@ -2552,6 +2576,7 @@
         <div class="gl-head"><b>Link riêng cho từng khách</b><span id="gl-count" style="font-size:12px;color:#8c7b70"></span></div>
         <p class="gl-note" id="gl-note">Mỗi khách một link — mở ra thiệp ghi đúng tên người đó.</p>
         <textarea id="gl-names" rows="3" placeholder="Nhập tên khách, mỗi dòng 1 người&#10;VD: Anh Tuấn&#10;Cô Bác nhà Hà"></textarea>
+        <label class="gl-newlang">🌐 Thiệp của các khách này hiện bằng tiếng <select id="gl-new-lang"></select></label>
         <button class="rsvp-pill-btn gl-add" type="button" id="gl-add-btn" onclick="guestAddFromBox()">＋ Tạo link</button>
         <div id="gl-list" class="gl-list"></div>
         <button class="copy-btn" type="button" id="gl-export" onclick="exportGuestLinks()" style="width:100%;margin-top:8px;border-radius:999px;padding:8px" hidden>⬇ Tải danh sách link (Excel)</button>
@@ -3406,7 +3431,7 @@
         }
       }
       // Các ô bố / mẹ / địa chỉ riêng và vị trí ghim bản đồ (không có trong mẫu gốc)
-      ["mapPin", "dadGroom", "momGroom", "addrGroom", "dadBride", "momBride", "addrBride", "videoUrl", "story", "ev27", "nick", "evType", "age", "ptMsg"].forEach((k) => {
+      ["mapPin", "dadGroom", "momGroom", "addrGroom", "dadBride", "momBride", "addrBride", "videoUrl", "story", "ev27", "nick", "evType", "age", "ptMsg", "langs", "glLang"].forEach((k) => {
         if (draft[k] !== undefined) state[k] = draft[k];
       });
       // Thiệp mới (có ô riêng): bỏ trống bố mẹ thì giữ trống, không hiện tên mẫu
@@ -3829,10 +3854,45 @@
       return { set(cfg) { target = targetOf(cfg); stop(); tick(); start(); } };
     })();
     // Ngôn ngữ thiệp: chỉ dịch khi khách xem (hoặc chủ thiệp bấm "Xem thiệp")
+    // Ngôn ngữ khách đang xem: khách tự bấm đổi > link riêng (&lang=) > ngôn ngữ chính của thiệp
+    function LANG_KEY() { return "tw_lang_pick_" + ((typeof currentCfg !== "undefined" && currentCfg && currentCfg.cardId) || "demo"); }
+    function pickedLang() { try { return sessionStorage.getItem(LANG_KEY()) || ""; } catch (_) { return ""; } }
+    function cardLangs() {
+      const L = typeof currentCfg !== "undefined" && currentCfg && Array.isArray(currentCfg.langs) ? currentCfg.langs.filter((c) => window.TWL && TWL.langs.some((l) => l.code === c)) : [];
+      return L.length >= 2 ? L : [];
+    }
     function langSync() {
       if (!window.TWL) return;
-      const q = new URLSearchParams(location.search).get("lang");   // xem thử: ...&lang=en
-      try { TWL.sync(q || (currentCfg && currentCfg.lang) || "vi", document.body.classList.contains("view-only-mode")); } catch (e) { console.warn(e); }
+      const q = new URLSearchParams(location.search).get("lang");   // link riêng / xem thử: ...&lang=en
+      const view = document.body.classList.contains("view-only-mode");
+      const pk = view ? pickedLang() : "";
+      try { TWL.sync(pk || q || (currentCfg && currentCfg.lang) || "vi", view); } catch (e) { console.warn(e); }
+      renderLangSwitch();
+    }
+    function renderLangSwitch() {
+      let el = document.getElementById("tw-langsw");
+      const L = cardLangs();
+      const show = L.length >= 2 && document.body.classList.contains("view-only-mode") && !document.documentElement.classList.contains("thumb");
+      if (!show) { if (el) el.hidden = true; return; }
+      if (!el) {
+        el = document.createElement("div");
+        el.id = "tw-langsw"; el.setAttribute("data-noi18n", ""); el.setAttribute("translate", "no");
+        el.innerHTML = '<button type="button" class="tls-btn" aria-label="Language"><span>🌐</span><b></b></button><div class="tls-menu" role="menu"></div>';
+        document.body.appendChild(el);
+        el.querySelector(".tls-btn").addEventListener("click", (e) => { e.stopPropagation(); el.classList.toggle("open"); });
+        document.addEventListener("click", () => el.classList.remove("open"));
+      }
+      el.hidden = false;
+      const cur = (window.TWL && TWL.lang) || "vi";
+      const SH = { vi: "VI", zh: "中文", tw: "繁中", en: "EN", ko: "한국어", ja: "日本語", th: "ไทย", fr: "FR" };
+      el.querySelector(".tls-btn b").textContent = SH[cur] || cur.toUpperCase();
+      el.querySelector(".tls-menu").innerHTML = L.map((c) => { const l = TWL.langs.find((x) => x.code === c); return `<button type="button" role="menuitem" data-l="${c}" class="${c === cur ? "on" : ""}">${l ? l.native : c}</button>`; }).join("");
+      el.querySelectorAll(".tls-menu button").forEach((b) => b.addEventListener("click", (e) => {
+        e.stopPropagation();
+        try { sessionStorage.setItem(LANG_KEY(), b.dataset.l); } catch (_) {}
+        el.classList.remove("open");
+        langSync();
+      }));
     }
     function renderAll(CFG, GUEST_NAME) {
       requestAnimationFrame(() => requestAnimationFrame(tvBlendEdges));
@@ -5660,6 +5720,11 @@
       if (isViewOnlyCard) return;
       const ls = document.getElementById("ie-lang");
       if (ls && !ls.options.length && window.TWL) ls.innerHTML = TWL.langs.map((l) => `<option value="${l.code}">${l.native}${l.native !== l.label ? " — " + l.label : ""}</option>`).join("");
+      const lbx = document.getElementById("ie-langs");
+      if (lbx && window.TWL) {
+        const on = Array.isArray(currentCfg.langs) ? currentCfg.langs : [];
+        lbx.innerHTML = TWL.langs.map((l) => `<label class="ie-lang-chip"><input type="checkbox" value="${l.code}"${on.includes(l.code) ? " checked" : ""} /><span>${l.native}</span></label>`).join("");
+      }
       IE_FIELDS.forEach((f) => {
         const el = document.getElementById("ie-" + f);
         if (el) el.value = currentCfg[f] != null ? String(currentCfg[f]) : "";
@@ -5735,6 +5800,9 @@
         currentCfg.parentGroom = composeParent(currentCfg.dadGroom, currentCfg.momGroom, currentCfg.addrGroom);
         currentCfg.parentBride = composeParent(currentCfg.dadBride, currentCfg.momBride, currentCfg.addrBride);
         currentCfg.coverNote = v.coverNote || "Trân trọng kính mời";
+        const picked = [...document.querySelectorAll("#ie-langs input:checked")].map((x) => x.value);
+        if (picked.length && !picked.includes(currentCfg.lang || "vi")) picked.unshift(currentCfg.lang || "vi");
+        currentCfg.langs = picked.length >= 2 ? picked : [];
         currentCfg.schedule = schedule.length ? schedule : DEFAULT_SCHEDULE.map((i) => ({ ...i }));
         const guest = (new URLSearchParams(location.search).get("khach") || "").trim() || (currentCfg.guest || "").trim();
         renderAll(currentCfg, guest);
@@ -6235,7 +6303,21 @@
       return base;
     }
     let glBase = "";
-    const guestUrl = (g) => glBase + (glBase.includes("?") ? "&" : "?") + "k=" + encodeURIComponent(g.code);
+    // Ngôn ngữ riêng từng khách: lưu theo mã băm của link (không lộ mã link trong thiệp)
+    const glHash = (code) => { let h = 2166136261; for (const ch of String(code)) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); };
+    const glLangOf = (g) => (currentCfg.glLang && currentCfg.glLang[glHash(g.code)]) || "";
+    const guestUrl = (g) => { const l = glLangOf(g); return glBase + (glBase.includes("?") ? "&" : "?") + "k=" + encodeURIComponent(g.code) + (l && l !== (currentCfg.lang || "vi") ? "&lang=" + l : ""); };
+    function glLangOptions(sel) {
+      const main = currentCfg.lang || "vi";
+      return (window.TWL ? TWL.langs : [{ code: "vi", native: "Tiếng Việt" }]).map((l) => `<option value="${l.code}"${(sel || main) === l.code ? " selected" : ""}>${{ vi: "VI", zh: "中文", tw: "繁中", en: "EN", ko: "한국어", ja: "日本語", th: "ไทย", fr: "FR" }[l.code] || l.code}</option>`).join("");
+    }
+    function guestSetLang(code, l) {
+      const g = glGuests.find((x) => x.code === code); if (!g) return;
+      currentCfg.glLang = Object.assign({}, currentCfg.glLang || {});
+      if (!l || l === (currentCfg.lang || "vi")) delete currentCfg.glLang[glHash(code)]; else currentCfg.glLang[glHash(code)] = l;
+      persistStateNow(currentCfg); syncCardToServer(currentCfg, { silent: true });
+      showToastBar(`Link của ${g.name}: ${(window.TWL && (TWL.langs.find((x) => x.code === l) || {}).native) || l}`);
+    }
     function renderGuestLinks() {
       const paid = cardStatus === "paid";
       document.getElementById("gl-count").textContent = `${glGuests.length} / ${paid ? glLimit.toLocaleString("vi-VN") : glLimit}`;
@@ -6244,6 +6326,7 @@
         : `Đang dùng thử: tối đa <b>${glLimit} link</b>. Thanh toán để tạo không giới hạn — link đã gửi vẫn giữ nguyên.`;
       document.getElementById("gl-list").innerHTML = glGuests.length
         ? glGuests.slice().reverse().map((g) => `<div class="gl-row"><span class="nm">${esc(g.name)}</span>`
+          + `<select class="gl-lang" aria-label="Ngôn ngữ của khách" onchange="guestSetLang('${esc(g.code)}', this.value)">${glLangOptions(glLangOf(g))}</select>`
           + `<button type="button" onclick="guestCopy('${esc(g.code)}')">Sao chép</button>`
           + `<button type="button" onclick="guestShare('${esc(g.code)}')">Gửi</button>`
           + `<button type="button" class="del" aria-label="Xoá" onclick="guestRemove('${esc(g.code)}')">✕</button></div>`).join("")
@@ -6266,6 +6349,7 @@
       document.getElementById("guestlist-modal").classList.add("open");
       document.getElementById("gl-list").innerHTML = `<div class="gl-empty">Đang tải...</div>`;
       document.getElementById("guestlist-body").textContent = "Đang tải...";
+      const nls = document.getElementById("gl-new-lang"); if (nls) nls.innerHTML = glLangOptions(currentCfg.lang || "vi");
       glBase = await guestBaseLink();
       try {
         const d = await TW.guestList(currentCfg.cardId, currentEditKey);
@@ -6283,8 +6367,15 @@
       if (!names.length) return showToastBar("Nhập tên khách, mỗi dòng 1 người");
       btn.disabled = true; btn.textContent = "Đang tạo...";
       try {
+        const before = new Set(glGuests.map((g) => g.code));
         const d = await TW.guestAdd(currentCfg.cardId, currentEditKey, names);
         glGuests = d.guests || glGuests; glLimit = d.limit || glLimit;
+        const nl = (document.getElementById("gl-new-lang") || {}).value || "";
+        if (nl && nl !== (currentCfg.lang || "vi")) {
+          currentCfg.glLang = Object.assign({}, currentCfg.glLang || {});
+          glGuests.filter((g) => !before.has(g.code)).forEach((g) => { currentCfg.glLang[glHash(g.code)] = nl; });
+          persistStateNow(currentCfg); syncCardToServer(currentCfg, { silent: true });
+        }
         renderGuestLinks();
         if (d.error === "limit") {
           showToastBar(cardStatus === "paid" ? `Tối đa ${glLimit} khách` : `Dùng thử tạo tối đa ${glLimit} link — thanh toán để không giới hạn`);
@@ -6323,7 +6414,7 @@
       setTimeout(() => URL.revokeObjectURL(a.href), 4000);
     }
     function exportGuestLinks() {
-      downloadCsv("link-khach-moi.csv", [["Tên khách", "Link thiệp"], ...glGuests.map((g) => [g.name, guestUrl(g)])]);
+      downloadCsv("link-khach-moi.csv", [["Tên khách", "Ngôn ngữ", "Link thiệp"], ...glGuests.map((g) => [g.name, glLangOf(g) || currentCfg.lang || "vi", guestUrl(g)])]);
     }
     function exportRsvpCsv() {
       if (!glRsvps.length) return showToastBar("Chưa có khách nào xác nhận");
