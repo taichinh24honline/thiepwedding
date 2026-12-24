@@ -248,8 +248,8 @@ html[data-kind="tn"] #main-page-frame #pt-intro { margin-top: 44px; }
 html[data-tpl="mau-30"] {
   --pb: #fff1f5; --pbg: linear-gradient(180deg, #ffe6ee 0, #fff6f8 40%, #fff1f5 100%); --cvbg: radial-gradient(120% 70% at 50% 0, #fff 0, #ffe1eb 55%, #fbd0de 100%);
   --acc: #e26f99; --acc2: #f7b5ca; --mut: #a77f8d; --ink: #5d4450; --btn: linear-gradient(135deg, #f59ab9, #e0638f);
-  --ban: url("mau/tn/bang-ron-thiep-moi-thoi-noi.webp"); --one: url("mau/tn/so-1-hoa.webp"); --wreath: url("mau/tn/vong-hoa.webp");
-  --in-orn: url("mau/tn/buom-hong.webp"); --hd-orn: url("mau/tn/no-1.webp"); --cal: #fff6f9;
+  --ban: url("mau/bang-ron-thiep-moi-thoi-noi.webp"); --one: url("mau/so-1-hoa.webp"); --wreath: url("mau/vong-hoa.webp");
+  --in-orn: url("mau/buom-hong.webp"); --hd-orn: url("mau/no-1.webp"); --cal: #fff6f9;
 }
 html[data-tpl="mau-30"] .pt-cv-deco .d-cl1 { width: 46%; left: -12%; top: 3%; opacity: .9; animation: ptSlide 9s ease-in-out infinite; }
 html[data-tpl="mau-30"] .pt-cv-deco .d-cl2 { width: 40%; right: -10%; top: 15%; opacity: .85; animation: ptSlide 11s ease-in-out -3s infinite reverse; }
@@ -265,8 +265,8 @@ html[data-tpl="mau-30"] .pt-h-deco .h-bal { width: 64px; right: 0; top: 120px; }
 html[data-tpl="mau-31"] {
   --pb: #eef7ff; --pbg: linear-gradient(180deg, #d9eeff 0, #f2f9ff 45%, #eef7ff 100%); --cvbg: linear-gradient(180deg, #bfe1fb 0, #e3f2ff 55%, #fff9e8 100%);
   --acc: #3c8fd1; --acc2: #a9d4f5; --mut: #6f8aa3; --ink: #354a5e; --btn: linear-gradient(135deg, #63b1ec, #3a86c8);
-  --ban: url("mau/tn/bang-ron-tiec-thoi-noi-be.webp"); --one: url("mau/tn/so-1-xanh.webp"); --wreath: none;
-  --in-orn: url("mau/tn/khinh-khi-cau.webp"); --hd-orn: url("mau/tn/ngoi-sao-4.webp"); --cal: #f5faff;
+  --ban: url("mau/bang-ron-tiec-thoi-noi-be.webp"); --one: url("mau/so-1-xanh.webp"); --wreath: none;
+  --in-orn: url("mau/khinh-khi-cau.webp"); --hd-orn: url("mau/ngoi-sao-4.webp"); --cal: #f5faff;
 }
 html[data-tpl="mau-31"] .pt-cv-ph { inset: 6%; border: 6px solid #fff; box-shadow: 0 0 0 4px #a9d4f5, 0 14px 28px rgba(40, 90, 140, .2); }
 html[data-tpl="mau-31"] #main-page-frame .polaroid-card { box-shadow: 0 0 0 5px #a9d4f5, 0 16px 34px rgba(40, 90, 140, .2); }
@@ -286,8 +286,8 @@ html[data-tpl="mau-31"] .pt-h-deco .h-train { display: none; }
 html[data-tpl="mau-32"] {
   --pb: #f6f3e6; --pbg: linear-gradient(180deg, #eef3e0 0, #fbf8ee 45%, #f6f3e6 100%); --cvbg: radial-gradient(120% 70% at 50% 0, #fffdf4 0, #f1f0dc 60%, #e2e9cc 100%);
   --acc: #5f9152; --acc2: #c4dcae; --mut: #8b8a6c; --ink: #4b4a36; --btn: linear-gradient(135deg, #8dbb6e, #5a8c4b);
-  --ban: url("mau/tn/bang-ron-mung-thoi-noi.webp"); --one: url("mau/tn/so-1-vang-kim-tuyen.webp"); --wreath: url("mau/tn/vong-la.webp");
-  --in-orn: url("mau/tn/su-tu.webp"); --hd-orn: url("mau/tn/canh-la.webp"); --cal: #fbfaf1;
+  --ban: url("mau/bang-ron-mung-thoi-noi.webp"); --one: url("mau/so-1-vang-kim-tuyen.webp"); --wreath: url("mau/vong-la.webp");
+  --in-orn: url("mau/su-tu.webp"); --hd-orn: url("mau/canh-la.webp"); --cal: #fbfaf1;
 }
 html[data-tpl="mau-32"] .pt-cv-deco .d-lf1 { width: 14%; left: 2%; top: 4%; --rt: -30deg; }
 html[data-tpl="mau-32"] .pt-cv-deco .d-lf2 { width: 14%; right: 2%; top: 5%; --rt: 30deg; transform: scaleX(-1); }
@@ -307,8 +307,8 @@ html[data-tpl="mau-32"] .pt-h-deco .h-rab { display: none; }
 html[data-tpl="mau-33"] {
   --pb: #fff8ea; --pbg: linear-gradient(180deg, #fff0cf 0, #fffaf0 45%, #fff8ea 100%); --cvbg: radial-gradient(110% 70% at 50% 0, #fffdf5 0, #fdebc4 60%, #f6d999 100%);
   --acc: #b9862c; --acc2: #ecd08e; --mut: #9b8461; --ink: #5a4628; --btn: linear-gradient(135deg, #e6b952, #b8862d);
-  --ban: url("mau/tn/bang-ron-be-tron-1-tuoi.webp"); --one: url("mau/tn/so-1-vang-kim-tuyen.webp"); --wreath: none;
-  --in-orn: url("mau/tn/gau-bong.webp"); --hd-orn: url("mau/tn/ngoi-sao-4.webp"); --cal: #fffcf3;
+  --ban: url("mau/bang-ron-be-tron-1-tuoi.webp"); --one: url("mau/so-1-vang-kim-tuyen.webp"); --wreath: none;
+  --in-orn: url("mau/gau-bong.webp"); --hd-orn: url("mau/ngoi-sao-4.webp"); --cal: #fffcf3;
 }
 html[data-tpl="mau-33"] .pt-cv-ph { inset: 7%; border-radius: 28px; border: 6px solid #fff; box-shadow: 0 0 0 2px #e6c063, 0 14px 30px rgba(140, 100, 30, .22); }
 html[data-tpl="mau-33"] .pt-cv-photo::before { content: ""; inset: -3%; border-radius: 34px; border: 1.5px dashed #d9b25a; background: none; animation: none; }
@@ -328,8 +328,8 @@ html[data-tpl="mau-33"] .pt-h-deco .h-gift { width: 52px; right: 2px; top: 260px
 html[data-tpl="mau-34"] {
   --pb: #fff6fb; --pbg: linear-gradient(180deg, #ffe9f3 0, #f2f7ff 50%, #fff6fb 100%); --cvbg: linear-gradient(160deg, #ffe3ef 0, #fff6e6 45%, #e3f1ff 100%);
   --acc: #d65f95; --acc2: #b8dcf5; --mut: #8f7c95; --ink: #574560; --btn: linear-gradient(135deg, #f78fbd, #8e9cf2);
-  --ban: url("mau/tn/bang-ron-1st-birthday.webp"); --one: url("mau/tn/so-1-soc-hong.webp"); --wreath: none;
-  --in-orn: url("mau/tn/cupcake.webp"); --hd-orn: url("mau/tn/ngoi-sao-3.webp"); --cal: #fffafd;
+  --ban: url("mau/bang-ron-1st-birthday.webp"); --one: url("mau/so-1-soc-hong.webp"); --wreath: none;
+  --in-orn: url("mau/cupcake.webp"); --hd-orn: url("mau/ngoi-sao-3.webp"); --cal: #fffafd;
 }
 html[data-tpl="mau-34"] .pt-cv-ph { inset: 7%; border: 6px solid #fff; box-shadow: 0 0 0 4px #f9c6dc, 0 0 0 9px #c9e3f7, 0 16px 30px rgba(120, 80, 140, .2); }
 html[data-tpl="mau-34"] #main-page-frame .polaroid-card { box-shadow: 0 0 0 5px #f9c6dc, 0 0 0 11px #c9e3f7, 0 16px 34px rgba(120, 80, 140, .2); }

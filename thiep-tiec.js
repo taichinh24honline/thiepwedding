@@ -6,7 +6,7 @@
    ===================================================================== */
 (function () {
   "use strict";
-  const A = "mau/tn/";
+  const A = "mau/";
   const img = (n, cls, extra) => `<img class="${cls || ""}" src="${A}${n}.webp" alt="" decoding="async" draggable="false"${extra || ""} />`;
 
   // ---------------- Danh sách mẫu ----------------
