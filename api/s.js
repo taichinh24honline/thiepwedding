@@ -98,23 +98,45 @@ module.exports = async function handler(req, res) {
     } catch (_) { kName = ""; }
   }
   const guest = String(kName || (!p._trialUntil && q.khach) || p.guest || "").trim();
-  const note = String(p.coverNote || "Trân trọng kính mời").trim();
   const image = p.ogImage || (/^https?:/.test(p.coverPhoto || "") ? p.coverPhoto : "");
   // Thiệp tiệc (mẫu 30–44): thôi nôi · sinh nhật · sự kiện
   const n = parseInt(String(p.templateId || "").replace(/^mau-/, ""), 10);
   const kind = n >= 30 && n <= 34 ? "tn" : n >= 35 && n <= 39 ? "sn" : n >= 40 && n <= 44 ? "sk" : "";
-  const nm = String(p.groom || "").trim(), nick = String(p.nick || "").trim();
-  const title = kind === "tn" ? `Mừng thôi nôi bé ${nick || cr || nm}`
+  const nm = String(p.groom || "").trim(), nick = String(p.nick || "").trim(), baby = nick || cr || nm;
+  // Ngôn ngữ của khung xem trước: link riêng (&lang=) > ngôn ngữ chính của thiệp
+  const LANGS = ["vi", "en", "zh", "tw", "ko", "ja", "th", "fr"];
+  const lang = LANGS.includes(String(q.lang || "")) ? String(q.lang) : LANGS.includes(String(p.lang || "")) ? String(p.lang) : "vi";
+  const L = {
+    vi: { inv: "Trân trọng kính mời", wedT: "Wedding Invitation", tnT: "Mừng thôi nôi bé {n}", skT: "Thư mời", wed: " quý khách đến dự lễ cưới", tn: " quý khách đến dự tiệc thôi nôi của bé", sn: " bạn đến dự tiệc sinh nhật", sk: " Quý khách đến tham dự" },
+    en: { inv: "Cordially invited", wedT: "Wedding Invitation", tnT: "{n}'s First Birthday", skT: "Invitation", wed: "You are cordially invited to our wedding", tn: "You are invited to our baby's first birthday party", sn: "You are invited to my birthday party", sk: "You are cordially invited" },
+    zh: { inv: "诚挚邀请", wedT: "婚礼请柬", tnT: "{n}宝宝周岁宴", skT: "邀请函", wed: "诚挚邀请您参加我们的婚礼", tn: "诚邀您参加宝宝的周岁宴", sn: "诚邀您参加生日派对", sk: "诚挚邀请您莅临" },
+    tw: { inv: "誠摯邀請", wedT: "婚禮請柬", tnT: "{n}寶寶週歲宴", skT: "邀請函", wed: "誠摯邀請您參加我們的婚禮", tn: "誠邀您參加寶寶的週歲宴", sn: "誠邀您參加生日派對", sk: "誠摯邀請您蒞臨" },
+    ko: { inv: "정중히 초대합니다", wedT: "청첩장", tnT: "{n}의 돌잔치", skT: "초대장", wed: "저희 결혼식에 정중히 초대합니다", tn: "아기의 돌잔치에 초대합니다", sn: "생일 파티에 초대합니다", sk: "정중히 초대합니다" },
+    ja: { inv: "ご招待", wedT: "結婚式招待状", tnT: "{n}ちゃん 1歳のお誕生日会", skT: "招待状", wed: "私たちの結婚式にご招待いたします", tn: "1歳のお誕生日会にご招待いたします", sn: "誕生日パーティーにご招待いたします", sk: "謹んでご招待申し上げます" },
+    th: { inv: "ขอเรียนเชิญ", wedT: "การ์ดเชิญงานแต่งงาน", tnT: "วันเกิดครบ 1 ขวบของน้อง{n}", skT: "จดหมายเชิญ", wed: "ขอเรียนเชิญร่วมงานแต่งงานของเรา", tn: "ขอเชิญร่วมงานวันเกิดครบ 1 ขวบของน้อง", sn: "ขอเชิญร่วมงานวันเกิด", sk: "ขอเรียนเชิญร่วมงาน" },
+    fr: { inv: "Vous êtes invité(e)", wedT: "Faire-part de mariage", tnT: "Premier anniversaire de {n}", skT: "Invitation", wed: "Vous êtes cordialement invité(e) à notre mariage", tn: "Vous êtes invité(e) au premier anniversaire de bébé", sn: "Vous êtes invité(e) à ma fête d'anniversaire", sk: "Vous êtes cordialement invité(e)" }
+  }[lang];
+  const MON = { en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], fr: ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."] };
+  const dd = +d[2], mm = +d[1], yy = d[0];
+  const dateL = d.length !== 3 ? "" : lang === "en" ? `${dd} ${MON.en[mm - 1]} ${yy}` : lang === "fr" ? `${dd} ${MON.fr[mm - 1]} ${yy}`
+    : lang === "zh" || lang === "tw" || lang === "ja" ? `${yy}年${mm}月${dd}日` : lang === "ko" ? `${yy}년 ${mm}월 ${dd}일` : lang === "th" ? `${dd}/${mm}/${yy}` : dateTxt;
+  // Lời mời bìa: lời mặc định thì dịch, lời bạn tự viết thì giữ nguyên
+  const rawNote = String(p.coverNote || "").trim();
+  const isDefNote = !rawNote || /^trân trọng kính mời$/i.test(rawNote);
+  const note = lang === "vi" ? (rawNote || "Trân trọng kính mời") : isDefNote ? L.inv : rawNote;
+  const title = kind === "tn" ? (lang === "vi" ? `Mừng thôi nôi bé ${baby}` : L.tnT.replace("{n}", baby))
     : kind === "sn" ? `Happy Birthday — ${nm}`
-    : kind === "sk" ? `${String(p.evType || "Thư mời").trim()} — ${nm}`
-    : "Wedding Invitation — " + (pair || "Thiệp Cưới");
-  const what = kind === "tn" ? " quý khách đến dự tiệc thôi nôi của bé" : kind === "sn" ? " bạn đến dự tiệc sinh nhật" : kind === "sk" ? " Quý khách đến tham dự" : " quý khách đến dự lễ cưới";
+    : kind === "sk" ? `${String(p.evType || "").trim() || L.skT} — ${nm}`
+    : L.wedT + " — " + (pair || "Thiệp Cưới");
+  const what = L[kind || "wed"];
+  const invite = guest ? `${note}: ${guest}` : lang === "vi" ? note + what : what;
   page(res, target, {
     title,
-    desc: [guest ? `${note}: ${guest}` : note + what, dateTxt, p.venue].filter(Boolean).join(" · "),
+    desc: [invite, dateL, p.venue].filter(Boolean).join(" · "),
     image,
     jpg: !!p.ogImage,
     url: "https://" + (req.headers && req.headers.host ? req.headers.host : "thiepwedding.com") + "/" + slug
       + (q.k ? "?k=" + encodeURIComponent(String(q.k)) : q.khach ? "?khach=" + encodeURIComponent(String(q.khach)) : "")
+      + (q.lang && LANGS.includes(String(q.lang)) ? ((q.k || q.khach) ? "&" : "?") + "lang=" + String(q.lang) : "")
   }, !q.khach && !q.k && !p._trialUntil);
 };
