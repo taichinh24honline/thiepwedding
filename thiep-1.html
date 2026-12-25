@@ -1620,7 +1620,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=112" />
+  <link rel="stylesheet" href="mau-moi.css?v=113" />
   <link rel="stylesheet" href="thiep-tiec.css?v=1" />
 </head>
 <body>
@@ -2198,6 +2198,7 @@
       <div id="hp-story-list" class="hp-story-list"></div>
       <div class="hp-story-tools edit-only"><button class="edit-photo-chip" type="button" onclick="hpStoryAdd()">＋ Thêm kỷ niệm</button></div>
       <input id="hp-story-file" type="file" accept="image/*" style="display:none;" onchange="hpStoryPhoto(event)" />
+      <input id="xph-file" type="file" accept="image/*" style="display:none;" onchange="xPhPhoto(event)" />
     </section>
 
     <section class="hp-sec hp-only" id="hp-video" data-sec="video">
@@ -3432,7 +3433,7 @@
         }
       }
       // Các ô bố / mẹ / địa chỉ riêng và vị trí ghim bản đồ (không có trong mẫu gốc)
-      ["mapPin", "dadGroom", "momGroom", "addrGroom", "dadBride", "momBride", "addrBride", "videoUrl", "story", "ev27", "nick", "evType", "age", "ptMsg", "langs", "glLang"].forEach((k) => {
+      ["mapPin", "dadGroom", "momGroom", "addrGroom", "dadBride", "momBride", "addrBride", "videoUrl", "story", "ev27", "nick", "evType", "age", "ptMsg", "langs", "glLang", "xPhotos"].forEach((k) => {
         if (draft[k] !== undefined) state[k] = draft[k];
       });
       // Bỏ trống link Google Maps thì KHÔNG lấy bản đồ của thiệp mẫu (tránh chỉ đường sai chỗ)
@@ -3463,7 +3464,7 @@
       if (!img || !img.naturalWidth || !img.naturalHeight || !img.offsetWidth || !img.offsetHeight) return null;
       const of = getComputedStyle(img).objectFit;
       // Ảnh trong khung thiệp & album hiển thị kiểu "contain" (không cắt trước) rồi phóng theo số căn → thu nhỏ là thấy đủ cả ảnh
-      if (of !== "cover" && !(of === "contain" && img.closest(".polaroid-frame-crop, .deck-card, .ag-item"))) return null;
+      if (of !== "cover" && !(of === "contain" && img.closest(".polaroid-frame-crop, .deck-card, .ag-item, .xph-in, .hp-vid-thumbs, .m29-tlph"))) return null;
       const fw = img.offsetWidth, fh = img.offsetHeight;
       const r = img.naturalWidth / img.naturalHeight, f = fw / fh;
       const rw = r >= f ? fh * r : fw;
@@ -3664,6 +3665,34 @@
         const f0 = parseFloat(getComputedStyle(nms[0]).fontSize), f1 = parseFloat(getComputedStyle(nms[1]).fontSize);
         if (Math.abs(f0 - f1) >= 0.5) { const m = Math.min(f0, f1).toFixed(1) + "px"; nms.forEach((n) => n.style.setProperty("font-size", m, "important")); }
       }
+      // Tên khách mời luôn NHỎ hơn rõ tên cô dâu chú rể: so theo chiều cao chữ hoa thật của từng phông,
+      // khách ≤ 68% tên dâu rể; không thu nhỏ dưới 20px để vẫn dễ đọc
+      const GUEST_MAX = 0.68, GUEST_MIN_PX = 20;
+      const inkCtx = fitNames.ctx || (fitNames.ctx = document.createElement("canvas").getContext("2d"));
+      // chiều cao chữ HOA thật của phông (đo chữ "H") — chữ viết tay, chữ in, chữ in hoa đều so được với nhau
+      const ink = (el, px) => {
+        const cs = getComputedStyle(el);
+        if (!(el.textContent || "").trim()) return 0;
+        inkCtx.font = `${cs.fontStyle} ${cs.fontWeight} ${px || parseFloat(cs.fontSize)}px ${cs.fontFamily}`;
+        return inkCtx.measureText("H").actualBoundingBoxAscent || 0;
+      };
+      [["#cover-splash .cover-guest-name", "#splash-groom, #splash-bride"],
+       ["#main-page-frame .guest-tag", "#top-couple-title .nm, #top-couple-title, #hp-n-groom, #hp-n-bride"]].forEach(([gSel, nSel]) => {
+        const nEls = [...document.querySelectorAll(nSel)].filter((e) => e.clientWidth && e.clientHeight);
+        const nInk = Math.max(0, ...nEls.map((e) => ink(e)));
+        if (!nInk) return;
+        document.querySelectorAll(gSel).forEach((el) => {
+          if (el.dataset.gcap && el.style.getPropertyValue("font-size") === el.dataset.gcap) el.style.removeProperty("font-size");
+          delete el.dataset.gcap;
+          if (!el.clientWidth) return;
+          const f = parseFloat(getComputedStyle(el).fontSize), gInk = ink(el, f);
+          if (!gInk || gInk <= nInk * GUEST_MAX) return;
+          const want = Math.max(GUEST_MIN_PX, f * nInk * GUEST_MAX / gInk);
+          if (want >= f - 0.3) return;
+          const v = want.toFixed(1) + "px";
+          el.style.setProperty("font-size", v, "important"); el.dataset.gcap = v;
+        });
+      });
     }
     window.addEventListener("resize", () => { clearTimeout(window.__fnT); window.__fnT = setTimeout(fitNames, 150); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitNames());
@@ -4094,6 +4123,65 @@
         (c) => { const st = hpStoryEnsure(); if (st[i]) st[i].crop = c; img.classList.add("hp-cropped"); },
         () => { persistStateNow(currentCfg); syncCardToServer(currentCfg, { silent: true }); showToastBar(`Đã lưu vị trí ảnh kỷ niệm #${i + 1}`); });
     }
+    // ===== ẢNH PHỤ (mặc định lấy từ album) — chỉnh riêng được như ảnh chính & album: kéo 1 ngón, chụm 2 ngón, « Đổi ảnh » =====
+    function xPh(key) { const m = currentCfg.xPhotos; return (m && typeof m === "object" && m[key] && typeof m[key] === "object") ? m[key] : null; }
+    function xPhEnsure(key) {
+      if (!currentCfg.xPhotos || typeof currentCfg.xPhotos !== "object") currentCfg.xPhotos = {};
+      return currentCfg.xPhotos[key] || (currentCfg.xPhotos[key] = {});
+    }
+    function xPhSrc(CFG, key, fallback) { const m = CFG && CFG.xPhotos; const s = m && m[key]; return (s && s.photo) || fallback; }
+    // vị trí mặc định = đúng như ảnh đang hiện (theo object-position của mẫu) → bắt đầu kéo không bị nhảy ảnh
+    function xPhDefCrop(img) {
+      const g = coverGeometry(img);
+      if (!g) return { scale: 1, x: 0, y: 0, v: 2, m: 1 };
+      const op = String(img.dataset.xop || "50% 50%").split(/\s+/), px = (parseFloat(op[0]) || 50) / 100, py = (parseFloat(op[1] ?? op[0]) || 50) / 100;
+      const x = Math.round((0.5 - px) * Math.max(0, g.rw - g.fw) / g.fw * 1000) / 10, y = Math.round((0.5 - py) * Math.max(0, g.rh - g.fh) / g.fh * 1000) / 10;
+      return { scale: 1, x, y, v: 2, m: 1 };
+    }
+    function xPhArm(img, key, label) {
+      if (!img) return;
+      if (!img.dataset.xop) img.dataset.xop = getComputedStyle(img).objectPosition || "50% 50%";
+      const cur = () => { const s = xPh(key); return (s && s.crop) || null; };   // chưa căn → giữ đúng cách mẫu đang hiện (phủ kín khung, ưu tiên phần trên ảnh = giữ đầu)
+      const apply = () => {
+        const c = cur();
+        if (c) { img.classList.add("xph-cropped"); img.style.transform = cropTransform(img, c); }
+        else { img.classList.remove("xph-cropped"); img.style.transform = ""; }
+      };
+      if (img.complete && img.naturalWidth) apply(); else { apply(); img.addEventListener("load", apply, { once: true }); }
+      if (!hpCanEdit()) return;
+      const box = img.parentElement;
+      if (box && !box.querySelector(":scope > .xph-chg")) {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "xph-chg"; b.textContent = "Đổi ảnh";
+        b.addEventListener("click", (e) => { e.stopPropagation(); xPhPick(key, label); });
+        box.appendChild(b);
+      }
+      attachDirectDrag(img,
+        () => cur() || xPhDefCrop(img),
+        (c) => { xPhEnsure(key).crop = c; img.classList.add("xph-cropped"); },
+        () => { persistStateNow(currentCfg); syncCardToServer(currentCfg, { silent: true }); showToastBar(`Đã lưu vị trí ${label}`); });
+    }
+    let xPhPending = null;
+    function xPhPick(key, label) {
+      if (!hpCanEdit()) return;
+      xPhPending = { key, label };
+      const inp = document.getElementById("xph-file"); inp.value = ""; inp.click();
+    }
+    function xPhPhoto(ev) {
+      const file = ev && ev.target && ev.target.files && ev.target.files[0];
+      if (!file || !xPhPending) return;
+      const { key, label } = xPhPending;
+      const r = new FileReader();
+      r.onload = async () => {
+        const url = await compressImageDataUrl(String(r.result || ""), 1000, 0.82);
+        if (!url) return;
+        const st = xPhEnsure(key); st.photo = url; delete st.crop;
+        renderAll(currentCfg);
+        persistStateNow(currentCfg); syncCardToServer(currentCfg, { silent: true });
+        showToastBar(`Đã đổi ${label} — kéo / chụm trên ảnh để căn khung`);
+      };
+      r.readAsDataURL(file);
+    }
     function hpStoryEnsure() {
       if (!Array.isArray(currentCfg.story) || !currentCfg.story.length) currentCfg.story = hpStory(currentCfg).map((x) => ({ ...x }));
       return currentCfg.story;
@@ -4236,8 +4324,10 @@
       // khách xem thiệp thật chưa có video → ẩn mục này
       sec.classList.toggle("hp-none", !id && isViewOnlyCard && !isDemoView);
       const photos = (Array.isArray(CFG.albumPhotos) && CFG.albumPhotos.length ? CFG.albumPhotos : SAMPLE_PHOTOS);
-      document.getElementById("hp-vid-thumbs").innerHTML = [1, 2, 3].map((k) => photos[k % photos.length]).map((u, k) =>
-        `<span${k === 2 ? ' class="pl"' : ""}><img src="${esc(TW.safeSrc(u))}" alt="" loading="lazy" decoding="async" draggable="false"/></span>`).join("");
+      const vt = document.getElementById("hp-vid-thumbs");
+      vt.innerHTML = [1, 2, 3].map((k) => photos[k % photos.length]).map((u, k) =>
+        `<span${k === 2 ? ' class="pl"' : ""}><img src="${esc(TW.safeSrc(xPhSrc(CFG, "vid" + (k + 1), u)))}" alt="" loading="lazy" decoding="async" draggable="false"/></span>`).join("");
+      vt.querySelectorAll("img").forEach((im, k) => xPhArm(im, "vid" + (k + 1), `ảnh nhỏ #${k + 1}`));
     }
     function hpVideoTap() {
       if (hpCanEdit()) { try { openInfoEditor(); } catch (_) {} return; }
@@ -4489,16 +4579,22 @@
       if (box) box.innerHTML = `
         <svg class="m29-loop" viewBox="0 0 360 150" preserveAspectRatio="none" aria-hidden="true"><path d="M70 140 C 60 40, 150 20, 220 34 S 350 40, 330 130" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="5 5"/></svg>
         ${plane}
-        <figure class="m29-pp m29-pp-1"><img src="${ph(2)}" alt="" loading="lazy" decoding="async"></figure>
+        <figure class="m29-pp m29-pp-1"><span class="xph-in"><img src="${esc(TW.safeSrc(xPhSrc(CFG, "m29a", photos[2 % photos.length] || SAMPLE_PHOTOS[2])))}" alt="" loading="lazy" decoding="async" draggable="false"></span></figure>
         <div class="m29-who m29-who-1"><em>Chú rể</em><b>${esc(shortPair(CFG.groom) || "Mạnh Hùng")}</b></div>
-        <figure class="m29-pp m29-pp-2"><img src="${ph(3)}" alt="" loading="lazy" decoding="async"></figure>
+        <figure class="m29-pp m29-pp-2"><span class="xph-in"><img src="${esc(TW.safeSrc(xPhSrc(CFG, "m29b", photos[3 % photos.length] || SAMPLE_PHOTOS[3])))}" alt="" loading="lazy" decoding="async" draggable="false"></span></figure>
         <div class="m29-who m29-who-2"><em>Cô dâu</em><b>${esc(shortPair(CFG.bride) || "Vũ Hiền")}</b></div>`;
+      if (box) { xPhArm(box.querySelector(".m29-pp-1 img"), "m29a", "ảnh chú rể"); xPhArm(box.querySelector(".m29-pp-2 img"), "m29b", "ảnh cô dâu"); }
       const dress = document.querySelector('#main-page-frame > [data-sec="dress"]');
       if (dress) {
         // ảnh cô dâu chú rể nằm sau tờ lịch trình, trượt ra khi khách lướt tới
         let tp = dress.querySelector(".m29-tlph");
         if (!tp) { tp = document.createElement("div"); tp.className = "m29-tlph m29-only"; tp.setAttribute("aria-hidden", "true"); dress.appendChild(tp); }
-        tp.style.backgroundImage = `url("${String(TW.safeSrc(photos[4 % photos.length] || SAMPLE_PHOTOS[4])).replace(/"/g, "%22")}")`;
+        const tsrc = TW.safeSrc(xPhSrc(CFG, "m29c", photos[4 % photos.length] || SAMPLE_PHOTOS[4]));
+        tp.style.backgroundImage = "none";
+        let ti = tp.querySelector("img");
+        if (!ti) { ti = document.createElement("img"); ti.alt = ""; ti.decoding = "async"; ti.draggable = false; tp.appendChild(ti); }
+        if (ti.getAttribute("src") !== tsrc) { ti.src = tsrc; delete ti.dataset.dragBound; }
+        xPhArm(ti, "m29c", "ảnh bên lịch trình");
         if (!dress.dataset.m29io && window.IntersectionObserver) {
           dress.dataset.m29io = "1";
           new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { const t = e.target.querySelector(".m29-tlph"); if (t) t.classList.add("m29-show"); } }), { threshold: 0.35 }).observe(dress);

@@ -4301,3 +4301,11 @@ html[data-tpl="mau-23"] #cover-splash .tv-wof { position: absolute; z-index: 3; 
 /* Navy Vàng: "the wedding of" thay dòng "Thiệp mời đám cưới" trên dải navy */
 html[data-tpl="mau-25"] #cover-splash .cover-kicker { display: none !important; }
 html[data-tpl="mau-25"] #cover-splash .tv-wof { width: min(200px, 54vw); margin: -4px auto -10px; color: #d4b062; }
+/* ===== ẢNH PHỤ chỉnh riêng được (kéo / chụm / Đổi ảnh) — mẫu 27 ảnh nhỏ dưới video, mẫu 29 ảnh chú rể · cô dâu · ảnh bên lịch trình ===== */
+.xph-in { display: block; position: relative; width: 100%; height: 100%; overflow: hidden; }
+img.xph-cropped { object-fit: contain !important; object-position: 50% 50% !important; transform-origin: center center; }   /* như album: hiện trọn ảnh rồi phóng theo số căn → kéo không bị hở mép */
+.xph-chg { position: absolute; left: 50%; bottom: 8px; z-index: 3; transform: translateX(-50%); padding: 3px 10px; border: 0; border-radius: 99px; background: rgba(40,30,34,.78); color: #fff; font: 600 11px system-ui, sans-serif; white-space: nowrap; cursor: pointer; }
+body.view-only-mode .xph-chg, body.preview-mode .xph-chg { display: none !important; }
+body:not(.view-only-mode):not(.preview-mode) :is(.hp-vid-thumbs, .m29-pp, .m29-tlph) img { touch-action: none; cursor: grab; }
+html[data-tpl="mau-29"] .m29-tlph { overflow: hidden; }
+html[data-tpl="mau-29"] .m29-tlph img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transform-origin: center center; }
