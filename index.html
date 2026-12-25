@@ -712,6 +712,16 @@
     .mini-mau-26 .mc-k, .mini-mau-26 .mc-d { font-family: 'Prata', serif; }
     .mini-mau-26 .mc-n { font-family: 'Charm', cursive; font-weight: 700; font-size: 22px; line-height: 1.15; }
     .mini-mau-26 .mc-a { font-family: 'Charm', cursive; }
+    /* 5 mẫu tràn viền: chữ "the wedding of" (giống bìa thiệp thật) — hình mau/the-wedding-of.svg, tô màu theo từng mẫu */
+    .mini-mau-22 .mc::before, .mini-mau-23::before, :is(.mini-mau-24,.mini-mau-25,.mini-mau-26) .mc-k + .mc-n::before {
+      -webkit-mask: url("mau/the-wedding-of.svg") center / contain no-repeat; mask: url("mau/the-wedding-of.svg") center / contain no-repeat; background: currentColor; }
+    .mini-mau-22 .mc::before { content: "" !important; display: block; width: 118px; height: 70px; font-size: 0; transform: none; margin: 0 0 2px -4px; }
+    .mini-mau-23::before { content: "" !important; left: 50%; right: auto; top: 6px; width: 112px; height: 66px; margin-left: -56px; font-size: 0; color: #141414; }
+    :is(.mini-mau-24,.mini-mau-25,.mini-mau-26) .mc-k + .mc-n::before { content: ""; display: block; width: 104px; height: 61px; margin: 2px auto 2px; }
+    .mini-mau-24 .mc-k + .mc-n::before { color: #fff4e6; }
+    .mini-mau-25 .mc-k { display: none; }
+    .mini-mau-25 .mc-k + .mc-n::before { color: #d4b062; width: 84px; height: 49px; margin: -6px auto -2px; }
+    .mini-mau-26 .mc-k + .mc-n::before { color: #8e3f52; }
     .mini-mau-29 { background: url("mau/m29-giay-nhau3.webp") center bottom / 220px auto, #f3f2f0; place-items: end center; }
     .mini-mau-29::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 74%; background: url("mau/anh-mau-1-nho.webp") center 20% / cover no-repeat; }
     .mini-mau-29 .mc { position: relative; width: 74%; margin-bottom: 14%; padding: 12px 8px 12px; background: #fff; color: #2d2a4a; box-shadow: 0 6px 16px rgba(0,0,0,.18); }
