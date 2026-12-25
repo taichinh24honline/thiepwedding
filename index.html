@@ -820,7 +820,8 @@
     .tw-nav a { color: #4a3940; text-decoration: none; font-size: 14.5px; font-weight: 500; padding: 6px 0; border-bottom: 2px solid transparent; }
     .tw-nav a:hover { color: var(--w); border-bottom-color: var(--w); }
     .tw-nav a { white-space: nowrap; }
-    @media (max-width: 1280px) and (min-width: 901px) { .tw-nav { gap: 16px; } .tw-nav a { font-size: 13.5px; } }
+    @media (max-width: 1480px) and (min-width: 901px) { .tw-nav { gap: 16px; } .tw-nav a { font-size: 13.5px; } }
+    @media (max-width: 1380px) and (min-width: 1101px) { .tw-nav { gap: 13px; } .tw-nav a[href="dieu-khoan.html"] { display: none; } }
     @media (max-width: 1100px) and (min-width: 901px) { .tw-nav { gap: 13px; } .tw-nav a[href="#top"], .tw-nav a[href="dieu-khoan.html"] { display: none; } }
     @media (max-width: 1010px) and (min-width: 901px) { .tw-nav { gap: 11px; } .tw-nav a { font-size: 13px; } .tw-nav a[href="#huong-dan"] { display: none; } }
     .tw-actions { display: flex; align-items: center; gap: 10px; }
@@ -848,13 +849,21 @@
     .tw-hero-text { position: relative; z-index: 2; padding: 40px 0 34px; text-align: center; }
     .tw-script { font-family: 'Great Vibes', 'Dancing Script', cursive; font-weight: 400; color: var(--w); font-size: clamp(46px, 6.2vw, 76px); line-height: 1.05; margin: 0; letter-spacing: .5px; }
     .tw-hero-sub { font-family: 'Playfair Display', serif; font-size: clamp(18px, 2vw, 26px); color: var(--w); margin: 6px 0 14px; font-weight: 500; }
-    .tw-hero-desc { font-size: 15px; color: #4c3a41; line-height: 1.65; margin: 0 0 22px; }
+    .tw-hero-desc { font-size: 15px; color: #3a2930; line-height: 1.65; margin: 0 0 22px; font-weight: 500; }
     .tw-hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
     .tw-btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 13px 24px; border-radius: 12px;
       font-size: 15.5px; font-weight: 600; text-decoration: none; transition: transform .15s, box-shadow .2s; }
     .tw-btn svg { width: 19px; height: 19px; flex: none; }
     .tw-btn:active { transform: translateY(1px); }
-    .tw-btn-main { background: linear-gradient(180deg, #9b2448, var(--w-d)); color: #fff; box-shadow: 0 10px 22px rgba(138, 29, 62, .28); }
+    .tw-btn-main { position: relative; overflow: hidden; background: linear-gradient(135deg, #c2305a 0%, #9b2448 45%, #6e1531 100%); color: #fff; font-weight: 700;
+      box-shadow: 0 12px 26px rgba(138, 29, 62, .38), inset 0 1px 0 rgba(255, 255, 255, .25); animation: twCtaGlow 2.6s ease-in-out infinite; }
+    .tw-btn-main::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 45%; pointer-events: none;
+      background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .45), transparent); transform: skewX(-20deg); animation: twCtaShine 3.2s ease-in-out infinite; }
+    .tw-btn-main:hover { transform: translateY(-2px); box-shadow: 0 16px 32px rgba(138, 29, 62, .45); }
+    @keyframes twCtaShine { 0%, 55% { left: -60%; } 100% { left: 130%; } }
+    @keyframes twCtaGlow { 0%, 100% { box-shadow: 0 12px 26px rgba(138, 29, 62, .38), 0 0 0 0 rgba(194, 48, 90, .35); } 50% { box-shadow: 0 12px 26px rgba(138, 29, 62, .38), 0 0 0 7px rgba(194, 48, 90, 0); } }
+    @media (prefers-reduced-motion: reduce) { .tw-btn-main, .tw-btn-main::after { animation: none; } }
+    .tw-hero-btns .tw-btn-main { padding: 15px 30px; font-size: 16.5px; }
     .tw-btn-line { background: rgba(255, 255, 255, .7); color: var(--w); border: 1.5px solid var(--w); }
     .tw-hero-photo { position: relative; align-self: stretch; z-index: 1; margin-right: calc(-1 * max(16px, (100vw - 1120px) / 2)); }
     .tw-hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 30%;
@@ -903,7 +912,7 @@
     .la-btn svg { width: 19px; height: 19px; }
     .la-fb { background: #1877f2; border-color: #1877f2; color: #fff; }
     .la-skip { margin-top: 12px; border: 0; background: none; font: inherit; font-size: 13.5px; color: #8a7a7f; text-decoration: underline; cursor: pointer; padding: 6px; }
-    .tw-tpl-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+    .tw-tpl-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
     .pt-f { display: none !important; }
     html[data-fk="tn"] .pt-f[data-k~="tn"], html[data-fk="sn"] .pt-f[data-k~="sn"], html[data-fk="sk"] .pt-f[data-k~="sk"] { display: block !important; }
     html[data-fk="tn"] .wd-f, html[data-fk="sn"] .wd-f, html[data-fk="sk"] .wd-f { display: none !important; }
@@ -913,9 +922,10 @@
     .tw-cat-tab.on { background: linear-gradient(180deg, #9b2448, #6e1531); color: #fff; border-color: transparent; box-shadow: 0 8px 18px rgba(138, 29, 62, .25); }
     .tw-tpl-img > img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; display: block; }
     .tw-cats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 18px 0 4px; }
-    .tw-cat { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 16px 8px 14px; border-radius: 16px; background: #fff; text-decoration: none; color: #3d2a31; box-shadow: 0 8px 22px rgba(110, 21, 49, .08); border: 1px solid rgba(138, 29, 62, .1); transition: transform .2s; }
+    .tw-cat { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 128px; min-width: 0; padding: 16px 8px 14px; border-radius: 16px; background: #fff; text-decoration: none; color: #3d2a31; box-shadow: 0 8px 22px rgba(110, 21, 49, .08); border: 2px solid rgba(138, 29, 62, .08); transition: transform .2s, border-color .2s; }
+    .tw-cat b, .tw-cat small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
     .tw-cat:hover { transform: translateY(-2px); }
-    .tw-cat.on { border-color: #8a1d3e; box-shadow: 0 0 0 1.5px #8a1d3e, 0 10px 24px rgba(110, 21, 49, .16); }
+    .tw-cat.on { border-color: #8a1d3e; box-shadow: 0 10px 24px rgba(110, 21, 49, .16); }
     .tw-cat.on .tw-cat-ic { background: linear-gradient(180deg, #9b2448, #6e1531); color: #fff; }
     .tw-cat-ic { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: #f7e3e2; color: #8a1d3e; margin-bottom: 4px; }
     .tw-cat-ic svg { width: 25px; height: 25px; }
@@ -923,7 +933,7 @@
     .tw-cat small { font-size: 12px; color: #8a7880; text-align: center; line-height: 1.3; }
     @media (max-width: 640px) {
       .tw-cats { gap: 7px; }
-      .tw-cat { padding: 12px 4px 10px; border-radius: 14px; }
+      .tw-cat { padding: 12px 4px 10px; border-radius: 14px; min-height: 104px; }
       .tw-cat-ic { width: 38px; height: 38px; } .tw-cat-ic svg { width: 21px; height: 21px; }
       .tw-cat b { font-size: 12.5px; } .tw-cat small { font-size: 10.5px; }
       .tw-cat-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
@@ -1032,13 +1042,18 @@
       .tw-hero-photo img { object-position: 62% 30%; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 34%); mask-image: linear-gradient(90deg, transparent 0%, #000 34%); }
       .tw-hero-flower { width: 72px; }
       .tw-hero-text { padding: 24px 0 20px; width: 64%; text-align: left; }
-      .tw-hero-desc { max-width: 92%; text-shadow: 0 0 10px #fbeeea, 0 0 4px #fbeeea; }
+      .tw-hero::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+        background: linear-gradient(90deg, rgba(251, 238, 234, .96) 0%, rgba(251, 238, 234, .9) 46%, rgba(251, 238, 234, .55) 62%, rgba(251, 238, 234, 0) 80%); }
+      .tw-hero-desc { max-width: 92%; color: #2f2127; text-shadow: 0 0 8px #fbeeea, 0 0 3px #fbeeea, 0 0 1px #fff; }
+      .tw-hero-sub { text-shadow: 0 0 8px #fbeeea, 0 0 3px #fbeeea; }
       .tw-script { font-size: clamp(34px, 10vw, 44px); white-space: nowrap; }
       .tw-hero-sub { font-size: 16px; margin: 4px 0 8px; }
       .tw-hero-desc { font-size: 12px; margin-bottom: 14px; line-height: 1.55; }
       .tw-hero-desc br { display: none; }
-      .tw-hero-btns { display: grid; grid-template-columns: max-content max-content; justify-content: start; gap: 8px; }
-      .tw-hero-btns > #hero-guide { grid-column: 1 / -1; justify-self: start; }
+      .tw-hero-btns { display: grid; grid-template-columns: 1fr 1fr; justify-content: start; gap: 8px; max-width: 290px; }
+      .tw-hero-btns > .tw-btn-main { grid-column: 1 / -1; padding: 13px 14px !important; font-size: 15.5px !important; border-radius: 12px; }
+      .tw-hero-btns > .tw-btn-line { padding: 9px 6px; font-size: 12.5px; }
+      .tw-hero-btns > #hero-guide { grid-column: auto; justify-self: stretch; }
       .tw-btn { padding: 10px 12px; font-size: 13px; border-radius: 10px; gap: 6px; white-space: nowrap; }
       .tw-btn svg { width: 16px; height: 16px; }
       .tw-stats > div { padding: 2px; }
@@ -1048,13 +1063,13 @@
       .tw-head { margin: 32px auto 16px; }
       .tw-head p { font-size: 13px; }
       .tw-sprig { width: 74px; }
-      .tw-tpl-grid { gap: 9px; }
-      .tw-tpl { border-radius: 12px; }
-      .tw-tpl-body { padding: 7px 5px 9px; }
-      .tw-tpl-body b { font-size: 13.5px; }
+      .tw-tpl-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .tw-tpl { border-radius: 14px; }
+      .tw-tpl-body { padding: 9px 8px 11px; }
+      .tw-tpl-body b { font-size: 15px; }
       .tw-tpl-body small { display: none; }
-      .tw-tpl-btns { flex-direction: column; align-items: center; gap: 5px; }
-      .tw-pill { width: 100%; max-width: 96px; font-size: 11.5px; padding: 5px 4px; }
+      .tw-tpl-btns { flex-direction: row; gap: 6px; }
+      .tw-pill { flex: 1; max-width: none; font-size: 12.5px; padding: 7px 4px; }
       .tw-steps { gap: 4px; align-items: flex-start; }
       .tw-steps li { flex-direction: column; text-align: center; gap: 6px; flex: 1; }
       .tw-steps li.tw-step-arrow { flex: none; padding-top: 18px; font-size: 20px; }
@@ -1340,9 +1355,9 @@
 
       <div class="tw-cats" aria-label="Các loại thiệp">
         <a class="tw-cat on" data-cat="cuoi" href="#mau-thiep" onclick="return goCat('cuoi')"><span class="tw-cat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M10 5l2-2 2 2-2 2z"/></svg></span><b>Thiệp cưới</b><small>29 mẫu</small></a>
-        <a class="tw-cat" data-cat="sn" href="#thiep-sinh-nhat" onclick="return goCat('sn')"><span class="tw-cat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h16M5 21v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7"/><path d="M5 16c1.5 1.2 3 1.2 4.5 0s3-1.2 4.5 0 3 1.2 4.5 0"/><path d="M12 12V8M12 5.5c-.8-.8-.8-1.7 0-2.5.8.8.8 1.7 0 2.5z"/></svg></span><b>Sinh nhật</b><small>5 mẫu sang trọng</small></a>
-        <a class="tw-cat" data-cat="sk" href="#thiep-su-kien" onclick="return goCat('sk')"><span class="tw-cat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l6-16 10 10z"/><path d="M14 4l1-2M18 7l2-1M17 3l-1 2M20 10l2 .5"/></svg></span><b>Sự kiện</b><small>Khai trương, hội nghị…</small></a>
-        <a class="tw-cat" data-cat="tn" href="#thiep-thoi-noi" onclick="return goCat('tn')"><span class="tw-cat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M9.5 8.5h.01M14.5 8.5h.01M10 11c1.2 1 2.8 1 4 0"/><path d="M7 14l-2 7h14l-2-7"/></svg></span><b>Thôi nôi</b><small>Mừng bé 1 tuổi</small></a>
+        <a class="tw-cat" data-cat="sn" href="#thiep-sinh-nhat" onclick="return goCat('sn')"><span class="tw-cat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h16M5 21v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7"/><path d="M5 16c1.5 1.2 3 1.2 4.5 0s3-1.2 4.5 0 3 1.2 4.5 0"/><path d="M12 12V8M12 5.5c-.8-.8-.8-1.7 0-2.5.8.8.8 1.7 0 2.5z"/></svg></span><b>Sinh nhật</b><small>5 mẫu</small></a>
+        <a class="tw-cat" data-cat="sk" href="#thiep-su-kien" onclick="return goCat('sk')"><span class="tw-cat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l6-16 10 10z"/><path d="M14 4l1-2M18 7l2-1M17 3l-1 2M20 10l2 .5"/></svg></span><b>Sự kiện</b><small>5 mẫu</small></a>
+        <a class="tw-cat" data-cat="tn" href="#thiep-thoi-noi" onclick="return goCat('tn')"><span class="tw-cat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M9.5 8.5h.01M14.5 8.5h.01M10 11c1.2 1 2.8 1 4 0"/><path d="M7 14l-2 7h14l-2-7"/></svg></span><b>Thôi nôi</b><small>5 mẫu</small></a>
       </div>
 
       <div class="tw-feats">
