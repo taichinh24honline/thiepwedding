@@ -1620,7 +1620,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=113" />
+  <link rel="stylesheet" href="mau-moi.css?v=114" />
   <link rel="stylesheet" href="thiep-tiec.css?v=1" />
 </head>
 <body>
@@ -3665,32 +3665,62 @@
         const f0 = parseFloat(getComputedStyle(nms[0]).fontSize), f1 = parseFloat(getComputedStyle(nms[1]).fontSize);
         if (Math.abs(f0 - f1) >= 0.5) { const m = Math.min(f0, f1).toFixed(1) + "px"; nms.forEach((n) => n.style.setProperty("font-size", m, "important")); }
       }
-      // Tên khách mời luôn NHỎ hơn rõ tên cô dâu chú rể: so theo chiều cao chữ hoa thật của từng phông,
-      // khách ≤ 68% tên dâu rể; không thu nhỏ dưới 20px để vẫn dễ đọc
-      const GUEST_MAX = 0.68, GUEST_MIN_PX = 20;
+      // ===== Cỡ chữ TÊN KHÁCH MỜI tự cân theo từng thiệp (tên dài / ngắn, tiếng Việt / Trung / Hàn / Nhật…) =====
+      // • luôn nhỏ hơn rõ tên cô dâu chú rể: chữ hoa của khách ≤ 68% chữ hoa của tên dâu rể (đo theo phông thật)
+      // • tên quá dài → thu cho vừa 1 dòng (≤ 86% bề ngang); tên quá ngắn (vd. 王伟, 김지우) → phóng to cho cân (≥ 42% bề ngang, tối đa 1,6 lần cỡ gốc)
+      // • tên rất dài mà ép 1 dòng sẽ bé quá → cho xuống 2 dòng, giữ chữ to rõ; không nhỏ hơn 20px
+      const GUEST_MAX = 0.68, GUEST_MIN_PX = 20, W_MIN = 0.42, W_MAX = 0.86, GROW_MAX = 1.6;
       const inkCtx = fitNames.ctx || (fitNames.ctx = document.createElement("canvas").getContext("2d"));
-      // chiều cao chữ HOA thật của phông (đo chữ "H") — chữ viết tay, chữ in, chữ in hoa đều so được với nhau
-      const ink = (el, px) => {
-        const cs = getComputedStyle(el);
-        if (!(el.textContent || "").trim()) return 0;
-        inkCtx.font = `${cs.fontStyle} ${cs.fontWeight} ${px || parseFloat(cs.fontSize)}px ${cs.fontFamily}`;
-        return inkCtx.measureText("H").actualBoundingBoxAscent || 0;
+      const CJK = /[\u2E80-\u9FFF\u3040-\u30FF\uAC00-\uD7AF\uF900-\uFAFF]/;
+      const fontOf = (cs, px) => `${cs.fontStyle} ${cs.fontWeight} ${px}px ${cs.fontFamily}`;
+      const capPerPx = (el, text) => {            // chiều cao chữ hoa (Latin "H" / chữ vuông "国") cho mỗi 1px cỡ chữ
+        const cs = getComputedStyle(el); inkCtx.font = fontOf(cs, 100);
+        return (inkCtx.measureText(CJK.test(text) ? "国" : "H").actualBoundingBoxAscent || 0) / 100;
+      };
+      const widthPerPx = (el) => {                // bề ngang thật của tên khi nằm 1 dòng, chia cho cỡ chữ
+        const st = el.style, o = [st.getPropertyValue("white-space"), st.getPropertyPriority("white-space"), st.getPropertyValue("width"), st.getPropertyPriority("width"), st.getPropertyValue("max-width"), st.getPropertyPriority("max-width")];
+        st.setProperty("white-space", "nowrap", "important"); st.setProperty("width", "max-content", "important"); st.setProperty("max-width", "none", "important");
+        const c2 = getComputedStyle(el);
+        const w = (el.getBoundingClientRect().width - (parseFloat(c2.paddingLeft) || 0) - (parseFloat(c2.paddingRight) || 0)) / (parseFloat(c2.fontSize) || 16);
+        o[0] ? st.setProperty("white-space", o[0], o[1]) : st.removeProperty("white-space");
+        o[2] ? st.setProperty("width", o[2], o[3]) : st.removeProperty("width");
+        o[4] ? st.setProperty("max-width", o[4], o[5]) : st.removeProperty("max-width");
+        return w;
       };
       [["#cover-splash .cover-guest-name", "#splash-groom, #splash-bride"],
        ["#main-page-frame .guest-tag", "#top-couple-title .nm, #top-couple-title, #hp-n-groom, #hp-n-bride"]].forEach(([gSel, nSel]) => {
         const nEls = [...document.querySelectorAll(nSel)].filter((e) => e.clientWidth && e.clientHeight);
-        const nInk = Math.max(0, ...nEls.map((e) => ink(e)));
-        if (!nInk) return;
+        const nCap = Math.max(0, ...nEls.map((e) => capPerPx(e, e.textContent || "H") * parseFloat(getComputedStyle(e).fontSize)));
         document.querySelectorAll(gSel).forEach((el) => {
-          if (el.dataset.gcap && el.style.getPropertyValue("font-size") === el.dataset.gcap) el.style.removeProperty("font-size");
+          if (el.dataset.gcap && el.style.getPropertyValue("font-size") === el.dataset.gcap) { el.style.removeProperty("font-size"); el.style.removeProperty("white-space"); el.style.removeProperty("text-wrap"); }
           delete el.dataset.gcap;
-          if (!el.clientWidth) return;
-          const f = parseFloat(getComputedStyle(el).fontSize), gInk = ink(el, f);
-          if (!gInk || gInk <= nInk * GUEST_MAX) return;
-          const want = Math.max(GUEST_MIN_PX, f * nInk * GUEST_MAX / gInk);
-          if (want >= f - 0.3) return;
-          const v = want.toFixed(1) + "px";
+          const text = (el.textContent || "").trim();
+          const box = el.parentElement;
+          if (!text || !el.clientWidth || !box || !box.clientWidth) return;
+          const cs = getComputedStyle(el), bcs = getComputedStyle(box);
+          const px = (v) => parseFloat(v) || 0;     // khung chứa tên = bề ngang khối cha trừ lề/đệm của tên
+          const boxW = box.clientWidth - px(bcs.paddingLeft) - px(bcs.paddingRight);
+          const mw = cs.maxWidth.endsWith("%") ? boxW * px(cs.maxWidth) / 100 : cs.maxWidth.endsWith("px") ? px(cs.maxWidth) : Infinity;   // mẫu có giới hạn bề ngang khung tên
+          const W = Math.min(boxW - Math.max(0, px(cs.marginLeft)) - Math.max(0, px(cs.marginRight)), mw) - px(cs.paddingLeft) - px(cs.paddingRight);
+          const f = parseFloat(cs.fontSize), wpp = widthPerPx(el), cpp = capPerPx(el, text);
+          if (!(f > 0) || !(wpp > 0) || !(W > 0)) return;
+          // chữ vuông (Hán, Hàn, Nhật) chiếm trọn ô chữ, còn tên dâu rể chữ Latin có dấu & nét bay → so nới hơn để chữ vuông không bị bé
+          const ratio = CJK.test(text) ? 0.9 : GUEST_MAX;
+          const fMax = nCap && cpp ? nCap * ratio / cpp : f;           // không có tên dâu rể để so → không phóng to quá cỡ gốc
+          let t = f;
+          if (f * wpp > W * W_MAX) t = W * W_MAX / wpp;                 // dài → thu vừa 1 dòng
+          else if (f * wpp < W * W_MIN) t = Math.min(W * W_MIN / wpp, f * GROW_MAX);   // ngắn → phóng to cho cân bố cục
+          t = Math.min(t, fMax);
+          let wrap = false;
+          const base = Math.min(f, fMax);                                // cỡ đẹp của mẫu (đã ≤ 68% tên dâu rể)
+          if (t < Math.max(GUEST_MIN_PX, base * 0.78)) {                // tên rất dài: thu 1 dòng sẽ bé quá → chia 2 dòng, chữ to hơn
+            wrap = true;
+            t = Math.max(GUEST_MIN_PX, Math.min(base, (2 * W * 0.64) / wpp));   // mỗi dòng ~65% bề ngang, chừa 2 bên cho hoa văn
+          }
+          if (Math.abs(t - f) < 0.3 && !wrap) return;
+          const v = t.toFixed(1) + "px";
           el.style.setProperty("font-size", v, "important"); el.dataset.gcap = v;
+          if (wrap) { el.style.setProperty("white-space", "normal", "important"); el.style.setProperty("text-wrap", "balance", "important"); }   // 2 dòng dài ngắn đều nhau
         });
       });
     }

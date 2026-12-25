@@ -4309,3 +4309,6 @@ body.view-only-mode .xph-chg, body.preview-mode .xph-chg { display: none !import
 body:not(.view-only-mode):not(.preview-mode) :is(.hp-vid-thumbs, .m29-pp, .m29-tlph) img { touch-action: none; cursor: grab; }
 html[data-tpl="mau-29"] .m29-tlph { overflow: hidden; }
 html[data-tpl="mau-29"] .m29-tlph img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transform-origin: center center; }
+
+/* Mẫu 27: khung tên khách không lan ra dưới hoa trang trí 2 bên (tên dài tự xuống dòng gọn) */
+html[data-tpl="mau-27"] #main-page-frame .hero-section > .guest-tag { max-width: 72%; }
