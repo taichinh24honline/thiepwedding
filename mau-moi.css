@@ -4280,4 +4280,7 @@ html[data-tpl="mau-29"] .hero-section .m29-mono #m29-a { left: auto; right: calc
 html[data-tpl="mau-29"] .hero-section .m29-mono #m29-b { left: calc(var(--u) * 482); translate: -50% 0; bottom: calc(var(--u) * 50 - var(--u) * 310 * .216); font-size: calc(var(--u) * 310); color: #000; }
 html[data-tpl="mau-29"] .hero-section .m29-mono span { z-index: 2; left: calc(var(--u) * 436); right: auto; top: calc(var(--u) * 312); padding: calc(var(--u) * 4) calc(var(--u) * 6); background: #fff; font-family: 'Tinos', 'Times New Roman', serif; font-size: calc(var(--u) * 44); line-height: 1; letter-spacing: 0; color: #111; }
 html[data-tpl="mau-29"] .hero-section .m29-mono em { z-index: 3; left: calc(var(--u) * 26); right: auto; bottom: calc(var(--u) * 26); overflow: visible; max-width: calc(var(--u) * 420); font-family: var(--m29-script); font-size: calc(var(--u) * 92); line-height: 1.1; color: #111; }
-html[data-tpl="mau-29"] .hero-section .m29-mono { overflow: hidden; }
+html[data-tpl="mau-29"] .hero-section .m29-mono { overflow: visible; }   /* không cắt tên viết tay ở mép ô */
+html[data-tpl="mau-29"] .hero-section .m29-mono #m29-b { clip-path: inset(-50% -50% calc(var(--u) * 310 * .216 - var(--u) * 50) -50%); }   /* chân chữ thứ hai (Q, J…) không lòi ra dưới ô trắng */
+/* MẪU 23 · tên khách mời: chữ viết tay cùng kiểu với tên cô dâu chú rể (thay chữ in thường) */
+html[data-tpl="mau-23"] #main-page-frame .hero-section > .guest-tag { font-family: 'Imperial Script', 'Great Vibes', 'Noto Serif Display', cursive !important; font-weight: 400 !important; font-style: normal !important; font-size: clamp(44px, 13vw, 54px) !important; line-height: 1.2 !important; letter-spacing: 0 !important; padding: 0 30px 10px !important; }
