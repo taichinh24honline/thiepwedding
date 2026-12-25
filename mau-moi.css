@@ -4284,3 +4284,20 @@ html[data-tpl="mau-29"] .hero-section .m29-mono { overflow: visible; }   /* khô
 html[data-tpl="mau-29"] .hero-section .m29-mono #m29-b { clip-path: inset(-50% -50% calc(var(--u) * 310 * .216 - var(--u) * 50) -50%); }   /* chân chữ thứ hai (Q, J…) không lòi ra dưới ô trắng */
 /* MẪU 23 · tên khách mời: chữ viết tay cùng kiểu với tên cô dâu chú rể (thay chữ in thường) */
 html[data-tpl="mau-23"] #main-page-frame .hero-section > .guest-tag { font-family: 'Imperial Script', 'Great Vibes', 'Noto Serif Display', cursive !important; font-weight: 400 !important; font-style: normal !important; font-size: clamp(44px, 13vw, 54px) !important; line-height: 1.2 !important; letter-spacing: 0 !important; padding: 0 30px 10px !important; }
+/* ===== 5 MẪU TRÀN VIỀN (22–26) · chữ "the wedding of" viết tay nét mảnh, đường uốn dài trên bìa ===== */
+.tv-wof { display: none; }
+html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"],[data-tpl="mau-26"]) #cover-splash .tv-wof { display: block; position: relative; z-index: 2; width: min(250px, 66vw); margin: 0 auto 2px; pointer-events: none; }
+#cover-splash .tv-wof svg { display: block; width: 100%; height: auto; overflow: visible; }
+html[data-tpl="mau-22"] #cover-splash .tv-wof { margin: 0 0 4px; color: #fff; filter: drop-shadow(0 2px 8px rgba(0,0,0,.35)); }
+html[data-tpl="mau-22"] #cover-splash .cover-card-shell::before { content: none !important; display: none !important; }   /* chữ "Wedding" cũ → thay bằng "the wedding of" */
+html[data-tpl="mau-24"] #cover-splash .tv-wof { color: #fff4e6; }
+html[data-tpl="mau-26"] #cover-splash .tv-wof { color: #8e3f52; }
+/* Tạp Chí: "the wedding of" thay chữ WEDDING lớn trên cùng (giữ dải "Số đặc biệt") */
+html[data-tpl="mau-23"] #cover-splash > .tpl-hang::before { content: none !important; display: none !important; }
+html[data-tpl="mau-23"] #cover-splash > .tpl-hang { top: calc(122px + env(safe-area-inset-top)) !important; }
+html[data-tpl="mau-23"] #cover-splash > .tpl-hang::after { margin-top: 0 !important; }
+html[data-tpl="mau-23"] #cover-splash .cover-card-shell { position: static !important; }
+html[data-tpl="mau-23"] #cover-splash .tv-wof { position: absolute; z-index: 3; top: calc(4px + env(safe-area-inset-top)); left: 50%; width: min(220px, 58vw); margin: 0; transform: translateX(-50%); color: #141414; }
+/* Navy Vàng: "the wedding of" thay dòng "Thiệp mời đám cưới" trên dải navy */
+html[data-tpl="mau-25"] #cover-splash .cover-kicker { display: none !important; }
+html[data-tpl="mau-25"] #cover-splash .tv-wof { width: min(200px, 54vw); margin: -4px auto -10px; color: #d4b062; }
