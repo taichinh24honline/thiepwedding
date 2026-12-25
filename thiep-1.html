@@ -3666,10 +3666,10 @@
         if (Math.abs(f0 - f1) >= 0.5) { const m = Math.min(f0, f1).toFixed(1) + "px"; nms.forEach((n) => n.style.setProperty("font-size", m, "important")); }
       }
       // ===== Cỡ chữ TÊN KHÁCH MỜI tự cân theo từng thiệp (tên dài / ngắn, tiếng Việt / Trung / Hàn / Nhật…) =====
-      // • luôn nhỏ hơn rõ tên cô dâu chú rể: chữ hoa của khách ≤ 68% chữ hoa của tên dâu rể (đo theo phông thật)
-      // • tên quá dài → thu cho vừa 1 dòng (≤ 86% bề ngang); tên quá ngắn (vd. 王伟, 김지우) → phóng to cho cân (≥ 42% bề ngang, tối đa 1,6 lần cỡ gốc)
+      // • luôn nhỏ hơn rõ tên cô dâu chú rể: chữ hoa của khách ≤ 52% chữ hoa của tên dâu rể (đo theo phông thật)
+      // • tên quá dài → thu cho vừa 1 dòng (≤ 86% bề ngang); tên chữ vuông / rất ngắn (vd. 王伟, 김지우, Ji) → phóng to vừa phải cho cân
       // • tên rất dài mà ép 1 dòng sẽ bé quá → cho xuống 2 dòng, giữ chữ to rõ; không nhỏ hơn 20px
-      const GUEST_MAX = 0.68, GUEST_MIN_PX = 20, W_MIN = 0.42, W_MAX = 0.86, GROW_MAX = 1.6;
+      const GUEST_MAX = 0.52, GUEST_MIN_PX = 20, W_MIN = 0.3, W_MAX = 0.86, GROW_MAX = 1.35;
       const inkCtx = fitNames.ctx || (fitNames.ctx = document.createElement("canvas").getContext("2d"));
       const CJK = /[\u2E80-\u9FFF\u3040-\u30FF\uAC00-\uD7AF\uF900-\uFAFF]/;
       const fontOf = (cs, px) => `${cs.fontStyle} ${cs.fontWeight} ${px}px ${cs.fontFamily}`;
@@ -3687,6 +3687,27 @@
         o[4] ? st.setProperty("max-width", o[4], o[5]) : st.removeProperty("max-width");
         return w;
       };
+      // Tên khách KHÔNG dùng chung phông với tên cô dâu chú rể:
+      // tên dâu rể chữ viết tay → khách dùng chữ có chân nghiêng (Playfair Display); tên dâu rể chữ in → khách dùng chữ viết tay
+      const fam0 = (el) => (getComputedStyle(el).fontFamily.split(",")[0] || "").replace(/["']/g, "").trim().toLowerCase();
+      const SCRIPT = /great vibes|allura|dancing script|imperial script|ms madi|charm|corinthia|moon dance|pinyon|parisienne|alex brush|sacramento|ballet/;
+      [["#cover-splash .cover-guest-name", "#splash-groom, #splash-bride"],
+       ["#pt-cv-guest b", "#pt-cv-name"],
+       ["#main-page-frame .guest-tag", "#top-couple-title .nm, #top-couple-title, #hp-n-groom, #hp-n-bride"]].forEach(([gSel, nSel]) => {
+        const nEl = [...document.querySelectorAll(nSel)].find((e) => e.clientWidth && e.clientHeight);
+        document.querySelectorAll(gSel).forEach((el) => {
+          if (el.dataset.gfont) { el.style.removeProperty("font-family"); el.style.removeProperty("font-style"); el.style.removeProperty("font-weight"); delete el.dataset.gfont; }
+          if (!nEl || fam0(el) !== fam0(nEl)) return;
+          const f = fam0(nEl);
+          const alt = SCRIPT.test(f) ? ["'Playfair Display', 'Noto Serif Display', serif", "italic", "500"]
+                    : /baloo/.test(f) ? ["'Dancing Script', cursive", "normal", "600"]
+                    : ["'Great Vibes', cursive", "normal", "400"];
+          el.style.setProperty("font-family", alt[0], "important");
+          el.style.setProperty("font-style", alt[1], "important");
+          el.style.setProperty("font-weight", alt[2], "important");
+          el.dataset.gfont = "1";
+        });
+      });
       [["#cover-splash .cover-guest-name", "#splash-groom, #splash-bride"],
        ["#main-page-frame .guest-tag", "#top-couple-title .nm, #top-couple-title, #hp-n-groom, #hp-n-bride"]].forEach(([gSel, nSel]) => {
         const nEls = [...document.querySelectorAll(nSel)].filter((e) => e.clientWidth && e.clientHeight);
@@ -3705,17 +3726,18 @@
           const f = parseFloat(cs.fontSize), wpp = widthPerPx(el), cpp = capPerPx(el, text);
           if (!(f > 0) || !(wpp > 0) || !(W > 0)) return;
           // chữ vuông (Hán, Hàn, Nhật) chiếm trọn ô chữ, còn tên dâu rể chữ Latin có dấu & nét bay → so nới hơn để chữ vuông không bị bé
-          const ratio = CJK.test(text) ? 0.9 : GUEST_MAX;
+          const ratio = CJK.test(text) ? 0.72 : GUEST_MAX;
           const fMax = nCap && cpp ? nCap * ratio / cpp : f;           // không có tên dâu rể để so → không phóng to quá cỡ gốc
           let t = f;
           if (f * wpp > W * W_MAX) t = W * W_MAX / wpp;                 // dài → thu vừa 1 dòng
-          else if (f * wpp < W * W_MIN) t = Math.min(W * W_MIN / wpp, f * GROW_MAX);   // ngắn → phóng to cho cân bố cục
+          else if (f * wpp < W * W_MIN && (CJK.test(text) || text.length <= 3)) t = Math.min(W * W_MIN / wpp, f * GROW_MAX);   // ngắn → phóng to cho cân bố cục
           t = Math.min(t, fMax);
           let wrap = false;
-          const base = Math.min(f, fMax);                                // cỡ đẹp của mẫu (đã ≤ 68% tên dâu rể)
-          if (t < Math.max(GUEST_MIN_PX, base * 0.78)) {                // tên rất dài: thu 1 dòng sẽ bé quá → chia 2 dòng, chữ to hơn
+          const base = Math.min(f, fMax);                                // cỡ đẹp của mẫu (đã ≤ 52% tên dâu rể)
+          const minPx = Math.min(f, SCRIPT.test(fam0(el)) ? 26 : GUEST_MIN_PX);     // chữ viết tay trông nhỏ hơn cùng cỡ → sàn cao hơn để vẫn dễ đọc
+          if (t < Math.max(minPx, base * 0.78)) {                // tên rất dài: thu 1 dòng sẽ bé quá → chia 2 dòng, chữ to hơn
             wrap = true;
-            t = Math.max(GUEST_MIN_PX, Math.min(base, (2 * W * 0.64) / wpp));   // mỗi dòng ~65% bề ngang, chừa 2 bên cho hoa văn
+            t = Math.max(minPx, Math.min(base, (2 * W * 0.64) / wpp));   // mỗi dòng ~65% bề ngang, chừa 2 bên cho hoa văn
           }
           if (Math.abs(t - f) < 0.3 && !wrap) return;
           const v = t.toFixed(1) + "px";
