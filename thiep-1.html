@@ -3435,6 +3435,8 @@
       ["mapPin", "dadGroom", "momGroom", "addrGroom", "dadBride", "momBride", "addrBride", "videoUrl", "story", "ev27", "nick", "evType", "age", "ptMsg", "langs", "glLang"].forEach((k) => {
         if (draft[k] !== undefined) state[k] = draft[k];
       });
+      // Bỏ trống link Google Maps thì KHÔNG lấy bản đồ của thiệp mẫu (tránh chỉ đường sai chỗ)
+      if ("map" in draft) state.map = String(draft.map || "");
       // Thiệp mới (có ô riêng): bỏ trống bố mẹ thì giữ trống, không hiện tên mẫu
       if ("dadGroom" in draft || "momGroom" in draft) state.parentGroom = draft.parentGroom || "";
       if ("dadBride" in draft || "momBride" in draft) state.parentBride = draft.parentBride || "";
