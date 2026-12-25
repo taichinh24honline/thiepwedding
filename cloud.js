@@ -41,6 +41,11 @@
                           "Nhạc, hiệu ứng, bản đồ, album 10 ảnh", "Xác nhận tham dự, sổ lưu bút, xuất danh sách Excel"] },
     ALBUM_MAX: { le: 10, studio: 10, caocap: 30, vip: 60, draft: 60 },
 
+    // ĐỢT GIẢM GIÁ — phải khớp supabase-giam-gia-tet.sql (hàm tw_sale_pct_at). Hết hạn là tự về giá cũ.
+    // Áp dụng 3 gói cưới + thiệp tiệc; giá khách quen (returning) giữ nguyên. Giá làm tròn xuống nghìn đồng.
+    SALE: { pct: 35, from: "2026-12-25T00:00:00+07:00", until: "2027-02-06T00:00:00+07:00",
+            title: "Giảm 35% đón Tết", endText: "05/02/2027" },
+
     // Tài khoản NHẬN TIỀN của bạn (khách chuyển khoản vào đây)
     PAY_BANK_ID: "VPB",                       // mã ngân hàng theo VietQR (VPB = VPBank)
     PAY_BANK_NAME: "VPBank",
@@ -54,6 +59,17 @@
     SAMPLE_CARD_ID: ""
   };
   /* ------------------------------------------- */
+
+  /* ---------- đợt giảm giá: đổi giá hiển thị (máy chủ tính tiền theo cùng mốc giờ) ---------- */
+  (function applySale() {
+    const S = CONFIG.SALE, now = Date.now();
+    CONFIG.SALE_ON = !!(S && now >= Date.parse(S.from) && now < Date.parse(S.until));
+    if (!CONFIG.SALE_ON) return;
+    const cut = (v) => Math.floor(v * (100 - S.pct) / 100000) * 1000;
+    ["le", "caocap", "vip"].forEach((k) => { const p = CONFIG.PLANS[k]; p.list = p.price; p.price = cut(p.price); });
+    const q = CONFIG.PARTY_PLAN; q.list = q.price; q.price = cut(q.price);
+    CONFIG.PRICE_TEXT = CONFIG.PLANS.le.price.toLocaleString("vi-VN").replace(/,/g, ".") + "đ";
+  })();
 
   /* ---------- luôn dùng tên miền chính ---------- */
   const SITE = new URL(CONFIG.SITE_URL);

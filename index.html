@@ -1100,7 +1100,15 @@
       .tw-logo { height: 38px; }
       .tw-logo-chu { height: 20px; }
     }
-  </style>
+      /* ĐỢT GIẢM GIÁ (bật/tắt theo TW.CONFIG.SALE trong cloud.js) */
+    .tw-sale { display: none; }
+    .tw-sale.on { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 14px auto 0; padding: 11px 18px; max-width: 760px; border-radius: 14px;
+      background: linear-gradient(135deg, #b3122e, #d8343f 55%, #e2a33a); color: #fff; text-align: center; font-weight: 600; font-size: 15px; line-height: 1.45; box-shadow: 0 8px 22px rgba(179,18,46,.28); }
+    .tw-sale b { font-size: 18px; letter-spacing: .3px; }
+    .tw-sale .tw-sale-end { font-weight: 500; opacity: .95; font-size: 13.5px; }
+    .tw-sale-hero.on { margin: 0 16px 6px; }
+    .lp-plan-sale { display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 99px; background: #d8343f; color: #fff; font-size: 12px; font-weight: 700; vertical-align: middle; }
+</style>
 </head>
 <body>
   <!-- Nhắc đăng nhập trước khi tạo thiệp -->
@@ -1347,6 +1355,7 @@
         </div>
         <div class="tw-hero-photo"><img src="mau/tc-hero.webp" alt="Cô dâu chú rể" width="494" height="350" fetchpriority="high" /></div>
       </div>
+      <div class="tw-sale tw-sale-hero" id="tw-sale-hero"></div>
       <div class="tw-stats">
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M8 7h8M8 11h8M8 15h5"/></svg><b id="tw-stat-tpl">100+ mẫu</b><span>Sẵn &amp; thiết kế riêng</span></div>
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H8a2.5 2.5 0 1 1 0-5c3 0 4 5 4 5zM12 7h4a2.5 2.5 0 1 0 0-5c-3 0-4 5-4 5z"/></svg><b>3 ngày</b><span>Dùng thử miễn phí</span></div>
@@ -1398,6 +1407,7 @@
         <h2 class="tw-price-h">Bảng giá</h2>
         <div class="tw-orn" aria-hidden="true"><i></i><svg class="tw-heart" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 20.5C5.3 15.2 2 11.7 2 7.6 2 4.5 4.4 2 7.4 2c1.9 0 3.6 1 4.6 2.6C13 3 14.7 2 16.6 2 19.6 2 22 4.5 22 7.6c0 4.1-3.3 7.6-10 12.9z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><i></i></div>
         <p class="lp-plans-sub">Làm thiệp miễn phí, dùng thử 3 ngày. Chỉ trả phí khi ưng ý.</p>
+        <div class="tw-sale" id="tw-sale-price"></div>
         <div class="lp-plan-grid" id="plan-grid"></div>
         <div class="lp-trial-box">
           <b class="t">🎁 Dùng thử miễn phí 3 ngày — mọi gói</b>
@@ -1721,7 +1731,7 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.97.0"></script>
-  <script src="cloud.js?v=3"></script>
+  <script src="cloud.js?v=4"></script>
   <script src="zalo.js" defer></script>
   <script>
     const TEMPLATE_LIST = [
@@ -2105,7 +2115,7 @@
         const p = P[id];
         return `<div class="lp-plan${p.popular ? " hot" : ""}">${tag ? `<div class="lp-plan-tag">${TW.esc(tag)}</div>` : ""}`
           + `<div class="lp-plan-name">${TW.esc(p.name)}</div>`
-          + `<div class="lp-plan-price">${f(p.price)}${p.list ? `<s class="lp-plan-list">${f(p.list)}</s>` : ""}</div>`
+          + `<div class="lp-plan-price">${f(p.price)}${p.list ? `<s class="lp-plan-list">${f(p.list)}</s>` : ""}${C.SALE_ON ? `<span class="lp-plan-sale">−${C.SALE.pct}%</span>` : ""}</div>`
           + (extra ? `<div class="lp-plan-extra">${TW.esc(extra)}</div>` : "")
           + `<ul>${p.perks.map((x) => `<li>${TW.esc(x)}</li>`).join("")}</ul></div>`;
       }).join("");
@@ -2115,6 +2125,11 @@
         if (u || (d && !d.blocked)) document.getElementById("btn-account").textContent = "Thiệp của tôi";
       }).catch(() => {});
       renderReviews();
+      if (C.SALE_ON) {   // dải thông báo giảm giá (tự ẩn khi hết đợt)
+        const minP = Math.min(P.le.price, (C.PARTY_PLAN && C.PARTY_PLAN.price) || P.le.price);
+        const html = `🧧 <b>${TW.esc(C.SALE.title)}</b> <span>Tất cả gói chỉ từ ${f(minP)}</span> <span class="tw-sale-end">Đến hết ${TW.esc(C.SALE.endText)}</span>`;
+        ["tw-sale-hero", "tw-sale-price"].forEach((id) => { const el = document.getElementById(id); if (el) { el.innerHTML = html; el.classList.add("on"); } });
+      }
       const sp = document.getElementById("tw-stat-price");
       if (sp && P && P.le) sp.textContent = Math.round(Math.min(P.le.price, (C.PARTY_PLAN && C.PARTY_PLAN.price) || P.le.price) / 1000) + "k";
       // Thay link "Xem mẫu" bằng thiệp thật admin đã chọn (nếu có)
