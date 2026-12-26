@@ -4481,3 +4481,10 @@ html[data-tpl="mau-45"] #main-page-frame#main-page-frame > [data-sec="credit"]::
   font: 400 64px/1.25 'Ms Madi', 'Great Vibes', cursive !important; order: -2; }
 html[data-tpl="mau-45"] #main-page-frame > [data-sec="credit"]::after { content: "Sự hiện diện của bạn là niềm vinh hạnh của gia đình chúng mình.\A Hẹn gặp bạn trong ngày vui!"; white-space: pre-line; order: -1;
   display: block; margin: 0 0 22px; padding: 0 30px; font: 600 17px/1.5 'Cormorant Garamond', serif; color: #6f4a10; letter-spacing: 0; text-align: center; }
+
+/* Mẫu 16: chữ trong ô tên/lời chúc ở Sổ lưu bút bị hiện vàng nhạt trên nền kem (khó đọc) → chữ nâu đỏ đậm */
+html[data-tpl="mau-16"] #main-page-frame .gb-form :is(input, textarea, select) { color: #4a1a10 !important; -webkit-text-fill-color: #4a1a10 !important; }
+html[data-tpl="mau-16"] #main-page-frame .gb-form :is(input, textarea)::placeholder { color: #8a6a5a !important; -webkit-text-fill-color: #8a6a5a !important; }
+/* Mẫu 45: ô nhập rõ chữ hơn; sương ngà dày hơn chút để ảnh phía sau không hiện mờ mờ sau chữ */
+html[data-tpl="mau-45"] { --m45-ivory: rgba(255, 250, 240, .95); }
+html[data-tpl="mau-45"] :is(.m29-form input, #main-page-frame .gb-form :is(input, textarea)) { background: rgba(255, 255, 255, .92) !important; color: #4e3208 !important; -webkit-text-fill-color: #4e3208 !important; }
