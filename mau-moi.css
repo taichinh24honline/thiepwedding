@@ -4315,3 +4315,15 @@ html[data-tpl="mau-27"] #main-page-frame .hero-section > .guest-tag { max-width:
 
 /* Mẫu 24 Giờ Vàng: tên khách ở bìa cùng màu kem sáng như chữ trên bìa (trước bị chìm vào nền tối) */
 html[data-tpl="mau-24"] #cover-splash .cover-guest-name { color: #fff4e6; -webkit-text-fill-color: #fff4e6; text-shadow: 0 2px 10px rgba(120, 40, 10, .45); }
+
+/* Mẫu 29 · Lịch trình gọn lại: các mốc so le trái/phải đan vào nhau, tờ giấy hẹp hơn;
+   ảnh cưới trượt ra từ sau tờ lịch trình và lộ ra khoảng 3/4 bức ảnh (khung đúng tỉ lệ ảnh dọc 2:3) */
+html[data-tpl="mau-29"] #main-page-frame > section[data-sec="dress"]::after { width: 54%; }
+html[data-tpl="mau-29"] #main-page-frame [data-sec="dress"] .card-heading[style*="margin-top"],
+html[data-tpl="mau-29"] #main-page-frame [data-sec="dress"] .schedule-list { width: 54%; }
+html[data-tpl="mau-29"] #main-page-frame [data-sec="dress"] .schedule-row { margin-bottom: 0; padding-bottom: 4px; }
+html[data-tpl="mau-29"] #main-page-frame [data-sec="dress"] .schedule-row:nth-child(n+2) { margin-top: -36px; }
+html[data-tpl="mau-29"] #main-page-frame [data-sec="dress"] .schedule-time { font-size: 16px; }
+html[data-tpl="mau-29"] #main-page-frame [data-sec="dress"] .schedule-title { font-size: 13.5px; line-height: 1.45; margin-top: 6px; }
+html[data-tpl="mau-29"] #main-page-frame [data-sec="dress"] .schedule-title::after { width: 30px; height: 26px; margin-top: 4px; }
+html[data-tpl="mau-29"] .m29-tlph { width: 61%; bottom: auto; height: auto; aspect-ratio: 2 / 3; }
