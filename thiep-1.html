@@ -1620,7 +1620,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=118" />
+  <link rel="stylesheet" href="mau-moi.css?v=119" />
   <link rel="stylesheet" href="thiep-tiec.css?v=1" />
 </head>
 <body>
@@ -4647,13 +4647,28 @@
         if (!ti) { ti = document.createElement("img"); ti.alt = ""; ti.decoding = "async"; ti.draggable = false; tp.appendChild(ti); }
         if (ti.getAttribute("src") !== tsrc) { ti.src = tsrc; delete ti.dataset.dragBound; }
         xPhArm(ti, "m29c", "ảnh bên lịch trình");
-        if (!dress.dataset.m29io && window.IntersectionObserver) {
-          dress.dataset.m29io = "1";
-          // theo dõi chính bức ảnh: trượt ra khi ảnh đã lên màn hình; ảnh ra khỏi màn hình phía dưới (khách lướt ngược lên) thì thu vào để lần sau trượt lại
-          new IntersectionObserver((es) => es.forEach((e) => {
-            if (e.isIntersecting) e.target.classList.add("m29-show");
-            else if (e.boundingClientRect.top > 0) e.target.classList.remove("m29-show");
-          }), { threshold: 0.45, rootMargin: "0px 0px -15% 0px" }).observe(tp);
+        if (!window.__m29Slide) {
+          // ảnh trượt ra THEO NGÓN TAY LƯỚT: ảnh vừa ló lên đáy màn hình thì bắt đầu trượt từ sau tờ lịch trình,
+          // lướt tới đâu trượt tới đó, ảnh lên khoảng giữa màn hình thì ra hết (lộ ~3/4). Lướt ngược lên thì thu vào lại.
+          window.__m29Slide = true;
+          let ticking = false;
+          const upd = () => {
+            ticking = false;
+            const t = document.querySelector('html[data-tpl="mau-29"] .m29-tlph');
+            if (!t) return;
+            const vh = window.innerHeight || document.documentElement.clientHeight;
+            const top = t.getBoundingClientRect().top;
+            let k = (vh * 0.98 - top) / (vh * 0.5);           // 0 khi ảnh mới chạm đáy màn hình → 1 khi đỉnh ảnh lên ~48% màn hình
+            k = Math.max(0, Math.min(1, k));
+            const e = 1 - Math.pow(1 - k, 3);                  // chậm dần về cuối cho mượt
+            t.style.setProperty("transform", "translate3d(" + (-92 * (1 - e)).toFixed(2) + "%,0,0)", "important");
+          };
+          const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(upd); } };
+          window.addEventListener("scroll", req, { passive: true });
+          window.addEventListener("resize", req, { passive: true });
+          document.addEventListener("scroll", req, { passive: true, capture: true });   // cả khi trang cuộn trong khung riêng
+          setInterval(req, 400);                                                        // phòng trường hợp cuộn quán tính không báo sự kiện
+          req();
         }
       }
     }
