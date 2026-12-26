@@ -4488,3 +4488,17 @@ html[data-tpl="mau-16"] #main-page-frame .gb-form :is(input, textarea)::placehol
 /* Mẫu 45: ô nhập rõ chữ hơn; sương ngà dày hơn chút để ảnh phía sau không hiện mờ mờ sau chữ */
 html[data-tpl="mau-45"] { --m45-ivory: rgba(255, 250, 240, .95); }
 html[data-tpl="mau-45"] :is(.m29-form input, #main-page-frame .gb-form :is(input, textarea)) { background: rgba(255, 255, 255, .92) !important; color: #4e3208 !important; -webkit-text-fill-color: #4e3208 !important; }
+
+/* ===== Mẫu 45 · chỉnh theo góp ý 27/12 ===== */
+/* Bìa: tên khách chữ uốn lượn Ms Madi, vàng, cỡ bằng dòng tên khách trong thiệp chính */
+html[data-tpl="mau-45"] #cover-splash .cover-guest-name { font-family: "Ms Madi", Corinthia, cursive !important; font-style: normal !important; font-weight: 400 !important; font-size: clamp(26px, 7.5vw, 30px); line-height: 1.25; margin-top: 4px; }
+/* Bìa: kéo khối chữ xuống thấp hơn, ảnh hiện rộng hơn */
+html[data-tpl="mau-45"] #cover-splash .cover-card-shell { margin-bottom: 2.5vh; }
+html[data-tpl="mau-45"] #cover-splash::after { height: 72% !important; background: radial-gradient(70% 62% at 50% 66%, rgba(255,250,240,.97) 0%, rgba(255,249,237,.95) 58%, rgba(255,247,230,.6) 74%, rgba(255,246,228,0) 86%) !important; }
+/* Thiệp chính: "Trân trọng kính mời" nhỏ phía trên tên khách */
+html[data-tpl="mau-45"] #main-page-frame .hero-section:has(> .guest-tag[style*="block"]) > .hero-invite { display: block !important; order: 3; margin: 10px 0 0; font-family: var(--m29-serif); font-style: italic; font-size: 16px; color: #a57b33 !important; text-align: center; }
+html[data-tpl="mau-45"] #main-page-frame .hero-section > .guest-tag { order: 4; margin-top: 0; }
+/* Thiệp chính: bớt khoảng trắng dưới, khối chữ hạ xuống */
+html[data-tpl="mau-45"] #main-page-frame .hero-section { padding-bottom: 52px !important; }
+/* Sương ngà chuyển nhanh hơn, ngả kem ấm để vest đen chú rể không bị xám xỉn */
+html[data-tpl="mau-45"] #main-page-frame .hero-section::after { background: linear-gradient(180deg, rgba(255,248,232,0) 0%, rgba(255,247,230,.5) 14%, rgba(255,249,237,.9) 30%, var(--m45-ivory) 46%, var(--m45-ivory) calc(100% - 110px), rgba(255,250,240,0) 100%) !important; }
