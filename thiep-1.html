@@ -1620,7 +1620,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=116" />
+  <link rel="stylesheet" href="mau-moi.css?v=118" />
   <link rel="stylesheet" href="thiep-tiec.css?v=1" />
 </head>
 <body>
@@ -4649,7 +4649,11 @@
         xPhArm(ti, "m29c", "ảnh bên lịch trình");
         if (!dress.dataset.m29io && window.IntersectionObserver) {
           dress.dataset.m29io = "1";
-          new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { const t = e.target.querySelector(".m29-tlph"); if (t) t.classList.add("m29-show"); } }), { threshold: 0.35 }).observe(dress);
+          // theo dõi chính bức ảnh: trượt ra khi ảnh đã lên màn hình; ảnh ra khỏi màn hình phía dưới (khách lướt ngược lên) thì thu vào để lần sau trượt lại
+          new IntersectionObserver((es) => es.forEach((e) => {
+            if (e.isIntersecting) e.target.classList.add("m29-show");
+            else if (e.boundingClientRect.top > 0) e.target.classList.remove("m29-show");
+          }), { threshold: 0.45, rootMargin: "0px 0px -15% 0px" }).observe(tp);
         }
       }
     }
