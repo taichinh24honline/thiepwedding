@@ -1620,7 +1620,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=119" />
+  <link rel="stylesheet" href="mau-moi.css?v=120" />
   <link rel="stylesheet" href="thiep-tiec.css?v=1" />
 </head>
 <body>
@@ -4649,7 +4649,7 @@
         xPhArm(ti, "m29c", "ảnh bên lịch trình");
         if (!window.__m29Slide) {
           // ảnh trượt ra THEO NGÓN TAY LƯỚT: ảnh vừa ló lên đáy màn hình thì bắt đầu trượt từ sau tờ lịch trình,
-          // lướt tới đâu trượt tới đó, ảnh lên khoảng giữa màn hình thì ra hết (lộ ~3/4). Lướt ngược lên thì thu vào lại.
+          // lướt tới đâu trượt tới đó, trượt chậm suốt quãng ảnh đi từ đáy lên gần đỉnh màn hình (lộ ~3/4). Lướt ngược lên thì thu vào lại.
           window.__m29Slide = true;
           let ticking = false;
           const upd = () => {
@@ -4658,9 +4658,9 @@
             if (!t) return;
             const vh = window.innerHeight || document.documentElement.clientHeight;
             const top = t.getBoundingClientRect().top;
-            let k = (vh * 0.98 - top) / (vh * 0.5);           // 0 khi ảnh mới chạm đáy màn hình → 1 khi đỉnh ảnh lên ~48% màn hình
+            let k = (vh * 0.95 - top) / (vh * 0.8);           // 0 khi ảnh mới ló ở đáy màn hình → 1 khi đỉnh ảnh lên gần mép trên (~15%)
             k = Math.max(0, Math.min(1, k));
-            const e = 1 - Math.pow(1 - k, 3);                  // chậm dần về cuối cho mượt
+            const e = (1 - Math.cos(Math.PI * k)) / 2;        // đều, êm: chậm lúc đầu, chậm lúc cuối
             t.style.setProperty("transform", "translate3d(" + (-92 * (1 - e)).toFixed(2) + "%,0,0)", "important");
           };
           const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(upd); } };

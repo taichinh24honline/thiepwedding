@@ -4329,4 +4329,4 @@ html[data-tpl="mau-29"] #main-page-frame [data-sec="dress"] .schedule-title { fo
 html[data-tpl="mau-29"] #main-page-frame [data-sec="dress"] .schedule-title::after { width: 30px; height: 26px; margin-top: 4px; }
 html[data-tpl="mau-29"] .m29-tlph { width: 59%; bottom: auto; height: auto; aspect-ratio: 2 / 3; }
 /* ảnh trượt ra từ sau tờ lịch trình theo nhịp lướt (JS đặt transform), transition ngắn để làm mượt từng bước */
-html[data-tpl="mau-29"] .m29-tlph { transform: translate3d(-92%, 0, 0); transition: transform .35s cubic-bezier(.22, .61, .36, 1); will-change: transform; }
+html[data-tpl="mau-29"] .m29-tlph { transform: translate3d(-92%, 0, 0); transition: transform .9s cubic-bezier(.25, .46, .45, .94); will-change: transform; }
