@@ -9,7 +9,7 @@
   <script>
     // Chọn mẫu thiệp NGAY khi mở (trước khi vẽ trang): nhớ trên máy → tham số ?mau= → mặc định
     (function () {
-      var q = new URLSearchParams(location.search), id = (q.get("id") || "").trim(), ok = /^mau-([1-9]|[1-3][0-9]|4[0-4])$/, t = "";
+      var q = new URLSearchParams(location.search), id = (q.get("id") || "").trim(), ok = /^mau-([1-9]|[1-3][0-9]|4[0-5])$/, t = "";
       try { t = localStorage.getItem("tw_tpl_" + id) || ""; } catch (e) {}
       var m = (q.get("mau") || "").trim();
       if (!id || q.get("demo") === "1" || !ok.test(t)) t = ok.test(m) ? m : t;
@@ -1620,7 +1620,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=120" />
+  <link rel="stylesheet" href="mau-moi.css?v=121" />
   <link rel="stylesheet" href="thiep-tiec.css?v=1" />
 </head>
 <body>
@@ -1912,7 +1912,7 @@
         setText("splash-bride", shortName(c.bride) || "Vũ Hiền");
         setText("splash-date", (D < 10 ? "0" : "") + D + " tháng " + (M < 10 ? "0" : "") + M + ", " + Y);
         if (c.coverPhoto && /^https?:/.test(c.coverPhoto)) document.documentElement.style.setProperty("--cover-photo", 'url("' + String(c.coverPhoto).replace(/"/g, "%22") + '")');
-        if (c.templateId && /^mau-([1-9]|[1-3][0-9]|4[0-4])$/.test(c.templateId)) document.documentElement.setAttribute("data-tpl", c.templateId);
+        if (c.templateId && /^mau-([1-9]|[1-3][0-9]|4[0-5])$/.test(c.templateId)) document.documentElement.setAttribute("data-tpl", c.templateId);
         var sg = document.getElementById("splash-guest");
         if (sg) { sg.textContent = note; if (guest) { var gs = document.createElement("span"); gs.className = "cover-guest-name"; gs.textContent = guest; sg.appendChild(gs); } }
         if (window.PT) PT.early(c);
@@ -2970,6 +2970,7 @@
       ["mau-27", "Vườn Hồng Phong Thư", "linear-gradient(135deg,#fde4ea,#c2264f)"],
       ["mau-28", "Tulip Giấy Thơm", "linear-gradient(135deg,#f6eee2,#b3262f)"],
       ["mau-29", "Tulip Giấy Rách", "linear-gradient(135deg,#ffffff,#5b2a14)"],
+      ["mau-45", "Ảnh Cưới Dát Vàng", "linear-gradient(135deg,#fff6df,#b8862b)"],
       ["mau-30", "Thôi nôi · Mây Hồng", "linear-gradient(135deg,#fde4ec,#f48fb1)"],
       ["mau-31", "Thôi nôi · Bầu Trời Xanh", "linear-gradient(135deg,#dff0ff,#5fa8e0)"],
       ["mau-32", "Thôi nôi · Vườn Thú Nhỏ", "linear-gradient(135deg,#f5f1e1,#7fae6e)"],
@@ -3184,6 +3185,7 @@
                 : T === "mau-27" ? ["#f4a3b8", "#f8c6d3", "#ffffff", "#e9809c", "#c2264f"]
                 : T === "mau-28" ? ["#c22a33", "#e65a5f", "#ffffff", "#f7c3c0", "#b3262f"]
                 : T === "mau-29" ? ["#c4471f", "#e36a3a", "#ffffff", "#f3e7df", "#5b2a14"]
+                : T === "mau-45" ? ["#e9c46a", "#f6dc91", "#fff6dc", "#d4a74a", "#ffffff"]
                 : T === "mau-8" ? ["#c7b3e6", "#b49ad8", "#e2d6f3", "#9f86c9", "#ffffff"]
                 : T === "mau-9" ? ["rgba(255,255,255,.9)", "#d7f0f7", "#bfe6f1"]
                 : ["#f4a3b3", "#e795a4", "#f7c9cf", "#d9708a", "#ffffff"];
@@ -3275,7 +3277,7 @@
 
       clearTimeout(splashTimers[0]); clearTimeout(splashTimers[1]); clearTimeout(splashTimers[2]);
       const T = tplId();
-      const openDelay = window.PT && PT.isParty() ? 420 : T === "mau-2" ? 450 : T === "mau-5" ? 350 : T === "mau-4" ? 650 : T === "mau-7" ? 250 : T === "mau-10" ? 500 : T === "mau-11" || T === "mau-12" || T === "mau-15" ? 300 : T === "mau-13" ? 400 : T === "mau-16" || T === "mau-20" ? 350 : T === "mau-17" || T === "mau-21" || T === "mau-28" || T === "mau-29" ? 300 : T === "mau-18" ? 250 : T === "mau-19" ? 200 : 850;
+      const openDelay = window.PT && PT.isParty() ? 420 : T === "mau-2" ? 450 : T === "mau-5" ? 350 : T === "mau-4" ? 650 : T === "mau-7" ? 250 : T === "mau-10" ? 500 : T === "mau-11" || T === "mau-12" || T === "mau-15" ? 300 : T === "mau-13" ? 400 : T === "mau-16" || T === "mau-20" ? 350 : T === "mau-17" || T === "mau-21" || T === "mau-28" || T === "mau-29" || T === "mau-45" ? 300 : T === "mau-18" ? 250 : T === "mau-19" ? 200 : 850;
       splashTimers[0] = setTimeout(() => {
         splash.classList.add("opening");
         startTextReveal();
@@ -3825,6 +3827,7 @@
       "mau-27": { branches: null, cover: null, leaves: ["#f4a3b8", "#f8c6d3", "#ffffff", "#e9809c"] },
       "mau-28": { branches: null, cover: null, leaves: ["#c22a33", "#e65a5f", "#ffffff", "#f7c3c0"] },
       "mau-29": { branches: null, cover: null, leaves: ["#c4471f", "#e36a3a", "#ffffff", "#efe6de"] },
+      "mau-45": { branches: null, cover: null, leaves: ["#e9c46a", "#f6dc91", "#fff6dc", "#ffffff"] },
       "mau-30": { branches: null, cover: null, leaves: null },
       "mau-31": { branches: null, cover: null, leaves: null },
       "mau-32": { branches: null, cover: null, leaves: null },
@@ -4120,7 +4123,7 @@
     }
     function hpStory(CFG) {
       const yy = String(CFG.date || "2026").slice(0, 4);
-      const t29 = document.documentElement.getAttribute("data-tpl") === "mau-29";
+      const t29 = /^mau-(29|45)$/.test(document.documentElement.getAttribute("data-tpl") || "");
       const dd = String(CFG.date || "2026-01-03").split("-").reverse().join("/");
       const src = Array.isArray(CFG.story) && CFG.story.length ? CFG.story
         : t29 ? HP_STORY_DEF29.map((x, i) => ({ ...x, time: i === HP_STORY_DEF29.length - 1 ? dd : x.time }))
@@ -4518,7 +4521,7 @@
     function render27(CFG, GUEST_NAME) {
       const on = hpIsTpl();
       document.documentElement.classList.toggle("hp-on", on);
-      if (!on) { const f = document.getElementById("hp-video-frame"); if (f) { f.hidden = true; f.removeAttribute("src"); } if (/^mau-(2[2-6]|28|29)$/.test(document.documentElement.getAttribute("data-tpl") || "")) hpRenderStory(CFG); render29(CFG); return; }
+      if (!on) { const f = document.getElementById("hp-video-frame"); if (f) { f.hidden = true; f.removeAttribute("src"); } if (/^mau-(2[2-6]|28|29|45)$/.test(document.documentElement.getAttribute("data-tpl") || "")) hpRenderStory(CFG); render29(CFG); return; }
       const [Y, M, D] = String(CFG.date || "2026-01-03").split("-").map((x) => parseInt(x, 10));
       const dt = new Date(Y || 2026, (M || 1) - 1, D || 3);
       const d = { wd: HP_WD[dt.getDay()], dot: `${String(D || 3).padStart(2, "0")}.${String(M || 1).padStart(2, "0")}.${Y || 2026}` };
@@ -4544,7 +4547,7 @@
     const m29Countdown = (() => {
       let timer = 0, target = 0;
       const pad = (n) => String(n).padStart(2, "0");
-      const on = () => document.documentElement.getAttribute("data-tpl") === "mau-29";
+      const on = () => /^mau-(29|45)$/.test(document.documentElement.getAttribute("data-tpl") || "");
       function tick() {
         const box = document.getElementById("m29-cd");
         if (!box || !target || !on()) { clearInterval(timer); timer = 0; return; }
@@ -4585,8 +4588,72 @@
       } catch (err) { console.error(err); showToastBar("Chưa gửi được, vui lòng thử lại"); }
       finally { btn.disabled = false; }
     }
+    // Mẫu 45 · Ảnh Cưới Dát Vàng: ảnh cưới nguyên tấm làm nền cố định, mỗi phần lớn một ảnh trong album, chuyển ảnh êm khi lướt
+    function m45Bg(photos) {
+      const on = document.documentElement.getAttribute("data-tpl") === "mau-45";
+      let bg = document.getElementById("m45-bg");
+      if (!on) { if (bg) bg.querySelectorAll("img").forEach((i) => i.classList.remove("on")); return; }
+      if (!bg) {
+        bg = document.createElement("div"); bg.id = "m45-bg"; bg.setAttribute("aria-hidden", "true");
+        bg.innerHTML = '<img alt="" decoding="async" /><img alt="" decoding="async" />';
+        const fr = document.getElementById("main-page-frame"); fr.parentNode.insertBefore(bg, fr);
+      }
+      const list = (photos || []).map((u) => TW.safeSrc(u)).filter(Boolean);
+      if (!list.length) return;
+      // phần → ảnh: đầu thiệp ảnh 1, rồi lần lượt các ảnh sau trong album (quay vòng)
+      const SECS = ['[data-sec="hero"]', '[data-sec="family"]', '[data-sec="dress"]', '#hp-story', '[data-sec="album"]', '#m29-rsvp', '[data-sec="credit"]'];
+      const pick = (i) => list[i % list.length];
+      m45Bg.state = { list, SECS, pick };
+      if (!m45Bg.wired) {
+        m45Bg.wired = true;
+        let cur = -1, tk = false;
+        const show = (src) => {
+          const [a, b] = bg.querySelectorAll("img"), front = a.classList.contains("on") ? a : b, back = front === a ? b : a;
+          if (front.getAttribute("src") === src && front.classList.contains("on")) return;
+          const go = () => { back.classList.add("on"); front.classList.remove("on"); };
+          back.onload = null; if (back.getAttribute("src") === src && back.complete) { go(); return; }
+          back.onload = go; back.src = src;
+        };
+        const upd = () => {
+          tk = false;
+          if (document.documentElement.getAttribute("data-tpl") !== "mau-45" || !m45Bg.state) return;
+          const vh = window.innerHeight || 800; let idx = 0;
+          m45Bg.state.SECS.forEach((sel, i) => { const e = document.querySelector("#main-page-frame " + sel + ", #main-page-frame > " + sel); if (e && e.offsetParent !== null && e.getBoundingClientRect().top < vh * 0.55) idx = i; });
+          const src = m45Bg.state.pick(idx);
+          if (idx !== cur || !bg.querySelector("img.on")) { cur = idx; show(src); }
+        };
+        const req = () => { if (!tk) { tk = true; requestAnimationFrame(upd); } };
+        window.addEventListener("scroll", req, { passive: true }); window.addEventListener("resize", req, { passive: true });
+        setInterval(req, 700);
+        m45Bg.refresh = () => { cur = -1; req(); };
+      }
+      m45Bg.refresh();
+      m45Reveal();
+    }
+    // Mẫu 45: chữ hiện thật chậm & mượt — từng dòng trồi nhẹ lên, mờ → nét, nối tiếp nhau khi lướt tới
+    function m45Reveal() {
+      if (document.documentElement.getAttribute("data-tpl") !== "mau-45") return;
+      clearTimeout(m45Reveal.t);
+      m45Reveal.t = setTimeout(() => {
+        const SEL = [".hero-section > .m29-title", ".hero-section > .m29-cd", ".hero-section > .guest-tag", ".card-heading", ".family-grid > *", ".m29-sec > *", ".m29-form > *",
+          ".schedule-row", ".m29-couple > :not(svg)", ".hp-story-list > *", ".album-grid .ag-item", ".gb-sub", ".gb-form > *", ".gb-list > *", ".site-credit > *", ".ceremony-announce"].map((x) => "#main-page-frame " + x).join(",");
+        if (!m45Reveal.io) {
+          let q = [], tm = 0;
+          const flush = () => { tm = 0; q.sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top || a.getBoundingClientRect().left - b.getBoundingClientRect().left);
+            q.forEach((el, i) => { el.style.setProperty("--m45-d", (i * 260) + "ms"); el.classList.add("m45-in"); }); q = []; };
+          m45Reveal.io = new IntersectionObserver((es) => es.forEach((e) => {
+            if (!e.isIntersecting) return;
+            m45Reveal.io.unobserve(e.target); q.push(e.target); if (!tm) tm = setTimeout(flush, 60);
+          }), { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
+        }
+        document.querySelectorAll(SEL).forEach((el) => {
+          if (el.classList.contains("m45-t") || el.closest(".m45-t")) return;
+          el.classList.add("m45-t"); m45Reveal.io.observe(el);
+        });
+      }, 80);
+    }
     function render29(CFG) {
-      if (document.documentElement.getAttribute("data-tpl") !== "mau-29") { m29Countdown.set({ date: "" }); return; }
+      if (!/^mau-(29|45)$/.test(document.documentElement.getAttribute("data-tpl") || "")) { m29Countdown.set({ date: "" }); m45Bg([]); return; }
       const ini = (n) => { const w = String(n || "").trim().split(/\s+/).filter(Boolean); return (w[w.length - 1] || "").charAt(0).toUpperCase(); };
       const last = (n) => { const w = String(n || "").trim().split(/\s+/).filter(Boolean); return w[w.length - 1] || ""; };
       const [Y, M, D] = String(CFG.date || "2026-01-03").split("-");
@@ -4626,6 +4693,7 @@
       if (dir && md) md.href = dir.href || "#";
       const photos = Array.isArray(CFG.albumPhotos) && CFG.albumPhotos.length ? CFG.albumPhotos : SAMPLE_PHOTOS;
       const ph = (i) => esc(TW.safeSrc(photos[i % photos.length] || SAMPLE_PHOTOS[i % 5]));
+      m45Bg(photos);
       const plane = `<svg class="m29-plane" viewBox="-16 -18 32 36" aria-hidden="true"><path d="M0 -3 L-4 -3 L-14 -16 L-10 -16 L2 -3 L12 -3 C16 -3 17 3 12 3 L2 3 L-10 16 L-14 16 L-4 3 L0 3 L-8 3 L-12 8 L-14 8 L-12 0 L-14 -8 L-12 -8 L-8 -3Z" fill="currentColor"/></svg>`;
       const box = document.getElementById("m29-couple");
       if (box) box.innerHTML = `
@@ -4654,7 +4722,7 @@
           let ticking = false;
           const upd = () => {
             ticking = false;
-            const t = document.querySelector('html[data-tpl="mau-29"] .m29-tlph');
+            const t = document.querySelector('html[data-tpl="mau-29"] .m29-tlph');   // mẫu 45 không dùng ảnh trượt
             if (!t) return;
             const vh = window.innerHeight || document.documentElement.clientHeight;
             const top = t.getBoundingClientRect().top;
@@ -6984,7 +7052,7 @@
       const secs = document.querySelectorAll("#main-page-frame > section[data-sec]");
       const io = new IntersectionObserver((ents) => {
         ents.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("rv-in"); io.unobserve(e.target); } });
-      }, { rootMargin: /^mau-2[89]$/.test(document.documentElement.getAttribute("data-tpl") || "") ? "0px 0px -30% 0px" : "0px 0px -12% 0px" });
+      }, { rootMargin: /^mau-(2[89]|45)$/.test(document.documentElement.getAttribute("data-tpl") || "") ? "0px 0px -30% 0px" : "0px 0px -12% 0px" });
       secs.forEach((el) => { el.classList.add("rv"); io.observe(el); });
     })();
 
@@ -6999,7 +7067,7 @@
     const TX_HEAD = ".card-heading, .couple-title, .big-couple-name";
     let txObserver = null;
     // Mẫu 28, 29: chữ hiện khi lướt tới khoảng giữa màn hình (hơi trên giữa) chứ không phải sát mép dưới
-    const txLine = () => (/^mau-2[89]$/.test(document.documentElement.getAttribute("data-tpl") || "") ? 0.62 : 0);
+    const txLine = () => (/^mau-(2[89]|45)$/.test(document.documentElement.getAttribute("data-tpl") || "") ? 0.62 : 0);
     function startTextReveal() {
       if (!("IntersectionObserver" in window)) return;
       if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -7090,7 +7158,7 @@
         };
       }
       const leaves = Array.from({ length: COUNT }, () => makeLeaf(true));
-      const SHAPE = () => ({ "mau-2": "confetti", "mau-3": "round", "mau-4": "heart", "mau-6": "diamond", "mau-8": "petal", "mau-9": "bubble", "mau-10": "dust", "mau-11": "dust", "mau-12": "petal", "mau-13": "petal", "mau-14": "pearl", "mau-15": "petal", "mau-16": "lpimg", "mau-22": "leaf", "mau-23": "dust", "mau-24": "petal", "mau-25": "star", "mau-26": "heart", "mau-27": "petal", "mau-17": "petal", "mau-18": "feather", "mau-19": "goldleaf", "mau-20": "star", "mau-21": "petal", "mau-28": "petal", "mau-29": "petal" })[tplId()] || "leaf";
+      const SHAPE = () => ({ "mau-2": "confetti", "mau-3": "round", "mau-4": "heart", "mau-6": "diamond", "mau-8": "petal", "mau-9": "bubble", "mau-10": "dust", "mau-11": "dust", "mau-12": "petal", "mau-13": "petal", "mau-14": "pearl", "mau-15": "petal", "mau-16": "lpimg", "mau-22": "leaf", "mau-23": "dust", "mau-24": "petal", "mau-25": "star", "mau-26": "heart", "mau-27": "petal", "mau-17": "petal", "mau-18": "feather", "mau-19": "goldleaf", "mau-20": "star", "mau-21": "petal", "mau-28": "petal", "mau-29": "petal", "mau-45": "petal" })[tplId()] || "leaf";
 
       // Long Phụng: hoa mai vàng & lá vàng thật (ảnh) rơi xen sao lấp lánh
       const LP_IMGS = tplId() === "mau-16" || IS_THUMB ? ["mau/lp-mai.webp", "mau/lp-ladon.webp"].map((src) => { const im = new Image(); im.src = src; return im; }) : [];
@@ -7370,8 +7438,8 @@
       window.addEventListener("message", (e) => {
         if (e.origin !== location.origin) return;
         const d = e.data || {};
-        if (d.tw === "play" && /^mau-([1-9]|[1-3][0-9]|4[0-4])$/.test(d.mau)) { document.documentElement.classList.remove("tw-paused"); thumbPlay(d.mau, String(d.id || "").trim(), false, Number(d.hold) || 0); }
-        if (d.tw === "cover" && /^mau-([1-9]|[1-3][0-9]|4[0-4])$/.test(d.mau)) thumbPlay(d.mau, String(d.id || "").trim(), true);   // chỉ dựng sẵn bìa, chưa mở
+        if (d.tw === "play" && /^mau-([1-9]|[1-3][0-9]|4[0-5])$/.test(d.mau)) { document.documentElement.classList.remove("tw-paused"); thumbPlay(d.mau, String(d.id || "").trim(), false, Number(d.hold) || 0); }
+        if (d.tw === "cover" && /^mau-([1-9]|[1-3][0-9]|4[0-5])$/.test(d.mau)) thumbPlay(d.mau, String(d.id || "").trim(), true);   // chỉ dựng sẵn bìa, chưa mở
         if (d.tw === "stop") { document.documentElement.classList.add("tw-paused"); clearTimeout(thumbTimer); if (autoScrollRaf) cancelAnimationFrame(autoScrollRaf); autoScrollRaf = null; autoScrollShift(0); }
       });
       try { parent.postMessage({ tw: "ready" }, location.origin); } catch (_) {}
@@ -7561,7 +7629,7 @@
       var q = new URLSearchParams(location.search);
       if (q.get("demo") !== "1" || q.get("view") !== "1" || q.get("thumb") === "1") return;
       var t = document.documentElement.getAttribute("data-tpl") || q.get("mau") || "";
-      if (!/^mau-([1-9]|[1-3][0-9]|4[0-4])$/.test(t)) return;
+      if (!/^mau-([1-9]|[1-3][0-9]|4[0-5])$/.test(t)) return;
       var st = document.createElement("style");
       st.textContent = '.tw-make-cta{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9000;display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:999px;background:linear-gradient(135deg,#8a2a4a,#6d1f3a);color:#fff;font:700 15px/1.2 "Be Vietnam Pro",system-ui,sans-serif;text-decoration:none;white-space:nowrap;box-shadow:0 8px 24px rgba(60,10,30,.35),0 0 0 2px rgba(255,255,255,.75);opacity:0;pointer-events:none}' +
         '.tw-make-cta.show{opacity:1;pointer-events:auto;animation:twCtaIn .6s ease 1.4s both}' +

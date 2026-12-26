@@ -729,6 +729,12 @@
     .mini-mau-29 .mc-n { font-family: 'Great Vibes', cursive; font-size: 22px; color: #2d2a4a; line-height: 1.05; }
     .mini-mau-29 .mc-a { font-family: 'Great Vibes', cursive; color: #5b2a14; }
     .mini-mau-29 .mc-d { font-size: 9.5px; letter-spacing: 2px; color: #5b2a14; }
+    .mini-mau-45 { background: url("mau/anh-mau-1-nho.webp") center 18% / cover no-repeat, #f7f0e3; place-items: end center; }
+    .mini-mau-45::before { content: ""; position: absolute; left: -10%; right: -10%; bottom: -4%; height: 64%; background: radial-gradient(62% 58% at 50% 64%, rgba(255,251,242,.96) 0%, rgba(255,249,237,.9) 46%, rgba(255,248,235,.55) 70%, rgba(255,248,235,0) 86%); }
+    .mini-mau-45 .mc { position: relative; margin-bottom: 10%; color: #8a5f17; }
+    .mini-mau-45 .mc-k { font-family: 'Cormorant Garamond', serif; letter-spacing: 2px; color: #a57b33; }
+    .mini-mau-45 .mc-n, .mini-mau-45 .mc-a { font-family: 'Great Vibes', cursive; font-size: 23px; line-height: 1.05; background: linear-gradient(180deg, #dcae52, #b8862b 55%, #93651a); -webkit-background-clip: text; background-clip: text; color: transparent; padding: 0 4px; }
+    .mini-mau-45 .mc-d { font-size: 9.5px; letter-spacing: 2px; color: #8a5f17; }
     /* nền trắng ngà cho Đen Vàng, Tạp Chí, Phim Hồng */
     .mini-mau-10 { background: radial-gradient(70% 50% at 50% 38%, #fbf5e8, #f4ecdb 75%); }
     .mini-mau-10 .mc { box-shadow: 0 0 0 4px #f4ecdb, 0 0 0 5px rgba(176,138,60,.75); color: #7a5a1e; }
@@ -1803,6 +1809,8 @@
         desc: "Nền giấy kem, hoa tulip đỏ trắng, lá thư dấu sáp đỏ; ảnh in dán băng keo giấy, câu chuyện tình yêu sửa trực tiếp." },
       { id: "m29", templateId: "mau-29", target: "thiep-1.html", badge: "Mẫu 29 • Mới", title: "Tulip Giấy Rách",
         desc: "Ảnh cưới tràn màn hình với chữ lồng tên, giấy nhàu, hoa tulip mọc từ mép giấy rách; lịch trình biểu tượng, câu chuyện có mốc thời gian." },
+      { id: "m45", templateId: "mau-45", target: "thiep-1.html", badge: "Mẫu 45 • Mới", title: "Ảnh Cưới Dát Vàng",
+        desc: "Ảnh cưới nguyên tấm làm nền cả thiệp, đổi ảnh êm theo từng phần; chữ vàng đồng trên sương ngà, hoa văn vàng, chữ hiện chậm mượt mà." },
       { id: "m30", templateId: "mau-30", target: "thiep-1.html", badge: "Mẫu 30 • Thôi Nôi", title: "Thôi Nôi · Mây Hồng",
         desc: "Mây hồng, vòng hoa quanh ảnh bé, số 1 hoa đung đưa, bướm bay — dịu dàng cho bé gái." },
       { id: "m31", templateId: "mau-31", target: "thiep-1.html", badge: "Mẫu 31 • Thôi Nôi", title: "Thôi Nôi · Bầu Trời Xanh",
@@ -2242,11 +2250,11 @@
     // Lưới mẫu hiện ảnh tĩnh cho nhẹ máy; thiệp chạy thật nằm trong khu "Xem mẫu thiệp" (đã dựng sẵn)
     window.__noLive = true;
     const TPL_SHORT = { "mau-1": "Thanh Lịch", "mau-2": "Truyền Thống", "mau-3": "Tự Nhiên", "mau-4": "Lãng Mạn", "mau-5": "Tối Giản",
-      "mau-6": "Art Deco", "mau-7": "Thư Tay", "mau-8": "Oải Hương", "mau-9": "Biển Xanh", "mau-10": "Đen Vàng", "mau-11": "Ngọc Lục Bảo", "mau-12": "Ruy Băng Lụa", "mau-13": "Mẫu Đơn", "mau-14": "Ngọc Trai", "mau-15": "Sen Vàng", "mau-16": "Long Phụng", "mau-17": "Hồng Nhung", "mau-18": "Thiên Nga", "mau-19": "Thủy Mặc", "mau-20": "Pha Lê", "mau-21": "Rococo", "mau-22": "Rừng Xanh", "mau-23": "Tạp Chí", "mau-24": "Giờ Vàng", "mau-25": "Navy Vàng", "mau-26": "Phim Hồng", "mau-27": "Vườn Hồng", "mau-28": "Tulip Giấy", "mau-29": "Giấy Rách",
+      "mau-6": "Art Deco", "mau-7": "Thư Tay", "mau-8": "Oải Hương", "mau-9": "Biển Xanh", "mau-10": "Đen Vàng", "mau-11": "Ngọc Lục Bảo", "mau-12": "Ruy Băng Lụa", "mau-13": "Mẫu Đơn", "mau-14": "Ngọc Trai", "mau-15": "Sen Vàng", "mau-16": "Long Phụng", "mau-17": "Hồng Nhung", "mau-18": "Thiên Nga", "mau-19": "Thủy Mặc", "mau-20": "Pha Lê", "mau-21": "Rococo", "mau-22": "Rừng Xanh", "mau-23": "Tạp Chí", "mau-24": "Giờ Vàng", "mau-25": "Navy Vàng", "mau-26": "Phim Hồng", "mau-27": "Vườn Hồng", "mau-28": "Tulip Giấy", "mau-29": "Giấy Rách", "mau-45": "Dát Vàng",
       "mau-30": "Mây Hồng", "mau-31": "Bầu Trời Xanh", "mau-32": "Vườn Thú Nhỏ", "mau-33": "Gấu Bông Vàng", "mau-34": "Đu Quay Kẹo Ngọt",
       "mau-35": "Ngà & Vàng", "mau-36": "Đêm Ánh Sao", "mau-37": "Hồng Phấn", "mau-38": "Xanh Ngọc", "mau-39": "Ngọc Trai",
       "mau-40": "Khai Trương", "mau-41": "Hội Nghị", "mau-42": "Year End Party", "mau-43": "Gala Kỷ Niệm", "mau-44": "Tri Ân Khách Hàng" };
-    const TPL_ORDER = ["mau-22", "mau-23", "mau-24", "mau-25", "mau-26", "mau-27", "mau-28", "mau-29", "mau-16", "mau-17", "mau-20", "mau-2", "mau-11", "mau-1", "mau-21", "mau-13", "mau-4", "mau-18", "mau-15", "mau-3", "mau-19", "mau-14", "mau-5", "mau-12", "mau-10", "mau-6", "mau-8", "mau-7", "mau-9"];
+    const TPL_ORDER = ["mau-45", "mau-22", "mau-23", "mau-24", "mau-25", "mau-26", "mau-27", "mau-28", "mau-29", "mau-16", "mau-17", "mau-20", "mau-2", "mau-11", "mau-1", "mau-21", "mau-13", "mau-4", "mau-18", "mau-15", "mau-3", "mau-19", "mau-14", "mau-5", "mau-12", "mau-10", "mau-6", "mau-8", "mau-7", "mau-9"];
     // Mẫu chưa có ảnh chụp sẵn: vẽ bìa thu nhỏ bằng HTML (dùng đúng phông chữ của mẫu)
     const TPL_HAS_IMG = {};   // tất cả ô mẫu cưới vẽ bằng HTML (đúng tên mẫu Mạnh Hùng & Vũ Hiền)
     for (let n = 30; n <= 44; n++) TPL_HAS_IMG["mau-" + n] = true;   // thiệp tiệc: ảnh chụp bìa thật
