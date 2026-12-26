@@ -4467,3 +4467,17 @@ html:not([data-tpl="mau-45"]) .m45-t { opacity: 1 !important; filter: none !impo
 body:not(.view-only-mode):not(.preview-mode) #main-page-frame .m45-t { transition-duration: .6s; }
 html[data-tpl="mau-45"] .m29-who em { background: var(--m45-gold); -webkit-background-clip: text; background-clip: text; color: transparent !important; -webkit-text-fill-color: transparent; padding: 0 6px; }
 html[data-tpl="mau-45"] .m29-who b { -webkit-text-fill-color: #a57b33; color: #a57b33 !important; background: none !important; }
+/* --- rà soát ở góc nhìn khách mời: chữ nhỏ đậm & rõ hơn, bìa thêm sương cho dòng "Thiệp mời đám cưới", lời cảm ơn cuối thiệp --- */
+html[data-tpl="mau-45"] #cover-splash::after { height: 76% !important; }
+html[data-tpl="mau-45"] #cover-splash .cover-kicker { color: #8a5f17 !important; font-weight: 600; }
+html[data-tpl="mau-45"] #cover-splash .cover-kicker::before, html[data-tpl="mau-45"] #cover-splash .cover-kicker::after { background: #c99a45 !important; }
+html[data-tpl="mau-45"] #main-page-frame :is(.schedule-title, .schedule-time, .m29-note, .gb-sub, .gb-count, .hero-invite, .m29-addr, .m29-lunar, .m29-place-k, .m29-dir, .venue-text, .family-names, .family-addr, .hp-st-tx p, .gb-item) { color: #6f4a10 !important; }
+html[data-tpl="mau-45"] #main-page-frame :is(.schedule-title, .m29-note, .gb-sub) { font-weight: 600 !important; }
+html[data-tpl="mau-45"] .m29-cd span { color: #8a5f17 !important; font-weight: 600; }
+html[data-tpl="mau-45"] :is(.m29-form input, #main-page-frame .gb-form :is(input, textarea))::placeholder { color: #9c7a45; opacity: 1; }
+html[data-tpl="mau-45"] #main-page-frame > [data-sec="credit"] { display: flex !important; flex-direction: column; align-items: center; text-decoration: none; color: #a57b33 !important; font-size: 13px; letter-spacing: 1px; padding-bottom: 46px !important; }
+html[data-tpl="mau-45"] #main-page-frame#main-page-frame > [data-sec="credit"]::before { content: "Cảm ơn!" !important; height: auto !important; width: auto !important; margin: 0 0 6px !important; padding: 0 12px !important;
+  background: var(--m45-gold) !important; -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important; -webkit-text-fill-color: transparent;
+  font: 400 64px/1.25 'Ms Madi', 'Great Vibes', cursive !important; order: -2; }
+html[data-tpl="mau-45"] #main-page-frame > [data-sec="credit"]::after { content: "Sự hiện diện của bạn là niềm vinh hạnh của gia đình chúng mình.\A Hẹn gặp bạn trong ngày vui!"; white-space: pre-line; order: -1;
+  display: block; margin: 0 0 22px; padding: 0 30px; font: 600 17px/1.5 'Cormorant Garamond', serif; color: #6f4a10; letter-spacing: 0; text-align: center; }
