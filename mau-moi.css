@@ -4536,3 +4536,11 @@ html[data-tpl="mau-45"] #main-page-frame .hero-section > .m45-scroll svg { width
 html[data-tpl="mau-45"] #main-page-frame .hero-section { padding-bottom: 22px !important; }
 html[data-tpl="mau-45"] #main-page-frame .hero-section::after { height: 70% !important; }
 html[data-tpl="mau-45"] #main-page-frame .hero-section:has(> .guest-tag[style*="white-space: normal"])::after { height: 76% !important; }
+
+/* ===== Mẫu 45 · ảnh trang chính đẩy lên cao: ảnh 3:4 nằm trọn ở đầu trang, khối chữ nằm dưới ảnh (chỉ chồng nhẹ lên mép dưới ảnh) ===== */
+html[data-tpl="mau-45"] #main-page-frame .hero-section { min-height: 0 !important; justify-content: flex-start !important; }
+html[data-tpl="mau-45"] #main-page-frame .hero-section > .polaroid-box { position: relative !important; inset: auto !important; height: auto !important; -webkit-mask-image: none !important; mask-image: none !important; }
+html[data-tpl="mau-45"] #main-page-frame .hero-section > .polaroid-box :is(.polaroid-card, .polaroid-frame-crop) { height: auto !important; aspect-ratio: 3 / 4 !important; }
+html[data-tpl="mau-45"] #main-page-frame .hero-section::after { top: calc(min(100vw, 480px) * 4 / 3 - 190px) !important; bottom: 0 !important; height: auto !important; max-height: none !important;
+  background: linear-gradient(180deg, rgba(255,250,240,0) 0, rgba(255,249,237,.6) 55px, rgba(255,250,240,.92) 110px, var(--m45-ivory) 150px, var(--m45-ivory) calc(100% - 70px), rgba(255,250,240,0) 100%) !important; }
+html[data-tpl="mau-45"] #main-page-frame .hero-section > .m29-title { margin-top: -128px !important; }
