@@ -4502,3 +4502,37 @@ html[data-tpl="mau-45"] #main-page-frame .hero-section > .guest-tag { order: 4; 
 html[data-tpl="mau-45"] #main-page-frame .hero-section { padding-bottom: 52px !important; }
 /* Sương ngà chuyển nhanh hơn, ngả kem ấm để vest đen chú rể không bị xám xỉn */
 html[data-tpl="mau-45"] #main-page-frame .hero-section::after { background: linear-gradient(180deg, rgba(255,248,232,0) 0%, rgba(255,247,230,.5) 14%, rgba(255,249,237,.9) 30%, var(--m45-ivory) 46%, var(--m45-ivory) calc(100% - 110px), rgba(255,250,240,0) 100%) !important; }
+
+/* ===== Mẫu 45 · thêm tên cô dâu chú rể trên ảnh trang chính (dưới "Ngày chung đôi") ===== */
+html[data-tpl="mau-45"] #main-page-frame .hero-section > .couple-title { display: block !important; order: 2; margin: -4px auto 2px; padding: 0 14px; max-width: 100%; text-align: center;
+  font-family: "Ms Madi", Corinthia, cursive !important; font-weight: 400; font-style: normal; font-size: clamp(34px, 10vw, 42px) !important; line-height: 1.15; letter-spacing: 0; text-transform: none; text-shadow: none; }
+html[data-tpl="mau-45"] #main-page-frame .hero-section > .couple-title :is(.nm, .amp-gold) { display: inline !important; font: inherit !important; font-size: inherit !important; white-space: nowrap;
+  background: var(--m45-gold); -webkit-background-clip: text; background-clip: text; color: transparent !important; -webkit-text-fill-color: transparent; padding: 0 4px; }
+html[data-tpl="mau-45"] #main-page-frame .hero-section > .couple-title .amp-gold { margin: 0 2px; }
+html[data-tpl="mau-45"] #main-page-frame .hero-section > .couple-title :is(.nm, .amp-gold)::before, html[data-tpl="mau-45"] #main-page-frame .hero-section > .couple-title :is(.nm, .amp-gold)::after { display: none !important; }
+html[data-tpl="mau-45"] #main-page-frame .hero-section > .m29-cd { order: 3; }
+html[data-tpl="mau-45"] #main-page-frame .hero-section:has(> .guest-tag[style*="block"]) > .hero-invite { order: 4; }
+html[data-tpl="mau-45"] #main-page-frame .hero-section > .guest-tag { order: 5; }
+/* tên khách dài xuống 2 dòng → sương ngà cao thêm để "Ngày chung đôi" vẫn rõ */
+html[data-tpl="mau-45"] #main-page-frame .hero-section:has(> .guest-tag[style*="white-space: normal"])::after { height: 66% !important; }
+
+/* ===== Mẫu 45 · trang chính: tên dâu rể nổi bật hơn "Ngày chung đôi", thêm ngày cưới & gợi ý lướt xuống ===== */
+.m45-date, .m45-scroll { display: none; }
+html[data-tpl="mau-45"] #main-page-frame .hero-section > .m29-title { font-size: clamp(36px, 10.4vw, 42px) !important; line-height: 1.25 !important; margin: 0 0 10px !important; }
+html[data-tpl="mau-45"] #main-page-frame .hero-section > .couple-title { font-size: clamp(42px, 12.4vw, 50px) !important; line-height: 1.15; margin: 0 auto 8px; }
+html[data-tpl="mau-45"] #main-page-frame .hero-section > .m45-date { display: flex; order: 3; align-items: center; justify-content: center; gap: 12px; margin: 0 0 6px; padding: 0 20px;
+  font-family: var(--m29-serif); font-weight: 600; font-size: 15px; letter-spacing: 2.5px; color: #8a5f17; white-space: nowrap; }
+html[data-tpl="mau-45"] #main-page-frame .hero-section > .m45-date b { font-weight: 600; margin: 0 8px; color: #c99a45; }
+html[data-tpl="mau-45"] #main-page-frame .hero-section > .m45-date i { display: block; width: 34px; height: 1px; background: linear-gradient(90deg, transparent, #c99a45); }
+html[data-tpl="mau-45"] #main-page-frame .hero-section > .m45-date i:last-child { transform: scaleX(-1); }
+html[data-tpl="mau-45"] #main-page-frame .hero-section > .m29-cd { order: 4; }
+html[data-tpl="mau-45"] #main-page-frame .hero-section:has(> .guest-tag[style*="block"]) > .hero-invite { order: 5; }
+html[data-tpl="mau-45"] #main-page-frame .hero-section > .guest-tag { order: 6; }
+html[data-tpl="mau-45"] #main-page-frame .hero-section > .guest-tag::after { display: none !important; }
+html[data-tpl="mau-45"] #main-page-frame .hero-section > .m45-scroll { display: flex; order: 7; flex-direction: column; align-items: center; gap: 0; margin: 12px auto 0; color: #a57b33;
+  font-family: var(--m29-serif); font-size: 11px; letter-spacing: 3px; text-transform: uppercase; opacity: .85; }
+html[data-tpl="mau-45"] #main-page-frame .hero-section > .m45-scroll svg { width: 22px; height: 22px; animation: m45Bob 2.2s ease-in-out infinite; }
+@keyframes m45Bob { 0%, 100% { transform: translateY(0); opacity: .55; } 50% { transform: translateY(5px); opacity: 1; } }
+html[data-tpl="mau-45"] #main-page-frame .hero-section { padding-bottom: 22px !important; }
+html[data-tpl="mau-45"] #main-page-frame .hero-section::after { height: 70% !important; }
+html[data-tpl="mau-45"] #main-page-frame .hero-section:has(> .guest-tag[style*="white-space: normal"])::after { height: 76% !important; }

@@ -1620,7 +1620,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=123" />
+  <link rel="stylesheet" href="mau-moi.css?v=125" />
   <link rel="stylesheet" href="thiep-tiec.css?v=1" />
 </head>
 <body>
@@ -3667,6 +3667,20 @@
         const f0 = parseFloat(getComputedStyle(nms[0]).fontSize), f1 = parseFloat(getComputedStyle(nms[1]).fontSize);
         if (Math.abs(f0 - f1) >= 0.5) { const m = Math.min(f0, f1).toFixed(1) + "px"; nms.forEach((n) => n.style.setProperty("font-size", m, "important")); }
       }
+      // mẫu 45: tên cô dâu chú rể trên ảnh trang chính nằm gọn 1 dòng — dài thì thu nhỏ (tối thiểu 30px), dài quá mới xuống dòng ở dấu "&"
+      const m45t = document.documentElement.getAttribute("data-tpl") === "mau-45" && document.querySelector("#main-page-frame .hero-section > .couple-title");
+      if (m45t) {
+        m45t.style.removeProperty("font-size"); m45t.style.removeProperty("white-space");
+        if (m45t.clientWidth) {
+          m45t.style.setProperty("white-space", "nowrap", "important");
+          const cs = getComputedStyle(m45t), inner = m45t.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+          const r = document.createRange(); r.selectNodeContents(m45t); const need = r.getBoundingClientRect().width;
+          const f = parseFloat(cs.fontSize);
+          if (need > inner) { const t = f * inner / need * 0.97; if (t >= 30) m45t.style.setProperty("font-size", t.toFixed(1) + "px", "important"); else m45t.style.setProperty("white-space", "normal", "important"); }
+          if (m45t.style.getPropertyValue("white-space") === "nowrap" && !m45t.style.getPropertyValue("font-size")) m45t.style.removeProperty("white-space");
+          if (m45t.style.getPropertyValue("font-size")) m45t.style.removeProperty("white-space");
+        }
+      }
       // ===== Cỡ chữ TÊN KHÁCH MỜI tự cân theo từng thiệp (tên dài / ngắn, tiếng Việt / Trung / Hàn / Nhật…) =====
       // • luôn nhỏ hơn rõ tên cô dâu chú rể: chữ hoa của khách ≤ 52% chữ hoa của tên dâu rể (đo theo phông thật)
       // • tên quá dài → thu cho vừa 1 dòng (≤ 86% bề ngang); tên chữ vuông / rất ngắn (vd. 王伟, 김지우, Ji) → phóng to vừa phải cho cân
@@ -3700,7 +3714,7 @@
         document.querySelectorAll(gSel).forEach((el) => {
           if (el.dataset.gfont) { el.style.removeProperty("font-family"); el.style.removeProperty("font-style"); el.style.removeProperty("font-weight"); delete el.dataset.gfont; }
           if (!nEl || fam0(el) !== fam0(nEl)) return;
-          if (gSel[1] === "c" && document.documentElement.getAttribute("data-tpl") === "mau-45") return;   // mẫu 45: bìa giữ chữ uốn lượn Ms Madi cho tên khách (theo yêu cầu)
+          if (document.documentElement.getAttribute("data-tpl") === "mau-45" && gSel[0] === "#") return;   // mẫu 45: tên khách giữ chữ uốn lượn Ms Madi ở bìa & trang chính (theo yêu cầu)
           const f = fam0(nEl);
           const alt = SCRIPT.test(f) ? ["'Playfair Display', 'Noto Serif Display', serif", "italic", "500"]
                     : /baloo/.test(f) ? ["'Dancing Script', cursive", "normal", "600"]
@@ -3730,7 +3744,7 @@
           if (!(f > 0) || !(wpp > 0) || !(W > 0)) return;
           // chữ vuông (Hán, Hàn, Nhật) chiếm trọn ô chữ, còn tên dâu rể chữ Latin có dấu & nét bay → so nới hơn để chữ vuông không bị bé
           const ratio = CJK.test(text) ? 0.72 : GUEST_MAX;
-          const fMax = (gSel[1] === "c" && document.documentElement.getAttribute("data-tpl") === "mau-45") ? f   // mẫu 45: bìa dùng đúng cỡ như dòng tên khách trong thiệp chính, chỉ thu nhỏ khi tên dài
+          const fMax = document.documentElement.getAttribute("data-tpl") === "mau-45" ? f   // mẫu 45: bìa dùng đúng cỡ như dòng tên khách trong thiệp chính, chỉ thu nhỏ khi tên dài
                      : nCap && cpp ? nCap * ratio / cpp : f;           // không có tên dâu rể để so → không phóng to quá cỡ gốc
           let t = f;
           if (f * wpp > W * W_MAX) t = W * W_MAX / wpp;                 // dài → thu vừa 1 dòng
@@ -4031,6 +4045,21 @@
       document.getElementById("top-couple-title").innerHTML =
         `<span class="nm">${esc(shortPair(CFG.groom))}</span><span class="amp-gold">&amp;</span><span class="nm">${esc(shortPair(CFG.bride))}</span>`;
       document.getElementById("top-cover-sub").textContent = `${ddLabel} tháng ${mmLabel}, ${YY}`;
+      (function m45HeroExtra() {   // mẫu 45: dòng ngày cưới (thứ · ngày) & gợi ý "Lướt xuống" trên ảnh trang chính — các mẫu khác ẩn bằng CSS
+        const hero = document.querySelector("#main-page-frame .hero-section");
+        if (!hero) return;
+        let d = document.getElementById("m45-date");
+        if (!d) { d = document.createElement("div"); d.id = "m45-date"; d.className = "m45-date"; hero.appendChild(d); }
+        const WD = ["Chủ nhật", "Thứ hai", "Thứ ba", "Thứ tư", "Thứ năm", "Thứ sáu", "Thứ bảy"];
+        const dt = new Date(dtObj.getTime());   // thiệp mẫu: đồng hồ đếm tới lần kỷ niệm sắp tới → ngày hiển thị cũng theo năm đó cho khớp
+        if (typeof isDemoView !== "undefined" && isDemoView && !(typeof isShowcaseView !== "undefined" && isShowcaseView)) { const lim = Date.now() - 86400000; while (dt.getTime() < lim) dt.setFullYear(dt.getFullYear() + 1); }
+        d.innerHTML = `<i></i><span>${WD[dt.getDay()] || ""}<b>·</b>${ddLabel}.${mmLabel}.${dt.getFullYear()}</span><i></i>`;
+        if (!document.getElementById("m45-scroll")) {
+          const h = document.createElement("div"); h.id = "m45-scroll"; h.className = "m45-scroll"; h.setAttribute("aria-hidden", "true");
+          h.innerHTML = '<span>Lướt xuống</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+          hero.appendChild(h);
+        }
+      })();
       requestAnimationFrame(fitNames);
       document.getElementById("top-invite").textContent = noteText;
 
@@ -4637,7 +4666,7 @@
       if (document.documentElement.getAttribute("data-tpl") !== "mau-45") return;
       clearTimeout(m45Reveal.t);
       m45Reveal.t = setTimeout(() => {
-        const SEL = [".hero-section > .m29-title", ".hero-section > .m29-cd", ".hero-section > .guest-tag", ".card-heading", ".family-grid > *", ".m29-sec > *", ".m29-form > *",
+        const SEL = [".hero-section > .m29-title", ".hero-section > .couple-title", ".hero-section > .m45-date", ".hero-section > .m29-cd", ".hero-section > .m45-scroll", ".hero-section > .hero-invite", ".hero-section > .guest-tag", ".card-heading", ".family-grid > *", ".m29-sec > *", ".m29-form > *",
           ".schedule-row", ".m29-couple > :not(svg)", ".hp-story-list > *", ".album-grid .ag-item", ".gb-sub", ".gb-form > *", ".gb-list > *", ".site-credit > *", ".ceremony-announce"].map((x) => "#main-page-frame " + x).join(",");
         if (!m45Reveal.io) {
           let q = [], tm = 0;
