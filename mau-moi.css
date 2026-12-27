@@ -4544,3 +4544,12 @@ html[data-tpl="mau-45"] #main-page-frame .hero-section > .polaroid-box :is(.pola
 html[data-tpl="mau-45"] #main-page-frame .hero-section::after { top: calc(min(100vw, 480px) * 4 / 3 - 190px) !important; bottom: 0 !important; height: auto !important; max-height: none !important;
   background: linear-gradient(180deg, rgba(255,250,240,0) 0, rgba(255,249,237,.6) 55px, rgba(255,250,240,.92) 110px, var(--m45-ivory) 150px, var(--m45-ivory) calc(100% - 70px), rgba(255,250,240,0) 100%) !important; }
 html[data-tpl="mau-45"] #main-page-frame .hero-section > .m29-title { margin-top: -128px !important; }
+
+/* ===== Mẫu 45 · "Ngày chung đôi" thành dòng chữ in nhỏ giãn cách (như "Thiệp mời đám cưới" ở bìa) để tên cô dâu chú rể nổi bật ===== */
+html[data-tpl="mau-45"] #main-page-frame .hero-section > .m29-title { font-family: var(--m29-serif) !important; font-weight: 600 !important; font-style: normal !important; font-size: 14px !important; line-height: 1.4 !important;
+  letter-spacing: 5px; text-transform: uppercase; padding: 0 10px 0 15px; margin-bottom: 4px !important; }
+/* tên dâu rể: 1 dòng, không bao giờ tràn mép; tên quá dài → 3 dòng */
+html[data-tpl="mau-45"] #main-page-frame .hero-section > .couple-title { white-space: nowrap; overflow: visible; }
+html[data-tpl="mau-45"] #main-page-frame .hero-section > .couple-title.m45-multi { white-space: normal; }
+html[data-tpl="mau-45"] #main-page-frame .hero-section > .couple-title.m45-multi :is(.nm, .amp-gold) { display: block !important; }
+html[data-tpl="mau-45"] #main-page-frame .hero-section > .m29-title { background: none !important; color: #9a6c1e !important; -webkit-text-fill-color: #9a6c1e !important; }

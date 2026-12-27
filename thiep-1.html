@@ -1620,7 +1620,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=126" />
+  <link rel="stylesheet" href="mau-moi.css?v=127" />
   <link rel="stylesheet" href="thiep-tiec.css?v=1" />
 </head>
 <body>
@@ -3667,18 +3667,28 @@
         const f0 = parseFloat(getComputedStyle(nms[0]).fontSize), f1 = parseFloat(getComputedStyle(nms[1]).fontSize);
         if (Math.abs(f0 - f1) >= 0.5) { const m = Math.min(f0, f1).toFixed(1) + "px"; nms.forEach((n) => n.style.setProperty("font-size", m, "important")); }
       }
-      // mẫu 45: tên cô dâu chú rể trên ảnh trang chính nằm gọn 1 dòng — dài thì thu nhỏ (tối thiểu 30px), dài quá mới xuống dòng ở dấu "&"
+      // mẫu 45: tên cô dâu chú rể trên ảnh trang chính nằm gọn 1 dòng. Đo bằng bản sao ẩn (không xoá cỡ chữ đang hiện → chữ không nhảy),
+      // chỉ đo khi phông Ms Madi đã tải xong; tên quá dài mới xếp 3 dòng (tên · & · tên)
       const m45t = document.documentElement.getAttribute("data-tpl") === "mau-45" && document.querySelector("#main-page-frame .hero-section > .couple-title");
-      if (m45t) {
-        m45t.style.removeProperty("font-size"); m45t.style.removeProperty("white-space");
-        if (m45t.clientWidth) {
-          m45t.style.setProperty("white-space", "nowrap", "important");
+      if (m45t && m45t.clientWidth) {
+        const fontOk = !document.fonts || document.fonts.check('40px "Ms Madi"');
+        if (!fontOk) { if (!fitNames.m45wait) { fitNames.m45wait = 1; document.fonts.load('40px "Ms Madi"').then(() => { fitNames.m45wait = 0; fitNames(); }, () => { fitNames.m45wait = 0; }); } }
+        else {
           const cs = getComputedStyle(m45t), inner = m45t.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-          const r = document.createRange(); r.selectNodeContents(m45t); const need = r.getBoundingClientRect().width;
-          const f = parseFloat(cs.fontSize);
-          if (need > inner) { const t = f * inner / need * 0.97; if (t >= 30) m45t.style.setProperty("font-size", t.toFixed(1) + "px", "important"); else m45t.style.setProperty("white-space", "normal", "important"); }
-          if (m45t.style.getPropertyValue("white-space") === "nowrap" && !m45t.style.getPropertyValue("font-size")) m45t.style.removeProperty("white-space");
-          if (m45t.style.getPropertyValue("font-size")) m45t.style.removeProperty("white-space");
+          const pr = m45t.cloneNode(true); pr.removeAttribute("id");
+          pr.style.cssText = "position:absolute!important;left:0!important;top:0!important;visibility:hidden!important;opacity:0!important;white-space:nowrap!important;font-size:100px!important;width:max-content!important;max-width:none!important;padding:0!important;margin:0!important;transform:none!important;filter:none!important";
+          pr.querySelectorAll(".nm").forEach((n) => { n.style.cssText = ""; });
+          m45t.parentNode.appendChild(pr);
+          const wpp = pr.getBoundingClientRect().width / 100;
+          pr.remove();
+          if (inner > 0 && wpp > 0) {
+            const maxF = Math.min(50, Math.max(42, window.innerWidth * 0.124));
+            const t = Math.min(maxF, inner * 0.92 / wpp);
+            const multi = t < 28;
+            const want = multi ? "34px" : t.toFixed(1) + "px";
+            if (m45t.style.getPropertyValue("font-size") !== want) m45t.style.setProperty("font-size", want, "important");
+            m45t.classList.toggle("m45-multi", multi);
+          }
         }
       }
       // ===== Cỡ chữ TÊN KHÁCH MỜI tự cân theo từng thiệp (tên dài / ngắn, tiếng Việt / Trung / Hàn / Nhật…) =====
