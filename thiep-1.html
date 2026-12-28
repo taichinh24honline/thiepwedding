@@ -21,7 +21,7 @@
       if (q.get("thumb") === "1") document.documentElement.classList.add("thumb");
     })();
   </script>
-  <script src="thiep-tiec.js?v=2"></script>
+  <script src="thiep-tiec.js?v=3"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <script>
     // Mẫu 46 (Chibi): phông chữ tròn mềm — chỉ tải khi thiệp dùng mẫu 46
@@ -1625,7 +1625,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=135" />
+  <link rel="stylesheet" href="mau-moi.css?v=136" />
   <link rel="stylesheet" href="thiep-tiec.css?v=1" />
 </head>
 <body>
@@ -3652,9 +3652,26 @@
     window.addEventListener("resize", () => { clearTimeout(window.__csT); window.__csT = setTimeout(syncCoverPhotos, 200); });
 
     // ===== Tên cô dâu / chú rể luôn nằm gọn 1 dòng (không bị "Mạnh" trên, "Hùng" dưới): tự thu nhỏ chữ cho vừa =====
+    // Phông chữ của phần tử đã tải xong chưa? Chưa → chờ tải rồi đo (đo bằng phông tạm sẽ ra cỡ sai, lúc phông thật về tên bị "nhảy" to nhỏ)
+    function fnFontOk(el) {
+      if (!document.fonts || !document.fonts.check) return true;
+      const cs = getComputedStyle(el), fam = (cs.fontFamily || "").split(",")[0].trim();
+      if (!fam) return true;
+      const spec = `${cs.fontStyle} ${cs.fontWeight} 40px ${fam}`;
+      let ok = true; try { ok = document.fonts.check(spec); } catch (e) {}
+      // phông tải bằng link chèn sau (vd. mẫu 46): lúc chưa khai báo, check() vẫn báo "true" → coi là CHƯA sẵn sàng, đợi tải xong
+      const famN = fam.replace(/["']/g, "");
+      if (ok && /^(Dancing Script|Baloo 2|Quicksand|Ms Madi)$/i.test(famN)) {
+        let has = false; try { document.fonts.forEach((f) => { if (f.family.replace(/["']/g, "") === famN && f.status === "loaded") has = true; }); } catch (e) { has = true; }
+        if (!has) { ok = false; if (!fitNames.lateHook) { fitNames.lateHook = 1; document.fonts.addEventListener && document.fonts.addEventListener("loadingdone", () => { clearTimeout(fitNames.lt); fitNames.lt = setTimeout(fitNames, 60); }); } return false; }
+      }
+      if (!ok) { fitNames.wait = fitNames.wait || {}; if (!fitNames.wait[spec]) { fitNames.wait[spec] = 1; document.fonts.load(spec).then(() => { delete fitNames.wait[spec]; fitNames(); }, () => { delete fitNames.wait[spec]; }); } }
+      return ok;
+    }
     function fitNames() {
       const els = document.querySelectorAll("#splash-groom, #splash-bride, #top-couple-title .nm, #groom-full-name, #bride-full-name");
       els.forEach((el) => {
+        if (el.clientWidth && !fnFontOk(el)) return;          // giữ nguyên cỡ đang hiện, đợi phông tải xong mới đo
         el.style.removeProperty("font-size"); el.style.whiteSpace = "nowrap";
         if (el.classList.contains("nm")) el.style.display = "block";
         const w = el.clientWidth;
@@ -3684,13 +3701,13 @@
       // chỉ đo khi phông Ms Madi đã tải xong; tên quá dài mới xếp 3 dòng (tên · & · tên)
       const m45t = /^mau-4[56]$/.test(document.documentElement.getAttribute("data-tpl")) && document.querySelector("#main-page-frame .hero-section > .couple-title");
       if (m45t && m45t.clientWidth) {
-        const fontOk = !document.fonts || document.fonts.check('40px "Ms Madi"');
-        if (!fontOk) { if (!fitNames.m45wait) { fitNames.m45wait = 1; document.fonts.load('40px "Ms Madi"').then(() => { fitNames.m45wait = 0; fitNames(); }, () => { fitNames.m45wait = 0; }); } }
-        else {
-          const cs = getComputedStyle(m45t), inner = m45t.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-          const pr = m45t.cloneNode(true); pr.removeAttribute("id");
-          pr.style.cssText = "position:absolute!important;left:0!important;top:0!important;visibility:hidden!important;opacity:0!important;white-space:nowrap!important;font-size:100px!important;width:max-content!important;max-width:none!important;padding:0!important;margin:0!important;transform:none!important;filter:none!important";
-          pr.querySelectorAll(".nm").forEach((n) => { n.style.cssText = ""; });
+        if (fnFontOk(m45t)) {
+          const cs = getComputedStyle(m45t), par = m45t.parentElement, ps = getComputedStyle(par);
+          // đo theo bề ngang KHUNG CHA (cố định), không theo chính dòng tên: dòng tên co theo cỡ chữ → đo theo nó sẽ thu nhỏ dần mỗi lần đo (tên "nhảy")
+          const inner = par.clientWidth - parseFloat(ps.paddingLeft) - parseFloat(ps.paddingRight) - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+          const pr = m45t.cloneNode(true); pr.removeAttribute("id"); pr.classList.remove("tx", "tx-in", "m45-t", "m45-in");   // bỏ lớp hiệu ứng hiện chữ: đang chạy hiệu ứng thì đo sai → tên nhảy cỡ
+          pr.style.cssText = "position:absolute!important;left:0!important;top:0!important;visibility:hidden!important;opacity:0!important;white-space:nowrap!important;font-size:100px!important;width:max-content!important;max-width:none!important;padding:0!important;margin:0!important;transform:none!important;filter:none!important;animation:none!important;transition:none!important;letter-spacing:0!important";
+          pr.querySelectorAll("*").forEach((n) => { n.style.cssText = "animation:none!important;transition:none!important"; n.classList.remove("tx", "tx-in"); });
           m45t.parentNode.appendChild(pr);
           const wpp = pr.getBoundingClientRect().width / 100;
           pr.remove();
@@ -3787,7 +3804,10 @@
         });
       });
     }
-    window.addEventListener("resize", () => { clearTimeout(window.__fnT); window.__fnT = setTimeout(fitNames, 150); });
+    // Chỉ đo lại tên khi BỀ NGANG màn hình đổi (xoay máy…). Trên iPhone, lướt trang làm thanh địa chỉ ẩn/hiện → đổi chiều cao,
+    // trước đây việc đó làm tên cô dâu chú rể bị đo lại liên tục và "nhảy" to nhỏ
+    let fnLastW = window.innerWidth;
+    window.addEventListener("resize", () => { if (window.innerWidth === fnLastW) return; fnLastW = window.innerWidth; clearTimeout(window.__fnT); window.__fnT = setTimeout(fitNames, 150); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitNames());
     // phông chữ tải xong muộn (mạng chậm) → đo lại cho tên vừa 1 dòng
     if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", () => { clearTimeout(window.__fnF); window.__fnF = setTimeout(fitNames, 60); });

@@ -375,7 +375,8 @@
 
   function fitCover() { if (isParty()) fit($("pt-cv-name"), 0, 20, kind() === "sk" ? 3 : 2); }
   if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", () => { clearTimeout(fitCover.t); fitCover.t = setTimeout(fitCover, 80); });
-  window.addEventListener("resize", () => { clearTimeout(fitCover.r); fitCover.r = setTimeout(fitCover, 150); });
+  let fcW = window.innerWidth;   // chỉ đo lại khi bề ngang đổi (lướt trang trên iPhone chỉ đổi chiều cao → không làm tên nhảy)
+  window.addEventListener("resize", () => { if (window.innerWidth === fcW) return; fcW = window.innerWidth; clearTimeout(fitCover.r); fitCover.r = setTimeout(fitCover, 150); });
 
   // Bìa hiện sớm (trước khi tải xong thư viện)
   function early(c) {
