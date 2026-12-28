@@ -4706,3 +4706,7 @@ html[data-tpl="mau-46"] #main-page-frame#main-page-frame .hero-section { backgro
 /* Mẫu 46: tên cô dâu chú rể trên ảnh dùng lại màu hồng như bản cũ, viền sáng mềm để nổi trên ảnh */
 html[data-tpl="mau-46"] #main-page-frame#main-page-frame .hero-section > .couple-title, html[data-tpl="mau-46"] #main-page-frame#main-page-frame .hero-section > .couple-title * { color: #d9667f !important; -webkit-text-fill-color: #d9667f !important; text-shadow: none !important; filter: none !important; }
 html[data-tpl="mau-46"] #main-page-frame#main-page-frame .hero-section > .couple-title .amp-gold { color: #ee8fa8 !important; -webkit-text-fill-color: #ee8fa8 !important; }
+/* Mẫu 46: thiệp không có tên khách → chừa chỗ cho chibi ở đáy ảnh, chữ đẩy lên trên để chibi không che tên */
+html[data-tpl="mau-46"] #main-page-frame#main-page-frame .hero-section:not(:has(> .guest-tag[style*="block"])) { grid-template-rows: 16px auto 1fr auto auto auto auto 104px; }
+html[data-tpl="mau-46"] #main-page-frame#main-page-frame .hero-section:not(:has(> .guest-tag[style*="block"])) > .hero-invite { display: none !important; }
+html[data-tpl="mau-46"] #main-page-frame#main-page-frame .hero-section:not(:has(> .guest-tag[style*="block"])) { grid-template-rows: 16px auto 1fr auto auto auto auto 92px; }
