@@ -1392,7 +1392,7 @@
       </div>
 
       <div class="tw-cats" aria-label="Các loại thiệp">
-        <a class="tw-cat on" data-cat="cuoi" href="#mau-thiep" onclick="return goCat('cuoi')"><span class="tw-cat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M10 5l2-2 2 2-2 2z"/></svg></span><b>Thiệp cưới</b><small>29 mẫu</small></a>
+        <a class="tw-cat on" data-cat="cuoi" href="#mau-thiep" onclick="return goCat('cuoi')"><span class="tw-cat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M10 5l2-2 2 2-2 2z"/></svg></span><b>Thiệp cưới</b><small>31 mẫu</small></a>
         <a class="tw-cat" data-cat="sn" href="#thiep-sinh-nhat" onclick="return goCat('sn')"><span class="tw-cat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h16M5 21v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7"/><path d="M5 16c1.5 1.2 3 1.2 4.5 0s3-1.2 4.5 0 3 1.2 4.5 0"/><path d="M12 12V8M12 5.5c-.8-.8-.8-1.7 0-2.5.8.8.8 1.7 0 2.5z"/></svg></span><b>Sinh nhật</b><small>5 mẫu</small></a>
         <a class="tw-cat" data-cat="sk" href="#thiep-su-kien" onclick="return goCat('sk')"><span class="tw-cat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l6-16 10 10z"/><path d="M14 4l1-2M18 7l2-1M17 3l-1 2M20 10l2 .5"/></svg></span><b>Sự kiện</b><small>5 mẫu</small></a>
         <a class="tw-cat" data-cat="tn" href="#thiep-thoi-noi" onclick="return goCat('tn')"><span class="tw-cat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M9.5 8.5h.01M14.5 8.5h.01M10 11c1.2 1 2.8 1 4 0"/><path d="M7 14l-2 7h14l-2-7"/></svg></span><b>Thôi nôi</b><small>5 mẫu</small></a>
@@ -2321,6 +2321,8 @@
       `).join("");
       const st = document.getElementById("tw-stat-tpl");
       // ô thống kê giữ "100+ mẫu" (gồm mẫu có sẵn và mẫu thiết kế riêng theo yêu cầu)
+      // số mẫu trên 4 ô loại thiệp: tự đếm theo danh sách mẫu (thêm mẫu mới là tự đúng)
+      document.querySelectorAll(".tw-cat[data-cat]").forEach((el) => { const n = TEMPLATE_LIST.filter((t) => catOf(t) === el.dataset.cat).length, sm = el.querySelector("small"); if (sm && n) sm.textContent = n + " mẫu"; });
       fitMiniThumbs();
       setupLivePreviews();
     }
