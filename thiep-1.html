@@ -1625,7 +1625,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=134" />
+  <link rel="stylesheet" href="mau-moi.css?v=135" />
   <link rel="stylesheet" href="thiep-tiec.css?v=1" />
 </head>
 <body>
@@ -3682,7 +3682,7 @@
       }
       // mẫu 45: tên cô dâu chú rể trên ảnh trang chính nằm gọn 1 dòng. Đo bằng bản sao ẩn (không xoá cỡ chữ đang hiện → chữ không nhảy),
       // chỉ đo khi phông Ms Madi đã tải xong; tên quá dài mới xếp 3 dòng (tên · & · tên)
-      const m45t = document.documentElement.getAttribute("data-tpl") === "mau-45" && document.querySelector("#main-page-frame .hero-section > .couple-title");
+      const m45t = /^mau-4[56]$/.test(document.documentElement.getAttribute("data-tpl")) && document.querySelector("#main-page-frame .hero-section > .couple-title");
       if (m45t && m45t.clientWidth) {
         const fontOk = !document.fonts || document.fonts.check('40px "Ms Madi"');
         if (!fontOk) { if (!fitNames.m45wait) { fitNames.m45wait = 1; document.fonts.load('40px "Ms Madi"').then(() => { fitNames.m45wait = 0; fitNames(); }, () => { fitNames.m45wait = 0; }); } }
@@ -3695,7 +3695,7 @@
           const wpp = pr.getBoundingClientRect().width / 100;
           pr.remove();
           if (inner > 0 && wpp > 0) {
-            const maxF = Math.min(50, Math.max(42, window.innerWidth * 0.124));
+            const maxF = document.documentElement.getAttribute("data-tpl") === "mau-46" ? Math.min(44, Math.max(38, window.innerWidth * 0.11)) : Math.min(50, Math.max(42, window.innerWidth * 0.124));
             const t = Math.min(maxF, inner * 0.92 / wpp);
             const multi = t < 28;
             const want = multi ? "34px" : t.toFixed(1) + "px";
