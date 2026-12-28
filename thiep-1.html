@@ -1625,7 +1625,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=132" />
+  <link rel="stylesheet" href="mau-moi.css?v=134" />
   <link rel="stylesheet" href="thiep-tiec.css?v=1" />
 </head>
 <body>
@@ -3737,7 +3737,7 @@
         document.querySelectorAll(gSel).forEach((el) => {
           if (el.dataset.gfont) { el.style.removeProperty("font-family"); el.style.removeProperty("font-style"); el.style.removeProperty("font-weight"); delete el.dataset.gfont; }
           if (!nEl || fam0(el) !== fam0(nEl)) return;
-          if (document.documentElement.getAttribute("data-tpl") === "mau-45" && gSel[0] === "#") return;   // mẫu 45: tên khách giữ chữ uốn lượn Ms Madi ở bìa & trang chính (theo yêu cầu)
+          if (/^mau-4[56]$/.test(document.documentElement.getAttribute("data-tpl")) && gSel[0] === "#") return;   // mẫu 45: tên khách giữ chữ uốn lượn Ms Madi ở bìa & trang chính (theo yêu cầu)
           const f = fam0(nEl);
           const alt = SCRIPT.test(f) ? ["'Playfair Display', 'Noto Serif Display', serif", "italic", "500"]
                     : /baloo/.test(f) ? ["'Dancing Script', cursive", "normal", "600"]
@@ -3767,7 +3767,7 @@
           if (!(f > 0) || !(wpp > 0) || !(W > 0)) return;
           // chữ vuông (Hán, Hàn, Nhật) chiếm trọn ô chữ, còn tên dâu rể chữ Latin có dấu & nét bay → so nới hơn để chữ vuông không bị bé
           const ratio = CJK.test(text) ? 0.72 : GUEST_MAX;
-          const fMax = document.documentElement.getAttribute("data-tpl") === "mau-45" ? f   // mẫu 45: bìa dùng đúng cỡ như dòng tên khách trong thiệp chính, chỉ thu nhỏ khi tên dài
+          const fMax = /^mau-4[56]$/.test(document.documentElement.getAttribute("data-tpl")) ? f   // mẫu 45: bìa dùng đúng cỡ như dòng tên khách trong thiệp chính, chỉ thu nhỏ khi tên dài
                      : nCap && cpp ? nCap * ratio / cpp : f;           // không có tên dâu rể để so → không phóng to quá cỡ gốc
           let t = f;
           if (f * wpp > W * W_MAX) t = W * W_MAX / wpp;                 // dài → thu vừa 1 dòng
@@ -5480,6 +5480,7 @@
       agCarousel(box, list.length);
       agJustify(box);
       m46Stack(box);
+      agBalance(box);
       // Khi đang tạo thiệp: đánh dấu ảnh đang chọn (để Thay ảnh / Xoá ảnh / kéo chụm chỉnh ảnh)
       Array.from(box.children).forEach((el, i) => {
         el.classList.toggle("ag-sel", i === activeSlide);
@@ -5495,6 +5496,43 @@
           );
         }
       });
+    }
+    // Album xếp 2 cột kiểu "gạch" (Tràn Viền, Giấy Rách, Dát Vàng...): cân đáy 2 cột cho gọn mắt.
+    // Lẻ 1 ảnh → ảnh cuối trải hết bề ngang; chênh ít → cắt bớt phần CHÂN của ảnh cuối ở cột dài (không đụng tới đầu, mặt)
+    function agBalance(box) {
+      const items = Array.from(box.children).filter((el) => el.classList.contains("ag-item"));
+      items.forEach((el) => { el.classList.remove("ag-span"); const im = el.querySelector("img"); if (im && im.dataset.agBal) { im.style.removeProperty("height"); im.style.removeProperty("object-fit"); im.style.removeProperty("object-position"); delete im.dataset.agBal; } });
+      const cs = getComputedStyle(box);
+      if (!document.body.classList.contains("view-only-mode") || cs.display !== "block" || !(parseInt(cs.columnCount, 10) >= 2) || items.length < 3) return;
+      if (!agBalance.hooked) agBalance.hooked = new WeakSet();
+      if (!agBalance.hooked.has(box)) {
+        agBalance.hooked.add(box);
+        let t = 0; const again = () => { clearTimeout(t); t = setTimeout(() => agBalance(box), 120); };
+        box.addEventListener("load", again, true);
+        window.addEventListener("resize", again);
+      }
+      const cols = () => {
+        const L = {}; items.forEach((el) => { if (el.classList.contains("ag-span") || !el.offsetHeight) return; const x = Math.round(el.offsetLeft); (L[x] = L[x] || []).push(el); });
+        return Object.values(L).map((arr) => { const last = arr.reduce((a, b) => (b.offsetTop + b.offsetHeight > a.offsetTop + a.offsetHeight ? b : a)); return { last, bottom: last.offsetTop + last.offsetHeight }; });
+      };
+      let c = cols();
+      if (c.length !== 2) return;
+      const avg = items.reduce((a, el) => a + el.offsetHeight, 0) / items.length;
+      let d = Math.abs(c[0].bottom - c[1].bottom);
+      if (d > avg * 0.5) {
+        const last = items[items.length - 1];
+        last.classList.add("ag-span");
+        c = cols(); if (c.length !== 2) return;
+        d = Math.abs(c[0].bottom - c[1].bottom);
+      }
+      if (d < 4) return;
+      const long = c[0].bottom > c[1].bottom ? c[0].last : c[1].last;
+      const im = long.querySelector("img");
+      if (!im || !im.offsetHeight || d > im.offsetHeight * 0.34) return;
+      im.dataset.agBal = "1";
+      im.style.setProperty("height", (im.offsetHeight - d).toFixed(1) + "px", "important");
+      im.style.setProperty("object-fit", "cover", "important");
+      im.style.setProperty("object-position", "50% 0", "important");
     }
     // Mẫu 46 (Chibi): ảnh album chồng lên nhau, chibi chạy tới đẩy từng tấm ảnh ra ngoài rồi tấm đó quay về cuối chồng
     let m46T = 0, m46Vis = false, m46IO = null;

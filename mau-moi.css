@@ -4671,3 +4671,8 @@ html[data-tpl="mau-46"] #main-page-frame#main-page-frame .album-grid.m46-stack .
 html[data-tpl="mau-46"] #main-page-frame#main-page-frame .m46-pusher { display: block; position: absolute; z-index: 30; left: 2px; width: 170px; aspect-ratio: 428 / 416; margin-top: -58px; background: url("mau/chibi-day.gif") center / contain no-repeat; pointer-events: none; transition: transform .5s ease; }
 html[data-tpl="mau-46"] #main-page-frame#main-page-frame .m46-pusher.push { animation: m46Push 1.2s ease-in-out; }
 @keyframes m46Push { 0% { transform: translateX(-18px); } 35% { transform: translateX(10px); } 70% { transform: translateX(10px); } 100% { transform: translateX(0); } }
+/* album 2 cột: ảnh lẻ cuối trải hết bề ngang (do agBalance gắn lớp) */
+#main-page-frame .album-grid .ag-item.ag-span { column-span: all; -webkit-column-span: all; width: 100% !important; margin-top: 0; }
+/* Mẫu 46: tên khách mời chữ tròn mềm, vừa phải (khác phông tên cô dâu chú rể) */
+html[data-tpl="mau-46"] #cover-splash#cover-splash .cover-invite-label .cover-guest-name { display: block; font-family: 'Baloo 2', 'Quicksand', sans-serif !important; font-style: normal !important; font-weight: 700 !important; font-size: 19px !important; line-height: 1.3 !important; letter-spacing: .3px !important; color: #4f6e57 !important; margin-top: 2px; }
+html[data-tpl="mau-46"] #main-page-frame#main-page-frame .hero-section > .guest-tag { font-family: 'Baloo 2', 'Quicksand', sans-serif !important; font-style: normal !important; font-weight: 700 !important; font-size: 19px !important; line-height: 1.3 !important; letter-spacing: .3px !important; color: var(--c46-choco) !important; }
