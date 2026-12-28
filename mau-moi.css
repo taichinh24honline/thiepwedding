@@ -4657,3 +4657,17 @@ html[data-tpl="mau-46"] #main-page-frame#main-page-frame .card-heading::after { 
 html[data-tpl="mau-46"] #main-page-frame#main-page-frame .hero-date-row, html[data-tpl="mau-46"] #main-page-frame#main-page-frame .hero-date-row .cover-sub-line { font: 700 15px 'Baloo 2', 'Quicksand', sans-serif !important; letter-spacing: 2px !important; color: var(--c46-choco) !important; text-transform: uppercase; }
 html[data-tpl="mau-46"] #main-page-frame#main-page-frame .hero-date-row svg { width: 18px !important; height: 18px !important; }
 html[data-tpl="mau-46"] #main-page-frame#main-page-frame [data-sec="gift"] > .c46 { width: 100vw; max-width: 480px; margin: 26px 0 -60px calc(50% - min(50vw, 240px)) !important; }
+
+/* Mẫu 46 · album chồng ảnh, chibi đẩy từng tấm ra ngoài */
+.m46-pusher { display: none; }
+html[data-tpl="mau-46"] #main-page-frame#main-page-frame [data-sec="album"] { position: relative; overflow: hidden; }
+html[data-tpl="mau-46"] #main-page-frame#main-page-frame .album-grid.m46-stack { display: block !important; position: relative; width: 100%; padding: 0 !important; margin: 0 0 10px; }
+html[data-tpl="mau-46"] #main-page-frame#main-page-frame .album-grid.m46-stack .ag-item { position: absolute !important; top: 24px; left: 112px; width: min(234px, calc(100% - 134px)) !important; height: auto !important; aspect-ratio: auto !important; margin: 0 !important;
+  transform: rotate(var(--r, 0deg)) !important; opacity: 1 !important; transition: transform 1s cubic-bezier(.45, .05, .3, 1), opacity .9s ease !important; border: 8px solid #fff !important; border-bottom-width: 26px !important; border-radius: 14px !important; box-shadow: 0 10px 24px rgba(217,102,127,.2) !important; }
+html[data-tpl="mau-46"] #main-page-frame#main-page-frame .album-grid.m46-stack .ag-item.m46-out { transform: translate3d(135%, -30px, 0) rotate(22deg) !important; opacity: 0 !important; }
+html[data-tpl="mau-46"] #main-page-frame#main-page-frame .album-grid.m46-stack .ag-item img { display: block; width: 100% !important; height: auto !important; object-fit: contain !important; transform: none !important; border-radius: 8px !important; }
+html[data-tpl="mau-46"] #main-page-frame#main-page-frame .album-grid.m46-stack .ag-item :is(.ag-fill) { display: none !important; }
+html[data-tpl="mau-46"] #main-page-frame#main-page-frame .album-grid.m46-stack .ag-item::after { display: none !important; }
+html[data-tpl="mau-46"] #main-page-frame#main-page-frame .m46-pusher { display: block; position: absolute; z-index: 30; left: 2px; width: 170px; aspect-ratio: 428 / 416; margin-top: -58px; background: url("mau/chibi-day.gif") center / contain no-repeat; pointer-events: none; transition: transform .5s ease; }
+html[data-tpl="mau-46"] #main-page-frame#main-page-frame .m46-pusher.push { animation: m46Push 1.2s ease-in-out; }
+@keyframes m46Push { 0% { transform: translateX(-18px); } 35% { transform: translateX(10px); } 70% { transform: translateX(10px); } 100% { transform: translateX(0); } }

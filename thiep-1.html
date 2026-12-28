@@ -1625,7 +1625,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=130" />
+  <link rel="stylesheet" href="mau-moi.css?v=131" />
   <link rel="stylesheet" href="thiep-tiec.css?v=1" />
 </head>
 <body>
@@ -5479,6 +5479,7 @@
       }
       agCarousel(box, list.length);
       agJustify(box);
+      m46Stack(box);
       // Khi đang tạo thiệp: đánh dấu ảnh đang chọn (để Thay ảnh / Xoá ảnh / kéo chụm chỉnh ảnh)
       Array.from(box.children).forEach((el, i) => {
         el.classList.toggle("ag-sel", i === activeSlide);
@@ -5494,6 +5495,49 @@
           );
         }
       });
+    }
+    // Mẫu 46 (Chibi): ảnh album chồng lên nhau, chibi chạy tới đẩy từng tấm ảnh ra ngoài rồi tấm đó quay về cuối chồng
+    let m46T = 0, m46Vis = false, m46IO = null;
+    function m46Stack(box) {
+      const on = document.documentElement.getAttribute("data-tpl") === "mau-46" && document.body.classList.contains("view-only-mode");
+      const sec = box.closest("section");
+      let pu = sec && sec.querySelector(".m46-pusher");
+      clearInterval(m46T); m46T = 0;
+      if (!on) {
+        if (box.classList.contains("m46-stack")) { box.classList.remove("m46-stack"); box.style.removeProperty("height"); Array.from(box.children).forEach((el) => { el.style.removeProperty("z-index"); el.style.removeProperty("--r"); el.classList.remove("m46-out"); }); }
+        if (pu) pu.remove();
+        return;
+      }
+      box.classList.add("m46-stack");
+      if (!pu) { pu = document.createElement("i"); pu.className = "m46-pusher"; pu.setAttribute("aria-hidden", "true"); box.parentNode.insertBefore(pu, box); }
+      const items = Array.from(box.children);
+      const n = items.length;
+      const R = [-5, 4, -2, 6, -7, 3, -4, 5, -3, 2];
+      let queue = items.slice();
+      const lay = () => {
+        queue.forEach((el, k) => { el.style.zIndex = String(n - k); el.style.setProperty("--r", R[items.indexOf(el) % R.length] + "deg"); });
+        let h = 0; items.forEach((el) => { h = Math.max(h, el.offsetHeight); });
+        if (h) box.style.height = h + 60 + "px";
+        const top = queue[0];
+        if (top && top.offsetHeight) pu.style.top = (box.offsetTop + 24 + top.offsetHeight * 0.55) + "px";
+      };
+      lay();
+      items.forEach((el) => { const im = el.querySelector("img"); if (im && !im.complete) im.addEventListener("load", lay, { once: true }); });
+      if (n < 2) return;
+      const step = () => {
+        if (!m46Vis || document.hidden) return;
+        const top = queue[0];
+        pu.classList.remove("push"); void pu.offsetWidth; pu.classList.add("push");
+        setTimeout(() => top.classList.add("m46-out"), 260);
+        setTimeout(() => {
+          queue.push(queue.shift());
+          top.style.transition = "none"; top.classList.remove("m46-out"); lay();
+          void top.offsetWidth; top.style.removeProperty("transition");
+        }, 1350);
+      };
+      if (!m46IO && "IntersectionObserver" in window) m46IO = new IntersectionObserver((es) => es.forEach((e) => { m46Vis = e.isIntersecting; }), { threshold: 0.35 });
+      if (m46IO) { m46IO.disconnect(); m46IO.observe(box); } else m46Vis = true;
+      m46T = setInterval(step, 3000);
     }
     // Album dạng trượt ngang (Giờ Vàng): chấm & số thứ tự ảnh, tự chuyển ảnh nhẹ nhàng khi khách đang xem
     let agCarT = 0, agCarHold = 0;
