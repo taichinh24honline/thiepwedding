@@ -4704,5 +4704,5 @@ html[data-tpl="mau-46"] #main-page-frame#main-page-frame .hero-section > .c46 { 
 html[data-tpl="mau-46"] #main-page-frame#main-page-frame > section[data-sec="family"] { background-image: none !important; }
 html[data-tpl="mau-46"] #main-page-frame#main-page-frame .hero-section { background: transparent !important; }
 /* Mẫu 46: tên cô dâu chú rể trên ảnh dùng lại màu hồng như bản cũ, viền sáng mềm để nổi trên ảnh */
-html[data-tpl="mau-46"] #main-page-frame#main-page-frame .hero-section > .couple-title, html[data-tpl="mau-46"] #main-page-frame#main-page-frame .hero-section > .couple-title * { color: #d9667f !important; -webkit-text-fill-color: #d9667f !important; text-shadow: 0 0 2px #fff, 0 0 8px #fff, 0 0 16px rgba(255,255,255,.95), 0 0 28px rgba(255,255,255,.7) !important; }
+html[data-tpl="mau-46"] #main-page-frame#main-page-frame .hero-section > .couple-title, html[data-tpl="mau-46"] #main-page-frame#main-page-frame .hero-section > .couple-title * { color: #d9667f !important; -webkit-text-fill-color: #d9667f !important; text-shadow: none !important; filter: none !important; }
 html[data-tpl="mau-46"] #main-page-frame#main-page-frame .hero-section > .couple-title .amp-gold { color: #ee8fa8 !important; -webkit-text-fill-color: #ee8fa8 !important; }
