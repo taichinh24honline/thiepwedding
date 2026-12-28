@@ -9,7 +9,7 @@
   <script>
     // Chọn mẫu thiệp NGAY khi mở (trước khi vẽ trang): nhớ trên máy → tham số ?mau= → mặc định
     (function () {
-      var q = new URLSearchParams(location.search), id = (q.get("id") || "").trim(), ok = /^mau-([1-9]|[1-3][0-9]|4[0-5])$/, t = "";
+      var q = new URLSearchParams(location.search), id = (q.get("id") || "").trim(), ok = /^mau-([1-9]|[1-3][0-9]|4[0-6])$/, t = "";
       try { t = localStorage.getItem("tw_tpl_" + id) || ""; } catch (e) {}
       var m = (q.get("mau") || "").trim();
       if (!id || q.get("demo") === "1" || !ok.test(t)) t = ok.test(m) ? m : t;
@@ -23,6 +23,11 @@
   </script>
   <script src="thiep-tiec.js?v=2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <script>
+    // Mẫu 46 (Chibi): phông chữ tròn mềm — chỉ tải khi thiệp dùng mẫu 46
+    (function () { var done = 0, de = document.documentElement; function chk() { if (done || de.getAttribute("data-tpl") !== "mau-46") return; done = 1; var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Quicksand:wght@500;600;700&family=Dancing+Script:wght@600;700&display=swap"; document.head.appendChild(l); }
+      chk(); try { new MutationObserver(chk).observe(de, { attributes: true, attributeFilter: ["data-tpl"] }); } catch (e) {} })();
+  </script>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Be+Vietnam+Pro:wght@400;500;600;700&family=Great+Vibes&family=Dancing+Script:wght@500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&family=Imperial+Script&family=Noto+Serif+Display:ital,wght@0,500;0,600;0,700;1,500&family=Bodoni+Moda:ital,wght@0,400;0,500;0,600;1,400&family=Allura&family=Josefin+Sans:wght@300;400;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Corinthia:wght@400;700&family=Moon+Dance&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Charm:wght@400;700&family=Prata&family=Ms+Madi&family=Tinos:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
@@ -1620,7 +1625,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=128" />
+  <link rel="stylesheet" href="mau-moi.css?v=130" />
   <link rel="stylesheet" href="thiep-tiec.css?v=1" />
 </head>
 <body>
@@ -1805,6 +1810,7 @@
   <div id="cover-splash" class="cover-splash cover-pending" role="dialog" aria-label="Bìa thiệp cưới">
     <div id="floating-petals" class="floating-petals"></div>
     <div class="splash-photo" aria-hidden="true"></div>
+    <div class="c46" aria-hidden="true"><i class="c46-glow"></i><i class="c46-cloud k1"></i><i class="c46-cloud k2"></i><i class="c46-cloud k3"></i><i class="c46-garland"></i><i class="c46-side l"></i><i class="c46-side r"></i><i class="c46-hill b"></i><i class="c46-hill"></i><i class="c46-meadow"></i><i class="c46-chibi"></i></div>
     <div class="tpl-doors" aria-hidden="true"><span class="dl"><i></i></span><span class="dr"><i></i></span></div>
     <div class="tpl-hang" aria-hidden="true"><span class="h1"></span><span class="h2"></span></div>
 
@@ -1912,7 +1918,7 @@
         setText("splash-bride", shortName(c.bride) || "Vũ Hiền");
         setText("splash-date", (D < 10 ? "0" : "") + D + " tháng " + (M < 10 ? "0" : "") + M + ", " + Y);
         if (c.coverPhoto && /^https?:/.test(c.coverPhoto)) document.documentElement.style.setProperty("--cover-photo", 'url("' + String(c.coverPhoto).replace(/"/g, "%22") + '")');
-        if (c.templateId && /^mau-([1-9]|[1-3][0-9]|4[0-5])$/.test(c.templateId)) document.documentElement.setAttribute("data-tpl", c.templateId);
+        if (c.templateId && /^mau-([1-9]|[1-3][0-9]|4[0-6])$/.test(c.templateId)) document.documentElement.setAttribute("data-tpl", c.templateId);
         var sg = document.getElementById("splash-guest");
         if (sg) { sg.textContent = note; if (guest) { var gs = document.createElement("span"); gs.className = "cover-guest-name"; gs.textContent = guest; sg.appendChild(gs); } }
         if (window.PT) PT.early(c);
@@ -1967,6 +1973,7 @@
       </div>
       <div id="top-invite" class="hero-invite">Trân trọng kính mời</div>
       <div id="guest-pill" class="guest-tag" style="display:none;"></div>
+      <i class="c46" aria-hidden="true"></i>
 
       <div class="polaroid-box">
         <div class="washi-tape"></div>
@@ -2149,7 +2156,7 @@
       </div>
       <div class="map-links">
         <a id="gmap-open" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Mở trong Maps</span></a>
-        <a id="gmap-dir" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg><span>Chỉ đường</span></a>
+        <i class="c46" aria-hidden="true"></i><a id="gmap-dir" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg><span>Chỉ đường</span></a>
       </div>
     </section>
 
@@ -2174,6 +2181,7 @@
       <div id="gift-cards"></div>
       <div id="hp-gift" class="hp-gift hp-only-i hp-tx"></div>
       <div class="hp-thanks hp-only-i hp-tx hp-write">Cảm ơn Quý vị<br/>đã luôn yêu thương và chúc phúc<br/>cho chúng tôi! <i aria-hidden="true">♥</i></div>
+      <div class="c46" aria-hidden="true"><b>Cảm ơn bạn rất nhiều!</b><i class="h"></i><i class="m"></i><i class="k"></i></div>
     </section>
 
     <section id="guestbook" class="cream-card guestbook" data-sec="guestbook">
@@ -2974,6 +2982,7 @@
       ["mau-28", "Tulip Giấy Thơm", "linear-gradient(135deg,#f6eee2,#b3262f)"],
       ["mau-29", "Tulip Giấy Rách", "linear-gradient(135deg,#ffffff,#5b2a14)"],
       ["mau-45", "Ảnh Cưới Dát Vàng", "linear-gradient(135deg,#fff6df,#b8862b)"],
+      ["mau-46", "Chibi Tràn Viền", "linear-gradient(135deg,#ffd9e3,#bfe0c6)"],
       ["mau-30", "Thôi nôi · Mây Hồng", "linear-gradient(135deg,#fde4ec,#f48fb1)"],
       ["mau-31", "Thôi nôi · Bầu Trời Xanh", "linear-gradient(135deg,#dff0ff,#5fa8e0)"],
       ["mau-32", "Thôi nôi · Vườn Thú Nhỏ", "linear-gradient(135deg,#f5f1e1,#7fae6e)"],
@@ -3189,6 +3198,7 @@
                 : T === "mau-28" ? ["#c22a33", "#e65a5f", "#ffffff", "#f7c3c0", "#b3262f"]
                 : T === "mau-29" ? ["#c4471f", "#e36a3a", "#ffffff", "#f3e7df", "#5b2a14"]
                 : T === "mau-45" ? ["#e9c46a", "#f6dc91", "#fff6dc", "#d4a74a", "#ffffff"]
+                : T === "mau-46" ? ["#f7a9bd", "#fbd3dc", "#ffffff", "#ee8fa8", "#ffe0a8"]
                 : T === "mau-8" ? ["#c7b3e6", "#b49ad8", "#e2d6f3", "#9f86c9", "#ffffff"]
                 : T === "mau-9" ? ["rgba(255,255,255,.9)", "#d7f0f7", "#bfe6f1"]
                 : ["#f4a3b3", "#e795a4", "#f7c9cf", "#d9708a", "#ffffff"];
@@ -3857,6 +3867,7 @@
       "mau-28": { branches: null, cover: null, leaves: ["#c22a33", "#e65a5f", "#ffffff", "#f7c3c0"] },
       "mau-29": { branches: null, cover: null, leaves: ["#c4471f", "#e36a3a", "#ffffff", "#efe6de"] },
       "mau-45": { branches: null, cover: null, leaves: ["#e9c46a", "#f6dc91", "#fff6dc", "#ffffff"] },
+      "mau-46": { branches: null, cover: null, leaves: ["#f7a9bd", "#fbd3dc", "#ffffff", "#ee8fa8"] },
       "mau-30": { branches: null, cover: null, leaves: null },
       "mau-31": { branches: null, cover: null, leaves: null },
       "mau-32": { branches: null, cover: null, leaves: null },
@@ -3879,7 +3890,7 @@
     function tvBlendEdges() {
       const frame = document.getElementById("main-page-frame");
       if (!frame) return;
-      const on = /^mau-2[2-6]$/.test(tplId());
+      const on = /^mau-(2[2-6]|46)$/.test(tplId());
       const pb = getComputedStyle(frame).backgroundColor;
       const tr = pb.replace(/rgba?\(([^)]+)\)/, (m, v) => "rgba(" + v.split(",").slice(0, 3).join(",") + ",0)");
       frame.querySelectorAll(":scope > section[data-sec], :scope > .hero-section").forEach((el) => {
@@ -4565,7 +4576,7 @@
     function render27(CFG, GUEST_NAME) {
       const on = hpIsTpl();
       document.documentElement.classList.toggle("hp-on", on);
-      if (!on) { const f = document.getElementById("hp-video-frame"); if (f) { f.hidden = true; f.removeAttribute("src"); } if (/^mau-(2[2-6]|28|29|45)$/.test(document.documentElement.getAttribute("data-tpl") || "")) hpRenderStory(CFG); render29(CFG); return; }
+      if (!on) { const f = document.getElementById("hp-video-frame"); if (f) { f.hidden = true; f.removeAttribute("src"); } if (/^mau-(2[2-6]|28|29|45|46)$/.test(document.documentElement.getAttribute("data-tpl") || "")) hpRenderStory(CFG); render29(CFG); return; }
       const [Y, M, D] = String(CFG.date || "2026-01-03").split("-").map((x) => parseInt(x, 10));
       const dt = new Date(Y || 2026, (M || 1) - 1, D || 3);
       const d = { wd: HP_WD[dt.getDay()], dot: `${String(D || 3).padStart(2, "0")}.${String(M || 1).padStart(2, "0")}.${Y || 2026}` };
@@ -5784,7 +5795,7 @@
     function startAlbumAutoSlide() {
       if (albumTimer) clearInterval(albumTimer);
       const every = ({ "mau-1": 3400, "mau-6": 3200, "mau-9": 3200, "mau-10": 3600, "mau-12": 4200, "mau-13": 3200, "mau-16": 3400, "mau-18": 3800, "mau-19": 4200, "mau-20": 3400 })[tplId()] || 3000;   // Thanh Lịch: tự xoay nhanh hơn chút, như mẫu
-      if (/^mau-2[2-6]$/.test(tplId())) return;   // Tràn Viền: album dạng lưới, không tự chuyển ảnh (giữ nguyên ảnh đang chọn)
+      if (/^mau-(2[2-6]|46)$/.test(tplId())) return;   // Tràn Viền: album dạng lưới, không tự chuyển ảnh (giữ nguyên ảnh đang chọn)
       albumTimer = setInterval(() => {
         // Chỉ tự chuyển ảnh khi khung album đang hiện trên màn hình VÀ khách không đang cuộn
         // (trước đây cứ 3 giây lại chuyển ảnh kể cả khi đang lướt chỗ khác → máy khựng đều đặn khi cuộn)
@@ -7202,7 +7213,7 @@
         };
       }
       const leaves = Array.from({ length: COUNT }, () => makeLeaf(true));
-      const SHAPE = () => ({ "mau-2": "confetti", "mau-3": "round", "mau-4": "heart", "mau-6": "diamond", "mau-8": "petal", "mau-9": "bubble", "mau-10": "dust", "mau-11": "dust", "mau-12": "petal", "mau-13": "petal", "mau-14": "pearl", "mau-15": "petal", "mau-16": "lpimg", "mau-22": "leaf", "mau-23": "dust", "mau-24": "petal", "mau-25": "star", "mau-26": "heart", "mau-27": "petal", "mau-17": "petal", "mau-18": "feather", "mau-19": "goldleaf", "mau-20": "star", "mau-21": "petal", "mau-28": "petal", "mau-29": "petal", "mau-45": "petal" })[tplId()] || "leaf";
+      const SHAPE = () => ({ "mau-2": "confetti", "mau-3": "round", "mau-4": "heart", "mau-6": "diamond", "mau-8": "petal", "mau-9": "bubble", "mau-10": "dust", "mau-11": "dust", "mau-12": "petal", "mau-13": "petal", "mau-14": "pearl", "mau-15": "petal", "mau-16": "lpimg", "mau-22": "leaf", "mau-23": "dust", "mau-24": "petal", "mau-25": "star", "mau-26": "heart", "mau-27": "petal", "mau-17": "petal", "mau-18": "feather", "mau-19": "goldleaf", "mau-20": "star", "mau-21": "petal", "mau-28": "petal", "mau-29": "petal", "mau-45": "petal", "mau-46": "heart" })[tplId()] || "leaf";
 
       // Long Phụng: hoa mai vàng & lá vàng thật (ảnh) rơi xen sao lấp lánh
       const LP_IMGS = tplId() === "mau-16" || IS_THUMB ? ["mau/lp-mai.webp", "mau/lp-ladon.webp"].map((src) => { const im = new Image(); im.src = src; return im; }) : [];
@@ -7482,8 +7493,8 @@
       window.addEventListener("message", (e) => {
         if (e.origin !== location.origin) return;
         const d = e.data || {};
-        if (d.tw === "play" && /^mau-([1-9]|[1-3][0-9]|4[0-5])$/.test(d.mau)) { document.documentElement.classList.remove("tw-paused"); thumbPlay(d.mau, String(d.id || "").trim(), false, Number(d.hold) || 0); }
-        if (d.tw === "cover" && /^mau-([1-9]|[1-3][0-9]|4[0-5])$/.test(d.mau)) thumbPlay(d.mau, String(d.id || "").trim(), true);   // chỉ dựng sẵn bìa, chưa mở
+        if (d.tw === "play" && /^mau-([1-9]|[1-3][0-9]|4[0-6])$/.test(d.mau)) { document.documentElement.classList.remove("tw-paused"); thumbPlay(d.mau, String(d.id || "").trim(), false, Number(d.hold) || 0); }
+        if (d.tw === "cover" && /^mau-([1-9]|[1-3][0-9]|4[0-6])$/.test(d.mau)) thumbPlay(d.mau, String(d.id || "").trim(), true);   // chỉ dựng sẵn bìa, chưa mở
         if (d.tw === "stop") { document.documentElement.classList.add("tw-paused"); clearTimeout(thumbTimer); if (autoScrollRaf) cancelAnimationFrame(autoScrollRaf); autoScrollRaf = null; autoScrollShift(0); }
       });
       try { parent.postMessage({ tw: "ready" }, location.origin); } catch (_) {}
@@ -7673,7 +7684,7 @@
       var q = new URLSearchParams(location.search);
       if (q.get("demo") !== "1" || q.get("view") !== "1" || q.get("thumb") === "1") return;
       var t = document.documentElement.getAttribute("data-tpl") || q.get("mau") || "";
-      if (!/^mau-([1-9]|[1-3][0-9]|4[0-5])$/.test(t)) return;
+      if (!/^mau-([1-9]|[1-3][0-9]|4[0-6])$/.test(t)) return;
       var st = document.createElement("style");
       st.textContent = '.tw-make-cta{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9000;display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:999px;background:linear-gradient(135deg,#8a2a4a,#6d1f3a);color:#fff;font:700 15px/1.2 "Be Vietnam Pro",system-ui,sans-serif;text-decoration:none;white-space:nowrap;box-shadow:0 8px 24px rgba(60,10,30,.35),0 0 0 2px rgba(255,255,255,.75);opacity:0;pointer-events:none}' +
         '.tw-make-cta.show{opacity:1;pointer-events:auto;animation:twCtaIn .6s ease 1.4s both}' +
