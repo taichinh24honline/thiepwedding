@@ -21,7 +21,7 @@
       if (q.get("thumb") === "1") document.documentElement.classList.add("thumb");
     })();
   </script>
-  <script src="thiep-tiec.js?v=1"></script>
+  <script src="thiep-tiec.js?v=2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
@@ -1620,7 +1620,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=127" />
+  <link rel="stylesheet" href="mau-moi.css?v=128" />
   <link rel="stylesheet" href="thiep-tiec.css?v=1" />
 </head>
 <body>
@@ -2714,9 +2714,12 @@
     }
 
     // Ảnh mẫu cô dâu chú rể (thiệp mẫu & thiệp mới chưa tải ảnh)
-    const SAMPLE_PHOTOS = [1, 2, 3, 4, 5].map((n) => new URL(`mau/anh-mau-${n}.webp`, location.href).href);
+    const SAMPLE_PHOTOS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => new URL(`mau/anh-cuoi-${n}.webp`, location.href).href);
+    // Ảnh mẫu riêng chú rể / cô dâu (chỗ nào trong thiệp có ảnh riêng từng người)
+    const SAMPLE_GROOM = new URL("mau/anh-chu-re.webp", location.href).href, SAMPLE_BRIDE = new URL("mau/anh-co-dau.webp", location.href).href;
     // Ảnh mẫu cũ (thiệp nháp lưu trước đây) — vẫn coi là ảnh mẫu, tự đổi sang ảnh mẫu mới
     const OLD_SAMPLE_PHOTOS = [
+      ...[1, 2, 3, 4, 5].map((n) => new URL(`mau/anh-mau-${n}.webp`, location.href).href),
       "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80",
       "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80",
       "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=800&q=80",
@@ -4180,7 +4183,7 @@
       if (!list) return;
       const items = hpStory(CFG), photos = Array.isArray(CFG.albumPhotos) && CFG.albumPhotos.length ? CFG.albumPhotos : SAMPLE_PHOTOS;
       list.innerHTML = items.map((it, i) => {
-        const ph = it.photo || photos[(i + 1) % photos.length] || SAMPLE_PHOTOS[(i + 1) % 5];
+        const ph = it.photo || photos[(i + 1) % photos.length] || SAMPLE_PHOTOS[(i + 1) % SAMPLE_PHOTOS.length];
         return `<div class="hp-st hp-tx" style="--k:${i}">
           <div class="hp-st-ph"><span class="hp-st-in" style="--ph:url(&quot;${esc(String(TW.safeSrc(ph)).replace(/"/g, "%22"))}&quot;)"><img class="${it.crop ? "hp-cropped" : ""}" data-i="${i}" src="${esc(TW.safeSrc(ph))}" alt="Kỷ niệm ${i + 1}" loading="lazy" decoding="async" draggable="false"/></span><button class="hp-st-chg edit-only" type="button" onclick="hpStoryPick(${i})">Đổi ảnh</button></div>
           <div class="hp-st-line" aria-hidden="true"><i></i></div>
@@ -4733,16 +4736,16 @@
       const dir = document.getElementById("gmap-dir"), md = document.getElementById("m29-dir");
       if (dir && md) md.href = dir.href || "#";
       const photos = Array.isArray(CFG.albumPhotos) && CFG.albumPhotos.length ? CFG.albumPhotos : SAMPLE_PHOTOS;
-      const ph = (i) => esc(TW.safeSrc(photos[i % photos.length] || SAMPLE_PHOTOS[i % 5]));
+      const ph = (i) => esc(TW.safeSrc(photos[i % photos.length] || SAMPLE_PHOTOS[i % SAMPLE_PHOTOS.length]));
       m45Bg(photos);
       const plane = `<svg class="m29-plane" viewBox="-16 -18 32 36" aria-hidden="true"><path d="M0 -3 L-4 -3 L-14 -16 L-10 -16 L2 -3 L12 -3 C16 -3 17 3 12 3 L2 3 L-10 16 L-14 16 L-4 3 L0 3 L-8 3 L-12 8 L-14 8 L-12 0 L-14 -8 L-12 -8 L-8 -3Z" fill="currentColor"/></svg>`;
       const box = document.getElementById("m29-couple");
       if (box) box.innerHTML = `
         <svg class="m29-loop" viewBox="0 0 360 150" preserveAspectRatio="none" aria-hidden="true"><path d="M70 140 C 60 40, 150 20, 220 34 S 350 40, 330 130" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="5 5"/></svg>
         ${plane}
-        <figure class="m29-pp m29-pp-1"><span class="xph-in"><img src="${esc(TW.safeSrc(xPhSrc(CFG, "m29a", photos[2 % photos.length] || SAMPLE_PHOTOS[2])))}" alt="" loading="lazy" decoding="async" draggable="false"></span></figure>
+        <figure class="m29-pp m29-pp-1"><span class="xph-in"><img src="${esc(TW.safeSrc(xPhSrc(CFG, "m29a", photos === SAMPLE_PHOTOS || photos.every((u) => SAMPLE_PHOTOS.includes(u)) ? SAMPLE_GROOM : photos[2 % photos.length] || SAMPLE_GROOM)))}" alt="" loading="lazy" decoding="async" draggable="false"></span></figure>
         <div class="m29-who m29-who-1"><em>Chú rể</em><b>${esc(shortPair(CFG.groom) || "Mạnh Hùng")}</b></div>
-        <figure class="m29-pp m29-pp-2"><span class="xph-in"><img src="${esc(TW.safeSrc(xPhSrc(CFG, "m29b", photos[3 % photos.length] || SAMPLE_PHOTOS[3])))}" alt="" loading="lazy" decoding="async" draggable="false"></span></figure>
+        <figure class="m29-pp m29-pp-2"><span class="xph-in"><img src="${esc(TW.safeSrc(xPhSrc(CFG, "m29b", photos === SAMPLE_PHOTOS || photos.every((u) => SAMPLE_PHOTOS.includes(u)) ? SAMPLE_BRIDE : photos[3 % photos.length] || SAMPLE_BRIDE)))}" alt="" loading="lazy" decoding="async" draggable="false"></span></figure>
         <div class="m29-who m29-who-2"><em>Cô dâu</em><b>${esc(shortPair(CFG.bride) || "Vũ Hiền")}</b></div>`;
       if (box) { xPhArm(box.querySelector(".m29-pp-1 img"), "m29a", "ảnh chú rể"); xPhArm(box.querySelector(".m29-pp-2 img"), "m29b", "ảnh cô dâu"); }
       const dress = document.querySelector('#main-page-frame > [data-sec="dress"]');
