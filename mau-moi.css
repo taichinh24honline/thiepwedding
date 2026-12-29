@@ -4710,8 +4710,10 @@ html[data-tpl="mau-46"] #main-page-frame#main-page-frame .hero-section > .couple
 html[data-tpl="mau-46"] #main-page-frame#main-page-frame .hero-section:not(:has(> .guest-tag[style*="block"])) { grid-template-rows: 16px auto 1fr auto auto auto auto 104px; }
 html[data-tpl="mau-46"] #main-page-frame#main-page-frame .hero-section:not(:has(> .guest-tag[style*="block"])) > .hero-invite { display: none !important; }
 html[data-tpl="mau-46"] #main-page-frame#main-page-frame .hero-section:not(:has(> .guest-tag[style*="block"])) { grid-template-rows: 16px auto 1fr auto auto auto auto 92px; }
-/* Mẫu 46 · trang chính: dòng ngày màu hồng như tên (đọc rõ trên áo trắng), nút tim nhỏ gọn & cao hơn */
-html[data-tpl="mau-46"] #main-page-frame#main-page-frame .hero-section > .hero-date-row, html[data-tpl="mau-46"] #main-page-frame#main-page-frame .hero-section > .hero-date-row * { color: #d9667f !important; -webkit-text-fill-color: #d9667f !important; text-shadow: none !important; }
-html[data-tpl="mau-46"] #main-page-frame#main-page-frame .hero-section > .hero-date-row svg { color: #d9667f !important; stroke: #d9667f !important; filter: none !important; }
+/* Mẫu 46 · trang chính: nút tim nhỏ gọn & cao hơn */
 html[data-tpl="mau-46"] #main-page-frame#main-page-frame .hero-section .wax-seal-btn { width: 36px !important; height: 36px !important; min-width: 0 !important; top: 46% !important; bottom: auto !important; transform: scale(1) !important; }
 html[data-tpl="mau-46"] #main-page-frame#main-page-frame .hero-section .wax-seal-btn svg { width: 16px !important; height: 16px !important; }
+
+/* Mẫu 46: tên cô dâu chú rể & dấu "&" màu hồng đậm, nét chữ đậm hơn */
+html[data-tpl="mau-46"] #main-page-frame#main-page-frame .hero-section > .couple-title, html[data-tpl="mau-46"] #main-page-frame#main-page-frame .hero-section > .couple-title *,
+html[data-tpl="mau-46"] #main-page-frame#main-page-frame .hero-section > .couple-title .amp-gold { color: #c23f68 !important; -webkit-text-fill-color: #c23f68 !important; font-weight: 700 !important; }
