@@ -21,7 +21,7 @@
       if (q.get("thumb") === "1") document.documentElement.classList.add("thumb");
     })();
   </script>
-  <script src="thiep-tiec.js?v=3"></script>
+  <script src="thiep-tiec.js?v=4"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <script>
     // Mẫu 46 (Chibi): phông chữ tròn mềm — chỉ tải khi thiệp dùng mẫu 46
@@ -1888,7 +1888,7 @@
 
       <div class="cover-date-row">
         <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="5" width="22" height="20" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 11h22" stroke="currentColor" stroke-width="1.6"/><path d="M9 3v4.5M19 3v4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><g fill="currentColor"><circle cx="9" cy="15" r="1.2"/><circle cx="14" cy="15" r="1.2"/><circle cx="19" cy="15" r="1.2"/><circle cx="9" cy="20" r="1.2"/><circle cx="14" cy="20" r="1.2"/></g></svg>
-        <div id="splash-date" class="cover-date-label">03 tháng 01, 2026</div>
+        <div id="splash-date" class="cover-date-label">03 tháng 06, 2027</div>
       </div>
       <div id="splash-guest" class="cover-invite-label">Trân trọng kính mời</div>
 
@@ -1969,7 +1969,7 @@
       <div id="pt-h-sub" class="pt-h-sub"></div>
       <div class="hero-date-row">
         <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="5" width="22" height="20" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 11h22" stroke="currentColor" stroke-width="1.6"/><path d="M9 3v4.5M19 3v4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><g fill="currentColor"><circle cx="9" cy="15" r="1.2"/><circle cx="14" cy="15" r="1.2"/><circle cx="19" cy="15" r="1.2"/><circle cx="9" cy="20" r="1.2"/><circle cx="14" cy="20" r="1.2"/></g></svg>
-        <span id="top-cover-sub" class="cover-sub-line">03 tháng 01, 2026</span>
+        <span id="top-cover-sub" class="cover-sub-line">03 tháng 06, 2027</span>
       </div>
       <div id="top-invite" class="hero-invite">Trân trọng kính mời</div>
       <div id="guest-pill" class="guest-tag" style="display:none;"></div>
@@ -1983,7 +1983,7 @@
           </div>
         </div>
         <i class="hp-veil hp-only-i" aria-hidden="true"></i>
-        <div class="m29-mono m29-only" aria-hidden="true"><b id="m29-a">H</b><b id="m29-b">V</b><span id="m29-date">03.01.2026</span><em id="m29-names">Hùng &amp; Hiền</em></div>
+        <div class="m29-mono m29-only" aria-hidden="true"><b id="m29-a">H</b><b id="m29-b">V</b><span id="m29-date">03.06.2027</span><em id="m29-names">Hùng &amp; Hiền</em></div>
         <button class="wax-seal-btn" type="button" onclick="scrollToRsvp()" title="Gửi lời chúc">♥</button>
       </div>
       <div class="hero-edit-chips edit-only">
@@ -2000,7 +2000,7 @@
         <div class="hp-hero-names hp-tx hp-write"><span id="hp-n-groom">Mạnh Hùng</span><i aria-hidden="true">♥</i><span id="hp-n-bride">Vũ Hiền</span></div>
         <div class="hp-hero-date hp-tx">
           <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="5" width="22" height="20" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 11h22" stroke="currentColor" stroke-width="1.8"/><path d="M9 3v4.5M19 3v4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><g fill="currentColor"><circle cx="9" cy="15" r="1.3"/><circle cx="14" cy="15" r="1.3"/><circle cx="19" cy="15" r="1.3"/><circle cx="9" cy="20" r="1.3"/><circle cx="14" cy="20" r="1.3"/><circle cx="19" cy="20" r="1.3"/></g></svg>
-          <div><span id="hp-h-wd">Thứ Bảy</span><b id="hp-h-date">03.01.2026</b><em id="hp-h-lunar"></em></div>
+          <div><span id="hp-h-wd">Thứ Năm</span><b id="hp-h-date">03.06.2027</b><em id="hp-h-lunar"></em></div>
         </div>
         <div class="hp-cd hp-tx" id="hp-cd">
           <div class="hp-cd-title">Đếm ngược đến ngày trọng đại</div>
@@ -2789,10 +2789,10 @@
       bride: "Trần Vũ Hiền",
       guest: "",
       coverNote: "Trân trọng kính mời",
-      date: "2026-01-03",
+      date: "2027-06-03",
       time: "18:00",
       welcomeTime: "17:30",
-      lunar: "Tức ngày 15 tháng 11 năm Ất Tỵ",
+      lunar: "Tức ngày 29 tháng 4 năm Đinh Mùi",
       parentGroom: "Trần Quốc Hưng — Nguyễn Thị Hồng",
       parentBride: "Lê Văn Thành — Phạm Thị Lan",
       schedule: DEFAULT_SCHEDULE.map((item) => ({ ...item })),
@@ -3965,7 +3965,7 @@
       let timer = 0, visible = true, target = 0;
       const pad = (n) => String(n).padStart(2, "0");
       function targetOf(cfg) {
-        const [y, m, d] = String(cfg.date || "2026-01-03").split("-").map(Number);
+        const [y, m, d] = String(cfg.date || "2027-06-03").split("-").map(Number);
         const [hh, mm] = String(cfg.time || "18:00").split(":").map(Number);
         if (!y || !m || !d) return 0;
         return new Date(y, m - 1, d, hh || 0, mm || 0, 0).getTime();   // giờ Việt Nam theo máy khách
@@ -4064,7 +4064,7 @@
       currentCfg.musicTitle = track.title;
       syncMusicSource(track, false);
 
-      const [yrStr, moStr, dyStr] = (CFG.date || "2026-01-03").split("-");
+      const [yrStr, moStr, dyStr] = (CFG.date || "2027-06-03").split("-");
       const YY = parseInt(yrStr, 10) || 2026;
       const MM = parseInt(moStr, 10) || 1;
       const DD = parseInt(dyStr, 10) || 3;
@@ -4199,7 +4199,7 @@
     function hpStory(CFG) {
       const yy = String(CFG.date || "2026").slice(0, 4);
       const t29 = /^mau-(29|45)$/.test(document.documentElement.getAttribute("data-tpl") || "");
-      const dd = String(CFG.date || "2026-01-03").split("-").reverse().join("/");
+      const dd = String(CFG.date || "2027-06-03").split("-").reverse().join("/");
       const src = Array.isArray(CFG.story) && CFG.story.length ? CFG.story
         : t29 ? HP_STORY_DEF29.map((x, i) => ({ ...x, time: i === HP_STORY_DEF29.length - 1 ? dd : x.time }))
         : HP_STORY_DEF.map((x, i) => ({ ...x, time: i === 2 ? yy : x.time }));
@@ -4585,7 +4585,7 @@
       const box = document.getElementById("hp-cd");
       if (box && window.IntersectionObserver) new IntersectionObserver((es) => { vis = es[0].isIntersecting; vis ? start() : stop(); }, { rootMargin: "100px" }).observe(box);
       return { set(cfg) {
-        const [y, m, d] = String(cfg.date || "2026-01-03").split("-").map(Number);
+        const [y, m, d] = String(cfg.date || "2027-06-03").split("-").map(Number);
         const [hh, mm] = String(cfg.time || "18:00").split(":").map(Number);
         target = y && m && d ? new Date(y, m - 1, d, hh || 0, mm || 0).getTime() : 0;
         // Thiệp mẫu: ngày mẫu đã qua thì đếm tới cùng ngày năm sau (để khách xem thấy bảng đếm ngược)
@@ -4597,7 +4597,7 @@
       const on = hpIsTpl();
       document.documentElement.classList.toggle("hp-on", on);
       if (!on) { const f = document.getElementById("hp-video-frame"); if (f) { f.hidden = true; f.removeAttribute("src"); } if (/^mau-(2[2-6]|28|29|45|46)$/.test(document.documentElement.getAttribute("data-tpl") || "")) hpRenderStory(CFG); render29(CFG); return; }
-      const [Y, M, D] = String(CFG.date || "2026-01-03").split("-").map((x) => parseInt(x, 10));
+      const [Y, M, D] = String(CFG.date || "2027-06-03").split("-").map((x) => parseInt(x, 10));
       const dt = new Date(Y || 2026, (M || 1) - 1, D || 3);
       const d = { wd: HP_WD[dt.getDay()], dot: `${String(D || 3).padStart(2, "0")}.${String(M || 1).padStart(2, "0")}.${Y || 2026}` };
       // bìa
@@ -4642,7 +4642,7 @@
       }
       document.addEventListener("visibilitychange", () => { if (document.hidden) { clearInterval(timer); timer = 0; } else if (on() && target && !timer) { tick(); timer = setInterval(tick, 1000); } });
       return { set(cfg) {
-        const [y, m, d] = String(cfg.date || "2026-01-03").split("-").map(Number);
+        const [y, m, d] = String(cfg.date || "2027-06-03").split("-").map(Number);
         const [hh, mm] = String(cfg.time || "18:00").split(":").map(Number);
         target = y && m && d ? new Date(y, m - 1, d, hh || 0, mm || 0).getTime() : 0;
         if (target && isDemoView && !isShowcaseView) { const t = new Date(target); while (t.getTime() < Date.now()) t.setFullYear(t.getFullYear() + 1); target = t.getTime(); }
@@ -4731,7 +4731,7 @@
       if (!/^mau-(29|45)$/.test(document.documentElement.getAttribute("data-tpl") || "")) { m29Countdown.set({ date: "" }); m45Bg([]); return; }
       const ini = (n) => { const w = String(n || "").trim().split(/\s+/).filter(Boolean); return (w[w.length - 1] || "").charAt(0).toUpperCase(); };
       const last = (n) => { const w = String(n || "").trim().split(/\s+/).filter(Boolean); return w[w.length - 1] || ""; };
-      const [Y, M, D] = String(CFG.date || "2026-01-03").split("-");
+      const [Y, M, D] = String(CFG.date || "2027-06-03").split("-");
       document.getElementById("m29-a").textContent = ini(CFG.groom) || "H";
       document.getElementById("m29-b").textContent = ini(CFG.bride) || "V";
       document.getElementById("m29-date").textContent = `${D || "03"}.${M || "01"}.${Y || "2026"}`;
@@ -7047,7 +7047,7 @@
     function closeQrModal() { document.getElementById("qr-modal").classList.remove("open"); }
 
     function saveCalendarICS() {
-      const [yrStr, moStr, dyStr] = (currentCfg.date || "2026-01-03").split("-");
+      const [yrStr, moStr, dyStr] = (currentCfg.date || "2027-06-03").split("-");
       const stamp = `${yrStr || "2026"}${String(moStr || "1").padStart(2, "0")}${String(dyStr || "3").padStart(2, "0")}`;
       const body = [
         "BEGIN:VCALENDAR", "VERSION:2.0", "BEGIN:VEVENT",

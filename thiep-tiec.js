@@ -263,8 +263,8 @@
   const WD = ["Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
   const MON = ["Tháng Một", "Tháng Hai", "Tháng Ba", "Tháng Tư", "Tháng Năm", "Tháng Sáu", "Tháng Bảy", "Tháng Tám", "Tháng Chín", "Tháng Mười", "Tháng Mười Một", "Tháng Mười Hai"];
   function dateParts(c) {
-    const [y, m, d] = String(c.date || "2026-01-03").split("-").map((v) => parseInt(v, 10));
-    const Y = y || 2026, M = m || 1, D = d || 3;
+    const [y, m, d] = String(c.date || "2027-06-03").split("-").map((v) => parseInt(v, 10));
+    const Y = y || 2027, M = m || 6, D = d || 3;
     const dt = new Date(Y, M - 1, D);
     const pad = (n) => String(n).padStart(2, "0");
     return { Y, M, D, wd: WD[dt.getDay()], mon: MON[M - 1], dot: `${pad(D)}.${pad(M)}.${Y}`, long: `${pad(D)} tháng ${pad(M)}, ${Y}` };
