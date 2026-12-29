@@ -4708,7 +4708,6 @@ html[data-tpl="mau-46"] #main-page-frame#main-page-frame .hero-section > .couple
 html[data-tpl="mau-46"] #main-page-frame#main-page-frame .hero-section > .couple-title .amp-gold { color: #ee8fa8 !important; -webkit-text-fill-color: #ee8fa8 !important; }
 /* Mẫu 46: thiệp không có tên khách → chừa chỗ cho chibi ở đáy ảnh, chữ đẩy lên trên để chibi không che tên */
 html[data-tpl="mau-46"] #main-page-frame#main-page-frame .hero-section:not(:has(> .guest-tag[style*="block"])) { grid-template-rows: 16px auto 1fr auto auto auto auto 104px; }
-html[data-tpl="mau-46"] #main-page-frame#main-page-frame .hero-section:not(:has(> .guest-tag[style*="block"])) > .hero-invite { display: none !important; }
 html[data-tpl="mau-46"] #main-page-frame#main-page-frame .hero-section:not(:has(> .guest-tag[style*="block"])) { grid-template-rows: 16px auto 1fr auto auto auto auto 92px; }
 /* Mẫu 46 · trang chính: nút tim nhỏ gọn & cao hơn */
 html[data-tpl="mau-46"] #main-page-frame#main-page-frame .hero-section .wax-seal-btn { width: 36px !important; height: 36px !important; min-width: 0 !important; top: 46% !important; bottom: auto !important; transform: scale(1) !important; }
@@ -4717,3 +4716,18 @@ html[data-tpl="mau-46"] #main-page-frame#main-page-frame .hero-section .wax-seal
 /* Mẫu 46: tên cô dâu chú rể & dấu "&" màu hồng đậm, nét chữ đậm hơn */
 html[data-tpl="mau-46"] #main-page-frame#main-page-frame .hero-section > .couple-title, html[data-tpl="mau-46"] #main-page-frame#main-page-frame .hero-section > .couple-title *,
 html[data-tpl="mau-46"] #main-page-frame#main-page-frame .hero-section > .couple-title .amp-gold { color: #c23f68 !important; -webkit-text-fill-color: #c23f68 !important; font-weight: 700 !important; }
+/* Mẫu 46: tên cô dâu chú rể 1 dòng, ĐẶT GIỮA, chữ to (tự vừa bề ngang), hồng đậm hợp tông thiệp */
+html[data-tpl="mau-46"] #main-page-frame#main-page-frame .hero-section > .couple-title, html[data-tpl="mau-46"] #main-page-frame#main-page-frame .hero-section > .couple-title * { color: #c23f68 !important; -webkit-text-fill-color: #c23f68 !important; }
+html[data-tpl="mau-46"] #main-page-frame#main-page-frame .hero-section > .couple-title .amp-gold { color: #e07a98 !important; -webkit-text-fill-color: #e07a98 !important; }
+html[data-tpl="mau-46"] #main-page-frame#main-page-frame .hero-section .wax-seal-btn { top: 33% !important; }
+/* Mẫu 46: tên xếp 2 dòng ở giữa ("Mạnh Hùng" / "& Vũ Hiền"), chữ to hơn */
+html[data-tpl="mau-46"] #main-page-frame#main-page-frame .hero-section > .couple-title { grid-row: 4; justify-self: center; width: 92% !important; max-width: 92% !important; margin: 0 auto 4px !important; padding: 0 !important; text-align: center !important; white-space: normal !important; font-size: clamp(48px, 14vw, 58px) !important; line-height: 1.02 !important; }
+html[data-tpl="mau-46"] #main-page-frame#main-page-frame .hero-section > .couple-title .nm:first-of-type { display: block !important; }
+html[data-tpl="mau-46"] #main-page-frame#main-page-frame .hero-section > .couple-title :is(.amp-gold, .nm:last-of-type) { display: inline !important; white-space: nowrap; }
+html[data-tpl="mau-46"] #main-page-frame#main-page-frame .hero-section > .couple-title .amp-gold { font-size: .7em !important; margin: 0 .12em 0 0 !important; }
+html[data-tpl="mau-46"] #main-page-frame#main-page-frame .hero-section > .couple-title .amp-gold { color: #c23f68 !important; -webkit-text-fill-color: #c23f68 !important; }
+/* Mẫu 45: dù chưa ghi tên khách, dưới ngày tháng vẫn có "Trân trọng kính mời" */
+html[data-tpl="mau-45"] #main-page-frame .hero-section > .hero-invite { display: block !important; order: 5; margin: 10px 0 0; font-family: var(--m29-serif); font-style: italic; font-size: 16px; color: #a57b33 !important; text-align: center; }
+/* Mẫu 46: chibi góc ảnh to hơn một chút */
+html[data-tpl="mau-46"] #main-page-frame#main-page-frame .hero-section > .c46 { width: 112px; left: -4px !important; bottom: 2px; }
+html[data-tpl="mau-46"] #main-page-frame#main-page-frame .hero-section:not(:has(> .guest-tag[style*="block"])) { grid-template-rows: 16px auto 1fr auto auto auto auto 70px; }
