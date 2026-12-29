@@ -4731,3 +4731,8 @@ html[data-tpl="mau-45"] #main-page-frame .hero-section > .hero-invite { display:
 /* Mẫu 46: chibi góc ảnh to hơn một chút */
 html[data-tpl="mau-46"] #main-page-frame#main-page-frame .hero-section > .c46 { width: 112px; left: -4px !important; bottom: 2px; }
 html[data-tpl="mau-46"] #main-page-frame#main-page-frame .hero-section:not(:has(> .guest-tag[style*="block"])) { grid-template-rows: 16px auto 1fr auto auto auto auto 70px; }
+/* Mẫu 46: mọi chữ màu hồng trên thiệp dùng CHUNG một màu hồng đậm như tên cô dâu chú rể trên ảnh chính */
+html[data-tpl="mau-46"] { --c46-rose: #c23f68; --c46-pink: #c23f68; }
+html[data-tpl="mau-46"] #main-page-frame#main-page-frame .hero-section > .hero-kicker, html[data-tpl="mau-46"] #main-page-frame#main-page-frame .hero-section > .hero-kicker span { color: #c23f68 !important; -webkit-text-fill-color: #c23f68 !important; }
+html[data-tpl="mau-46"] #main-page-frame#main-page-frame :is(.hp-ed, .site-credit, .site-credit a, .add-cal-btn, .map-links a:not(#gmap-dir), .schedule-time, .wax-seal-btn) { color: #c23f68 !important; -webkit-text-fill-color: #c23f68 !important; }
+html[data-tpl="mau-46"] #main-page-frame#main-page-frame :is(.add-cal-btn, .map-links a:not(#gmap-dir)) svg { color: #c23f68 !important; stroke: #c23f68 !important; }
