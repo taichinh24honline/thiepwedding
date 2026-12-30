@@ -1625,7 +1625,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=167" />
+  <link rel="stylesheet" href="mau-moi.css?v=168" />
   <link rel="stylesheet" href="thiep-tiec.css?v=1" />
 </head>
 <body>
@@ -4255,6 +4255,14 @@
     function hpRenderStory(CFG) {
       const list = document.getElementById("hp-story-list");
       if (!list) return;
+      // Mẫu 1–21: phần Câu chuyện tình yêu nằm ngay trên Album ảnh, dùng khung thẻ giống các phần khác của mẫu
+      const sec = document.getElementById("hp-story"), old = /^mau-([1-9]|1\d|2[01])$/.test(document.documentElement.getAttribute("data-tpl") || "");
+      if (sec) {
+        sec.classList.toggle("cream-card", old); sec.classList.toggle("tw-story", old);
+        const alb = document.querySelector('#main-page-frame > [data-sec="album"]'), vid = document.getElementById("hp-video");
+        if (old && alb && sec.nextElementSibling !== alb) alb.before(sec);
+        else if (!old && vid && sec.nextElementSibling !== vid) vid.before(sec);
+      }
       const items = hpStory(CFG), photos = Array.isArray(CFG.albumPhotos) && CFG.albumPhotos.length ? CFG.albumPhotos : SAMPLE_PHOTOS;
       list.innerHTML = items.map((it, i) => {
         const ph = it.photo || photos[(i + 1) % photos.length] || SAMPLE_PHOTOS[(i + 1) % SAMPLE_PHOTOS.length];
@@ -4639,7 +4647,7 @@
     function render27(CFG, GUEST_NAME) {
       const on = hpIsTpl();
       document.documentElement.classList.toggle("hp-on", on);
-      if (!on) { const f = document.getElementById("hp-video-frame"); if (f) { f.hidden = true; f.removeAttribute("src"); } if (/^mau-(2[2-6]|28|29|45|46)$/.test(document.documentElement.getAttribute("data-tpl") || "")) hpRenderStory(CFG); render29(CFG); return; }
+      if (!on) { const f = document.getElementById("hp-video-frame"); if (f) { f.hidden = true; f.removeAttribute("src"); } if (/^mau-([1-9]|1\d|2[0-6]|28|29|45|46)$/.test(document.documentElement.getAttribute("data-tpl") || "")) hpRenderStory(CFG); render29(CFG); return; }
       const [Y, M, D] = String(CFG.date || "2027-06-03").split("-").map((x) => parseInt(x, 10));
       const dt = new Date(Y || 2026, (M || 1) - 1, D || 3);
       const d = { wd: HP_WD[dt.getDay()], dot: `${String(D || 3).padStart(2, "0")}.${String(M || 1).padStart(2, "0")}.${Y || 2026}` };
