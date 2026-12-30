@@ -5329,7 +5329,6 @@ html[data-tpl="mau-15"] body #cover-splash .cover-card-shell { --tv-acc: #7a1712
 html[data-tpl="mau-16"] body #cover-splash .cover-card-shell { --tv-acc: #a3150e; }
 html[data-kind="cuoi"] body #cover-splash .cover-card-shell { margin-top: 12px; }
 html[data-kind="cuoi"] body #cover-splash .cover-card-shell::after { border: 0 !important; outline: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
-html[data-kind="cuoi"] body #cover-splash .cover-card-shell .open-card-cta::before { animation: none !important; display: none !important; }
 html[data-tpl="mau-28"] body #cover-splash .cover-card-shell .open-card-cta { background: url("mau/tl-sap.svg") center / 112% no-repeat !important; box-shadow: 0 8px 18px rgba(120, 20, 20, .3) !important; }
 html[data-tpl="mau-28"] body #cover-splash .cover-card-shell .open-card-cta::after { display: none !important; }
 html[data-tpl="mau-7"] body #cover-splash .cover-card-shell .open-card-cta { background: radial-gradient(circle at 38% 32%, #d0574a, #a33a2a 55%, #7d2318) !important; border-radius: 48% 52% 46% 54% / 52% 46% 54% 48% !important; box-shadow: 0 0 0 4px rgba(163, 58, 42, .25), 0 8px 18px rgba(80, 20, 10, .35) !important; }

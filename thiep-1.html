@@ -1625,7 +1625,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=168" />
+  <link rel="stylesheet" href="mau-moi.css?v=169" />
   <link rel="stylesheet" href="thiep-tiec.css?v=1" />
 </head>
 <body>
@@ -3284,7 +3284,8 @@
         void heart.offsetWidth;
         heart.classList.add("twinkle-on-open");
       }
-      if (window.PT && PT.isParty()) PT.onOpen(); else spawnGoldenLeavesOnOpen(tplId());
+      // Thiệp cưới: khi mở chỉ có cánh hoa từ tấm biển tên — bỏ đợt biểu tượng xoay vòng (lông thiên nga, kim cương, hoa…) bung ra cùng lúc
+      if (window.PT && PT.isParty()) PT.onOpen(); else if (document.documentElement.getAttribute("data-kind") !== "cuoi") spawnGoldenLeavesOnOpen(tplId());
       if (!IS_THUMB) {
         playOpenSfxById(currentCfg.openSfxId);
         const track = resolveTrackByIdOrFile(currentCfg.musicId, currentCfg.musicFile);
