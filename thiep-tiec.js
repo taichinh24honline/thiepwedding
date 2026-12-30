@@ -140,7 +140,7 @@
       c.time = d.time || kd.time; c.welcomeTime = d.welcome || kd.welcome;
       c.lunar = ""; c.date = "2027-01-23";
       const ph = demoPhotos(kd.demoPhoto);
-      const isWedPhoto = (u) => !u || /anh-(mau|cuoi)-\d|anh-(chu-re|co-dau)/.test(String(u)) || /pt-demo-/.test(String(u));
+      const isWedPhoto = (u) => !u || /anh-(mau|cuoi|cuoi3)-\d|anh-(chu-re|co-dau)/.test(String(u)) || /pt-demo-/.test(String(u));
       if (isWedPhoto(c.coverPhoto)) { c.coverPhoto = ph[0]; c.coverCrop = { scale: 1, x: 0, y: 0 }; }
       if (!Array.isArray(c.albumPhotos) || c.albumPhotos.every(isWedPhoto)) c.albumPhotos = ph.slice();
       c.parentGroom = ""; c.parentBride = "";

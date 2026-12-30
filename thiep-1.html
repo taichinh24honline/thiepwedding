@@ -21,7 +21,7 @@
       if (q.get("thumb") === "1") document.documentElement.classList.add("thumb");
     })();
   </script>
-  <script src="thiep-tiec.js?v=4"></script>
+  <script src="thiep-tiec.js?v=5"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <script>
     // Mẫu 46 (Chibi): phông chữ tròn mềm — chỉ tải khi thiệp dùng mẫu 46
@@ -1625,7 +1625,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=148" />
+  <link rel="stylesheet" href="mau-moi.css?v=149" />
   <link rel="stylesheet" href="thiep-tiec.css?v=1" />
 </head>
 <body>
@@ -2722,11 +2722,12 @@
     }
 
     // Ảnh mẫu cô dâu chú rể (thiệp mẫu & thiệp mới chưa tải ảnh)
-    const SAMPLE_PHOTOS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => new URL(`mau/anh-cuoi-${n}.webp`, location.href).href);
+    const SAMPLE_PHOTOS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => new URL(`mau/anh-cuoi3-${n}.webp`, location.href).href);
     // Ảnh mẫu riêng chú rể / cô dâu (chỗ nào trong thiệp có ảnh riêng từng người)
-    const SAMPLE_GROOM = new URL("mau/anh-chu-re.webp", location.href).href, SAMPLE_BRIDE = new URL("mau/anh-co-dau.webp", location.href).href;
+    const SAMPLE_GROOM = new URL("mau/anh-chu-re2.webp", location.href).href, SAMPLE_BRIDE = new URL("mau/anh-co-dau2.webp", location.href).href;
     // Ảnh mẫu cũ (thiệp nháp lưu trước đây) — vẫn coi là ảnh mẫu, tự đổi sang ảnh mẫu mới
     const OLD_SAMPLE_PHOTOS = [
+      ...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => new URL(`mau/anh-cuoi-${n}.webp`, location.href).href),   // bộ ảnh mẫu trước (đúng thứ tự)
       ...[1, 2, 3, 4, 5].map((n) => new URL(`mau/anh-mau-${n}.webp`, location.href).href),
       "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80",
       "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80",
