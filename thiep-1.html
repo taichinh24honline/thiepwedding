@@ -1625,7 +1625,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=164" />
+  <link rel="stylesheet" href="mau-moi.css?v=165" />
   <link rel="stylesheet" href="thiep-tiec.css?v=1" />
 </head>
 <body>
@@ -3290,10 +3290,12 @@
         if (track.file) syncMusicSource(track, true);
       }
 
-      clearTimeout(splashTimers[0]); clearTimeout(splashTimers[1]); clearTimeout(splashTimers[2]);
+      clearTimeout(splashTimers[0]); clearTimeout(splashTimers[1]); clearTimeout(splashTimers[2]); clearTimeout(splashTimers[3]);
       const T = tplId();
-      if (/^mau-2[2-6]$/.test(T)) tvShatter(splash);
-      const openDelay = window.PT && PT.isParty() ? 420 : T === "mau-2" ? 450 : T === "mau-5" ? 350 : T === "mau-4" ? 650 : T === "mau-7" ? 250 : T === "mau-10" ? 500 : T === "mau-11" || T === "mau-12" || T === "mau-15" ? 300 : T === "mau-13" ? 400 : T === "mau-16" || T === "mau-20" ? 350 : T === "mau-17" || T === "mau-21" || T === "mau-28" || T === "mau-29" || T === "mau-45" ? 300 : T === "mau-18" ? 250 : T === "mau-19" ? 200 : /^mau-2[2-6]$/.test(T) ? 250 : 850;
+      // Thiệp cưới: nút con dấu nhấp nháy ~0,8 giây rồi tấm biển tên mới vỡ tan thành cánh hoa, hai nửa bìa trượt ra
+      const tvDoor = document.documentElement.getAttribute("data-kind") === "cuoi" && !IS_THUMB;
+      if (tvDoor) { splash.classList.add("tv-blink"); splashTimers[3] = setTimeout(() => tvShatter(splash), 800); }
+      const openDelay = tvDoor ? 850 : window.PT && PT.isParty() ? 420 : T === "mau-2" ? 450 : T === "mau-5" ? 350 : T === "mau-4" ? 650 : T === "mau-7" ? 250 : T === "mau-10" ? 500 : T === "mau-11" || T === "mau-12" || T === "mau-15" ? 300 : T === "mau-13" ? 400 : T === "mau-16" || T === "mau-20" ? 350 : T === "mau-17" || T === "mau-21" || T === "mau-28" || T === "mau-29" || T === "mau-45" ? 300 : T === "mau-18" ? 250 : T === "mau-19" ? 200 : 850;
       splashTimers[0] = setTimeout(() => {
         splash.classList.add("opening");
         startTextReveal();
@@ -6293,7 +6295,7 @@
       clearTimeout(splashTimers[0]); clearTimeout(splashTimers[1]); clearTimeout(splashTimers[2]);
       isOpeningSplash = false;
       resetTextReveal(false);
-      sp.classList.remove("opening", "hidden", "cover-pending", "tv-shatter");
+      sp.classList.remove("opening", "hidden", "cover-pending", "tv-shatter", "tv-blink");
       requestAnimationFrame(syncCoverPhotos); requestAnimationFrame(fitNames);
       const hh = document.getElementById("splash-heart"); if (hh) hh.classList.remove("twinkle-on-open");
       document.documentElement.classList.add("cover-lock");
