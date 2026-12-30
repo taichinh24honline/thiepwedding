@@ -959,7 +959,7 @@
     .tw-tpl:hover { transform: translateY(-3px); box-shadow: 0 18px 36px rgba(110, 21, 49, .16); }
     .tw-tpl-img { display: block; position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: var(--blush-2); }
     /* Ô mẫu thiệp cưới: ảnh lớn = bên trong thiệp (mỗi mẫu một kiểu), ô nhỏ góc dưới = bìa của mẫu */
-    .tw-tpl-img .tw-bia { position: absolute; right: 5px; bottom: 5px; z-index: 2; width: 19%; aspect-ratio: 180 / 390; border-radius: 6px; overflow: hidden; border: 2px solid #fff; box-shadow: 0 4px 12px rgba(0, 0, 0, .25); background: #fff; pointer-events: none; }
+    .tw-tpl-img .tw-bia { position: absolute; left: 5px; top: 5px; z-index: 2; width: 17%; aspect-ratio: 180 / 390; border-radius: 6px; overflow: hidden; border: 2px solid #fff; box-shadow: 0 4px 12px rgba(0, 0, 0, .25); background: #fff; pointer-events: none; }
     .tw-tpl-img .tw-bia img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .tw-tpl-img .tw-bia i { position: absolute; left: 0; right: 0; bottom: 0; padding: 2px 0; font: 600 8px/1.2 'Be Vietnam Pro', sans-serif; font-style: normal; text-align: center; color: #fff; background: rgba(110, 25, 50, .78); letter-spacing: .5px; }
     .tw-tpl-img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; display: block; }
@@ -1755,7 +1755,7 @@
     </section>
   </main>
   <footer class="lp-footer">
-    <div class="lp-footer-brand"><img class="tw-logo-full" src="logo-full.webp?v=4" alt="ThiepWedding — thiệp cưới online" width="376" height="242" loading="lazy" /></div>
+    <div class="lp-footer-brand"><img class="tw-logo-full" src="logo-full.webp?v=6" alt="ThiepWedding — thiệp cưới online" width="376" height="242" loading="lazy" /></div>
     <div class="lp-footer-links">
       <a href="dieu-khoan.html">Điều khoản &amp; Chính sách dữ liệu</a>
       <span id="footer-contact"></span>
@@ -2299,7 +2299,7 @@
     }
     window.goCat = function (k) { setCat(k, true); return false; };
     function tplThumb(tpl) {
-      if (TPL_HAS_IMG[tpl.templateId]) return (TW.kindOf(tpl.templateId) === "cuoi" ? `<span class="tw-bia" aria-hidden="true"><img src="mau/tb-${TW.esc(tpl.templateId)}.webp?v=2" alt="" loading="lazy" width="180" height="390" /><i>Bìa</i></span>` : "") + `<img src="mau/tc-${TW.esc(tpl.templateId)}.webp?v=4" alt="Mẫu thiệp ${TW.esc(tpl.title)}" loading="lazy" width="360" height="600" />`;
+      if (TPL_HAS_IMG[tpl.templateId]) return (TW.kindOf(tpl.templateId) === "cuoi" ? `<span class="tw-bia" aria-hidden="true"><img src="mau/tb-${TW.esc(tpl.templateId)}.webp?v=2" alt="" loading="lazy" width="180" height="390" /><i>Bìa</i></span>` : "") + `<img src="mau/tc-${TW.esc(tpl.templateId)}.webp?v=6" alt="Mẫu thiệp ${TW.esc(tpl.title)}" loading="lazy" width="360" height="600" />`;
       return `<div class="mini mini-${TW.esc(tpl.templateId)}" role="img" aria-label="Mẫu thiệp ${TW.esc(tpl.title)}"><span class="mb mb1"></span>
         <div class="mc"><div class="mc-seal"></div><div class="mc-k">Thiệp mời đám cưới</div><div class="mc-n">Mạnh Hùng</div><div class="mc-a">&amp;</div><div class="mc-n">Vũ Hiền</div><div class="mc-d">03 · 06 · 2027</div></div></div>`;
     }
