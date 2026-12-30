@@ -5429,9 +5429,9 @@ html[data-kind="cuoi"] body #cover-splash#cover-splash::before, html[data-kind="
 /* chữ bay từ ngoài màn hình vào (xen kẽ trái / phải), tiêu đề & tên phóng từ xa tới */
 html[data-tpl="mau-46"] body #main-page-frame { overflow-x: clip; }
 html[data-tpl="mau-46"] body #main-page-frame .tx { opacity: 0 !important; filter: none !important; clip-path: none !important; transform: none !important; transition: none !important; }
-html[data-tpl="mau-46"] body #main-page-frame .tx.tx-in { opacity: 1 !important; animation: c46FlyIn 1.25s cubic-bezier(.18, .9, .25, 1.05) var(--tx-delay, 0ms) both; }
-html[data-tpl="mau-46"] body #main-page-frame .tx.tx-in:is(.tx-h, .big-couple-name, .couple-title, .amp-symbol) { animation-name: c46FlyDrop; animation-duration: 1.35s; }
-@keyframes c46FlyIn { 0% { translate: calc(var(--tx-dir, 1) * 105vw) 0; rotate: calc(var(--tx-dir, 1) * 8deg); } 100% { translate: 0 0; rotate: 0deg; } }
+html[data-tpl="mau-46"] body #main-page-frame .tx.tx-in { opacity: 1 !important; animation: c46FlyIn 2.4s cubic-bezier(.25, .46, .3, 1) calc(var(--tx-delay, 0ms) * 1.6) both; }
+
+@keyframes c46FlyIn { 0% { translate: calc(var(--tx-dir, 1) * 105vw) 0; rotate: calc(var(--tx-dir, 1) * 4deg); } 70% { rotate: 0deg; } 100% { translate: 0 0; rotate: 0deg; } }
 @keyframes c46FlyDrop { 0% { translate: 0 -60vh; scale: .55; rotate: -6deg; } 100% { translate: 0 0; scale: 1; rotate: 0deg; } }
 @media (prefers-reduced-motion: reduce) { html[data-tpl="mau-46"] body #main-page-frame .tx { opacity: 1 !important; animation: none !important; } }
 html[data-tpl="mau-46"] body #main-page-frame .tx:is(.polaroid-box, .hero-photo, .hero-media) { opacity: 1 !important; animation: none !important; }
