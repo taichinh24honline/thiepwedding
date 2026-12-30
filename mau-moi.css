@@ -5368,3 +5368,6 @@ body:not(.view-only-mode):not(.preview-mode) #top-couple-title .nm[contenteditab
 body:not(.view-only-mode):not(.preview-mode) #top-couple-title .nm[contenteditable]:empty::before { content: attr(data-ph); opacity: .45; }
 body:not(.view-only-mode):not(.preview-mode) #top-couple-title { position: relative; }
 body:not(.view-only-mode):not(.preview-mode) #top-couple-title::after { content: "✎ Chạm vào tên để sửa"; display: block; margin: 6px auto 0; width: max-content; padding: 3px 10px; border-radius: 99px; font: 600 11px/1.4 'Be Vietnam Pro', 'Montserrat', sans-serif; font-style: normal; letter-spacing: .3px; text-transform: none; color: #6b4a2a; -webkit-text-fill-color: #6b4a2a; background: rgba(255, 255, 255, .88); box-shadow: 0 2px 8px rgba(0, 0, 0, .12); pointer-events: none; }
+
+/* Hai nửa bìa: luôn trượt đều 2,8 giây (thắng mọi luật cũ của từng mẫu đặt thời gian/độ trễ khác) */
+html[data-kind="cuoi"] body #cover-splash#cover-splash::before, html[data-kind="cuoi"] body #cover-splash#cover-splash::after { transition: translate 2.8s cubic-bezier(.65, 0, .25, 1) .15s !important; animation: none !important; }

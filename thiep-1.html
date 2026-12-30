@@ -1625,7 +1625,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=171" />
+  <link rel="stylesheet" href="mau-moi.css?v=172" />
   <link rel="stylesheet" href="thiep-tiec.css?v=1" />
 </head>
 <body>
@@ -3320,7 +3320,7 @@
           showFrameGestureHint(document.querySelector(".polaroid-frame-crop"));
           showFrameGestureHint(document.querySelector("#deck-viewport .deck-card.active"));
         }
-      }, 3980);
+      }, tvDoor ? 4250 : 3980);   // thiệp cưới: chờ 2 nửa bìa trượt hết rồi mới ẩn bìa (không biến mất giữa chừng)
     }
 
     // Mẫu Tràn Viền 22–26: bấm "Mở thiệp" → tấm biển tên vỡ tan thành những cánh hoa bay tung ra rồi rơi xuống
