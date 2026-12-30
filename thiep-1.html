@@ -1625,7 +1625,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=174" />
+  <link rel="stylesheet" href="mau-moi.css?v=175" />
   <link rel="stylesheet" href="thiep-tiec.css?v=1" />
 </head>
 <body>
@@ -3336,7 +3336,7 @@
         // căn ảnh & chuẩn bị chữ ngay lúc bấm (bìa còn che) để lúc 2 nửa bìa trượt ra máy không phải làm việc nặng → trượt mượt
         try { refitAllPhotos(); } catch (_) {}
         splashTimers[3] = setTimeout(() => tvShatter(splash), 800);
-        if (T === "mau-46") c46Toss();
+        if (T === "mau-46") { try { c46Toss(); } catch (_) {} }
       }
       const openDelay = tvDoor ? 850 : window.PT && PT.isParty() ? 420 : T === "mau-2" ? 450 : T === "mau-5" ? 350 : T === "mau-4" ? 650 : T === "mau-7" ? 250 : T === "mau-10" ? 500 : T === "mau-11" || T === "mau-12" || T === "mau-15" ? 300 : T === "mau-13" ? 400 : T === "mau-16" || T === "mau-20" ? 350 : T === "mau-17" || T === "mau-21" || T === "mau-28" || T === "mau-29" || T === "mau-45" ? 300 : T === "mau-18" ? 250 : T === "mau-19" ? 200 : 850;
       splashTimers[0] = setTimeout(() => {
