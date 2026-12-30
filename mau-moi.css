@@ -4751,8 +4751,8 @@ html[data-tpl="mau-24"] body #main-page-frame #album-grid .ag-item { border-radi
 /* hiệu ứng: cột trái bay từ bên trái, cột phải bay từ bên phải, xoay nhẹ rồi đặt xuống khớp vào ô
    (ô ảnh vẫn đứng yên tại chỗ cho tới khi cuộn tới → nhận biết "đã cuộn tới" chính xác, rồi mới chạy bay vào) */
 html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"]) body.view-only-mode #main-page-frame #album-grid .ag-item { opacity: 0 !important; translate: none; rotate: none; scale: none; transition: none !important; }
-html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"]) body.view-only-mode #main-page-frame #album-grid .ag-item.ag-in { opacity: 1 !important; animation: agFlyL 3.6s cubic-bezier(.25, .8, .3, 1) both; }
-html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"]) body.view-only-mode #main-page-frame #album-grid .ag-item.ag-in:nth-child(even) { animation-name: agFlyR; animation-delay: .7s; }
+html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"]) body.view-only-mode #main-page-frame #album-grid .ag-item.ag-in { opacity: 1 !important; animation: agFlyL 2.4s cubic-bezier(.22, .61, .36, 1) both; }
+html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"]) body.view-only-mode #main-page-frame #album-grid .ag-item.ag-in:nth-child(even) { animation-name: agFlyR; animation-delay: .35s; }
 html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"]) body.view-only-mode #main-page-frame #album-grid .ag-item.ag-in:last-child:nth-child(odd) { animation-name: agFlyT; }
 @keyframes agFlyL { 0% { translate: -105vw -24px; rotate: -10deg; } 100% { translate: 0 0; rotate: 0deg; } }
 @keyframes agFlyR { 0% { translate: 105vw -24px; rotate: 10deg; } 100% { translate: 0 0; rotate: 0deg; } }
@@ -4768,8 +4768,8 @@ html[data-tpl="mau-22"] #main-page-frame .hero-section .couple-title .amp-gold {
 /* ===== Album Tulip Tinh Khôi (29) & Dát Vàng (45): ảnh bay chéo — từ ngoài bên trái bay sang cột phải, từ ngoài bên phải bay sang cột trái ===== */
 html:is([data-tpl="mau-29"],[data-tpl="mau-45"]) body #main-page-frame [data-sec="album"] { overflow-x: clip; }
 html:is([data-tpl="mau-29"],[data-tpl="mau-45"]) body.view-only-mode #main-page-frame #album-grid .ag-item { opacity: 0 !important; translate: none; rotate: none; transition: none !important; position: relative; }
-html:is([data-tpl="mau-29"],[data-tpl="mau-45"]) body.view-only-mode #main-page-frame #album-grid .ag-item.ag-in { opacity: 1 !important; z-index: 3; animation: agFlyL 3.8s cubic-bezier(.25, .8, .3, 1) both; }
-html:is([data-tpl="mau-29"],[data-tpl="mau-45"]) body.view-only-mode #main-page-frame #album-grid .ag-item.ag-in.ag-cl { animation-name: agFlyR; animation-delay: .7s; }
+html:is([data-tpl="mau-29"],[data-tpl="mau-45"]) body.view-only-mode #main-page-frame #album-grid .ag-item.ag-in { opacity: 1 !important; z-index: 3; animation: agFlyL 2.6s cubic-bezier(.22, .61, .36, 1) both; }
+html:is([data-tpl="mau-29"],[data-tpl="mau-45"]) body.view-only-mode #main-page-frame #album-grid .ag-item.ag-in.ag-cl { animation-name: agFlyR; animation-delay: .35s; }
 @media (prefers-reduced-motion: reduce) {
   html:is([data-tpl="mau-29"],[data-tpl="mau-45"]) body.view-only-mode #main-page-frame #album-grid .ag-item.ag-in { animation: none !important; }
 }
@@ -4934,6 +4934,30 @@ html[data-tpl="mau-22"] body #cover-splash .splash-photo { left: 0 !important; r
 
 /* Phim Hồng (26): album trượt vào chậm rãi (ô ảnh đứng yên cho tới khi cuộn tới rồi mới bay vào) */
 html[data-tpl="mau-26"] body.view-only-mode #main-page-frame #album-grid .ag-item { opacity: 0 !important; translate: none !important; transition: none !important; }
-html[data-tpl="mau-26"] body.view-only-mode #main-page-frame #album-grid .ag-item.ag-in { opacity: 1 !important; animation: agFlyL 3.4s cubic-bezier(.25, .8, .3, 1) both; }
+html[data-tpl="mau-26"] body.view-only-mode #main-page-frame #album-grid .ag-item.ag-in { opacity: 1 !important; animation: agFlyL 2.4s cubic-bezier(.22, .61, .36, 1) both; }
 html[data-tpl="mau-26"] body.view-only-mode #main-page-frame #album-grid .ag-item.ag-in:nth-child(even) { animation-name: agFlyR; }
 html[data-tpl="mau-26"] body #main-page-frame [data-sec="album"] { overflow-x: clip; }
+
+/* ===== TRÀN VIỀN 2.1 — ảnh chính luôn TRÀN VIỀN (sát mép trái/phải/trên, không khung, không nghiêng);
+   mỗi mẫu chỉ khác ở dải trang trí ngay dưới mép ảnh + phần chữ bên dưới ===== */
+html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"],[data-tpl="mau-26"]) body #main-page-frame .hero-section > .polaroid-box.polaroid-box { width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; outline: 0 !important; rotate: none !important; background: none !important; box-shadow: none !important; }
+html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"],[data-tpl="mau-26"]) body #main-page-frame .hero-section .polaroid-frame-crop { aspect-ratio: auto !important; width: 100% !important; height: 62svh !important; border-radius: 0 !important; }
+html:is([data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"],[data-tpl="mau-26"]) body #main-page-frame .hero-section > .polaroid-box::before { content: none !important; display: none !important; }
+html:is([data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"],[data-tpl="mau-26"]) body #main-page-frame .hero-section > .polaroid-box::after { content: "" !important; display: block !important; position: absolute !important; inset: auto 0 -14px 0 !important; left: 0 !important; right: 0 !important; top: auto !important; bottom: -14px !important; width: auto !important; height: 28px !important; translate: none !important; rotate: none !important; transform: none !important; z-index: 4 !important; opacity: 1 !important; font-size: 0 !important; }
+/* 23 Tạp Chí: dải chữ WEDDING ngay dưới ảnh */
+html[data-tpl="mau-23"] body #main-page-frame .hero-section > .polaroid-box::after { height: 0 !important; }
+html[data-tpl="mau-23"] body #main-page-frame .hero-section > .hero-kicker { margin-top: 0 !important; order: 2; }
+html[data-tpl="mau-23"] body #main-page-frame .hero-section::before { content: "WEDDING" !important; display: block !important; order: 1; position: relative !important; inset: auto !important; width: 100%; margin: 14px 0 0; padding: 0 0 6px; border-bottom: 1px solid #1f1f1f; text-align: center; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: clamp(50px, 15vw, 62px); letter-spacing: 6px; line-height: 1; color: #1f1f1f; background: none !important; opacity: 1 !important; transform: none !important; }
+html[data-tpl="mau-23"] body #main-page-frame .hero-section > .polaroid-box { order: 0 !important; }
+html[data-tpl="mau-23"] body #main-page-frame .hero-section > .hero-kicker { padding-top: 8px; }
+/* 24 Giờ Vàng: mép dưới ảnh hoà vào nền hoàng hôn sáng + vòng mặt trời sau tên */
+html[data-tpl="mau-24"] body #main-page-frame .hero-section { background: radial-gradient(circle at 50% calc(62svh + 120px), #ffd9a0 0, #ffd9a0 92px, rgba(255, 217, 160, 0) 93px), linear-gradient(180deg, #fbc9a4 0, #fde3c8 62svh, #fdf1e4 100%) !important; }
+html[data-tpl="mau-24"] body #main-page-frame .hero-section > .polaroid-box::after { bottom: 0 !important; height: 70px !important; background: linear-gradient(180deg, rgba(251, 201, 164, 0), #fbd2ad) !important; }
+/* 25 Navy Vàng: chỉ vàng + hình thoi Art Deco ngay dưới mép ảnh */
+html[data-tpl="mau-25"] body #main-page-frame .hero-section > .polaroid-box::after { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 18'%3E%3Cg fill='none' stroke='%23d9b56c' stroke-width='1.2'%3E%3Cpath d='M32 1l8 8-8 8-8-8z' fill='%2314213d'/%3E%3Cpath d='M32 5l4 4-4 4-4-4z' fill='%23d9b56c'/%3E%3C/g%3E%3C/svg%3E") center / 64px 28px no-repeat, linear-gradient(#d9b56c, #d9b56c) center 9px / 100% 1px no-repeat, linear-gradient(#d9b56c, #d9b56c) center 18px / 100% 1px no-repeat !important; }
+html[data-tpl="mau-25"] body #main-page-frame .hero-section > .hero-kicker { margin-top: 30px !important; }
+/* 26 Phim Hồng: dải phim có lỗ chạy ngang ngay dưới ảnh */
+html[data-tpl="mau-26"] body #main-page-frame .hero-section > .polaroid-box::after { bottom: -26px !important; height: 26px !important; background: repeating-linear-gradient(90deg, transparent 0 8px, #fdf0f3 8px 22px, transparent 22px 30px) center / 100% 10px no-repeat, #c95b7a !important; }
+html[data-tpl="mau-26"] body #main-page-frame .hero-section > .hero-kicker { margin-top: 44px !important; }
+html[data-tpl="mau-24"] body #main-page-frame .hero-section { background: radial-gradient(circle at 50% calc(62svh + 110px), rgba(255, 214, 150, .9) 0, rgba(255, 214, 150, .45) 80px, rgba(255, 214, 150, 0) 150px), linear-gradient(180deg, #fbc9a4 0, #fde3c8 62svh, #fdf1e4 100%) !important; }
+html[data-tpl="mau-23"] body #main-page-frame .hero-section > .hero-kicker { padding-top: 14px !important; }
