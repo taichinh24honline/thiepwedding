@@ -958,6 +958,10 @@
     .tw-tpl { background: #fffaf9; border-radius: 16px; overflow: hidden; box-shadow: 0 12px 28px rgba(110, 21, 49, .1); display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s; }
     .tw-tpl:hover { transform: translateY(-3px); box-shadow: 0 18px 36px rgba(110, 21, 49, .16); }
     .tw-tpl-img { display: block; position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: var(--blush-2); }
+    /* Ô mẫu thiệp cưới: ảnh lớn = bên trong thiệp (mỗi mẫu một kiểu), ô nhỏ góc dưới = bìa của mẫu */
+    .tw-tpl-img .tw-bia { position: absolute; right: 5px; bottom: 5px; z-index: 2; width: 19%; aspect-ratio: 180 / 390; border-radius: 6px; overflow: hidden; border: 2px solid #fff; box-shadow: 0 4px 12px rgba(0, 0, 0, .25); background: #fff; pointer-events: none; }
+    .tw-tpl-img .tw-bia img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .tw-tpl-img .tw-bia i { position: absolute; left: 0; right: 0; bottom: 0; padding: 2px 0; font: 600 8px/1.2 'Be Vietnam Pro', sans-serif; font-style: normal; text-align: center; color: #fff; background: rgba(110, 25, 50, .78); letter-spacing: .5px; }
     .tw-tpl-img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; display: block; }
     /* Thiệp thật đang chạy (bìa → mở thiệp → trượt xem), thu nhỏ vừa khung */
     #template-cards { position: relative; }
@@ -2271,6 +2275,7 @@
     // Mẫu chưa có ảnh chụp sẵn: vẽ bìa thu nhỏ bằng HTML (dùng đúng phông chữ của mẫu)
     const TPL_HAS_IMG = {};   // tất cả ô mẫu cưới vẽ bằng HTML (đúng tên mẫu Mạnh Hùng & Vũ Hiền)
     for (let n = 30; n <= 44; n++) TPL_HAS_IMG["mau-" + n] = true;   // thiệp tiệc: ảnh chụp bìa thật
+    for (let n = 1; n <= 46; n++) TPL_HAS_IMG["mau-" + n] = true;    // thiệp cưới: ảnh chụp bìa mới (2 nửa thắt nơ ruy băng)
     // ===== Danh mục: Thiệp cưới · Sinh nhật · Sự kiện · Thôi nôi =====
     const CATS = [
       { k: "cuoi", label: "Thiệp cưới", hash: "thiep-cuoi", sub: "Đa dạng phong cách – Phù hợp với mọi cặp đôi" },
@@ -2294,7 +2299,7 @@
     }
     window.goCat = function (k) { setCat(k, true); return false; };
     function tplThumb(tpl) {
-      if (TPL_HAS_IMG[tpl.templateId]) return `<img src="mau/tc-${TW.esc(tpl.templateId)}.webp" alt="Mẫu thiệp ${TW.esc(tpl.title)}" loading="lazy" width="360" height="600" />`;
+      if (TPL_HAS_IMG[tpl.templateId]) return (TW.kindOf(tpl.templateId) === "cuoi" ? `<span class="tw-bia" aria-hidden="true"><img src="mau/tb-${TW.esc(tpl.templateId)}.webp" alt="" loading="lazy" width="180" height="390" /><i>Bìa</i></span>` : "") + `<img src="mau/tc-${TW.esc(tpl.templateId)}.webp?v=3" alt="Mẫu thiệp ${TW.esc(tpl.title)}" loading="lazy" width="360" height="600" />`;
       return `<div class="mini mini-${TW.esc(tpl.templateId)}" role="img" aria-label="Mẫu thiệp ${TW.esc(tpl.title)}"><span class="mb mb1"></span>
         <div class="mc"><div class="mc-seal"></div><div class="mc-k">Thiệp mời đám cưới</div><div class="mc-n">Mạnh Hùng</div><div class="mc-a">&amp;</div><div class="mc-n">Vũ Hiền</div><div class="mc-d">03 · 06 · 2027</div></div></div>`;
     }
