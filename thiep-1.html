@@ -1625,7 +1625,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=175" />
+  <link rel="stylesheet" href="mau-moi.css?v=177" />
   <link rel="stylesheet" href="thiep-tiec.css?v=1" />
 </head>
 <body>
@@ -3278,9 +3278,10 @@
       const old = document.getElementById("c46-toss"); if (old) old.remove();
       const ov = document.createElement("div");
       ov.id = "c46-toss"; ov.setAttribute("aria-hidden", "true");
-      ov.innerHTML = '<div class="c46t-hearts"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="c46t-cp"><img src="mau/chibi-di.gif" alt="" draggable="false"><b class="c46t-card"><i>♥</i></b></div><div class="c46t-ground"></div>';
+      ov.innerHTML = '<div class="c46"><i class="c46-glow"></i><i class="c46-cloud k1"></i><i class="c46-cloud k2"></i><i class="c46-cloud k3"></i><i class="c46-garland"></i><i class="c46-side l"></i><i class="c46-side r"></i><i class="c46-hill b"></i><i class="c46-hill"></i><i class="c46-meadow"></i></div><div class="c46t-flags"></div><div class="c46t-sign"><small>Happy Wedding</small><b class="c46t-nm"></b></div><div class="c46t-bl l"><i></i><i></i><i></i></div><div class="c46t-bl r"><i></i><i></i><i></i></div><div class="c46t-hearts"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="c46t-cp"><img src="mau/chibi-di.gif" alt="" draggable="false"><b class="c46t-card"><i>♥</i></b></div><div class="c46t-ground"></div>';
       document.body.appendChild(ov);
       const cp = ov.querySelector(".c46t-cp"), card = ov.querySelector(".c46t-card");
+      try { ov.querySelector(".c46t-nm").textContent = nickOf(currentCfg, "groom") + " & " + nickOf(currentCfg, "bride"); } catch (_) {}
       const done = () => { ov.remove(); frame.classList.remove("c46-flying"); frame.style.clipPath = frame.style.transformOrigin = ""; };
       // 1) bìa trượt ra → cặp chibi bước vào (0,85s)
       setTimeout(() => ov.classList.add("in"), 850);
