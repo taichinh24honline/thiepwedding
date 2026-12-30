@@ -5375,3 +5375,42 @@ html[data-kind="cuoi"] body #cover-splash#cover-splash::before, html[data-kind="
 /* Thiệp cưới: bỏ các kiểu đóng bìa cũ (thu tròn / cắt dọc / phóng to / làm mờ) — chỉ còn 2 nửa bìa trượt ra; trượt mượt hơn */
 html[data-kind="cuoi"] body #cover-splash#cover-splash.opening { clip-path: none !important; -webkit-clip-path: none !important; -webkit-mask: none !important; mask: none !important; filter: none !important; transform: none !important; opacity: 1 !important; visibility: visible !important; transition: none !important; }
 html[data-kind="cuoi"] body #cover-splash#cover-splash::before, html[data-kind="cuoi"] body #cover-splash#cover-splash::after { transition: translate 3.2s cubic-bezier(.45, .05, .25, 1) .1s !important; will-change: translate; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+
+/* ===== Mẫu 46 Chibi: chibi tung thiệp khi mở bìa + chữ bay từ ngoài vào ===== */
+#c46-toss { position: fixed; inset: 0; z-index: 9000; overflow: hidden; pointer-events: none;
+  background: radial-gradient(90% 55% at 50% 30%, #fff 0%, #fff7f2 55%, #ffe6ec 100%); transition: opacity .55s ease; }
+#c46-toss.out { opacity: 0; }
+#c46-toss .c46t-ground { position: absolute; left: 50%; bottom: 9vh; width: min(70vw, 330px); height: 26px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(217, 102, 127, .22), transparent); }
+#c46-toss .c46t-cp { position: absolute; left: 50%; bottom: 10vh; width: min(86vw, 420px); aspect-ratio: 417 / 412; transform: translate3d(-50%, 60px, 0) scale(.86); opacity: 0;
+  transition: transform 1.1s cubic-bezier(.2, .9, .3, 1), opacity .7s ease; will-change: transform; }
+#c46-toss .c46t-cp img { width: 100%; height: 100%; display: block; animation: c46tBob .72s ease-in-out infinite; }
+#c46-toss.in .c46t-cp { transform: translate3d(-50%, 0, 0) scale(1); opacity: 1; }
+#c46-toss.toss .c46t-cp img { animation: c46tHop .62s cubic-bezier(.3, .6, .3, 1) 1 both; }
+/* tấm thiệp nhỏ trên tay chú rể */
+#c46-toss .c46t-card { position: absolute; left: 13%; top: 57%; width: 15%; aspect-ratio: 3 / 4; border-radius: 4px; background: linear-gradient(160deg, #fff 0%, #ffe6ec 100%);
+  box-shadow: 0 0 0 1.5px #ee8fa8, 0 4px 10px rgba(107, 70, 54, .25); transform: rotate(-12deg); display: grid; place-items: center; }
+#c46-toss .c46t-card i { font-style: normal; color: #d9667f; font-size: clamp(12px, 4vw, 20px); line-height: 1; }
+#c46-toss.toss .c46t-card { animation: c46tLift .3s cubic-bezier(.3, .6, .3, 1) both; }
+#c46-toss .c46t-hearts i { position: absolute; bottom: 30vh; width: 14px; height: 14px; opacity: 0; color: #ee8fa8; }
+#c46-toss .c46t-hearts i::before { content: "♥"; font-style: normal; font-size: 18px; }
+#c46-toss.in .c46t-hearts i { animation: c46tHeart 2.6s ease-out infinite; }
+#c46-toss .c46t-hearts i:nth-child(1) { left: 18%; animation-delay: .2s !important; }
+#c46-toss .c46t-hearts i:nth-child(2) { left: 32%; animation-delay: 1.1s !important; }
+#c46-toss .c46t-hearts i:nth-child(3) { left: 48%; animation-delay: .6s !important; }
+#c46-toss .c46t-hearts i:nth-child(4) { left: 64%; animation-delay: 1.6s !important; }
+#c46-toss .c46t-hearts i:nth-child(5) { left: 78%; animation-delay: .9s !important; }
+#c46-toss .c46t-hearts i:nth-child(6) { left: 86%; animation-delay: 1.9s !important; }
+@keyframes c46tBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes c46tHop { 0% { transform: translateY(0) scaleY(1); } 30% { transform: translateY(6px) scaleY(.93); } 62% { transform: translateY(-26px) scaleY(1.04); } 100% { transform: translateY(0) scaleY(1); } }
+@keyframes c46tLift { to { transform: translateY(-30px) rotate(-20deg) scale(1.15); } }
+@keyframes c46tHeart { 0% { opacity: 0; transform: translateY(0) scale(.6); } 25% { opacity: .9; } 100% { opacity: 0; transform: translateY(-45vh) scale(1.2); } }
+#main-page-frame.c46-flying { position: relative; z-index: 9001; will-change: transform; box-shadow: 0 20px 60px rgba(107, 70, 54, .25); }
+/* chữ bay từ ngoài màn hình vào (xen kẽ trái / phải), tiêu đề & tên phóng từ xa tới */
+html[data-tpl="mau-46"] body #main-page-frame { overflow-x: clip; }
+html[data-tpl="mau-46"] body #main-page-frame .tx { opacity: 0 !important; filter: none !important; clip-path: none !important; transform: none !important; transition: none !important; }
+html[data-tpl="mau-46"] body #main-page-frame .tx.tx-in { opacity: 1 !important; animation: c46FlyIn 1.25s cubic-bezier(.18, .9, .25, 1.05) var(--tx-delay, 0ms) both; }
+html[data-tpl="mau-46"] body #main-page-frame .tx.tx-in:is(.tx-h, .big-couple-name, .couple-title, .amp-symbol) { animation-name: c46FlyDrop; animation-duration: 1.35s; }
+@keyframes c46FlyIn { 0% { opacity: 0; transform: translate3d(calc(var(--tx-dir, 1) * 105vw), 0, 0) rotate(calc(var(--tx-dir, 1) * 8deg)); } 25% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+@keyframes c46FlyDrop { 0% { opacity: 0; transform: translate3d(0, -55vh, 0) scale(.55) rotate(-6deg); } 30% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { html[data-tpl="mau-46"] body #main-page-frame .tx { opacity: 1 !important; animation: none !important; } }
+html[data-tpl="mau-46"] body #main-page-frame .tx:is(.polaroid-box, .hero-photo, .hero-media) { opacity: 1 !important; animation: none !important; }

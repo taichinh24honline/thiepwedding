@@ -1625,7 +1625,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=173" />
+  <link rel="stylesheet" href="mau-moi.css?v=174" />
   <link rel="stylesheet" href="thiep-tiec.css?v=1" />
 </head>
 <body>
@@ -3271,6 +3271,41 @@
       });
     }
     setTimeout(preloadOpenBurst, 600);
+    // Mẫu 46 Chibi: bìa mở ra → cô dâu chú rể chibi to đi cùng nhau, chú rể tung tay lên trời → tấm thiệp chính bay ra từ tay chú rể
+    function c46Toss() {
+      const frame = document.getElementById("main-page-frame");
+      if (!frame || IS_THUMB) return;
+      const old = document.getElementById("c46-toss"); if (old) old.remove();
+      const ov = document.createElement("div");
+      ov.id = "c46-toss"; ov.setAttribute("aria-hidden", "true");
+      ov.innerHTML = '<div class="c46t-hearts"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="c46t-cp"><img src="mau/chibi-di.gif" alt="" draggable="false"><b class="c46t-card"><i>♥</i></b></div><div class="c46t-ground"></div>';
+      document.body.appendChild(ov);
+      const cp = ov.querySelector(".c46t-cp"), card = ov.querySelector(".c46t-card");
+      const done = () => { ov.remove(); frame.classList.remove("c46-flying"); frame.style.clipPath = frame.style.transformOrigin = ""; };
+      // 1) bìa trượt ra → cặp chibi bước vào (0,85s)
+      setTimeout(() => ov.classList.add("in"), 850);
+      // 2) chú rể nhún người, tung tay lên trời (2,9s)
+      setTimeout(() => ov.classList.add("toss"), 2900);
+      // 3) tấm thiệp chính bay vút lên từ tay chú rể rồi mở ra đầy màn hình (3,15s)
+      setTimeout(() => {
+        const r = card.getBoundingClientRect(), fr = frame.getBoundingClientRect();
+        const hx = r.left + r.width / 2 - fr.left, hy = r.top + r.height / 2 - fr.top;
+        const vis = Math.max(0, fr.height - (innerHeight - fr.top));
+        frame.style.transformOrigin = hx + "px " + hy + "px";
+        frame.style.clipPath = "inset(" + Math.max(0, -fr.top) + "px 0 " + vis + "px 0 round 22px)";
+        frame.classList.add("c46-flying");
+        card.style.visibility = "hidden";
+        const up = -Math.min(innerHeight * .28, 230);
+        const a = frame.animate([
+          { transform: "translate3d(0,0,0) scale(.07) rotate(-14deg)", opacity: 0, offset: 0 },
+          { transform: "translate3d(0," + up + "px,0) scale(.13) rotate(10deg)", opacity: 1, offset: .32 },
+          { transform: "translate3d(0," + up * .6 + "px,0) scale(.3) rotate(-5deg)", opacity: 1, offset: .55 },
+          { transform: "none", opacity: 1, offset: 1 }
+        ], { duration: 1500, easing: "cubic-bezier(.3,.7,.3,1)", fill: "backwards" });
+        setTimeout(() => ov.classList.add("out"), 900);
+        a.onfinish = done; setTimeout(done, 1900);
+      }, 3150);
+    }
     let isOpeningSplash = false;
     const splashTimers = [0, 0];     // hẹn giờ mở bìa — huỷ khi cần hiện lại bìa (Xem thiệp)
     function openWeddingCard() {
@@ -3301,11 +3336,12 @@
         // căn ảnh & chuẩn bị chữ ngay lúc bấm (bìa còn che) để lúc 2 nửa bìa trượt ra máy không phải làm việc nặng → trượt mượt
         try { refitAllPhotos(); } catch (_) {}
         splashTimers[3] = setTimeout(() => tvShatter(splash), 800);
+        if (T === "mau-46") c46Toss();
       }
       const openDelay = tvDoor ? 850 : window.PT && PT.isParty() ? 420 : T === "mau-2" ? 450 : T === "mau-5" ? 350 : T === "mau-4" ? 650 : T === "mau-7" ? 250 : T === "mau-10" ? 500 : T === "mau-11" || T === "mau-12" || T === "mau-15" ? 300 : T === "mau-13" ? 400 : T === "mau-16" || T === "mau-20" ? 350 : T === "mau-17" || T === "mau-21" || T === "mau-28" || T === "mau-29" || T === "mau-45" ? 300 : T === "mau-18" ? 250 : T === "mau-19" ? 200 : 850;
       splashTimers[0] = setTimeout(() => {
         splash.classList.add("opening");
-        startTextReveal();
+        startTextReveal(tvDoor && T === "mau-46" ? 3800 : 280);
         if (!tvDoor) refitAllPhotos();
       }, openDelay);
       // Bìa đang mở (đã xuyên chạm) → cho vuốt xem thiệp ngay, không phải chờ hết hiệu ứng
@@ -7358,7 +7394,7 @@
     let txObserver = null;
     // Mẫu 28, 29: chữ hiện khi lướt tới khoảng giữa màn hình (hơi trên giữa) chứ không phải sát mép dưới
     const txLine = () => (/^mau-(2[89]|45)$/.test(document.documentElement.getAttribute("data-tpl") || "") ? 0.62 : 0);
-    function startTextReveal() {
+    function startTextReveal(waitMs) {
       if (!("IntersectionObserver" in window)) return;
       if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       resetTextReveal(true);
@@ -7379,7 +7415,7 @@
         });
       }, { rootMargin: txLine() ? `0px 0px -${Math.round((1 - txLine()) * 100)}% 0px` : "0px 0px -8% 0px", threshold: 0 });
       // chờ bìa hé ra một chút rồi mới chạy phần đầu thiệp
-      setTimeout(() => { if (txObserver) els.forEach((el) => txObserver.observe(el)); }, 280);
+      setTimeout(() => { if (txObserver) els.forEach((el) => txObserver.observe(el)); }, typeof waitMs === "number" ? waitMs : 280);
       window.addEventListener("scroll", txSweep, { passive: true });
     }
     // Dự phòng: lướt quá nhanh / cuối trang → hiện nốt mọi khối đã tới hoặc đã đi qua
