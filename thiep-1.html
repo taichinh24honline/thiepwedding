@@ -1625,7 +1625,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=159" />
+  <link rel="stylesheet" href="mau-moi.css?v=160" />
   <link rel="stylesheet" href="thiep-tiec.css?v=1" />
 </head>
 <body>
@@ -3292,7 +3292,7 @@
 
       clearTimeout(splashTimers[0]); clearTimeout(splashTimers[1]); clearTimeout(splashTimers[2]);
       const T = tplId();
-      const openDelay = window.PT && PT.isParty() ? 420 : T === "mau-2" ? 450 : T === "mau-5" ? 350 : T === "mau-4" ? 650 : T === "mau-7" ? 250 : T === "mau-10" ? 500 : T === "mau-11" || T === "mau-12" || T === "mau-15" ? 300 : T === "mau-13" ? 400 : T === "mau-16" || T === "mau-20" ? 350 : T === "mau-17" || T === "mau-21" || T === "mau-28" || T === "mau-29" || T === "mau-45" ? 300 : T === "mau-18" ? 250 : T === "mau-19" ? 200 : 850;
+      const openDelay = window.PT && PT.isParty() ? 420 : T === "mau-2" ? 450 : T === "mau-5" ? 350 : T === "mau-4" ? 650 : T === "mau-7" ? 250 : T === "mau-10" ? 500 : T === "mau-11" || T === "mau-12" || T === "mau-15" ? 300 : T === "mau-13" ? 400 : T === "mau-16" || T === "mau-20" ? 350 : T === "mau-17" || T === "mau-21" || T === "mau-28" || T === "mau-29" || T === "mau-45" ? 300 : T === "mau-18" ? 250 : T === "mau-19" ? 200 : /^mau-2[2-6]$/.test(T) ? 250 : 850;
       splashTimers[0] = setTimeout(() => {
         splash.classList.add("opening");
         startTextReveal();
