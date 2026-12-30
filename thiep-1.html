@@ -2369,17 +2369,17 @@
         <summary>Gia đình hai bên</summary>
         <div class="info-group">Nhà trai</div>
         <div class="info-row2">
-          <label>Tên bố<input id="ie-dadGroom" type="text" maxlength="45" placeholder="VD: Trần Hưng" /></label>
-          <label>Tên mẹ<input id="ie-momGroom" type="text" maxlength="45" placeholder="VD: Lê Hồng" /></label>
+          <label>Họ tên bố<input id="ie-dadGroom" type="text" maxlength="45" placeholder="VD: Trần Quốc Hưng" /></label>
+          <label>Họ tên mẹ<input id="ie-momGroom" type="text" maxlength="45" placeholder="VD: Nguyễn Thị Hồng" /></label>
         </div>
         <label>Địa chỉ nhà trai (không bắt buộc)<input id="ie-addrGroom" type="text" maxlength="80" placeholder="VD: Hưng Yên" /></label>
         <div class="info-group">Nhà gái</div>
         <div class="info-row2">
-          <label>Tên bố<input id="ie-dadBride" type="text" maxlength="45" placeholder="VD: Lê Thành" /></label>
-          <label>Tên mẹ<input id="ie-momBride" type="text" maxlength="45" placeholder="VD: Phạm Lan" /></label>
+          <label>Họ tên bố<input id="ie-dadBride" type="text" maxlength="45" placeholder="VD: Lê Văn Thành" /></label>
+          <label>Họ tên mẹ<input id="ie-momBride" type="text" maxlength="45" placeholder="VD: Phạm Thị Lan" /></label>
         </div>
         <label>Địa chỉ nhà gái (không bắt buộc)<input id="ie-addrBride" type="text" maxlength="80" placeholder="VD: Quảng Ninh" /></label>
-        <p class="info-note">Chỉ có bố hoặc mẹ thì để trống ô còn lại.</p>
+        <p class="info-note">Ghi đầy đủ họ và tên (VD: Trần Quốc Hưng). Chỉ có bố hoặc mẹ thì để trống ô còn lại.</p>
       </details>
       <details class="info-sec">
         <summary>Lịch trình ngày cưới</summary>
@@ -5943,6 +5943,7 @@
       }
 
       vp.addEventListener("pointerdown", (e) => {
+        if (e.pointerType === "touch") return;   // ngón tay: xử lý bằng touch bên dưới (ổn định hơn trên iPhone)
         if (e.pointerType === "mouse" && e.button !== 0) return;
         const total = (currentCfg.albumPhotos && currentCfg.albumPhotos.length ? currentCfg.albumPhotos : SAMPLE_PHOTOS).length;
         if (total < 2) return;
@@ -5989,6 +5990,33 @@
       }
       vp.addEventListener("pointerup", endSwipe);
       vp.addEventListener("pointercancel", endSwipe);
+
+      // Vuốt bằng ngón tay (iPhone / Android): dùng sự kiện touch để Safari không cướp mất cử chỉ vuốt ngang
+      const TP = { id: "touch" };
+      vp.addEventListener("touchstart", (e) => {
+        if (e.touches.length !== 1) return;
+        const total = (currentCfg.albumPhotos && currentCfg.albumPhotos.length ? currentCfg.albumPhotos : SAMPLE_PHOTOS).length;
+        if (total < 2) return;
+        if (!document.body.classList.contains("view-only-mode") && e.target.closest(".deck-card.active")) return;
+        const t = e.touches[0];
+        tracking = true; axis = null; dx = 0; sx = t.clientX; sy = t.clientY; t0 = performance.now(); pid = TP.id;
+        deckLastUserAt = Date.now();
+      }, { passive: true });
+      vp.addEventListener("touchmove", (e) => {
+        if (!tracking || pid !== TP.id) return;
+        const t = e.touches[0]; const mx = t.clientX - sx, my = t.clientY - sy;
+        if (axis === null) {
+          if (Math.abs(mx) < 7 && Math.abs(my) < 7) return;
+          axis = Math.abs(mx) > Math.abs(my) * 1.15 ? "x" : "y";
+          if (axis === "x") vp.classList.add("dragging-deck");
+        }
+        if (axis !== "x") return;
+        if (e.cancelable) e.preventDefault();   // giữ cử chỉ cho album, không cuộn/lướt trang
+        dx = mx; dragFrame(dx); deckLastUserAt = Date.now();
+      }, { passive: false });
+      const tEnd = () => { if (pid === TP.id) endSwipe({ pointerId: TP.id }); };
+      vp.addEventListener("touchend", tEnd, { passive: true });
+      vp.addEventListener("touchcancel", tEnd, { passive: true });
     }
 
     let albumTimer = null;
