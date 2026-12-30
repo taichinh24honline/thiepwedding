@@ -4751,12 +4751,16 @@ html[data-tpl="mau-24"] body #main-page-frame #album-grid .ag-item { border-radi
 /* hiệu ứng: cột trái bay từ bên trái, cột phải bay từ bên phải, xoay nhẹ rồi đặt xuống khớp vào ô
    (ô ảnh vẫn đứng yên tại chỗ cho tới khi cuộn tới → nhận biết "đã cuộn tới" chính xác, rồi mới chạy bay vào) */
 html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"]) body.view-only-mode #main-page-frame #album-grid .ag-item { opacity: 0 !important; translate: none; rotate: none; scale: none; transition: none !important; }
-html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"]) body.view-only-mode #main-page-frame #album-grid .ag-item.ag-in { opacity: 1 !important; animation: agFlyL 1.15s cubic-bezier(.22, .9, .3, 1) both; }
-html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"]) body.view-only-mode #main-page-frame #album-grid .ag-item.ag-in:nth-child(even) { animation-name: agFlyR; animation-delay: .16s; }
+html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"]) body.view-only-mode #main-page-frame #album-grid .ag-item.ag-in { opacity: 1 !important; animation: agFlyL 2.2s cubic-bezier(.16, 1, .3, 1) both; }
+html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"]) body.view-only-mode #main-page-frame #album-grid .ag-item.ag-in:nth-child(even) { animation-name: agFlyR; animation-delay: .35s; }
 html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"]) body.view-only-mode #main-page-frame #album-grid .ag-item.ag-in:last-child:nth-child(odd) { animation-name: agFlyT; }
-@keyframes agFlyL { 0% { translate: -112vw -40px; rotate: -18deg; scale: 1.1; } 70% { translate: 6px 4px; rotate: 2deg; scale: 1.08; } 86% { translate: 0 0; rotate: 0deg; scale: .97; } 100% { translate: 0 0; rotate: 0deg; scale: 1; } }
-@keyframes agFlyR { 0% { translate: 112vw -40px; rotate: 18deg; scale: 1.1; } 70% { translate: -6px 4px; rotate: -2deg; scale: 1.08; } 86% { translate: 0 0; rotate: 0deg; scale: .97; } 100% { translate: 0 0; rotate: 0deg; scale: 1; } }
-@keyframes agFlyT { 0% { translate: 0 70vh; rotate: 12deg; scale: 1.1; } 70% { translate: 0 -6px; rotate: -1.5deg; scale: 1.08; } 86% { translate: 0 0; rotate: 0deg; scale: .97; } 100% { translate: 0 0; rotate: 0deg; scale: 1; } }
+@keyframes agFlyL { 0% { translate: -105vw -24px; rotate: -10deg; } 100% { translate: 0 0; rotate: 0deg; } }
+@keyframes agFlyR { 0% { translate: 105vw -24px; rotate: 10deg; } 100% { translate: 0 0; rotate: 0deg; } }
+@keyframes agFlyT { 0% { translate: 0 50vh; rotate: 6deg; } 100% { translate: 0 0; rotate: 0deg; } }
 @media (prefers-reduced-motion: reduce) {
   html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"]) body.view-only-mode #main-page-frame #album-grid .ag-item.ag-in { animation: none !important; }
 }
+
+/* Rừng Xanh (22): tên cô dâu chú rể ở ảnh chính — chữ nghiêng thanh lịch, cỡ vừa mắt */
+html[data-tpl="mau-22"] #main-page-frame .hero-section .couple-title { font-family: 'Playfair Display', serif !important; font-style: italic !important; font-weight: 400 !important; font-size: clamp(38px, 11vw, 46px) !important; line-height: 1.18 !important; letter-spacing: .5px !important; }
+html[data-tpl="mau-22"] #main-page-frame .hero-section .couple-title .amp-gold { font-family: 'Great Vibes', cursive !important; font-style: normal !important; font-size: .8em; line-height: 1.1; }
