@@ -1625,7 +1625,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=152" />
+  <link rel="stylesheet" href="mau-moi.css?v=153" />
   <link rel="stylesheet" href="thiep-tiec.css?v=1" />
 </head>
 <body>
@@ -2982,7 +2982,7 @@
       ["mau-26", "Tràn Viền · Phim Hồng", "linear-gradient(135deg,#f3c9cf,#fff7f5)"],
       ["mau-27", "Vườn Hồng Phong Thư", "linear-gradient(135deg,#fde4ea,#c2264f)"],
       ["mau-28", "Tulip Giấy Thơm", "linear-gradient(135deg,#f6eee2,#b3262f)"],
-      ["mau-29", "Tulip Giấy Rách", "linear-gradient(135deg,#ffffff,#5b2a14)"],
+      ["mau-29", "Tulip Tinh Khôi", "linear-gradient(135deg,#ffffff,#5b2a14)"],
       ["mau-45", "Ảnh Cưới Dát Vàng", "linear-gradient(135deg,#fff6df,#b8862b)"],
       ["mau-46", "Chibi Tràn Viền", "linear-gradient(135deg,#ffd9e3,#bfe0c6)"],
       ["mau-30", "Thôi nôi · Mây Hồng", "linear-gradient(135deg,#fde4ec,#f48fb1)"],
@@ -5519,7 +5519,7 @@
         }
       });
     }
-    // Album xếp 2 cột kiểu "gạch" (Tràn Viền, Giấy Rách, Dát Vàng...): cân đáy 2 cột cho gọn mắt.
+    // Album xếp 2 cột kiểu "gạch" (Tràn Viền, Tinh Khôi, Dát Vàng...): cân đáy 2 cột cho gọn mắt.
     // Lẻ 1 ảnh → ảnh cuối trải hết bề ngang; chênh ít → cắt bớt phần CHÂN của ảnh cuối ở cột dài (không đụng tới đầu, mặt)
     function agBalance(box) {
       const items = Array.from(box.children).filter((el) => el.classList.contains("ag-item"));
@@ -5688,7 +5688,20 @@
     function agObserve(box) {
       const items = box.querySelectorAll(".ag-item");
       if (!("IntersectionObserver" in window)) { items.forEach((el) => el.classList.add("ag-in")); return; }
-      if (!agIO) agIO = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("ag-in"); agIO.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+      // ảnh chỉ bắt đầu bay khi đã lên tới khoảng 3/4 màn hình (khách nhìn thấy rõ), không chạy sẵn ở mép dưới
+      const show = (el) => {
+        const g = el.parentElement;
+        if (g && !el.classList.contains("ag-in")) { const r = el.getBoundingClientRect(), gr = g.getBoundingClientRect(); const left = r.left + r.width / 2 < gr.left + gr.width / 2; el.classList.toggle("ag-cl", left); el.classList.toggle("ag-cr", !left); }
+        el.classList.add("ag-in");
+      };
+      if (!agIO) {
+        agIO = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { show(e.target); agIO.unobserve(e.target); } }), { rootMargin: "0px 0px -24% 0px", threshold: 0.1 });
+        // cuộn tới cuối trang mà ảnh chưa kịp lên cao → vẫn cho hiện
+        window.addEventListener("scroll", () => {
+          if (window.scrollY + window.innerHeight < document.documentElement.scrollHeight - 40) return;
+          document.querySelectorAll("#album-grid .ag-item:not(.ag-in)").forEach((el) => { const r = el.getBoundingClientRect(); if (r.top < window.innerHeight) { show(el); agIO.unobserve(el); } });
+        }, { passive: true });
+      }
       items.forEach((el) => agIO.observe(el));
     }
     // Bấm ảnh album → xem ảnh đầy đủ toàn màn hình, vuốt/bấm để chuyển ảnh

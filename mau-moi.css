@@ -4333,7 +4333,7 @@ html:is([data-tpl="mau-29"],[data-tpl="mau-45"]) .m29-tlph { transform: translat
 
 /* ==========================================================================
    MẪU 45 · ẢNH CƯỚI DÁT VÀNG
-   Nội dung giống mẫu 29 (Giấy Rách) nhưng giao diện riêng:
+   Nội dung giống mẫu 29 (Tulip Tinh Khôi) nhưng giao diện riêng:
    ảnh cưới NGUYÊN TẤM làm nền cố định cả thiệp (đổi ảnh êm theo từng phần),
    chữ vàng đồng nằm trên màn sương ngà mờ (không dùng màu tối), hoa văn vàng, chữ hiện chậm & mượt.
    ========================================================================== */
@@ -4764,3 +4764,12 @@ html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="m
 /* Rừng Xanh (22): tên cô dâu chú rể ở ảnh chính — chữ nghiêng thanh lịch, cỡ vừa mắt */
 html[data-tpl="mau-22"] #main-page-frame .hero-section .couple-title { font-family: 'Playfair Display', serif !important; font-style: italic !important; font-weight: 400 !important; font-size: clamp(38px, 11vw, 46px) !important; line-height: 1.18 !important; letter-spacing: .5px !important; }
 html[data-tpl="mau-22"] #main-page-frame .hero-section .couple-title .amp-gold { font-family: 'Great Vibes', cursive !important; font-style: normal !important; font-size: .8em; line-height: 1.1; }
+
+/* ===== Album Tulip Tinh Khôi (29) & Dát Vàng (45): ảnh bay chéo — từ ngoài bên trái bay sang cột phải, từ ngoài bên phải bay sang cột trái ===== */
+html:is([data-tpl="mau-29"],[data-tpl="mau-45"]) body #main-page-frame [data-sec="album"] { overflow-x: clip; }
+html:is([data-tpl="mau-29"],[data-tpl="mau-45"]) body.view-only-mode #main-page-frame #album-grid .ag-item { opacity: 0 !important; translate: none; rotate: none; transition: none !important; position: relative; }
+html:is([data-tpl="mau-29"],[data-tpl="mau-45"]) body.view-only-mode #main-page-frame #album-grid .ag-item.ag-in { opacity: 1 !important; z-index: 3; animation: agFlyL 2.6s cubic-bezier(.16, 1, .3, 1) both; }
+html:is([data-tpl="mau-29"],[data-tpl="mau-45"]) body.view-only-mode #main-page-frame #album-grid .ag-item.ag-in.ag-cl { animation-name: agFlyR; animation-delay: .3s; }
+@media (prefers-reduced-motion: reduce) {
+  html:is([data-tpl="mau-29"],[data-tpl="mau-45"]) body.view-only-mode #main-page-frame #album-grid .ag-item.ag-in { animation: none !important; }
+}
