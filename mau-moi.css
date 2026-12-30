@@ -5361,3 +5361,10 @@ html:is([data-tpl="mau-1"],[data-tpl="mau-2"],[data-tpl="mau-3"],[data-tpl="mau-
 html[data-tpl="mau-18"] :is(#main-page-frame, #cover-splash) :is(.polaroid-box, .polaroid-card, .tpl-seal, .card-heading, .cover-card-shell, .hp-head)::before,
 html[data-tpl="mau-18"] :is(#main-page-frame, #cover-splash) :is(.polaroid-box, .polaroid-card, .tpl-seal, .card-heading, .cover-card-shell, .hp-head)::after,
 html[data-tpl="mau-18"] :is(#main-page-frame, #cover-splash) :is(.tpl-seal, .tpl-hang .h1, .tpl-hang .h2) { animation: none !important; rotate: none !important; }
+
+/* Đang tạo thiệp: tên ở đầu thiệp chạm vào để sửa trực tiếp — viền chấm gợi ý + bút chì nhỏ */
+body:not(.view-only-mode):not(.preview-mode) #top-couple-title .nm[contenteditable] { cursor: text; outline: 1.5px dashed rgba(160, 120, 80, .55); outline-offset: 3px; border-radius: 6px; -webkit-user-select: text; user-select: text; }
+body:not(.view-only-mode):not(.preview-mode) #top-couple-title .nm[contenteditable]:focus { outline: 2px solid #c9a24f; background: rgba(255, 255, 255, .18); }
+body:not(.view-only-mode):not(.preview-mode) #top-couple-title .nm[contenteditable]:empty::before { content: attr(data-ph); opacity: .45; }
+body:not(.view-only-mode):not(.preview-mode) #top-couple-title { position: relative; }
+body:not(.view-only-mode):not(.preview-mode) #top-couple-title::after { content: "✎ Chạm vào tên để sửa"; display: block; margin: 6px auto 0; width: max-content; padding: 3px 10px; border-radius: 99px; font: 600 11px/1.4 'Be Vietnam Pro', 'Montserrat', sans-serif; font-style: normal; letter-spacing: .3px; text-transform: none; color: #6b4a2a; -webkit-text-fill-color: #6b4a2a; background: rgba(255, 255, 255, .88); box-shadow: 0 2px 8px rgba(0, 0, 0, .12); pointer-events: none; }

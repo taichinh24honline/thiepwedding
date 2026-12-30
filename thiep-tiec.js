@@ -352,7 +352,7 @@
     const kicker = document.querySelector(".hero-section .hero-kicker span");
     if (kicker) kicker.textContent = k === "sn" ? (d.tag || "Happy Birthday") : kick;
     const tt = $("top-couple-title");
-    if (tt) tt.innerHTML = k === "sn" ? `<span class="pt-hb">Happy Birthday</span><span class="nm">${E(name)}</span>` : `<span class="nm">${E(name)}</span>`;
+    if (tt) { tt.innerHTML = k === "sn" ? `<span class="pt-hb">Happy Birthday</span><span class="nm" data-ed="pt.name" data-ph="Tên">${E(name)}</span>` : `<span class="nm" data-ed="pt.name" data-ph="Tên">${E(name)}</span>`; if (typeof hpArmEditable === "function") hpArmEditable(tt); }
     set("pt-h-num", k === "tn" ? "1" : age);
     set("pt-h-sub", k === "tn" ? `Bé ${String(c.groom || "").trim()} · tròn 1 tuổi` : k === "sn" ? (age ? `Sinh nhật lần thứ ${age}` : "") : host);
     set("top-cover-sub", `${p.wd}, ${p.long} · ${time}`);

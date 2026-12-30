@@ -21,7 +21,7 @@
       if (q.get("thumb") === "1") document.documentElement.classList.add("thumb");
     })();
   </script>
-  <script src="thiep-tiec.js?v=5"></script>
+  <script src="thiep-tiec.js?v=6"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <script>
     // Mẫu 46 (Chibi): phông chữ tròn mềm — chỉ tải khi thiệp dùng mẫu 46
@@ -1625,7 +1625,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=170" />
+  <link rel="stylesheet" href="mau-moi.css?v=171" />
   <link rel="stylesheet" href="thiep-tiec.css?v=1" />
 </head>
 <body>
@@ -1914,8 +1914,8 @@
         var Y = parseInt(p[0], 10) || 2026, M = parseInt(p[1], 10) || 1, D = parseInt(p[2], 10) || 3;
         var note = String(c.coverNote || "Trân trọng kính mời").trim();
         var guest = qs.get("demo") === "1" ? "" : ((qs.get("khach") || "").trim() || String(c.guest || "").trim());
-        setText("splash-groom", shortName(c.groom) || "Mạnh Hùng");
-        setText("splash-bride", shortName(c.bride) || "Vũ Hiền");
+        setText("splash-groom", String(c.groomShort || "").trim() || shortName(c.groom) || "Mạnh Hùng");
+        setText("splash-bride", String(c.brideShort || "").trim() || shortName(c.bride) || "Vũ Hiền");
         setText("splash-date", (D < 10 ? "0" : "") + D + " tháng " + (M < 10 ? "0" : "") + M + ", " + Y);
         if (c.coverPhoto && /^https?:/.test(c.coverPhoto)) document.documentElement.style.setProperty("--cover-photo", 'url("' + String(c.coverPhoto).replace(/"/g, "%22") + '")');
         if (c.templateId && /^mau-([1-9]|[1-3][0-9]|4[0-6])$/.test(c.templateId)) document.documentElement.setAttribute("data-tpl", c.templateId);
@@ -3492,7 +3492,7 @@
         }
       }
       // Các ô bố / mẹ / địa chỉ riêng và vị trí ghim bản đồ (không có trong mẫu gốc)
-      ["mapPin", "dadGroom", "momGroom", "addrGroom", "dadBride", "momBride", "addrBride", "videoUrl", "story", "ev27", "nick", "evType", "age", "ptMsg", "langs", "glLang", "xPhotos"].forEach((k) => {
+      ["mapPin", "dadGroom", "momGroom", "addrGroom", "dadBride", "momBride", "addrBride", "videoUrl", "story", "ev27", "groomShort", "brideShort", "nick", "evType", "age", "ptMsg", "langs", "glLang", "xPhotos"].forEach((k) => {
         if (draft[k] !== undefined) state[k] = draft[k];
       });
       // Bỏ trống link Google Maps thì KHÔNG lấy bản đồ của thiệp mẫu (tránh chỉ đường sai chỗ)
@@ -3512,6 +3512,19 @@
     function shortPair(full) {
       const segs = (full || "").trim().split(/\s+/);
       return segs.length >= 2 ? segs.slice(-2).join(" ") : full;
+    }
+    // Tên hiển thị ở đầu thiệp: khách tự sửa ngay trên chữ (vd. "Vũ Thị Hiền" → "Vũ Hiền"); bỏ trống thì lấy 2 chữ cuối của họ tên
+    function nickOf(CFG, side) {
+      const full = String((CFG && CFG[side]) || "").trim();
+      const v = String((CFG && CFG[side + "Short"]) || "").trim();
+      return v && nickOk(v, full) ? v : shortPair(full);
+    }
+    // Tên hiển thị chỉ được dùng các chữ có trong họ tên đầy đủ (vd. "Vũ Thị Hiền" → "Vũ Hiền", "Hiền"), tránh thành tên người khác
+    function nickOk(v, full) {
+      const low = (x) => String(x || "").toLocaleLowerCase("vi").normalize("NFC");
+      const pool = low(full).split(/\s+/).filter(Boolean);
+      const ws = low(v).split(/\s+/).filter(Boolean);
+      return ws.length > 0 && ws.every((w) => { const k = pool.indexOf(w); if (k < 0) return false; pool.splice(k, 1); return true; });
     }
 
     function formatCoupleHeading(groom, bride) {
@@ -4119,19 +4132,20 @@
       const mmLabel = String(MM).padStart(2, "0");
       const noteText = (CFG.coverNote || "Trân trọng kính mời").trim();
 
-      document.getElementById("splash-groom").textContent = shortPair(CFG.groom) || "Mạnh Hùng";
+      document.getElementById("splash-groom").textContent = nickOf(CFG, "groom") || "Mạnh Hùng";
       // Chữ lồng (monogram) 2 chữ cái đầu tên — dùng cho các mẫu có con dấu tên trên bìa
       const ini = (n) => { const w = String(n || "").trim().split(/\s+/).filter(Boolean); return (w[w.length - 1] || "").charAt(0).toUpperCase(); };
       const sealSpan = document.querySelector("#cover-splash .tpl-seal span");
       if (sealSpan) sealSpan.dataset.mono = (ini(CFG.groom) || "H") + "&" + (ini(CFG.bride) || "V");
-      document.getElementById("splash-bride").textContent = shortPair(CFG.bride) || "Vũ Hiền";
+      document.getElementById("splash-bride").textContent = nickOf(CFG, "bride") || "Vũ Hiền";
       document.getElementById("splash-date").textContent = `${ddLabel} tháng ${mmLabel}, ${YY}`;
       const sgEl = document.getElementById("splash-guest");
       sgEl.textContent = noteText;
       if (GUEST_NAME) { const gs = document.createElement("span"); gs.className = "cover-guest-name"; gs.textContent = GUEST_NAME; sgEl.appendChild(gs); }
 
       document.getElementById("top-couple-title").innerHTML =
-        `<span class="nm">${esc(shortPair(CFG.groom))}</span><span class="amp-gold">&amp;</span><span class="nm">${esc(shortPair(CFG.bride))}</span>`;
+        `<span class="nm" data-ed="nm.groom" data-ph="Tên chú rể">${esc(nickOf(CFG, "groom"))}</span><span class="amp-gold">&amp;</span><span class="nm" data-ed="nm.bride" data-ph="Tên cô dâu">${esc(nickOf(CFG, "bride"))}</span>`;
+      hpArmEditable(document.getElementById("top-couple-title"));
       document.getElementById("top-cover-sub").textContent = `${ddLabel} tháng ${mmLabel}, ${YY}`;
       (function m45HeroExtra() {   // mẫu 45: dòng ngày cưới (thứ · ngày) & gợi ý "Lướt xuống" trên ảnh trang chính — các mẫu khác ẩn bằng CSS
         const hero = document.querySelector("#main-page-frame .hero-section");
@@ -4422,6 +4436,8 @@
     function hpSetPath(path, val) {
       const [k, i, f] = path.split(".");
       if (k === "story") { const st = hpStoryEnsure(); if (st[+i]) st[+i][f] = val; }
+      else if (k === "nm") { currentCfg[i + "Short"] = val; const sp = document.getElementById(i === "groom" ? "splash-groom" : "splash-bride"); if (sp) sp.textContent = nickOf(currentCfg, i); }
+      else if (k === "pt") { if (window.PT && PT.kind() === "tn") currentCfg.nick = val; else currentCfg.groom = val; }
       else if (k === "ev27") {
         if (!Array.isArray(currentCfg.ev27)) currentCfg.ev27 = [{}, {}];
         currentCfg.ev27[+i] = { ...(currentCfg.ev27[+i] || {}), [f]: val };
@@ -4432,6 +4448,25 @@
       if (!el || !hpCanEdit()) return;
       hpSetPath(el.dataset.ed, el.innerText.replace(/\u00a0/g, " ").replace(/\n{3,}/g, "\n\n").trim());
       hpSaveSoon();
+    });
+    // Sửa xong tên ở đầu thiệp: kiểm tra tên hợp lệ, căn lại cỡ chữ, cập nhật bìa
+    document.addEventListener("focusout", (e) => {
+      const el = e.target && e.target.closest && e.target.closest('[data-ed^="nm."], [data-ed="pt.name"]');
+      if (!el || !hpCanEdit()) return;
+      const side = el.dataset.ed.split(".")[1];
+      if (el.dataset.ed === "pt.name" && !(window.PT && PT.kind() === "tn") && (cardStatus === "paid" || cardTrialUntil) && cardNameLock && !cardNameLock.unlocked && cardNameLock.groom && currentCfg.groom !== cardNameLock.groom) {
+        currentCfg.groom = cardNameLock.groom;
+        showToastBar("Thiệp đã kích hoạt nên không đổi được tên chính.");
+      }
+      if (el.dataset.ed.startsWith("nm.")) {
+        const v = String(currentCfg[side + "Short"] || "").trim();
+        if (v && !nickOk(v, currentCfg[side])) {
+          currentCfg[side + "Short"] = "";
+          showToastBar(`Tên ở đầu thiệp chỉ dùng các chữ trong họ tên ${side === "groom" ? "chú rể" : "cô dâu"} "${currentCfg[side] || ""}". Muốn đổi hẳn tên, bấm "Sửa thông tin".`);
+        }
+      }
+      renderAll(currentCfg, (new URLSearchParams(location.search).get("khach") || "").trim() || (currentCfg.guest || "").trim());
+      persistStateNow(currentCfg); syncCardToServer(currentCfg, { silent: true });
     });
     document.addEventListener("keydown", (e) => {
       const el = e.target && e.target.closest && e.target.closest("[data-ed]");
@@ -4656,8 +4691,8 @@
       document.getElementById("hp-cover-note").textContent = (CFG.coverNote || "Trân trọng kính mời").trim();
       document.getElementById("hp-cover-guest").textContent = GUEST_NAME || "Quý Gia Đình, Anh Chị và Bạn Bè";
       // đầu thiệp
-      document.getElementById("hp-n-groom").textContent = shortPair(CFG.groom) || "Mạnh Hùng";
-      document.getElementById("hp-n-bride").textContent = shortPair(CFG.bride) || "Vũ Hiền";
+      document.getElementById("hp-n-groom").textContent = nickOf(CFG, "groom") || "Mạnh Hùng";
+      document.getElementById("hp-n-bride").textContent = nickOf(CFG, "bride") || "Vũ Hiền";
       document.getElementById("hp-h-wd").textContent = d.wd;
       document.getElementById("hp-h-date").textContent = d.dot;
       const ls = hpLunarShort(CFG.lunar);
@@ -4805,7 +4840,7 @@
       const WD = ["CHỦ NHẬT", "THỨ HAI", "THỨ BA", "THỨ TƯ", "THỨ NĂM", "THỨ SÁU", "THỨ BẢY"];
       const dt = new Date(+Y || 2026, (+M || 1) - 1, +D || 3);
       const [th, tm] = String(CFG.time || "18:00").split(":");
-      document.getElementById("m29-names2").textContent = `${shortPair(CFG.groom) || "Mạnh Hùng"} & ${shortPair(CFG.bride) || "Vũ Hiền"}`;
+      document.getElementById("m29-names2").textContent = `${nickOf(CFG, "groom") || "Mạnh Hùng"} & ${nickOf(CFG, "bride") || "Vũ Hiền"}`;
       document.getElementById("m29-time").textContent = `${(th || "18").padStart(2, "0")} GIỜ ${(tm || "00").padStart(2, "0")}, ${WD[dt.getDay()]}`;
       document.getElementById("m29-mon").textContent = `THÁNG ${M || "01"}`;
       document.getElementById("m29-day").textContent = D || "03";
@@ -4827,9 +4862,9 @@
         <svg class="m29-loop" viewBox="0 0 360 150" preserveAspectRatio="none" aria-hidden="true"><path d="M70 140 C 60 40, 150 20, 220 34 S 350 40, 330 130" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="5 5"/></svg>
         ${plane}
         <figure class="m29-pp m29-pp-1"><span class="xph-in"><img src="${esc(TW.safeSrc(xPhSrc(CFG, "m29a", photos === SAMPLE_PHOTOS || photos.every((u) => SAMPLE_PHOTOS.includes(u)) ? SAMPLE_GROOM : photos[2 % photos.length] || SAMPLE_GROOM)))}" alt="" loading="lazy" decoding="async" draggable="false"></span></figure>
-        <div class="m29-who m29-who-1"><em>Chú rể</em><b>${esc(shortPair(CFG.groom) || "Mạnh Hùng")}</b></div>
+        <div class="m29-who m29-who-1"><em>Chú rể</em><b>${esc(nickOf(CFG, "groom") || "Mạnh Hùng")}</b></div>
         <figure class="m29-pp m29-pp-2"><span class="xph-in"><img src="${esc(TW.safeSrc(xPhSrc(CFG, "m29b", photos === SAMPLE_PHOTOS || photos.every((u) => SAMPLE_PHOTOS.includes(u)) ? SAMPLE_BRIDE : photos[3 % photos.length] || SAMPLE_BRIDE)))}" alt="" loading="lazy" decoding="async" draggable="false"></span></figure>
-        <div class="m29-who m29-who-2"><em>Cô dâu</em><b>${esc(shortPair(CFG.bride) || "Vũ Hiền")}</b></div>`;
+        <div class="m29-who m29-who-2"><em>Cô dâu</em><b>${esc(nickOf(CFG, "bride") || "Vũ Hiền")}</b></div>`;
       if (box) { xPhArm(box.querySelector(".m29-pp-1 img"), "m29a", "ảnh chú rể"); xPhArm(box.querySelector(".m29-pp-2 img"), "m29b", "ảnh cô dâu"); }
       const dress = document.querySelector('#main-page-frame > [data-sec="dress"]');
       if (dress) {
@@ -6269,7 +6304,7 @@
         persistStateNow(currentCfg);
         try {
           localStorage.setItem("tw_cover_" + currentCfg.cardId, JSON.stringify({
-            groom: currentCfg.groom, bride: currentCfg.bride, nick: currentCfg.nick || "", age: currentCfg.age || "", evType: currentCfg.evType || "", time: currentCfg.time || "", venue: currentCfg.venue || "", ptMsg: currentCfg.ptMsg || "", date: currentCfg.date, coverNote: currentCfg.coverNote, guest: currentCfg.guest, templateId: currentCfg.templateId || "", coverPhoto: /^https?:/.test(currentCfg.coverPhoto || "") ? currentCfg.coverPhoto : ""
+            groom: currentCfg.groom, bride: currentCfg.bride, groomShort: currentCfg.groomShort || "", brideShort: currentCfg.brideShort || "", nick: currentCfg.nick || "", age: currentCfg.age || "", evType: currentCfg.evType || "", time: currentCfg.time || "", venue: currentCfg.venue || "", ptMsg: currentCfg.ptMsg || "", date: currentCfg.date, coverNote: currentCfg.coverNote, guest: currentCfg.guest, templateId: currentCfg.templateId || "", coverPhoto: /^https?:/.test(currentCfg.coverPhoto || "") ? currentCfg.coverPhoto : ""
           }));
         } catch (_) {}
         if (lastCreatedLink) {
@@ -6348,7 +6383,7 @@
       const track = resolveTrackByIdOrFile(currentCfg.musicId, currentCfg.musicFile);
       const [yy, mm, dd] = String(currentCfg.date || "").split("-");
       document.getElementById("checkout-summary").innerHTML =
-        `Thiệp <b>${window.PT && PT.isParty() ? esc(PT.displayName(currentCfg)) : `${esc(shortPair(currentCfg.groom))} &amp; ${esc(shortPair(currentCfg.bride))}`}</b>${dd ? ` · ${esc(dd)}/${esc(mm)}/${esc(yy)}` : ""} · ♪ ${esc(track.title)}`;
+        `Thiệp <b>${window.PT && PT.isParty() ? esc(PT.displayName(currentCfg)) : `${esc(nickOf(currentCfg, "groom"))} &amp; ${esc(nickOf(currentCfg, "bride"))}`}</b>${dd ? ` · ${esc(dd)}/${esc(mm)}/${esc(yy)}` : ""} · ♪ ${esc(track.title)}`;
       ckUpgrade = false;
       // Thiệp ĐÃ thanh toán / đang dùng thử: không hiện bảng giá — chỉ lấy lại link
       if (cardStatus === "paid" || trialActive()) {
@@ -6381,7 +6416,7 @@
       });
       // Tên + ngày đi kèm link để bìa hiện NGAY khi khách bấm (không phải chờ máy chủ)
       const nm = ((cardStatus === "paid" || cardTrialUntil) && cardNameLock) ? cardNameLock : currentCfg;   // thiệp đã trả tiền: luôn dùng tên đã khoá
-      const cr = shortPair(nm.groom || ""), cd = shortPair(nm.bride || "");
+      const cr = nickOf({ ...currentCfg, groom: nm.groom || "", bride: nm.bride || "" }, "groom"), cd = nickOf({ ...currentCfg, groom: nm.groom || "", bride: nm.bride || "" }, "bride");
       if (cr) params.set("cr", cr);
       if (cd) params.set("cd", cd);
       if (currentCfg.date) params.set("ngay", currentCfg.date);
@@ -7645,7 +7680,7 @@
       if (cardIdFromUrl && !isShowcase) {
         try {
           localStorage.setItem("tw_cover_" + cardIdFromUrl, JSON.stringify({
-            groom: state.groom, bride: state.bride, nick: state.nick || "", age: state.age || "", evType: state.evType || "", time: state.time || "", venue: state.venue || "", ptMsg: state.ptMsg || "", date: state.date, coverNote: state.coverNote, guest: state.guest, templateId: state.templateId || "", coverPhoto: /^https?:/.test(state.coverPhoto || "") ? state.coverPhoto : ""
+            groom: state.groom, bride: state.bride, groomShort: state.groomShort || "", brideShort: state.brideShort || "", nick: state.nick || "", age: state.age || "", evType: state.evType || "", time: state.time || "", venue: state.venue || "", ptMsg: state.ptMsg || "", date: state.date, coverNote: state.coverNote, guest: state.guest, templateId: state.templateId || "", coverPhoto: /^https?:/.test(state.coverPhoto || "") ? state.coverPhoto : ""
           }));
         } catch (_) {}
       }
