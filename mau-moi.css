@@ -4738,3 +4738,25 @@ html[data-tpl="mau-46"] #main-page-frame#main-page-frame :is(.hp-ed, .site-credi
 html[data-tpl="mau-46"] #main-page-frame#main-page-frame :is(.add-cal-btn, .map-links a:not(#gmap-dir)) svg { color: #c23f68 !important; stroke: #c23f68 !important; }
 /* Mẫu 25: ảnh mẫu mới đầu cô dâu cao hơn → hạ ảnh bìa xuống để tên không chạm đầu */
 html[data-tpl="mau-25"] #cover-splash { --tv-top: calc(8vh + 186px); }
+
+/* ===== Album Tràn Viền (22 Rừng Xanh, 23 Tạp Chí, 24 Giờ Vàng, 25 Navy Vàng): lưới 2 cột đều nhau, ảnh bay từ ngoài vào xếp vào album ===== */
+html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"]) body #main-page-frame [data-sec="album"] { overflow-x: clip; }
+html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"]) body #main-page-frame #album-grid.album-grid { display: grid !important; grid-template-columns: 1fr 1fr !important; column-count: auto !important; gap: 8px !important; padding: 4px 10px 26px !important; overflow: visible !important; scroll-snap-type: none !important; }
+html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"]) body #main-page-frame #album-grid .ag-item { grid-column: auto !important; grid-row: auto !important; flex: none !important; width: auto !important; aspect-ratio: 2 / 3 !important; margin: 0 !important; transform: none; border-radius: 6px; box-shadow: 0 8px 18px rgba(0, 0, 0, .18); break-inside: auto; }
+/* số ảnh lẻ: tấm cuối nằm giữa, cùng cỡ với các tấm khác (không phóng to) */
+html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"]) body #main-page-frame #album-grid .ag-item:last-child:nth-child(odd) { grid-column: 1 / -1 !important; width: calc(50% - 4px) !important; justify-self: center; }
+html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"]) body #main-page-frame #album-grid .ag-item img { height: 100% !important; clip-path: none !important; scale: 1 !important; }
+html[data-tpl="mau-22"] body #main-page-frame #album-grid .ag-item { border: 2px solid rgba(241, 245, 236, .85); }
+html[data-tpl="mau-24"] body #main-page-frame #album-grid .ag-item { border-radius: 14px; box-shadow: 0 10px 22px rgba(160, 80, 40, .22); }
+/* hiệu ứng: cột trái bay từ bên trái, cột phải bay từ bên phải, xoay nhẹ rồi đặt xuống khớp vào ô
+   (ô ảnh vẫn đứng yên tại chỗ cho tới khi cuộn tới → nhận biết "đã cuộn tới" chính xác, rồi mới chạy bay vào) */
+html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"]) body.view-only-mode #main-page-frame #album-grid .ag-item { opacity: 0 !important; translate: none; rotate: none; scale: none; transition: none !important; }
+html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"]) body.view-only-mode #main-page-frame #album-grid .ag-item.ag-in { opacity: 1 !important; animation: agFlyL 1.15s cubic-bezier(.22, .9, .3, 1) both; }
+html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"]) body.view-only-mode #main-page-frame #album-grid .ag-item.ag-in:nth-child(even) { animation-name: agFlyR; animation-delay: .16s; }
+html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"]) body.view-only-mode #main-page-frame #album-grid .ag-item.ag-in:last-child:nth-child(odd) { animation-name: agFlyT; }
+@keyframes agFlyL { 0% { translate: -112vw -40px; rotate: -18deg; scale: 1.1; } 70% { translate: 6px 4px; rotate: 2deg; scale: 1.08; } 86% { translate: 0 0; rotate: 0deg; scale: .97; } 100% { translate: 0 0; rotate: 0deg; scale: 1; } }
+@keyframes agFlyR { 0% { translate: 112vw -40px; rotate: 18deg; scale: 1.1; } 70% { translate: -6px 4px; rotate: -2deg; scale: 1.08; } 86% { translate: 0 0; rotate: 0deg; scale: .97; } 100% { translate: 0 0; rotate: 0deg; scale: 1; } }
+@keyframes agFlyT { 0% { translate: 0 70vh; rotate: 12deg; scale: 1.1; } 70% { translate: 0 -6px; rotate: -1.5deg; scale: 1.08; } 86% { translate: 0 0; rotate: 0deg; scale: .97; } 100% { translate: 0 0; rotate: 0deg; scale: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  html:is([data-tpl="mau-22"],[data-tpl="mau-23"],[data-tpl="mau-24"],[data-tpl="mau-25"]) body.view-only-mode #main-page-frame #album-grid .ag-item.ag-in { animation: none !important; }
+}
