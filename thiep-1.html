@@ -1625,7 +1625,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=166" />
+  <link rel="stylesheet" href="mau-moi.css?v=167" />
   <link rel="stylesheet" href="thiep-tiec.css?v=1" />
 </head>
 <body>
@@ -2953,6 +2953,7 @@
       }
     }
 
+    const HIDDEN_TPL = ["mau-21"];   // mẫu đã gỡ khỏi danh sách chọn (thiệp cũ đang dùng vẫn hiển thị bình thường)
     const TPL_NAMES = [
       ["mau-1", "Đá Cẩm Thạch & Cành Vàng", "linear-gradient(135deg,#f3ece0,#d8bf91)"],
       ["mau-2", "Đỏ Song Hỷ", "linear-gradient(135deg,#c3292b,#7a0f12)"],
@@ -3005,7 +3006,7 @@
       if (isViewOnlyCard) return;
       const cur = currentCfg.templateId || "mau-1";
       const sameKind = (id) => !window.PT || PT.kindOf(id) === PT.kindOf(cur);
-      document.getElementById("tpl-modal-list").innerHTML = TPL_NAMES.filter(([id]) => sameKind(id)).map(([id, name, sw]) =>
+      document.getElementById("tpl-modal-list").innerHTML = TPL_NAMES.filter(([id]) => sameKind(id) && (!HIDDEN_TPL.includes(id) || id === tplId())).map(([id, name, sw]) =>
         `<button type="button" class="tpl-pick${id === cur ? " on" : ""}" onclick="chooseTemplate('${id}')"><span class="sw" style="background:${sw}"></span><span>${esc(name)}</span>${id === cur ? "<b>✓</b>" : ""}</button>`).join("");
       document.getElementById("tpl-modal").classList.add("open");
     }
