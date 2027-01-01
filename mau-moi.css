@@ -6399,3 +6399,22 @@ html[data-tpl="mau-47"] body #main-page-frame#main-page-frame .polaroid-frame-cr
 /* mẫu 22: nút sửa ảnh + hướng dẫn nằm ngay DƯỚI ảnh chính như các mẫu khác; đôi nhẫn trang trí tự dời xuống theo (--m22-e) */
 html[data-tpl="mau-22"] body #main-page-frame .hero-section > :is(.hero-edit-chips, .photo-guide-banner) { order: 1; position: relative; z-index: 6; }
 html[data-tpl="mau-22"] body #main-page-frame .hero-section > .hero-edit-chips { margin-top: 38px; }
+/* ===== HỘP QUÀ MỪNG CƯỚI kiểu mẫu 47 cho mọi mẫu thiệp cưới (màu theo tiêu đề của từng mẫu: --g-acc) ===== */
+#main-page-frame [data-sec="gift"].g47-on #gift-cards { display: block !important; }
+#main-page-frame [data-sec="gift"].g47-on .g47 { display: grid; grid-template-columns: 1fr 150px; gap: 14px; align-items: center; text-align: left; margin: 6px 0 2px; }
+#main-page-frame [data-sec="gift"].g47-on .g47-l { display: flex; flex-direction: column; align-items: center; gap: 12px; min-width: 0; }
+#main-page-frame [data-sec="gift"].g47-on .g47-txt { margin: 0 !important; font: 400 13px/1.6 'Be Vietnam Pro', system-ui, sans-serif !important; color: inherit !important; opacity: .9; text-align: center; letter-spacing: 0 !important; text-transform: none !important; }
+#main-page-frame [data-sec="gift"].g47-on .g47-scan { display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border: 0; border-radius: 8px; background: var(--g-acc, #b0545f); color: #fff; font: 600 12.5px/1.2 'Be Vietnam Pro', system-ui, sans-serif; cursor: pointer; white-space: nowrap; box-shadow: 0 4px 12px rgba(0, 0, 0, .12); }
+#main-page-frame [data-sec="gift"].g47-on .g47-scan svg { width: 16px; height: 16px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; }
+#main-page-frame [data-sec="gift"].g47-on .g47-card { display: flex; flex-direction: column; align-items: stretch; gap: 6px; padding: 8px 8px 10px; background: #fff; border-radius: 16px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--g-acc, #b0545f) 30%, transparent), 0 6px 16px rgba(0, 0, 0, .08); text-align: center; }
+#main-page-frame [data-sec="gift"].g47-on .g47-tabs { display: flex; gap: 5px; }
+#main-page-frame [data-sec="gift"].g47-on .g47-tabs button { flex: 1; min-width: 0; padding: 5px 0; border: 0; border-radius: 8px; background: #fff; color: var(--g-acc, #b0545f); box-shadow: 0 0 0 1px color-mix(in srgb, var(--g-acc, #b0545f) 45%, transparent) inset; font: 600 11px/1.2 'Be Vietnam Pro', system-ui, sans-serif; cursor: pointer; }
+#main-page-frame [data-sec="gift"].g47-on .g47-tabs button.on { background: var(--g-acc, #b0545f); color: #fff; box-shadow: none; }
+#main-page-frame [data-sec="gift"].g47-on .g47-qr { cursor: pointer; }
+#main-page-frame [data-sec="gift"].g47-on .g47-qr :is(img, svg) { width: 100%; height: auto; display: block; }
+#main-page-frame [data-sec="gift"].g47-on .g47-empty { aspect-ratio: 1; display: grid; place-items: center; font: 500 12px 'Be Vietnam Pro', system-ui, sans-serif; color: #8a7d80; background: #faf7f6; border-radius: 10px; }
+#main-page-frame [data-sec="gift"].g47-on :is(.g47-bank, .g47-holder) { font: 400 11px/1.4 'Be Vietnam Pro', system-ui, sans-serif; color: #5d5456; }
+#main-page-frame [data-sec="gift"].g47-on .g47-holder { font-size: 10px; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#main-page-frame [data-sec="gift"].g47-on .g47-copy { margin: 2px auto 0; padding: 4px 8px; border: 0; border-radius: 6px; background: #fff; color: var(--g-acc, #b0545f); box-shadow: 0 0 0 1px color-mix(in srgb, var(--g-acc, #b0545f) 45%, transparent) inset; font: 600 10px/1.2 'Be Vietnam Pro', system-ui, sans-serif; cursor: pointer; }
+@media (max-width: 340px) { #main-page-frame [data-sec="gift"].g47-on .g47 { grid-template-columns: 1fr; } }
+#main-page-frame .hp-qr:has(.hp-qr-empty) .hp-qr-heart { display: none !important; }

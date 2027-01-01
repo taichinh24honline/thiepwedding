@@ -244,6 +244,11 @@
     .album-slot.filled { border: 1px solid var(--border); padding: 0; }
     .album-slot img { width: 100%; height: 100%; object-fit: contain; display: block; }
     .slot-num { font-size: 11px; font-weight: 700; color: var(--muted); }
+    button.album-slot.album-add { width: 100%; font: inherit; cursor: pointer; gap: 2px; -webkit-tap-highlight-color: transparent; }
+    button.album-slot.album-add:active { background: #f3eadf; }
+    .slot-plus { position: relative; width: 46px; height: 46px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1.5px #c9a66b inset, 0 4px 10px rgba(120, 80, 40, .12); margin-bottom: 8px; }
+    .slot-plus::before, .slot-plus::after { content: ""; position: absolute; left: 50%; top: 50%; width: 22px; height: 3px; border-radius: 2px; background: #a0762f; transform: translate(-50%, -50%); }
+    .slot-plus::after { transform: translate(-50%, -50%) rotate(90deg); }
     .slot-hint { font-size: 10px; color: var(--muted); margin-top: 2px; }
 
     .remove-thumb {
@@ -1141,6 +1146,20 @@
     .mini-mau-46 .mc-n { font-family: 'Dancing Script', cursive; font-weight: 600; font-size: 22px; line-height: 1.05; color: #d9667f; }
     .mini-mau-46 .mc-a { font-family: 'Dancing Script', cursive; font-size: 14px; color: #ee8fa8; }
     .mini-mau-46 .mc-d { font-family: 'Be Vietnam Pro', sans-serif; font-weight: 700; font-size: 8.5px; letter-spacing: 2px; color: #6b4636; }
+
+    /* ===== NỀN TRANG: giấy trắng vân nhẹ ===== */
+    html, body { background: #f5f5f4 url("mau/nen-trang-web.webp?v=2") repeat center top / 480px auto !important; }
+    /* ===== Ô MẪU THIỆP: khung bo tròn viền nâu, tên mẫu + gạch + XEM THÊM ===== */
+    .tw-tpl { background: transparent !important; box-shadow: none !important; border-radius: 0 !important; overflow: visible !important; }
+    .tw-tpl:hover { transform: none !important; box-shadow: none !important; }
+    .tw-tpl-img { border-radius: 18px !important; outline: 2.5px solid #7a4a2c; outline-offset: 0; box-shadow: 0 10px 22px rgba(70, 40, 25, .16); background: #f4efe9 !important; }
+    .tw-tpl-body { padding: 14px 4px 6px !important; gap: 0 !important; align-items: center; }
+    .tw-tpl-body b { font-family: 'Cormorant Garamond', 'EB Garamond', 'Playfair Display', Georgia, serif !important; font-weight: 600 !important; font-size: 17px !important; letter-spacing: 1.5px; text-transform: uppercase; color: #5b3a26 !important; line-height: 1.25; }
+    .tw-tpl-body small { display: none !important; }
+    .tw-tpl-line { display: block; width: 58%; max-width: 130px; height: 2px; margin: 9px auto 8px; background: #6e4026; border-radius: 2px; }
+    .tw-tpl-more { font-family: 'Cormorant Garamond', 'EB Garamond', 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 17px; letter-spacing: 1px; color: #6e4026; text-decoration: none; text-transform: uppercase; padding: 2px 6px; }
+    .tw-tpl-more:active { opacity: .7; }
+    .tw-tpl-btns { display: none !important; }
 </style>
 </head>
 <body>
@@ -2317,6 +2336,8 @@
           <div class="tw-tpl-body">
             <b>${TW.esc(TPL_SHORT[tpl.templateId] || tpl.title)}</b>
             <small>${TW.esc(tpl.title)}</small>
+            <i class="tw-tpl-line" aria-hidden="true"></i>
+            <a class="tw-tpl-more" data-sample="${TW.esc(tpl.templateId)}" href="${sampleLink(tpl)}">Xem thêm</a>
             <div class="tw-tpl-btns">
               <a class="tw-pill line" data-sample="${TW.esc(tpl.templateId)}" href="${sampleLink(tpl)}">Xem mẫu</a>
               <button class="tw-pill" type="button" onclick="openEditorFor(${idx})">Chọn mẫu</button>
@@ -2350,8 +2371,8 @@
       if (!live || !a || !box) return;
       const rb = box.getBoundingClientRect(), r = a.getBoundingClientRect();
       live.style.transform = `translate3d(${(r.left - rb.left).toFixed(1)}px, ${(r.top - rb.top).toFixed(1)}px, 0) scale(${(r.width / 420).toFixed(4)})`;
-      const rad = parseFloat(getComputedStyle(a.closest(".tw-tpl") || a).borderTopLeftRadius) || 0;
-      live.style.borderRadius = `${(rad * 420 / r.width).toFixed(1)}px ${(rad * 420 / r.width).toFixed(1)}px 0 0`;
+      const rad = parseFloat(getComputedStyle(a).borderTopLeftRadius) || 0;
+      live.style.borderRadius = `${(rad * 420 / r.width).toFixed(1)}px`;   // ô mẫu bo tròn cả 4 góc
     }
     function liveNext() {
       clearTimeout(liveTimer);
@@ -2706,8 +2727,10 @@
       const files = Array.from(ev.target.files || []).filter((f) => f.type.startsWith("image/"));
       if (!files.length) return;
       setStatus("Đang xử lý ảnh album...");
+      const start = Math.max(0, window.__albumStart || 0); window.__albumStart = 0;   // bấm vào ô nào thì ảnh vào từ ô đó
       for (const file of files) {
-        const emptyIdx = albumPhotoSlots.findIndex((item) => !item);
+        let emptyIdx = albumPhotoSlots.findIndex((item, i) => !item && i >= start);
+        if (emptyIdx === -1) emptyIdx = albumPhotoSlots.findIndex((item) => !item);
         if (emptyIdx === -1) break;
         const compressed = await compressPhoto(file, 760, 0.62);
         if (compressed) albumPhotoSlots[emptyIdx] = compressed;
@@ -2717,6 +2740,10 @@
       renderTenSlots();
     }
 
+    function pickAlbumSlot(idx) {
+      window.__albumStart = idx;
+      const inp = document.getElementById("f-album-photos"); if (inp) inp.click();
+    }
     function clearAlbumSlot(idx) {
       albumPhotoSlots[idx] = "";
       renderTenSlots();
@@ -2738,10 +2765,11 @@
           `;
         }
         return `
-          <div class="album-slot">
+          <button type="button" class="album-slot album-add" onclick="pickAlbumSlot(${idx})" aria-label="Tải ảnh ${idx + 1} lên">
+            <span class="slot-plus" aria-hidden="true"></span>
             <span class="slot-num">Ảnh ${idx + 1}</span>
-            <span class="slot-hint">Trống</span>
-          </div>
+            <span class="slot-hint">Bấm để tải ảnh</span>
+          </button>
         `;
       }).join("");
     }

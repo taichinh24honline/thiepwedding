@@ -1630,7 +1630,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=238" />
+  <link rel="stylesheet" href="mau-moi.css?v=241" />
   <link rel="stylesheet" href="thiep-tiec.css?v=1" />
 </head>
 <body>
@@ -4652,6 +4652,17 @@
       const d = (i - activeSlide + photos.length) % photos.length;
       if (d) stepDeck(d, false);
     }
+    function hpSampleQr() {
+      return `<svg viewBox="0 0 29 29" shape-rendering="crispEdges" aria-label="Mã QR mẫu">${(() => {
+        let r = "", seed = 7;
+        const fin = (x, y) => `<path d="M${x} ${y}h7v7h-7z M${x + 1} ${y + 1}v5h5v-5z" fill="#111" fill-rule="evenodd"/><rect x="${x + 2}" y="${y + 2}" width="3" height="3" fill="#111"/>`;
+        for (let y = 0; y < 29; y++) for (let x = 0; x < 29; x++) {
+          if ((x < 8 && y < 8) || (x > 20 && y < 8) || (x < 8 && y > 20)) continue;
+          seed = (seed * 9301 + 49297) % 233280; if (seed / 233280 < 0.48) r += `<rect x="${x}" y="${y}" width="1" height="1" fill="#111"/>`;
+        }
+        return r + fin(0, 0) + fin(22, 0) + fin(0, 22);
+      })()}</svg>`;
+    }
     function hpRenderGift(CFG) {
       const box = document.getElementById("hp-gift");
       if (!box) return;
@@ -4664,15 +4675,7 @@
       const cur = both ? Math.min(1, Math.max(0, hpRenderGift.i || 0)) : (sides[0].acc || sides[0].qr || !(sides[1].acc || sides[1].qr) ? 0 : 1);
       const g = sides[cur];
       const qr = g.qr || buildFallbackVietQrUrl(g.bank, g.acc, g.holder);
-      const sampleQr = `<svg viewBox="0 0 29 29" shape-rendering="crispEdges" aria-label="Mã QR mẫu">${(() => {
-        let r = "", seed = 7;
-        const fin = (x, y) => `<path d="M${x} ${y}h7v7h-7z M${x + 1} ${y + 1}v5h5v-5z" fill="#111" fill-rule="evenodd"/><rect x="${x + 2}" y="${y + 2}" width="3" height="3" fill="#111"/>`;
-        for (let y = 0; y < 29; y++) for (let x = 0; x < 29; x++) {
-          if ((x < 8 && y < 8) || (x > 20 && y < 8) || (x < 8 && y > 20)) continue;
-          seed = (seed * 9301 + 49297) % 233280; if (seed / 233280 < 0.48) r += `<rect x="${x}" y="${y}" width="1" height="1" fill="#111"/>`;
-        }
-        return r + fin(0, 0) + fin(22, 0) + fin(0, 22);
-      })()}</svg>`;
+      const sampleQr = hpSampleQr();
       const code = qr ? `<img src="${esc(qr)}" alt="Mã QR mừng cưới" loading="lazy" decoding="async"/>` : sampleOk ? sampleQr : `<div class="hp-qr-empty">Chưa có mã QR</div>`;
       box.innerHTML = `
         <div class="hp-gift-tabs"${both ? "" : " hidden"}>${sides.map((s, i) => `<button type="button" class="${i === cur ? "on" : ""}" onclick="hpRenderGift.i=${i};hpRenderGift(currentCfg)">${s.lab}</button>`).join("")}</div>
@@ -7481,11 +7484,44 @@
       return `https://img.vietqr.io/image/${cleanBank}-${cleanAcc}-compact.png?addInfo=${encodeURIComponent(`${window.PT && PT.isParty() ? "CHUC MUNG" : "MUNG CUOI"} ${holderName || ""}`.trim())}`;
     }
 
+    // Hộp quà mừng cưới kiểu mẫu 47 cho MỌI mẫu thiệp cưới: nút Chú rể / Cô dâu, mã QR hiện ngay, nút "Quét mã mừng cưới"
+    function giftStyle47(CFG, i) {
+      const sec = document.querySelector('#main-page-frame > [data-sec="gift"]'), box = document.getElementById("gift-cards");
+      const tpl = document.documentElement.getAttribute("data-tpl") || "";
+      const on = !!(sec && box && (!window.PT || PT.kindOf(CFG.templateId || tpl) === "cuoi") && !/^mau-(27|47)$/.test(tpl));
+      if (sec) sec.classList.toggle("g47-on", on);
+      if (!on) return false;
+      if (typeof i === "number") giftStyle47.i = i;
+      const cur = Math.min(1, Math.max(0, giftStyle47.i || 0));
+      const sampleOk = (isDemoView && !isShowcaseView) || !CFG.cardId;
+      const g = giftEntries[cur] || {};
+      const acc = String(g.acc || "");
+      const qr = g.qrImage || buildFallbackVietQrUrl(g.bank, acc, g.holder);
+      const code = qr ? `<img src="${esc(qr)}" alt="Mã QR mừng cưới" loading="lazy" decoding="async"/>` : sampleOk ? hpSampleQr() : `<div class="g47-empty">Chưa có mã QR</div>`;
+      const h = sec.querySelector(".card-heading");
+      if (h) { const c = getComputedStyle(h).color; if (c) sec.style.setProperty("--g-acc", c); }
+      box.innerHTML = `
+        <div class="g47">
+          <div class="g47-l">
+            <p class="g47-txt">Sự hiện diện của bạn là món quà quý nhất! Nếu muốn gửi quà mừng, bạn có thể quét mã bên cạnh.</p>
+            <button type="button" class="g47-scan" onclick="openQrModalByIndex(${cur})"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4M7 12h10"/></svg>Quét mã mừng cưới</button>
+          </div>
+          <div class="g47-card">
+            <div class="g47-tabs">${["Chú rể", "Cô dâu"].map((t, k) => `<button type="button" class="${k === cur ? "on" : ""}" onclick="giftStyle47(currentCfg, ${k})">${t}</button>`).join("")}</div>
+            <div class="g47-qr" onclick="openQrModalByIndex(${cur})">${code}</div>
+            <div class="g47-bank">${esc(g.bank || "")}</div>
+            <div class="g47-holder">${esc(g.holder || "")}</div>
+            ${acc ? `<button type="button" class="g47-copy" data-acc="${esc(acc)}" onclick="copyText(this.dataset.acc)">STK ${esc(acc)} · Sao chép</button>` : ""}
+          </div>
+        </div>`;
+      return true;
+    }
     function initGifts(CFG) {
       giftEntries = window.PT && PT.kindOf(CFG.templateId) !== "cuoi" ? PT.giftEntries(CFG, holderOf) : [
         { key: "groom", title: `Nhà Trai — ${CFG.groom}`, bank: CFG.bankGroom, acc: CFG.accGroom, holder: holderOf(CFG, "groom"), qrImage: CFG.qrGroom || "" },
         { key: "bride", title: `Nhà Gái — ${CFG.bride}`, bank: CFG.bankBride, acc: CFG.accBride, holder: holderOf(CFG, "bride"), qrImage: CFG.qrBride || "" }
       ];
+      if (giftStyle47(CFG)) return;
       document.getElementById("gift-cards").innerHTML = giftEntries.map((g, idx) => {
         const acc = String(g.acc || "");
         return `
