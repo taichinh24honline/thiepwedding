@@ -1630,7 +1630,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=241" />
+  <link rel="stylesheet" href="mau-moi.css?v=243" />
   <link rel="stylesheet" href="thiep-tiec.css?v=1" />
 </head>
 <body>
@@ -4858,9 +4858,10 @@
         if (!fr.classList.contains("frm-fit")) return;
         fr.classList.remove("frm-fit"); ["--fg-w", "--fg-h", "--fg-l", "--fg-t", "--fg-W", "--fg-H"].forEach(k => fr.style.removeProperty(k));
         ["width", "max-width", "margin-left", "margin-right", "align-self"].forEach(k => box.style.removeProperty(k)); delete fr.dataset.fg;
+        const hs0 = box.closest(".hero-section"); if (hs0) hs0.style.removeProperty("--hero-ph");
       };
       const tpl = document.documentElement.getAttribute("data-tpl") || "";
-      if (/^mau-(2[0-6]|29|4[5-7])$/.test(tpl) || !img.naturalWidth) return off();   // 46: tên đè lên ảnh tràn viền · 20: khung trang trí cố định · 22–26: hoạ tiết nền canh theo chiều cao ảnh cố định · 29: monogram giữ nguyên · 45: ảnh tràn nền · 47: có cách riêng
+      if (/^mau-(20|29|45|47)$/.test(tpl) || !img.naturalWidth) return off();   // 20: khung trang trí cố định · 29: monogram giữ nguyên · 45: ảnh tràn nền · 47: có cách riêng
       const cs = getComputedStyle(fr);
       const mk = cs.webkitMaskImage || cs.maskImage || "none";
       // kích thước khung GỐC (chưa co) — ảnh luôn được đặt theo khung gốc nên thu/phóng không bị nhảy
@@ -4888,12 +4889,18 @@
       fr.style.setProperty("--fg-w", px(W0 - gl - gr)); fr.style.setProperty("--fg-h", px(H0 - gt - gb));
       fr.style.setProperty("--fg-l", px(gl)); fr.style.setProperty("--fg-t", px(gt));
       fr.style.setProperty("--fg-W", px(W0)); fr.style.setProperty("--fg-H", px(H0));
+      heroPh(box);
       if (gl + gr) { box.style.setProperty("width", px(BW0 - gl - gr), "important"); box.style.setProperty("max-width", "none", "important"); box.style.setProperty("margin-left", "auto", "important"); box.style.setProperty("margin-right", "auto", "important"); box.style.setProperty("align-self", "center", "important"); }
       else ["width", "max-width", "margin-left", "margin-right", "align-self"].forEach(k => box.style.removeProperty(k));
     }
+    // hoạ tiết nền đầu thiệp (mẫu tràn viền 22–26) canh theo đáy ảnh thật thay vì chiều cao cố định 62svh
+    function heroPh(box) {
+      const hs = box && box.closest(".hero-section"); if (!hs) return;
+      requestAnimationFrame(() => { const h = box.getBoundingClientRect().bottom - hs.getBoundingClientRect().top; if (h > 40) hs.style.setProperty("--hero-ph", Math.round(h) + "px"); });
+    }
     function frameFitReset() {   // xoay máy / đổi cỡ màn hình: đo lại khung gốc
       const fr = document.querySelector("#cover-polaroid-img") && document.querySelector("#cover-polaroid-img").closest(".polaroid-frame-crop");
-      if (fr && fr.classList.contains("frm-fit")) { const box = fr.closest(".polaroid-box"); fr.classList.remove("frm-fit"); delete fr.dataset.fg; ["--fg-w", "--fg-h", "--fg-l", "--fg-t", "--fg-W", "--fg-H"].forEach(k => fr.style.removeProperty(k)); if (box) ["width", "max-width", "margin-left", "margin-right", "align-self"].forEach(k => box.style.removeProperty(k)); }
+      if (fr && fr.classList.contains("frm-fit")) { const box = fr.closest(".polaroid-box"); fr.classList.remove("frm-fit"); delete fr.dataset.fg; ["--fg-w", "--fg-h", "--fg-l", "--fg-t", "--fg-W", "--fg-H"].forEach(k => fr.style.removeProperty(k)); if (box) { ["width", "max-width", "margin-left", "margin-right", "align-self"].forEach(k => box.style.removeProperty(k)); const hs0 = box.closest(".hero-section"); if (hs0) hs0.style.removeProperty("--hero-ph"); } }
     }
     // mẫu 22: khi sửa thiệp, nút sửa ảnh nằm dưới ảnh → dời hình đôi nhẫn trang trí xuống đúng bằng phần nút chiếm chỗ
     function m22Shift() {
