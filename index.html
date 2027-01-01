@@ -1826,6 +1826,8 @@
         desc: "Ảnh cưới tràn màn hình với chữ lồng tên, giấy nhàu, hoa tulip vươn lên từ mép giấy; lịch trình biểu tượng, câu chuyện có mốc thời gian." },
       { id: "m45", templateId: "mau-45", target: "thiep-1.html", badge: "Mẫu 45 • Mới", title: "Ảnh Cưới Dát Vàng",
         desc: "Ảnh cưới nguyên tấm làm nền cả thiệp, đổi ảnh êm theo từng phần; chữ vàng đồng trên sương ngà, hoa văn vàng, chữ hiện chậm mượt mà." },
+      { id: "m47", templateId: "mau-47", target: "thiep-1.html", badge: "Mẫu 47 • Mới", title: "Hồng Phấn Thanh Lịch",
+        desc: "Nền trắng tinh tế, chữ có chân cổ điển và hồng đất; ảnh cưới lớn với tên bên cạnh, đếm ngược, lịch trình biểu tượng, phong bì hoa hồng xác nhận tham dự." },
       { id: "m46", templateId: "mau-46", target: "thiep-1.html", badge: "Mẫu 46 • Mới", title: "Chibi Tràn Viền",
         desc: "Cặp chibi cô dâu chú rể chuyển động dưới vòm hoa, trời hồng mây trắng, đồi cỏ xanh; ảnh cưới tràn viền, chibi đẩy nút chỉ đường dễ thương." },
       { id: "m30", templateId: "mau-30", target: "thiep-1.html", badge: "Mẫu 30 • Thôi Nôi", title: "Thôi Nôi · Mây Hồng",
@@ -2270,12 +2272,12 @@
       "mau-6": "Art Deco", "mau-7": "Thư Tay", "mau-8": "Oải Hương", "mau-9": "Biển Xanh", "mau-10": "Đen Vàng", "mau-11": "Ngọc Lục Bảo", "mau-12": "Ruy Băng Lụa", "mau-13": "Mẫu Đơn", "mau-14": "Ngọc Trai", "mau-15": "Sen Vàng", "mau-16": "Long Phụng", "mau-17": "Hồng Nhung", "mau-18": "Thiên Nga", "mau-19": "Thủy Mặc", "mau-20": "Pha Lê", "mau-21": "Rococo", "mau-22": "Rừng Xanh", "mau-23": "Tạp Chí", "mau-24": "Giờ Vàng", "mau-25": "Navy Vàng", "mau-26": "Phim Hồng", "mau-27": "Vườn Hồng", "mau-28": "Tulip Giấy", "mau-29": "Tinh Khôi", "mau-45": "Dát Vàng", "mau-46": "Chibi",
       "mau-30": "Mây Hồng", "mau-31": "Bầu Trời Xanh", "mau-32": "Vườn Thú Nhỏ", "mau-33": "Gấu Bông Vàng", "mau-34": "Đu Quay Kẹo Ngọt",
       "mau-35": "Ngà & Vàng", "mau-36": "Đêm Ánh Sao", "mau-37": "Hồng Phấn", "mau-38": "Xanh Ngọc", "mau-39": "Ngọc Trai",
-      "mau-40": "Khai Trương", "mau-41": "Hội Nghị", "mau-42": "Year End Party", "mau-43": "Gala Kỷ Niệm", "mau-44": "Tri Ân Khách Hàng" };
-    const TPL_ORDER = ["mau-46", "mau-45", "mau-22", "mau-23", "mau-24", "mau-25", "mau-26", "mau-27", "mau-28", "mau-29", "mau-16", "mau-17", "mau-20", "mau-2", "mau-11", "mau-1", "mau-13", "mau-4", "mau-18", "mau-15", "mau-3", "mau-19", "mau-14", "mau-5", "mau-12", "mau-10", "mau-6", "mau-8", "mau-7", "mau-9"];
+      "mau-40": "Khai Trương", "mau-41": "Hội Nghị", "mau-42": "Year End Party", "mau-43": "Gala Kỷ Niệm", "mau-44": "Tri Ân Khách Hàng", "mau-47": "Hồng Thanh Lịch" };
+    const TPL_ORDER = ["mau-47", "mau-46", "mau-45", "mau-22", "mau-23", "mau-24", "mau-25", "mau-26", "mau-27", "mau-28", "mau-29", "mau-16", "mau-17", "mau-20", "mau-2", "mau-11", "mau-1", "mau-13", "mau-4", "mau-18", "mau-15", "mau-3", "mau-19", "mau-14", "mau-5", "mau-12", "mau-10", "mau-6", "mau-8", "mau-7", "mau-9"];
     // Mẫu chưa có ảnh chụp sẵn: vẽ bìa thu nhỏ bằng HTML (dùng đúng phông chữ của mẫu)
     const TPL_HAS_IMG = {};   // tất cả ô mẫu cưới vẽ bằng HTML (đúng tên mẫu Mạnh Hùng & Vũ Hiền)
     for (let n = 30; n <= 44; n++) TPL_HAS_IMG["mau-" + n] = true;   // thiệp tiệc: ảnh chụp bìa thật
-    for (let n = 1; n <= 46; n++) TPL_HAS_IMG["mau-" + n] = true;    // thiệp cưới: ảnh chụp bìa mới (2 nửa thắt nơ ruy băng)
+    for (let n = 1; n <= 47; n++) TPL_HAS_IMG["mau-" + n] = true;    // thiệp cưới: ảnh chụp bìa mới (2 nửa thắt nơ ruy băng)
     // ===== Danh mục: Thiệp cưới · Sinh nhật · Sự kiện · Thôi nôi =====
     const CATS = [
       { k: "cuoi", label: "Thiệp cưới", hash: "thiep-cuoi", sub: "Đa dạng phong cách – Phù hợp với mọi cặp đôi" },

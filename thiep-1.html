@@ -9,7 +9,7 @@
   <script>
     // Chọn mẫu thiệp NGAY khi mở (trước khi vẽ trang): nhớ trên máy → tham số ?mau= → mặc định
     (function () {
-      var q = new URLSearchParams(location.search), id = (q.get("id") || "").trim(), ok = /^mau-([1-9]|[1-3][0-9]|4[0-6])$/, t = "";
+      var q = new URLSearchParams(location.search), id = (q.get("id") || "").trim(), ok = /^mau-([1-9]|[1-3][0-9]|4[0-7])$/, t = "";
       try { t = localStorage.getItem("tw_tpl_" + id) || ""; } catch (e) {}
       var m = (q.get("mau") || "").trim();
       if (!id || q.get("demo") === "1" || !ok.test(t)) t = ok.test(m) ? m : t;
@@ -1625,7 +1625,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=179" />
+  <link rel="stylesheet" href="mau-moi.css?v=185" />
   <link rel="stylesheet" href="thiep-tiec.css?v=1" />
 </head>
 <body>
@@ -1918,7 +1918,7 @@
         setText("splash-bride", String(c.brideShort || "").trim() || shortName(c.bride) || "Vũ Hiền");
         setText("splash-date", (D < 10 ? "0" : "") + D + " tháng " + (M < 10 ? "0" : "") + M + ", " + Y);
         if (c.coverPhoto && /^https?:/.test(c.coverPhoto)) document.documentElement.style.setProperty("--cover-photo", 'url("' + String(c.coverPhoto).replace(/"/g, "%22") + '")');
-        if (c.templateId && /^mau-([1-9]|[1-3][0-9]|4[0-6])$/.test(c.templateId)) document.documentElement.setAttribute("data-tpl", c.templateId);
+        if (c.templateId && /^mau-([1-9]|[1-3][0-9]|4[0-7])$/.test(c.templateId)) document.documentElement.setAttribute("data-tpl", c.templateId);
         var sg = document.getElementById("splash-guest");
         if (sg) { sg.textContent = note; if (guest) { var gs = document.createElement("span"); gs.className = "cover-guest-name"; gs.textContent = guest; sg.appendChild(gs); } }
         if (window.PT) PT.early(c);
@@ -2986,6 +2986,7 @@
       ["mau-29", "Tulip Tinh Khôi", "linear-gradient(135deg,#ffffff,#5b2a14)"],
       ["mau-45", "Ảnh Cưới Dát Vàng", "linear-gradient(135deg,#fff6df,#b8862b)"],
       ["mau-46", "Chibi Tràn Viền", "linear-gradient(135deg,#ffd9e3,#bfe0c6)"],
+      ["mau-47", "Hồng Phấn Thanh Lịch", "linear-gradient(135deg,#ffffff,#c0646b)"],
       ["mau-30", "Thôi nôi · Mây Hồng", "linear-gradient(135deg,#fde4ec,#f48fb1)"],
       ["mau-31", "Thôi nôi · Bầu Trời Xanh", "linear-gradient(135deg,#dff0ff,#5fa8e0)"],
       ["mau-32", "Thôi nôi · Vườn Thú Nhỏ", "linear-gradient(135deg,#f5f1e1,#7fae6e)"],
@@ -3202,6 +3203,7 @@
                 : T === "mau-29" ? ["#c4471f", "#e36a3a", "#ffffff", "#f3e7df", "#5b2a14"]
                 : T === "mau-45" ? ["#e9c46a", "#f6dc91", "#fff6dc", "#d4a74a", "#ffffff"]
                 : T === "mau-46" ? ["#f7a9bd", "#fbd3dc", "#ffffff", "#ee8fa8", "#ffe0a8"]
+                : T === "mau-47" ? ["#f3c9cc", "#e7a9ae", "#ffffff", "#dca0a5", "#c0646b"]
                 : T === "mau-8" ? ["#c7b3e6", "#b49ad8", "#e2d6f3", "#9f86c9", "#ffffff"]
                 : T === "mau-9" ? ["rgba(255,255,255,.9)", "#d7f0f7", "#bfe6f1"]
                 : ["#f4a3b3", "#e795a4", "#f7c9cf", "#d9708a", "#ffffff"];
@@ -3272,22 +3274,55 @@
     }
     setTimeout(preloadOpenBurst, 600);
     // Mẫu 46 Chibi: bìa mở ra → cô dâu chú rể chibi to đi cùng nhau, chú rể tung tay lên trời → tấm thiệp chính bay ra từ tay chú rể
+    // Mẫu 46 Chibi: bìa mở ra → cô dâu chú rể chibi đi cùng nhau, chú rể cầm phong bì, giơ tay tung lên → tấm thiệp chính bay ra từ phong bì
+    // Hình chibi được chia thành 9 khung (mau/chibi-di-khung.webp) để điều khiển đúng lúc chú rể giơ tay; phong bì bám theo bàn tay ở từng khung
+    const C46_HAND = [[84, 268], [84, 272], [88, 270], [55, 170], [45, 128], [67, 100], [68, 108], [84, 238], [83, 268]];   // toạ độ bàn tay chú rể (ảnh 417×412)
+    setTimeout(() => { try { if (tplId() === "mau-46" && !IS_THUMB) { const im = new Image(); im.src = "mau/chibi-di-khung.webp"; } } catch (_) {} }, 400);
     function c46Toss() {
       const frame = document.getElementById("main-page-frame");
       if (!frame || IS_THUMB) return;
       const old = document.getElementById("c46-toss"); if (old) old.remove();
       const ov = document.createElement("div");
       ov.id = "c46-toss"; ov.setAttribute("aria-hidden", "true");
-      ov.innerHTML = '<div class="c46"><i class="c46-glow"></i><i class="c46-cloud k1"></i><i class="c46-cloud k2"></i><i class="c46-cloud k3"></i><i class="c46-garland"></i><i class="c46-side l"></i><i class="c46-side r"></i><i class="c46-hill b"></i><i class="c46-hill"></i><i class="c46-meadow"></i></div><div class="c46t-flags"></div><div class="c46t-sign"><small>Happy Wedding</small><b class="c46t-nm"></b></div><div class="c46t-bl l"><i></i><i></i><i></i></div><div class="c46t-bl r"><i></i><i></i><i></i></div><div class="c46t-hearts"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="c46t-cp"><img src="mau/chibi-di.gif" alt="" draggable="false"><b class="c46t-card"><i>♥</i></b></div><div class="c46t-ground"></div>';
+      ov.innerHTML = '<div class="c46"><i class="c46-glow"></i><i class="c46-cloud k1"></i><i class="c46-cloud k2"></i><i class="c46-cloud k3"></i><i class="c46-garland"></i><i class="c46-side l"></i><i class="c46-side r"></i><i class="c46-hill b"></i><i class="c46-hill"></i><i class="c46-meadow"></i></div><div class="c46t-flags"></div><div class="c46t-sign"><small>Happy Wedding</small><b class="c46t-nm"></b></div><div class="c46t-bl l"><i></i><i></i><i></i></div><div class="c46t-bl r"><i></i><i></i><i></i></div><div class="c46t-hearts"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="c46t-cp"><div class="c46t-sp"><b class="c46t-card"><i></i></b></div></div><div class="c46t-ground"></div>';
       document.body.appendChild(ov);
-      const cp = ov.querySelector(".c46t-cp"), card = ov.querySelector(".c46t-card");
+      const sp = ov.querySelector(".c46t-sp"), card = ov.querySelector(".c46t-card");
       try { ov.querySelector(".c46t-nm").textContent = nickOf(currentCfg, "groom") + " & " + nickOf(currentCfg, "bride"); } catch (_) {}
-      const done = () => { ov.remove(); frame.classList.remove("c46-flying"); frame.style.clipPath = frame.style.transformOrigin = ""; };
+      let fi = 0, flying = false, timer = 0;
+      const show = (n) => {
+        fi = n;
+        sp.style.backgroundPosition = (n * 12.5) + "% 0";
+        if (flying) return;
+        const h = C46_HAND[n], up = n >= 3 && n <= 6;
+        card.style.left = (h[0] / 417 * 100) + "%";
+        card.style.top = (h[1] / 412 * 100) + "%";
+        card.classList.toggle("up", up);
+      };
+      // đi bộ: các khung không giơ tay
+      const WALK = [0, 1, 2, 1, 0, 8, 7, 8];
+      let wi = 0;
+      const walk = () => { show(WALK[wi++ % WALK.length]); };
+      show(0);
+      timer = setInterval(walk, 170);
+      const done = () => { clearInterval(timer); ov.remove(); frame.classList.remove("c46-flying"); frame.style.clipPath = frame.style.transformOrigin = ""; };
       // 1) bìa trượt ra → cặp chibi bước vào (0,85s)
       setTimeout(() => ov.classList.add("in"), 850);
-      // 2) chú rể nhún người, tung tay lên trời (2,9s)
-      setTimeout(() => ov.classList.add("toss"), 2900);
-      // 3) tấm thiệp chính bay vút lên từ tay chú rể rồi mở ra đầy màn hình (3,15s)
+      // 2) chú rể giơ tay cầm phong bì lên cao (2,7s): khung 3 → 4 → 5 (nắm tay giơ lên)
+      setTimeout(() => {
+        clearInterval(timer);
+        ov.classList.add("toss");
+        show(3);
+        setTimeout(() => show(4), 170);
+        setTimeout(() => show(5), 340);
+        // 3) tung phong bì: bay vút lên khỏi tay (3,2s)
+        setTimeout(() => {
+          flying = true;
+          card.classList.add("fly");
+        }, 520);
+        setTimeout(() => show(6), 700);
+        setTimeout(() => { wi = 5; timer = setInterval(walk, 170); }, 1000);
+      }, 2700);
+      // 4) tấm thiệp chính mở ra từ phong bì, lớn dần đầy màn hình (3,6s)
       setTimeout(() => {
         const r = card.getBoundingClientRect(), fr = frame.getBoundingClientRect();
         const hx = r.left + r.width / 2 - fr.left, hy = r.top + r.height / 2 - fr.top;
@@ -3296,16 +3331,16 @@
         frame.style.clipPath = "inset(" + Math.max(0, -fr.top) + "px 0 " + vis + "px 0 round 22px)";
         frame.classList.add("c46-flying");
         card.style.visibility = "hidden";
-        const up = -Math.min(innerHeight * .28, 230);
+        const up = -Math.min(innerHeight * .12, 100);
         const a = frame.animate([
-          { transform: "translate3d(0,0,0) scale(.07) rotate(-14deg)", opacity: 0, offset: 0 },
-          { transform: "translate3d(0," + up + "px,0) scale(.13) rotate(10deg)", opacity: 1, offset: .32 },
-          { transform: "translate3d(0," + up * .6 + "px,0) scale(.3) rotate(-5deg)", opacity: 1, offset: .55 },
+          { transform: "translate3d(0,0,0) scale(.06) rotate(-10deg)", opacity: 0, offset: 0 },
+          { transform: "translate3d(0," + up + "px,0) scale(.16) rotate(8deg)", opacity: 1, offset: .3 },
+          { transform: "translate3d(0," + up * .5 + "px,0) scale(.36) rotate(-4deg)", opacity: 1, offset: .55 },
           { transform: "none", opacity: 1, offset: 1 }
         ], { duration: 1500, easing: "cubic-bezier(.3,.7,.3,1)", fill: "backwards" });
         setTimeout(() => ov.classList.add("out"), 900);
         a.onfinish = done; setTimeout(done, 1900);
-      }, 3150);
+      }, 3600);
     }
     let isOpeningSplash = false;
     const splashTimers = [0, 0];     // hẹn giờ mở bìa — huỷ khi cần hiện lại bìa (Xem thiệp)
@@ -3987,6 +4022,7 @@
       "mau-29": { branches: null, cover: null, leaves: ["#c4471f", "#e36a3a", "#ffffff", "#efe6de"] },
       "mau-45": { branches: null, cover: null, leaves: ["#e9c46a", "#f6dc91", "#fff6dc", "#ffffff"] },
       "mau-46": { branches: null, cover: null, leaves: ["#f7a9bd", "#fbd3dc", "#ffffff", "#ee8fa8"] },
+      "mau-47": { branches: null, cover: null, leaves: ["#f3c9cc", "#e7a9ae", "#ffffff", "#dca0a5"] },
       "mau-30": { branches: null, cover: null, leaves: null },
       "mau-31": { branches: null, cover: null, leaves: null },
       "mau-32": { branches: null, cover: null, leaves: null },
@@ -4290,7 +4326,7 @@
       { title: "Về chung một nhà", time: "", text: "Và hôm nay, chúng mình chính thức về chung một nhà. Cảm ơn bạn đã đến và cùng chia vui với chúng mình!" }
     ];
     const HP_WD = ["Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
-    function hpIsTpl() { return document.documentElement.getAttribute("data-tpl") === "mau-27"; }
+    function hpIsTpl() { return /^mau-(27|47)$/.test(document.documentElement.getAttribute("data-tpl") || ""); }
     function hpCanEdit() { return !isViewOnlyCard && !document.body.classList.contains("preview-mode") && !document.body.classList.contains("view-only-mode"); }
     function hpLunarShort(v) {
       const m = /ngày\s*(\d{1,2})\s*tháng\s*(\d{1,2})/i.exec(String(v || ""));
@@ -4735,6 +4771,9 @@
       // đầu thiệp
       document.getElementById("hp-n-groom").textContent = nickOf(CFG, "groom") || "Mạnh Hùng";
       document.getElementById("hp-n-bride").textContent = nickOf(CFG, "bride") || "Vũ Hiền";
+      { const g = document.getElementById("hp-n-groom"), b = document.getElementById("hp-n-bride");   // sửa tên hiển thị ngay trên đầu thiệp
+        g.dataset.ed = "nm.groom"; g.dataset.ph = "Tên chú rể"; b.dataset.ed = "nm.bride"; b.dataset.ph = "Tên cô dâu";
+        hpArmEditable(g.parentNode); }
       document.getElementById("hp-h-wd").textContent = d.wd;
       document.getElementById("hp-h-date").textContent = d.dot;
       const ls = hpLunarShort(CFG.lunar);
@@ -4746,6 +4785,117 @@
       hpRenderFamily(CFG);
       hpRenderGift(CFG);
       hpAlbumMini();
+      render47(CFG);
+    }
+    // ===== MẪU 47 · HỒNG PHẤN THANH LỊCH: đầu thiệp ảnh + tên bên trái, đếm ngược riêng, thông tin 4 cột, chia sẻ, lời cảm ơn =====
+    const M47_IC = {
+      cal: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7.5 14h.01M12 14h.01M16.5 14h.01M7.5 17.5h.01M12 17.5h.01"/></svg>',
+      clk: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+      alarm: '<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 1.5M4 5l3-2M20 5l-3-2"/></svg>',
+      sand: '<svg viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9"/></svg>',
+      pin: '<svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+      moon: '<svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>',
+      ring: '<svg viewBox="0 0 24 24"><circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M13 5l2-2 2 2-2 2z"/></svg>'
+    };
+    function m47Sec(id, order, html) {
+      let el = document.getElementById(id);
+      if (!el) {
+        el = document.createElement("section");
+        el.id = id; el.className = "m47-sec m47-only"; el.dataset.sec = id; el.innerHTML = html;
+        document.getElementById("main-page-frame").appendChild(el);
+      }
+      return el;
+    }
+    function m47ShareUrl() {
+      try { const u = new URL(location.href); const id = u.searchParams.get("id"); const keep = new URL(u.origin + u.pathname); if (id) keep.searchParams.set("id", id); else { const m = u.searchParams.get("mau"); if (m) keep.searchParams.set("mau", m); } return keep.href; } catch (_) { return location.href; }
+    }
+    function m47Share(kind) {
+      const u = m47ShareUrl();
+      if (kind === "fb") { window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(u), "_blank", "noopener"); return; }
+      if (kind === "ms") { if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) location.href = "fb-messenger://share/?link=" + encodeURIComponent(u); else window.open("https://www.facebook.com/dialog/send?link=" + encodeURIComponent(u) + "&app_id=291494419107518&redirect_uri=" + encodeURIComponent(u), "_blank", "noopener"); return; }
+      if (navigator.share && kind === "more") { navigator.share({ url: u }).catch(() => {}); return; }
+      try { copyText(u); } catch (_) { window.prompt("Sao chép link:", u); }
+    }
+    function m47Orient() {
+      const im = document.getElementById("cover-polaroid-img");
+      const on = document.documentElement.getAttribute("data-tpl") === "mau-47";
+      const ngang = on && im && im.naturalWidth > im.naturalHeight * 1.05;
+      document.documentElement.classList.toggle("m47-ngang", !!ngang);
+      const bg = document.getElementById("m47-bg");
+      if (bg && im && im.currentSrc) bg.style.backgroundImage = `url("${String(im.currentSrc || im.src).replace(/"/g, "%22")}")`;
+      m47Height();
+    }
+    // chiều cao vùng ảnh đầu thiệp (để nền mờ + tên chỉ nằm cạnh ảnh, không lan xuống các nút sửa)
+    function m47Height() {
+      const head = document.querySelector('#main-page-frame > [data-sec="hero"]'), box = head && head.querySelector(".polaroid-box");
+      if (!head || !box) return;
+      if (document.documentElement.getAttribute("data-tpl") !== "mau-47") { head.style.removeProperty("--m47-h"); return; }
+      const h = box.getBoundingClientRect().height;
+      if (h > 20) head.style.setProperty("--m47-h", Math.round(h) + "px");
+    }
+    window.addEventListener("resize", () => { try { m47Height(); } catch (_) {} });
+    function render47(CFG) {
+      const on = document.documentElement.getAttribute("data-tpl") === "mau-47";
+      const cd = document.getElementById("hp-cd"), hero = document.querySelector(".hp-hero");
+      if (!on) {
+        // đổi sang mẫu khác: trả bảng đếm ngược về đầu thiệp mẫu 27
+        if (cd && hero && cd.parentNode !== hero) hero.insertBefore(cd, hero.querySelector(".hp-chev"));
+        document.documentElement.classList.remove("m47-ngang");
+        return;
+      }
+      const head = document.querySelector('#main-page-frame > [data-sec="hero"]');
+      if (head && !document.getElementById("m47-bg")) {
+        const bg = document.createElement("i"); bg.id = "m47-bg"; bg.className = "m47-bg m47-only"; bg.setAttribute("aria-hidden", "true");
+        const la = document.createElement("img"); la.className = "m47-la m47-only"; la.src = "mau/m47-la-1.svg"; la.alt = ""; la.setAttribute("aria-hidden", "true");
+        head.insertBefore(bg, head.firstChild); head.appendChild(la);
+        const im = document.getElementById("cover-polaroid-img");
+        if (im) im.addEventListener("load", m47Orient);
+      }
+      if (hero && !document.getElementById("m47-date")) {
+        const dt = document.createElement("div"); dt.id = "m47-date"; dt.className = "m47-date m47-only hp-tx";
+        hero.insertBefore(dt, hero.querySelector(".hp-hero-date"));
+        const hr = document.createElement("div"); hr.className = "m47-hr m47-only"; hr.innerHTML = "<b>♥</b>";
+        hero.insertBefore(hr, dt);
+      }
+      const [Y, M, D] = String(CFG.date || "2027-06-03").split("-").map((x) => parseInt(x, 10));
+      const p2 = (n) => String(n || 0).padStart(2, "0");
+      document.getElementById("m47-date").textContent = `${p2(D || 3)} · ${p2(M || 6)} · ${Y || 2027}`;
+      m47Orient();
+      // đếm ngược: phần riêng ngay dưới câu chuyện
+      const cds = m47Sec("m47-cd", 15, '<h2 class="card-heading">Đếm Ngược Ngày Cưới</h2><div class="m47-cd-host"></div><img class="m47-la m47-l" src="mau/m47-la-2.svg" alt="" aria-hidden="true"><img class="m47-la m47-r" src="mau/lat-m47-la-2.svg" alt="" aria-hidden="true">');
+      const host = cds.querySelector(".m47-cd-host");
+      if (cd && cd.parentNode !== host) host.appendChild(cd);
+      if (cd) {
+        const ic = [M47_IC.cal, M47_IC.clk, M47_IC.alarm, M47_IC.sand];
+        cd.querySelectorAll(".hp-cd-row > div").forEach((b, i) => { if (!b.querySelector(".m47-ic")) b.insertAdjacentHTML("afterbegin", `<i class="m47-ic">${ic[i]}</i>`); });
+      }
+      // thông tin lễ cưới: 4 cột
+      const dt = new Date(Y || 2027, (M || 6) - 1, D || 3);
+      const venue = String(CFG.venue || "").trim(), c = venue.indexOf(",");
+      const vName = c > 0 ? venue.slice(0, c).trim() : (venue || "Địa điểm tổ chức");
+      const vAddr = c > 0 ? venue.slice(c + 1).trim() : "";
+      const ls = hpLunarShort(CFG.lunar);
+      const lun = String(CFG.lunar || "").replace(/^\s*tức\s*/i, "").trim();
+      const box = document.getElementById("hp-ev-cards");
+      if (box) box.innerHTML = `<div class="m47-info">
+          <div>${M47_IC.cal}<b>${p2(D || 3)}/${p2(M || 6)}/${Y || 2027}</b><small>${HP_WD[dt.getDay()]}</small></div>
+          <div>${M47_IC.clk}<b>${esc(CFG.time || "18:00")}</b><small>Giờ đón khách</small></div>
+          <div>${M47_IC.pin}<b>${esc(vName)}</b><small>${esc(vAddr)}</small></div>
+          <div>${M47_IC.moon}<b>Âm lịch</b><small>${esc(ls ? ls.replace(" Âm lịch", "") : (lun || "—"))}</small></div>
+        </div>`;
+      // chia sẻ + lời cảm ơn cuối thiệp
+      m47Sec("m47-share", 90, `<h2 class="card-heading">Chia Sẻ Niềm Vui</h2><div class="m47-sh">
+        <button type="button" onclick="m47Share('fb')" aria-label="Chia sẻ Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8z"/></svg></button>
+        <button type="button" onclick="m47Share('ms')" aria-label="Gửi qua Messenger"><svg viewBox="0 0 24 24"><path d="M12 3C7 3 3 6.7 3 11.3c0 2.6 1.3 4.9 3.3 6.4V21l3-1.7c.9.3 1.8.4 2.7.4 5 0 9-3.7 9-8.3S17 3 12 3zm1 11-2.3-2.4L6.5 14l4.6-4.9 2.3 2.4L17.6 9z"/></svg></button>
+        <button type="button" onclick="m47Share('copy')" aria-label="Sao chép link thiệp"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1 1.4 1.4 1-1a2 2 0 0 1 2.9 2.9l-3 3a2 2 0 0 1-2.9 0zm4-4a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1-1.4-1.4-1 1a2 2 0 0 1-2.9-2.9l3-3a2 2 0 0 1 2.9 0z"/></svg></button>
+      </div>`);
+      const end = m47Sec("m47-end", 95, `<svg class="m47-wave" viewBox="0 0 390 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24 C60 6 130 32 195 18 S330 6 390 22" stroke="#dca0a5" fill="none" stroke-width="1.2"/><path d="M0 28 C80 14 140 34 195 24 S320 14 390 28" stroke="#f0dcdc" fill="none" stroke-width="1"/><path d="M195 20s-9-5.5-9-11a4.5 4.5 0 0 1 9-1.4 4.5 4.5 0 0 1 9 1.4c0 5.5-9 11-9 11z" fill="#fff" stroke="#c0646b" stroke-width="1.3"/></svg>
+        <div class="m47-end-n"></div><p>Cảm ơn bạn đã là một phần trong câu chuyện<br>tình yêu của chúng mình <span>♥</span></p>
+        <img class="m47-la m47-l" src="mau/lat-m47-hoa-net.svg" alt="" aria-hidden="true"><img class="m47-la m47-r" src="mau/m47-hoa-net.svg" alt="" aria-hidden="true">`);
+      end.querySelector(".m47-end-n").textContent = `${nickOf(CFG, "groom") || "Mạnh Hùng"} & ${nickOf(CFG, "bride") || "Vũ Hiền"}`;
+      // phong bì hoa hồng ở phần xác nhận tham dự
+      const rs = document.getElementById("hp-rsvp");
+      if (rs && !rs.querySelector(".m47-env")) rs.insertAdjacentHTML("afterbegin", '<img class="m47-env m47-only" src="mau/m47-phong-bi.webp" alt="" aria-hidden="true">');
     }
     // ===== MẪU 29 · TULIP GIẤY RÁCH: chữ lồng trên ảnh, đếm ngược, ảnh chú rể / cô dâu ở phần câu chuyện =====
     const m29Countdown = (() => {
@@ -5909,6 +6059,7 @@
     // Ảnh album lấp đầy khung; số căn ảnh kiểu cũ được đổi sang kiểu mới để giữ đúng phần ảnh khách đã chọn
     // Căn lại mọi ảnh khi khung vừa hiện / đổi cỡ (lúc bìa còn che, khung ảnh chưa đo được)
     function refitAllPhotos() {
+      try { m47Height(); } catch (_) {}
       const coverImg = document.getElementById("cover-polaroid-img");
       if (coverImg && coverImg.naturalWidth && coverGeometry(coverImg)) {
         const n = normHeroCrop(coverImg, currentCfg.coverCrop);
@@ -7485,7 +7636,7 @@
         };
       }
       const leaves = Array.from({ length: COUNT }, () => makeLeaf(true));
-      const SHAPE = () => ({ "mau-2": "confetti", "mau-3": "round", "mau-4": "heart", "mau-6": "diamond", "mau-8": "petal", "mau-9": "bubble", "mau-10": "dust", "mau-11": "dust", "mau-12": "petal", "mau-13": "petal", "mau-14": "pearl", "mau-15": "petal", "mau-16": "lpimg", "mau-22": "leaf", "mau-23": "dust", "mau-24": "petal", "mau-25": "star", "mau-26": "heart", "mau-27": "petal", "mau-17": "petal", "mau-18": "feather", "mau-19": "goldleaf", "mau-20": "star", "mau-21": "petal", "mau-28": "petal", "mau-29": "petal", "mau-45": "petal", "mau-46": "heart" })[tplId()] || "leaf";
+      const SHAPE = () => ({ "mau-2": "confetti", "mau-3": "round", "mau-4": "heart", "mau-6": "diamond", "mau-8": "petal", "mau-9": "bubble", "mau-10": "dust", "mau-11": "dust", "mau-12": "petal", "mau-13": "petal", "mau-14": "pearl", "mau-15": "petal", "mau-16": "lpimg", "mau-22": "leaf", "mau-23": "dust", "mau-24": "petal", "mau-25": "star", "mau-26": "heart", "mau-27": "petal", "mau-17": "petal", "mau-18": "feather", "mau-19": "goldleaf", "mau-20": "star", "mau-21": "petal", "mau-28": "petal", "mau-29": "petal", "mau-45": "petal", "mau-46": "heart", "mau-47": "petal" })[tplId()] || "leaf";
 
       // Long Phụng: hoa mai vàng & lá vàng thật (ảnh) rơi xen sao lấp lánh
       const LP_IMGS = tplId() === "mau-16" || IS_THUMB ? ["mau/lp-mai.webp", "mau/lp-ladon.webp"].map((src) => { const im = new Image(); im.src = src; return im; }) : [];
@@ -7765,8 +7916,8 @@
       window.addEventListener("message", (e) => {
         if (e.origin !== location.origin) return;
         const d = e.data || {};
-        if (d.tw === "play" && /^mau-([1-9]|[1-3][0-9]|4[0-6])$/.test(d.mau)) { document.documentElement.classList.remove("tw-paused"); thumbPlay(d.mau, String(d.id || "").trim(), false, Number(d.hold) || 0); }
-        if (d.tw === "cover" && /^mau-([1-9]|[1-3][0-9]|4[0-6])$/.test(d.mau)) thumbPlay(d.mau, String(d.id || "").trim(), true);   // chỉ dựng sẵn bìa, chưa mở
+        if (d.tw === "play" && /^mau-([1-9]|[1-3][0-9]|4[0-7])$/.test(d.mau)) { document.documentElement.classList.remove("tw-paused"); thumbPlay(d.mau, String(d.id || "").trim(), false, Number(d.hold) || 0); }
+        if (d.tw === "cover" && /^mau-([1-9]|[1-3][0-9]|4[0-7])$/.test(d.mau)) thumbPlay(d.mau, String(d.id || "").trim(), true);   // chỉ dựng sẵn bìa, chưa mở
         if (d.tw === "stop") { document.documentElement.classList.add("tw-paused"); clearTimeout(thumbTimer); if (autoScrollRaf) cancelAnimationFrame(autoScrollRaf); autoScrollRaf = null; autoScrollShift(0); }
       });
       try { parent.postMessage({ tw: "ready" }, location.origin); } catch (_) {}
@@ -7956,7 +8107,7 @@
       var q = new URLSearchParams(location.search);
       if (q.get("demo") !== "1" || q.get("view") !== "1" || q.get("thumb") === "1") return;
       var t = document.documentElement.getAttribute("data-tpl") || q.get("mau") || "";
-      if (!/^mau-([1-9]|[1-3][0-9]|4[0-6])$/.test(t)) return;
+      if (!/^mau-([1-9]|[1-3][0-9]|4[0-7])$/.test(t)) return;
       var st = document.createElement("style");
       st.textContent = '.tw-make-cta{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9000;display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:999px;background:linear-gradient(135deg,#8a2a4a,#6d1f3a);color:#fff;font:700 15px/1.2 "Be Vietnam Pro",system-ui,sans-serif;text-decoration:none;white-space:nowrap;box-shadow:0 8px 24px rgba(60,10,30,.35),0 0 0 2px rgba(255,255,255,.75);opacity:0;pointer-events:none}' +
         '.tw-make-cta.show{opacity:1;pointer-events:auto;animation:twCtaIn .6s ease 1.4s both}' +
