@@ -1625,7 +1625,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=205" />
+  <link rel="stylesheet" href="mau-moi.css?v=206" />
   <link rel="stylesheet" href="thiep-tiec.css?v=1" />
 </head>
 <body>
@@ -4891,14 +4891,14 @@
     function m47SlideCheck() {
       if (!document.documentElement.classList.contains("m47-slide")) return;
       const sp = document.getElementById("cover-splash");
-      if (sp && !sp.classList.contains("hidden") && getComputedStyle(sp).display !== "none") return;   // còn bìa → chờ mở thiệp
-      const lim = innerHeight * 0.92, batch = new Map();
+      if (sp && !sp.classList.contains("hidden") && !sp.classList.contains("opening") && getComputedStyle(sp).display !== "none") return;   // còn bìa → chờ bấm mở thiệp (khối trượt vào cùng lúc 2 cánh bìa mở)
+      const lim = innerHeight * 0.97, batch = new Map();
       document.querySelectorAll("#main-page-frame .m47-sl:not(.m47-in)").forEach((el) => {
         const r = el.getBoundingClientRect();
         if (r.height === 0 && r.width === 0) return;
         if (r.top < lim && r.bottom > -40) {
           const sec = el.closest("section, header") || document.body; const k = batch.get(sec) || 0; batch.set(sec, k + 1);
-          el.style.setProperty("--m47-d", Math.min(k, 6) * 260 + "ms");
+          el.style.setProperty("--m47-d", Math.min(k, 6) * 180 + "ms");
           el.classList.add("m47-in");
         }
       });
