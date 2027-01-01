@@ -6421,3 +6421,6 @@ html[data-tpl="mau-22"] body #main-page-frame .hero-section > .hero-edit-chips {
 /* khung co theo ảnh: thắng mọi chiều cao/ tỉ lệ cố định của từng mẫu (kể cả mẫu tràn viền 22–26) */
 html body #main-page-frame#main-page-frame .polaroid-frame-crop.frm-fit { width: var(--fg-w) !important; height: var(--fg-h) !important; min-width: 0 !important; max-width: none !important; min-height: 0 !important; max-height: none !important; aspect-ratio: auto !important; flex: none !important; margin-left: auto !important; margin-right: auto !important; }
 html body #main-page-frame#main-page-frame .polaroid-frame-crop.frm-fit > #cover-polaroid-img { position: absolute !important; left: calc(-1 * var(--fg-l)) !important; top: calc(-1 * var(--fg-t)) !important; right: auto !important; bottom: auto !important; width: var(--fg-W) !important; height: var(--fg-H) !important; max-width: none !important; max-height: none !important; margin: 0 !important; }
+/* khung co theo ảnh — mẫu 29: ô chữ lồng (giữ nguyên thiết kế) dời xuống chỉ chạm mép dưới ảnh, không che mặt */
+html[data-tpl="mau-29"] body #main-page-frame .hero-section.fg-on.fg-v .m29-mono { bottom: calc(22px - var(--u) * 455) !important; }
+html[data-tpl="mau-29"] body #main-page-frame .hero-section.fg-on.fg-v > .polaroid-box { margin-bottom: calc(min(64vw, 262px) / 690 * 455 + 4px) !important; }

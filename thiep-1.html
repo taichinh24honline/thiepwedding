@@ -1630,7 +1630,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=243" />
+  <link rel="stylesheet" href="mau-moi.css?v=251" />
   <link rel="stylesheet" href="thiep-tiec.css?v=1" />
 </head>
 <body>
@@ -4858,10 +4858,11 @@
         if (!fr.classList.contains("frm-fit")) return;
         fr.classList.remove("frm-fit"); ["--fg-w", "--fg-h", "--fg-l", "--fg-t", "--fg-W", "--fg-H"].forEach(k => fr.style.removeProperty(k));
         ["width", "max-width", "margin-left", "margin-right", "align-self"].forEach(k => box.style.removeProperty(k)); delete fr.dataset.fg;
-        const hs0 = box.closest(".hero-section"); if (hs0) hs0.style.removeProperty("--hero-ph");
+        const hs0 = box.closest(".hero-section"); if (hs0) { hs0.style.removeProperty("--hero-ph"); hs0.classList.remove("fg-on", "fg-v"); }
       };
       const tpl = document.documentElement.getAttribute("data-tpl") || "";
-      if (/^mau-(20|29|45|47)$/.test(tpl) || !img.naturalWidth) return off();   // 20: khung trang trí cố định · 29: monogram giữ nguyên · 45: ảnh tràn nền · 47: có cách riêng
+      { const hs1 = box.closest(".hero-section"); if (hs1) hs1.classList.toggle("ph-wide", !!img.naturalWidth && img.naturalWidth > img.naturalHeight * 1.05); }   // ảnh ngang (mẫu 46 đưa tên xuống dưới ảnh)
+      if (/^mau-(4[5-7])$/.test(tpl) || !img.naturalWidth) return off();   // 45: giữ nguyên theo yêu cầu · 46: tên nằm đè trên ảnh, co khung thì tên che mặt · 47: có cách riêng
       const cs = getComputedStyle(fr);
       const mk = cs.webkitMaskImage || cs.maskImage || "none";
       // kích thước khung GỐC (chưa co) — ảnh luôn được đặt theo khung gốc nên thu/phóng không bị nhảy
@@ -4882,6 +4883,7 @@
       if (gl + gr < 16) gl = gr = 0;
       if (gt + gb < 16) gt = gb = 0;
       if (!(gl + gr + gt + gb) || W0 - gl - gr < 60 || H0 - gt - gb < 60) return off();
+      { const hs2 = box.closest(".hero-section"); if (hs2) hs2.classList.toggle("fg-v", gt + gb > 0); }   // khung co theo chiều dọc
       st = { W: W0, H: H0, BW: BW0, l: gl, t: gt };
       fr.dataset.fg = JSON.stringify(st);
       fr.classList.add("frm-fit");
@@ -4896,11 +4898,12 @@
     // hoạ tiết nền đầu thiệp (mẫu tràn viền 22–26) canh theo đáy ảnh thật thay vì chiều cao cố định 62svh
     function heroPh(box) {
       const hs = box && box.closest(".hero-section"); if (!hs) return;
-      requestAnimationFrame(() => { const h = box.getBoundingClientRect().bottom - hs.getBoundingClientRect().top; if (h > 40) hs.style.setProperty("--hero-ph", Math.round(h) + "px"); });
+      hs.classList.add("fg-on");
+      requestAnimationFrame(() => { const fr = box.querySelector(".polaroid-frame-crop") || box; const h = Math.max(fr.getBoundingClientRect().bottom, box.getBoundingClientRect().top) - hs.getBoundingClientRect().top; if (h > 40) hs.style.setProperty("--hero-ph", Math.round(h) + "px"); });
     }
     function frameFitReset() {   // xoay máy / đổi cỡ màn hình: đo lại khung gốc
       const fr = document.querySelector("#cover-polaroid-img") && document.querySelector("#cover-polaroid-img").closest(".polaroid-frame-crop");
-      if (fr && fr.classList.contains("frm-fit")) { const box = fr.closest(".polaroid-box"); fr.classList.remove("frm-fit"); delete fr.dataset.fg; ["--fg-w", "--fg-h", "--fg-l", "--fg-t", "--fg-W", "--fg-H"].forEach(k => fr.style.removeProperty(k)); if (box) { ["width", "max-width", "margin-left", "margin-right", "align-self"].forEach(k => box.style.removeProperty(k)); const hs0 = box.closest(".hero-section"); if (hs0) hs0.style.removeProperty("--hero-ph"); } }
+      if (fr && fr.classList.contains("frm-fit")) { const box = fr.closest(".polaroid-box"); fr.classList.remove("frm-fit"); delete fr.dataset.fg; ["--fg-w", "--fg-h", "--fg-l", "--fg-t", "--fg-W", "--fg-H"].forEach(k => fr.style.removeProperty(k)); if (box) { ["width", "max-width", "margin-left", "margin-right", "align-self"].forEach(k => box.style.removeProperty(k)); const hs0 = box.closest(".hero-section"); if (hs0) { hs0.style.removeProperty("--hero-ph"); hs0.classList.remove("fg-on", "fg-v"); } } }
     }
     // mẫu 22: khi sửa thiệp, nút sửa ảnh nằm dưới ảnh → dời hình đôi nhẫn trang trí xuống đúng bằng phần nút chiếm chỗ
     function m22Shift() {
