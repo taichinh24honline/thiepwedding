@@ -1625,7 +1625,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=185" />
+  <link rel="stylesheet" href="mau-moi.css?v=186" />
   <link rel="stylesheet" href="thiep-tiec.css?v=1" />
 </head>
 <body>
@@ -4846,7 +4846,7 @@
       const head = document.querySelector('#main-page-frame > [data-sec="hero"]');
       if (head && !document.getElementById("m47-bg")) {
         const bg = document.createElement("i"); bg.id = "m47-bg"; bg.className = "m47-bg m47-only"; bg.setAttribute("aria-hidden", "true");
-        const la = document.createElement("img"); la.className = "m47-la m47-only"; la.src = "mau/m47-la-1.svg"; la.alt = ""; la.setAttribute("aria-hidden", "true");
+        const la = document.createElement("i"); la.className = "m47-la m47-only"; la.setAttribute("aria-hidden", "true");
         head.insertBefore(bg, head.firstChild); head.appendChild(la);
         const im = document.getElementById("cover-polaroid-img");
         if (im) im.addEventListener("load", m47Orient);
@@ -4862,7 +4862,7 @@
       document.getElementById("m47-date").textContent = `${p2(D || 3)} · ${p2(M || 6)} · ${Y || 2027}`;
       m47Orient();
       // đếm ngược: phần riêng ngay dưới câu chuyện
-      const cds = m47Sec("m47-cd", 15, '<h2 class="card-heading">Đếm Ngược Ngày Cưới</h2><div class="m47-cd-host"></div><img class="m47-la m47-l" src="mau/m47-la-2.svg" alt="" aria-hidden="true"><img class="m47-la m47-r" src="mau/lat-m47-la-2.svg" alt="" aria-hidden="true">');
+      const cds = m47Sec("m47-cd", 15, '<h2 class="card-heading">Đếm Ngược Ngày Cưới</h2><div class="m47-cd-host"></div><i class="m47-la m47-l m47-la2" aria-hidden="true"></i><i class="m47-la m47-r m47-la2" aria-hidden="true"></i>');
       const host = cds.querySelector(".m47-cd-host");
       if (cd && cd.parentNode !== host) host.appendChild(cd);
       if (cd) {
@@ -4891,11 +4891,11 @@
       </div>`);
       const end = m47Sec("m47-end", 95, `<svg class="m47-wave" viewBox="0 0 390 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24 C60 6 130 32 195 18 S330 6 390 22" stroke="#dca0a5" fill="none" stroke-width="1.2"/><path d="M0 28 C80 14 140 34 195 24 S320 14 390 28" stroke="#f0dcdc" fill="none" stroke-width="1"/><path d="M195 20s-9-5.5-9-11a4.5 4.5 0 0 1 9-1.4 4.5 4.5 0 0 1 9 1.4c0 5.5-9 11-9 11z" fill="#fff" stroke="#c0646b" stroke-width="1.3"/></svg>
         <div class="m47-end-n"></div><p>Cảm ơn bạn đã là một phần trong câu chuyện<br>tình yêu của chúng mình <span>♥</span></p>
-        <img class="m47-la m47-l" src="mau/lat-m47-hoa-net.svg" alt="" aria-hidden="true"><img class="m47-la m47-r" src="mau/m47-hoa-net.svg" alt="" aria-hidden="true">`);
+        <i class="m47-la m47-l m47-hoa" aria-hidden="true"></i><i class="m47-la m47-r m47-hoa" aria-hidden="true"></i>`);
       end.querySelector(".m47-end-n").textContent = `${nickOf(CFG, "groom") || "Mạnh Hùng"} & ${nickOf(CFG, "bride") || "Vũ Hiền"}`;
       // phong bì hoa hồng ở phần xác nhận tham dự
       const rs = document.getElementById("hp-rsvp");
-      if (rs && !rs.querySelector(".m47-env")) rs.insertAdjacentHTML("afterbegin", '<img class="m47-env m47-only" src="mau/m47-phong-bi.webp" alt="" aria-hidden="true">');
+      if (rs && !rs.querySelector(".m47-env")) rs.insertAdjacentHTML("afterbegin", '<img class="m47-env m47-only" src="mau/m47-phong-bi.webp?v=2" alt="" aria-hidden="true" onerror="this.style.visibility=\'hidden\'">');
     }
     // ===== MẪU 29 · TULIP GIẤY RÁCH: chữ lồng trên ảnh, đếm ngược, ảnh chú rể / cô dâu ở phần câu chuyện =====
     const m29Countdown = (() => {
