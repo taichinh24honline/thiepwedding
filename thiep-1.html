@@ -605,8 +605,9 @@
     }
 
   
-    .polaroid-frame-crop.frm-fit { margin-top: calc(-1 * var(--fg-t, 0px)) !important; margin-bottom: calc(-1 * var(--fg-b, 0px)) !important; clip-path: inset(var(--fg-t, 0px) 0 var(--fg-b, 0px) 0) !important; }
-    .polaroid-frame-crop.frm-fit .frame-gesture-hint { bottom: calc(var(--fg-b, 0px) + 8px); }
+    /* khách thu nhỏ ảnh bìa → khung (và viền thiệp) co sát 4 mép ảnh; ảnh vẫn đặt theo khung gốc để thu/phóng không bị nhảy */
+    html body .polaroid-frame-crop.frm-fit { width: var(--fg-w) !important; height: var(--fg-h) !important; min-width: 0 !important; max-width: none !important; min-height: 0 !important; max-height: none !important; aspect-ratio: auto !important; flex: none !important; margin-left: auto !important; margin-right: auto !important; display: block !important; }
+    html body .polaroid-frame-crop.frm-fit > #cover-polaroid-img { position: absolute !important; left: calc(-1 * var(--fg-l)) !important; top: calc(-1 * var(--fg-t)) !important; right: auto !important; bottom: auto !important; width: var(--fg-W) !important; height: var(--fg-H) !important; max-width: none !important; max-height: none !important; margin: 0 !important; }
     .frame-gesture-hint {
       position: absolute;
       left: 50%;
@@ -1629,7 +1630,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=235" />
+  <link rel="stylesheet" href="mau-moi.css?v=238" />
   <link rel="stylesheet" href="thiep-tiec.css?v=1" />
 </head>
 <body>
@@ -2990,7 +2991,7 @@
       ["mau-29", "Tulip Tinh Khôi", "linear-gradient(135deg,#ffffff,#5b2a14)"],
       ["mau-45", "Ảnh Cưới Dát Vàng", "linear-gradient(135deg,#fff6df,#b8862b)"],
       ["mau-46", "Chibi Tràn Viền", "linear-gradient(135deg,#ffd9e3,#bfe0c6)"],
-      ["mau-47", "Hồng Phấn Thanh Lịch", "linear-gradient(135deg,#ffffff,#c0646b)"],
+      ["mau-47", "Tình Dịu Dàng", "linear-gradient(135deg,#ffffff,#c0646b)"],
       ["mau-30", "Thôi nôi · Mây Hồng", "linear-gradient(135deg,#fde4ec,#f48fb1)"],
       ["mau-31", "Thôi nôi · Bầu Trời Xanh", "linear-gradient(135deg,#dff0ff,#5fa8e0)"],
       ["mau-32", "Thôi nôi · Vườn Thú Nhỏ", "linear-gradient(135deg,#f5f1e1,#7fae6e)"],
@@ -3019,6 +3020,9 @@
     function chooseTemplate(id) {
       currentCfg.templateId = id;
       applyTemplate(id, currentCfg);
+      // vẽ lại toàn bộ thiệp theo mẫu mới (như mở mới) → không còn sót hoạ tiết / phần riêng của mẫu cũ
+      try { renderAll(currentCfg, (new URLSearchParams(location.search).get("khach") || "").trim() || (currentCfg.guest || "").trim()); } catch (e) { console.warn(e); }
+      try { refitAllPhotos(); } catch (_) {}
       persistStateNow(currentCfg);
       syncCardToServer(currentCfg, { silent: true });
       if (lastCreatedLink) {
@@ -4076,6 +4080,7 @@
     window.addEventListener("load", () => setTimeout(tvBlendEdges, 60));
     function applyTemplate(id, cfg) {
       deckCardW = 0;
+      try { frameFitReset(); } catch (_) {}   // đổi mẫu: bỏ khung co của mẫu cũ, đo lại theo mẫu mới
       setTimeout(preloadOpenBurst, 300);
       id = TPL_DEFS[id] ? id : "mau-1";
       const changed = document.documentElement.getAttribute("data-tpl") !== id;
@@ -4766,7 +4771,7 @@
     function render27(CFG, GUEST_NAME) {
       const on = hpIsTpl();
       document.documentElement.classList.toggle("hp-on", on);
-      if (!on) { const f = document.getElementById("hp-video-frame"); if (f) { f.hidden = true; f.removeAttribute("src"); } if (/^mau-([1-9]|1\d|2[0-6]|28|29|45|46)$/.test(document.documentElement.getAttribute("data-tpl") || "")) hpRenderStory(CFG); render29(CFG); return; }
+      if (!on) { const f = document.getElementById("hp-video-frame"); if (f) { f.hidden = true; f.removeAttribute("src"); } if (/^mau-([1-9]|1\d|2[0-6]|28|29|45|46)$/.test(document.documentElement.getAttribute("data-tpl") || "")) hpRenderStory(CFG); render29(CFG); try { render47(CFG); } catch (_) {} return; }   // đổi mẫu: dọn phần riêng của mẫu 47
       const [Y, M, D] = String(CFG.date || "2027-06-03").split("-").map((x) => parseInt(x, 10));
       const dt = new Date(Y || 2026, (M || 1) - 1, D || 3);
       const d = { wd: HP_WD[dt.getDay()], dot: `${String(D || 3).padStart(2, "0")}.${String(M || 1).padStart(2, "0")}.${Y || 2026}` };
@@ -4843,22 +4848,49 @@
     // MỌI MẪU (trừ 47 có cách riêng): khách thu nhỏ ảnh bìa → khung chữ nhật tự co sát mép trên/dưới của ảnh, không để khoảng trống.
     // Khung hình tròn / bầu dục / trái tim… (clip-path, mask, bo góc lớn) giữ nguyên hình.
     function frameFitToImg() {
-      const img = document.getElementById("cover-polaroid-img"), fr = img && img.closest(".polaroid-frame-crop");
-      if (!fr) return;
-      const off = () => { if (fr.classList.contains("frm-fit")) { fr.classList.remove("frm-fit"); ["--fg-t", "--fg-b"].forEach(k => fr.style.removeProperty(k)); } };
+      const img = document.getElementById("cover-polaroid-img"), fr = img && img.closest(".polaroid-frame-crop"), box = fr && fr.closest(".polaroid-box");
+      if (!fr || !box) return;
+      const on = fr.classList.contains("frm-fit");
+      const off = () => {
+        if (!fr.classList.contains("frm-fit")) return;
+        fr.classList.remove("frm-fit"); ["--fg-w", "--fg-h", "--fg-l", "--fg-t", "--fg-W", "--fg-H"].forEach(k => fr.style.removeProperty(k));
+        ["width", "max-width", "margin-left", "margin-right", "align-self"].forEach(k => box.style.removeProperty(k)); delete fr.dataset.fg;
+      };
       const tpl = document.documentElement.getAttribute("data-tpl") || "";
-      if (/^mau-(2[0-6]|29|45|47)$/.test(tpl) || !img.naturalWidth) return off();   // 20: khung trang trí cố định · 22–26: hoạ tiết nền canh theo chiều cao ảnh cố định · 29: monogram giữ nguyên · 45: ảnh tràn nền · 47: có cách riêng
-      const cs = getComputedStyle(fr), F = fr.getBoundingClientRect();
-      if (F.width < 20 || F.height < 20) return;
-      const rad = Math.max(...["borderTopLeftRadius", "borderTopRightRadius", "borderBottomLeftRadius", "borderBottomRightRadius"].map(k => { const v = cs[k] || "0"; return v.includes("%") ? parseFloat(v) / 100 * Math.min(F.width, F.height) : parseFloat(v) || 0; }));
+      if (/^mau-(2[0-6]|29|4[5-7])$/.test(tpl) || !img.naturalWidth) return off();   // 46: tên đè lên ảnh tràn viền · 20: khung trang trí cố định · 22–26: hoạ tiết nền canh theo chiều cao ảnh cố định · 29: monogram giữ nguyên · 45: ảnh tràn nền · 47: có cách riêng
+      const cs = getComputedStyle(fr);
       const mk = cs.webkitMaskImage || cs.maskImage || "none";
-      if ((cs.clipPath && cs.clipPath !== "none" && !fr.classList.contains("frm-fit")) || (mk && mk !== "none" && !/^linear-gradient/.test(mk)) || rad > Math.min(F.width, F.height) * 0.2) return off();
-      const B = img.getBoundingClientRect();
-      let T = B.top, Bo = B.bottom;
-      if (getComputedStyle(img).objectFit === "contain") { const r = img.naturalWidth / img.naturalHeight, h = Math.min(B.height, B.width / r); T = B.top + (B.height - h) / 2; Bo = T + h; }
-      const gt = Math.max(0, Math.round(Math.max(F.top, T) - F.top)), gb = Math.max(0, Math.round(F.bottom - Math.min(F.bottom, Bo)));
-      if (gt + gb < 24 || F.height - gt - gb < 40) return off();
-      fr.classList.add("frm-fit"); fr.style.setProperty("--fg-t", gt + "px"); fr.style.setProperty("--fg-b", gb + "px");
+      // kích thước khung GỐC (chưa co) — ảnh luôn được đặt theo khung gốc nên thu/phóng không bị nhảy
+      let st = on && fr.dataset.fg ? JSON.parse(fr.dataset.fg) : null;
+      const W0 = st ? st.W : fr.offsetWidth, H0 = st ? st.H : fr.offsetHeight, BW0 = st ? st.BW : box.offsetWidth;
+      if (W0 < 40 || H0 < 40) return;
+      const rad = Math.max(...["borderTopLeftRadius", "borderTopRightRadius", "borderBottomLeftRadius", "borderBottomRightRadius"].map(k => { const v = cs[k] || "0"; return v.includes("%") ? parseFloat(v) / 100 * Math.min(W0, H0) : parseFloat(v) || 0; }));
+      if ((cs.clipPath && cs.clipPath !== "none") || (mk && mk !== "none" && !/^linear-gradient/.test(mk)) || rad > Math.min(W0, H0) * 0.2) return off();   // khung tròn / trái tim… giữ nguyên
+      if (img.classList.contains("dragging") && !on) { /* đang kéo: vẫn tính để khung co ngay theo tay */ }
+      // tính trong toạ độ của chính khung (không dùng toạ độ màn hình → khung xoay nghiêng vẫn đúng)
+      const m = /translate3d\(\s*(-?[\d.]+)%\s*,\s*(-?[\d.]+)%[^)]*\)\s*scale\(\s*([\d.]+)\s*\)/.exec(img.style.transform || "");
+      if (!m) return off();
+      const sc = parseFloat(m[3]), cx = W0 / 2 + parseFloat(m[1]) / 100 * W0, cy = H0 / 2 + parseFloat(m[2]) / 100 * H0;
+      let cw = W0, ch = H0;
+      if (getComputedStyle(img).objectFit === "contain") { const r = img.naturalWidth / img.naturalHeight; cw = Math.min(W0, H0 * r); ch = Math.min(H0, W0 / r); }
+      const L = cx - cw * sc / 2, R = cx + cw * sc / 2, T = cy - ch * sc / 2, Bo = cy + ch * sc / 2, ox = 0, oy = 0;
+      let gl = Math.max(0, Math.round(L - ox)), gr = Math.max(0, Math.round(ox + W0 - R)), gt = Math.max(0, Math.round(T - oy)), gb = Math.max(0, Math.round(oy + H0 - Bo));
+      if (gl + gr < 16) gl = gr = 0;
+      if (gt + gb < 16) gt = gb = 0;
+      if (!(gl + gr + gt + gb) || W0 - gl - gr < 60 || H0 - gt - gb < 60) return off();
+      st = { W: W0, H: H0, BW: BW0, l: gl, t: gt };
+      fr.dataset.fg = JSON.stringify(st);
+      fr.classList.add("frm-fit");
+      const px = (v) => Math.round(v) + "px";
+      fr.style.setProperty("--fg-w", px(W0 - gl - gr)); fr.style.setProperty("--fg-h", px(H0 - gt - gb));
+      fr.style.setProperty("--fg-l", px(gl)); fr.style.setProperty("--fg-t", px(gt));
+      fr.style.setProperty("--fg-W", px(W0)); fr.style.setProperty("--fg-H", px(H0));
+      if (gl + gr) { box.style.setProperty("width", px(BW0 - gl - gr), "important"); box.style.setProperty("max-width", "none", "important"); box.style.setProperty("margin-left", "auto", "important"); box.style.setProperty("margin-right", "auto", "important"); box.style.setProperty("align-self", "center", "important"); }
+      else ["width", "max-width", "margin-left", "margin-right", "align-self"].forEach(k => box.style.removeProperty(k));
+    }
+    function frameFitReset() {   // xoay máy / đổi cỡ màn hình: đo lại khung gốc
+      const fr = document.querySelector("#cover-polaroid-img") && document.querySelector("#cover-polaroid-img").closest(".polaroid-frame-crop");
+      if (fr && fr.classList.contains("frm-fit")) { const box = fr.closest(".polaroid-box"); fr.classList.remove("frm-fit"); delete fr.dataset.fg; ["--fg-w", "--fg-h", "--fg-l", "--fg-t", "--fg-W", "--fg-H"].forEach(k => fr.style.removeProperty(k)); if (box) ["width", "max-width", "margin-left", "margin-right", "align-self"].forEach(k => box.style.removeProperty(k)); }
     }
     // mẫu 22: khi sửa thiệp, nút sửa ảnh nằm dưới ảnh → dời hình đôi nhẫn trang trí xuống đúng bằng phần nút chiếm chỗ
     function m22Shift() {
@@ -5002,6 +5034,11 @@
         if (gt && gt.dataset.m47) { gt.innerHTML = gt.dataset.m47; delete gt.dataset.m47; }
         const w = document.getElementById("m47-gbw"), gl = document.getElementById("gb-list");
         if (w && gl && gl.parentNode === w) { w.parentNode.insertBefore(gl, w); w.remove(); }
+        document.querySelectorAll(".m47-more").forEach((b) => b.remove());
+        const st = document.getElementById("hp-story"); if (st) st.classList.remove("m47-open");
+        try { m47AlbumRows(); } catch (_) {}   // bỏ cỡ ô album riêng của mẫu 47
+        const hh = document.querySelector('#main-page-frame > [data-sec="hero"]');
+        if (hh) ["--m47-h", "--m47-t", "--m47-fh", "--m47-l", "--m47-r", "--m47-gt", "--m47-gb"].forEach((k) => hh.style.removeProperty(k));
         return;
       }
       const head = document.querySelector('#main-page-frame > [data-sec="hero"]');
@@ -6251,6 +6288,7 @@
     // Căn lại mọi ảnh khi khung vừa hiện / đổi cỡ (lúc bìa còn che, khung ảnh chưa đo được)
     function refitAllPhotos() {
       try { m47Height(); } catch (_) {}
+      if (window.__fgVW !== innerWidth) { window.__fgVW = innerWidth; try { frameFitReset(); } catch (_) {} }
       setTimeout(() => { try { frameFitToImg(); } catch (_) {} try { m22Shift(); } catch (_) {} }, 60);
       const coverImg = document.getElementById("cover-polaroid-img");
       if (coverImg && coverImg.naturalWidth && coverGeometry(coverImg)) {
