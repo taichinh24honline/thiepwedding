@@ -6391,3 +6391,8 @@ html[data-tpl="mau-47"] body #main-page-frame#main-page-frame .hero-section > .m
 /* tên "Hùng & Hiền" ở góc trái trên đầu thiệp */
 html[data-tpl="mau-47"] body #main-page-frame#main-page-frame .hero-section > .m47-top { justify-content: flex-start !important; padding-left: 18px !important; }
 html[data-tpl="mau-47"].has-back body #main-page-frame#main-page-frame .hero-section > .m47-top { padding-left: 58px !important; }
+/* khi khách thu nhỏ ảnh: khung co sát mép ảnh (bỏ khoảng trống trên/dưới), tên + nền mờ canh theo ảnh */
+html[data-tpl="mau-47"] body #main-page-frame#main-page-frame .hero-section > .polaroid-box { margin-top: calc(-1 * var(--m47-gt, 0px)) !important; margin-bottom: calc(-1 * var(--m47-gb, 0px)) !important; position: relative; z-index: 1; }
+html[data-tpl="mau-47"] body #main-page-frame#main-page-frame .hero-section > .hero-edit-chips, html[data-tpl="mau-47"] body #main-page-frame#main-page-frame .hero-section > .photo-guide-banner { position: relative; z-index: 3; }
+html[data-tpl="mau-47"] body #main-page-frame#main-page-frame .hero-section > .hp-hero, html[data-tpl="mau-47"].m47-ngang body #main-page-frame#main-page-frame .hero-section > .hp-hero { position: absolute !important; top: var(--m47-t, 52px) !important; height: var(--m47-fh, var(--m47-h, 100%)) !important; z-index: 4; }
+html[data-tpl="mau-47"] body #main-page-frame#main-page-frame .polaroid-frame-crop .frame-gesture-hint { bottom: calc(var(--m47-gb, 0px) + 8px) !important; }

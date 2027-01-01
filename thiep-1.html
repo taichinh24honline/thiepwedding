@@ -1627,7 +1627,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=229" />
+  <link rel="stylesheet" href="mau-moi.css?v=232" />
   <link rel="stylesheet" href="thiep-tiec.css?v=1" />
 </head>
 <body>
@@ -3685,7 +3685,6 @@
       if (!g) return c;
       // cho thu nhỏ tới mức thấy đủ 4 góc ảnh kể cả trong khung tròn / bo góc (trước đây chặn ở mức vừa cạnh khung → góc ảnh vẫn bị cắt)
       c.scale = Number(Math.min(2.8, Math.max(Math.min(g.fit, shapeFitScale(img, g)) * 0.92, c.scale)).toFixed(3));
-      if (img.id === "cover-polaroid-img" && document.documentElement.getAttribute("data-tpl") === "mau-47") c.scale = Math.max(1, c.scale);   // mẫu 47: ảnh luôn phủ kín khung như thiết kế, không để khoảng trống
       const mx = Math.max(0, ((g.rw * c.scale - g.fw) / 2 / g.fw) * 100);
       const my = Math.max(0, ((g.rh * c.scale - g.fh) / 2 / g.fh) * 100);
       c.x = Math.round(Math.max(-mx, Math.min(mx, c.x)) * 10) / 10;
@@ -4843,7 +4842,7 @@
       const head = document.querySelector('#main-page-frame > [data-sec="hero"]');
       const fr = head && head.querySelector(".polaroid-frame-crop"), img = document.getElementById("cover-polaroid-img");
       if (!head || !fr || !img) return;
-      if (document.documentElement.getAttribute("data-tpl") !== "mau-47" || !img.naturalWidth) { ["--m47-t", "--m47-fh", "--m47-l", "--m47-r"].forEach(k => head.style.removeProperty(k)); return; }
+      if (document.documentElement.getAttribute("data-tpl") !== "mau-47" || !img.naturalWidth) { ["--m47-t", "--m47-fh", "--m47-l", "--m47-r", "--m47-gt", "--m47-gb"].forEach(k => head.style.removeProperty(k)); return; }
       const H = head.getBoundingClientRect(), F = fr.getBoundingClientRect(), B = img.getBoundingClientRect();
       let I = B;
       if (getComputedStyle(img).objectFit === "contain") {   // phần ảnh thật (bỏ khoảng trống của object-fit: contain)
@@ -4854,7 +4853,12 @@
       if (F.width < 20 || F.height < 20) return;
       const t = Math.max(F.top, I.top), b = Math.min(F.bottom, I.bottom), l = Math.max(F.left, I.left);
       if (b - t < 20) return;
+      const key = [t - H.top, b - t, l - F.left, t - F.top, F.bottom - b].map(Math.round).join(",");
+      if (head.dataset.m47k !== key) { head.dataset.m47k = key; requestAnimationFrame(() => { try { m47Fit(); } catch (_) {} }); }   // đo lại sau khi khung co
       head.style.setProperty("--m47-t", Math.round(t - H.top) + "px");
+      // ảnh thu nhỏ hơn khung → khung (và cả phần thiệp) co lại sát mép trên/dưới của ảnh, không để khoảng trống
+      head.style.setProperty("--m47-gt", Math.max(0, Math.round(t - F.top)) + "px");
+      head.style.setProperty("--m47-gb", Math.max(0, Math.round(F.bottom - b)) + "px");
       head.style.setProperty("--m47-fh", Math.round(b - t) + "px");
       head.style.setProperty("--m47-l", Math.max(0, Math.round(l - F.left)) + "px");
       const rr = Math.min(F.right, I.right);   // ảnh không chạm mép phải khung → dải nền cũng dừng đúng mép ảnh
