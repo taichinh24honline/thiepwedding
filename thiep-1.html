@@ -605,6 +605,8 @@
     }
 
   
+    .polaroid-frame-crop.frm-fit { margin-top: calc(-1 * var(--fg-t, 0px)) !important; margin-bottom: calc(-1 * var(--fg-b, 0px)) !important; clip-path: inset(var(--fg-t, 0px) 0 var(--fg-b, 0px) 0) !important; }
+    .polaroid-frame-crop.frm-fit .frame-gesture-hint { bottom: calc(var(--fg-b, 0px) + 8px); }
     .frame-gesture-hint {
       position: absolute;
       left: 50%;
@@ -1627,7 +1629,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=232" />
+  <link rel="stylesheet" href="mau-moi.css?v=233" />
   <link rel="stylesheet" href="thiep-tiec.css?v=1" />
 </head>
 <body>
@@ -4838,6 +4840,26 @@
       m47Fit();
     }
     // mẫu 47: dải nền + vệt mờ tự co theo đúng mép ảnh đang hiện (khi khách thu nhỏ / kéo ảnh)
+    // MỌI MẪU (trừ 47 có cách riêng): khách thu nhỏ ảnh bìa → khung chữ nhật tự co sát mép trên/dưới của ảnh, không để khoảng trống.
+    // Khung hình tròn / bầu dục / trái tim… (clip-path, mask, bo góc lớn) giữ nguyên hình.
+    function frameFitToImg() {
+      const img = document.getElementById("cover-polaroid-img"), fr = img && img.closest(".polaroid-frame-crop");
+      if (!fr) return;
+      const off = () => { if (fr.classList.contains("frm-fit")) { fr.classList.remove("frm-fit"); ["--fg-t", "--fg-b"].forEach(k => fr.style.removeProperty(k)); } };
+      const tpl = document.documentElement.getAttribute("data-tpl") || "";
+      if (/^mau-(20|29|45|47)$/.test(tpl) || !img.naturalWidth) return off();   // 20: khung trang trí cố định · 29: monogram giữ nguyên · 45: ảnh tràn nền · 47: có cách riêng
+      const cs = getComputedStyle(fr), F = fr.getBoundingClientRect();
+      if (F.width < 20 || F.height < 20) return;
+      const rad = Math.max(...["borderTopLeftRadius", "borderTopRightRadius", "borderBottomLeftRadius", "borderBottomRightRadius"].map(k => { const v = cs[k] || "0"; return v.includes("%") ? parseFloat(v) / 100 * Math.min(F.width, F.height) : parseFloat(v) || 0; }));
+      const mk = cs.webkitMaskImage || cs.maskImage || "none";
+      if ((cs.clipPath && cs.clipPath !== "none" && !fr.classList.contains("frm-fit")) || (mk && mk !== "none" && !/^linear-gradient/.test(mk)) || rad > Math.min(F.width, F.height) * 0.2) return off();
+      const B = img.getBoundingClientRect();
+      let T = B.top, Bo = B.bottom;
+      if (getComputedStyle(img).objectFit === "contain") { const r = img.naturalWidth / img.naturalHeight, h = Math.min(B.height, B.width / r); T = B.top + (B.height - h) / 2; Bo = T + h; }
+      const gt = Math.max(0, Math.round(Math.max(F.top, T) - F.top)), gb = Math.max(0, Math.round(F.bottom - Math.min(F.bottom, Bo)));
+      if (gt + gb < 24 || F.height - gt - gb < 40) return off();
+      fr.classList.add("frm-fit"); fr.style.setProperty("--fg-t", gt + "px"); fr.style.setProperty("--fg-b", gb + "px");
+    }
     function m47Fit() {
       const head = document.querySelector('#main-page-frame > [data-sec="hero"]');
       const fr = head && head.querySelector(".polaroid-frame-crop"), img = document.getElementById("cover-polaroid-img");
@@ -4866,7 +4888,7 @@
     }
     (function () {   // theo dõi khi ảnh bìa bị kéo / phóng to-thu nhỏ
       const go = () => { const img = document.getElementById("cover-polaroid-img"); if (!img) return setTimeout(go, 300);
-        new MutationObserver(() => { cancelAnimationFrame(window.__m47fR); window.__m47fR = requestAnimationFrame(() => { try { m47Fit(); } catch (_) {} }); }).observe(img, { attributes: true, attributeFilter: ["style", "src"] }); };
+        new MutationObserver(() => { cancelAnimationFrame(window.__m47fR); window.__m47fR = requestAnimationFrame(() => { try { m47Fit(); } catch (_) {} try { frameFitToImg(); } catch (_) {} }); }).observe(img, { attributes: true, attributeFilter: ["style", "src"] }); };
       if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
     })();
     window.addEventListener("resize", () => { try { m47Height(); } catch (_) {} });
@@ -6214,6 +6236,7 @@
     // Căn lại mọi ảnh khi khung vừa hiện / đổi cỡ (lúc bìa còn che, khung ảnh chưa đo được)
     function refitAllPhotos() {
       try { m47Height(); } catch (_) {}
+      setTimeout(() => { try { frameFitToImg(); } catch (_) {} }, 60);
       const coverImg = document.getElementById("cover-polaroid-img");
       if (coverImg && coverImg.naturalWidth && coverGeometry(coverImg)) {
         const n = normHeroCrop(coverImg, currentCfg.coverCrop);
@@ -7322,9 +7345,17 @@
       const dir = document.getElementById("gmap-dir");
       const seq = ++mapBoxSeq;
 
-      // Không có link Google Maps: không vẽ bản đồ (địa chỉ chỉ hiện bằng chữ)
+      // Không có link Google Maps: tìm theo ĐỊA CHỈ địa điểm khách đã nhập để hiện bản đồ; không có địa chỉ thì ẩn bản đồ
       if (!pinned) {
-        box.hidden = true; links.hidden = true; frame.removeAttribute("src");
+        const addr = String(CFG.venue || "").replace(/\s+/g, " ").trim();
+        if (addr.length < 6) { box.hidden = true; links.hidden = true; frame.removeAttribute("src"); return; }
+        box.hidden = false; links.hidden = false;
+        const enc = encodeURIComponent(addr);
+        const src = `https://www.google.com/maps?q=${enc}&hl=vi&output=embed`;
+        if (frame.getAttribute("src") !== src) frame.src = src;
+        frame.hidden = false; fallback.hidden = true;
+        document.getElementById("gmap-open").href = `https://www.google.com/maps/search/?api=1&query=${enc}`;
+        dir.href = `https://www.google.com/maps/dir/?api=1&destination=${enc}`;
         return;
       }
       box.hidden = false; links.hidden = false;
