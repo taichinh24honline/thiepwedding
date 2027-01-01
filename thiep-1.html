@@ -1625,7 +1625,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=206" />
+  <link rel="stylesheet" href="mau-moi.css?v=207" />
   <link rel="stylesheet" href="thiep-tiec.css?v=1" />
 </head>
 <body>
@@ -4846,7 +4846,7 @@
       gl.scrollBy({ left: d * gl.clientWidth * 0.9, behavior: "smooth" });
     }
     // Mẫu 47: các khối trong thiệp trượt vào từ 2 bên cạnh thiệp khi lướt tới (chỉ khi xem thiệp)
-    const M47_SL = ["#hp-story .hp-st", ".hp-cd-row > div", ".m47-info > div", "#hp-family .hp-fam", '[data-sec="dress"] .schedule-row',
+    const M47_SL = ["> section .card-heading", "> section .gb-sub", "#m47-end .m47-wave", "#hp-story .hp-st", ".hp-cd-row > div", ".m47-info > div", "#hp-family .hp-fam", '[data-sec="dress"] .schedule-row',
       '[data-sec="venue"] > .map-box', '[data-sec="venue"] > .venue-text', '[data-sec="venue"] > .map-links', "#hp-rsvp > .m47-env", "#hp-rsvp > .hp-rsvp-txt", "#hp-rsvp > .hp-btn",
       '[data-sec="gift"] > .hp-gift-txt', ".hp-qr", ".hp-bank", ".album-grid .ag-item", ".hp-vid", ".m47-gbw", "#guestbook > .gb-form", ".m47-sh button", "#m47-end .m47-end-n", "#m47-end p"]
       .map((x) => "#main-page-frame " + x).join(",");
@@ -4862,7 +4862,7 @@
         if (!r.width && !r.height) return;   // đang ẩn (vd. kỷ niệm chưa bấm Xem thêm) → gắn hiệu ứng khi hiện ra
         let dir = Math.abs(c - mid) < r.width * 0.15 ? 0 : (c < mid ? -1 : 1);
         if (!dir) { const k = el.parentNode; const n = (rows.get(k) || 0) + 1; rows.set(k, n); dir = n % 2 ? -1 : 1; }
-        el.style.setProperty("--m47-x", dir < 0 ? "-60vw" : "60vw");
+        el.style.setProperty("--m47-x", dir < 0 ? "-100vw" : "100vw");
         el.classList.add("m47-sl");
       });
       if (!m47SlOn) {
@@ -4898,7 +4898,7 @@
         if (r.height === 0 && r.width === 0) return;
         if (r.top < lim && r.bottom > -40) {
           const sec = el.closest("section, header") || document.body; const k = batch.get(sec) || 0; batch.set(sec, k + 1);
-          el.style.setProperty("--m47-d", Math.min(k, 6) * 180 + "ms");
+          el.style.setProperty("--m47-d", Math.min(k, 6) * 300 + "ms");
           el.classList.add("m47-in");
         }
       });
