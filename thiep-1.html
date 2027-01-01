@@ -1625,7 +1625,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=196" />
+  <link rel="stylesheet" href="mau-moi.css?v=197" />
   <link rel="stylesheet" href="thiep-tiec.css?v=1" />
 </head>
 <body>
@@ -4898,7 +4898,7 @@
         if (r.height === 0 && r.width === 0) return;
         if (r.top < lim && r.bottom > -40) {
           const sec = el.closest("section, header") || document.body; const k = batch.get(sec) || 0; batch.set(sec, k + 1);
-          el.style.setProperty("--m47-d", Math.min(k, 6) * 160 + "ms");
+          el.style.setProperty("--m47-d", Math.min(k, 6) * 260 + "ms");
           el.classList.add("m47-in");
         }
       });

@@ -6203,3 +6203,6 @@ html[data-tpl="mau-47"] body #main-page-frame#main-page-frame > #hp-rsvp, html[d
 html[data-tpl="mau-47"] body #main-page-frame#main-page-frame > #hp-rsvp { background: linear-gradient(180deg, #fff 0%, #fcf3f3 18%, #fcf3f3 82%, #fff 100%) !important; }
 html[data-tpl="mau-47"] body #main-page-frame#main-page-frame > #hp-rsvp::before, html[data-tpl="mau-47"] body #main-page-frame#main-page-frame > #hp-rsvp::after { display: none !important; }
 html[data-tpl="mau-47"] body #main-page-frame#main-page-frame > #hp-rsvp { background: #fff !important; }
+/* chuyển động chậm & mượt hơn */
+html[data-tpl="mau-47"].m47-slide body #main-page-frame .m47-sl, html[data-tpl="mau-47"].m47-slide body #main-page-frame .m47-sl.tx, html[data-tpl="mau-47"].m47-slide body #main-page-frame .m47-sl.tx.tx-in { transition: translate 2.6s cubic-bezier(.33, 1, .68, 1) var(--m47-d, 0ms), opacity 1.8s ease var(--m47-d, 0ms) !important; }
+html[data-tpl="mau-47"] body #main-page-frame#main-page-frame .tx:not(.m47-sl), html[data-tpl="mau-47"] body #main-page-frame#main-page-frame .tx.tx-h:not(.m47-sl), html[data-tpl="mau-47"] body #main-page-frame#main-page-frame .tx.hp-write:not(.m47-sl) { transition: opacity 1.6s ease var(--tx-delay, 0ms), transform 1.9s cubic-bezier(.33, 1, .68, 1) var(--tx-delay, 0ms) !important; }
