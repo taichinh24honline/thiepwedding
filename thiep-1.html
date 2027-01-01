@@ -1625,7 +1625,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=209" />
+  <link rel="stylesheet" href="mau-moi.css?v=210" />
   <link rel="stylesheet" href="thiep-tiec.css?v=1" />
 </head>
 <body>
@@ -4860,7 +4860,7 @@
       m47Items = [...document.querySelectorAll("#main-page-frame .m47-sl:not(.m47-in)")].map((el) => ({ el, y: absTop(el), h: el.offsetHeight })).filter((o) => o.h > 0);
     }
     function m47SlideSetup() {
-      const on = document.documentElement.getAttribute("data-tpl") === "mau-47" && document.body.classList.contains("view-only-mode");   // cả khung "Xem mẫu" trên trang chủ
+      const on = false;   // mẫu 47 dùng hệ hiệu ứng chữ chung (startTextReveal) như các mẫu cũ — ổn định trên Safari
       document.documentElement.classList.toggle("m47-slide", on);
       if (!on) return;
       const mid = innerWidth / 2, rows = new Map();
@@ -7670,11 +7670,21 @@
       if (!("IntersectionObserver" in window)) return;
       if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       resetTextReveal(true);
-      const els = Array.from(document.querySelectorAll(TX_SEL)).filter((el) => el.offsetParent !== null || el.getClientRects().length);
+      const is47 = document.documentElement.getAttribute("data-tpl") === "mau-47";
+      let els = Array.from(document.querySelectorAll(TX_SEL));
+      if (is47) els = Array.from(new Set(els.concat(Array.from(document.querySelectorAll(M47_SL))))).filter((el) => !el.closest("[data-sec='hero']") || el.matches(".m47-top"));
+      els = els.filter((el) => el.offsetParent !== null || el.getClientRects().length);
+      if (is47) els = els.filter((el) => !els.some((o) => o !== el && o.contains(el)));   // không lồng khối trong khối (tránh bay 2 lần)
+      // mẫu 47: mỗi khối bay vào từ cạnh gần nó nhất (khối bên trái từ cạnh trái, bên phải từ cạnh phải, khối giữa xen kẽ)
+      const mid = innerWidth / 2, rects = is47 ? els.map((el) => el.getBoundingClientRect()) : null;
+
+      let alt = 0;
       els.forEach((el, i) => {
         el.classList.add("tx");
         if (el.matches(TX_HEAD)) el.classList.add("tx-h");
-        el.style.setProperty("--tx-dir", i % 2 ? "1" : "-1");
+        let d = i % 2 ? "1" : "-1";
+        if (is47) { const r = rects[i], c = r.left + r.width / 2; d = Math.abs(c - mid) < r.width * 0.15 ? (alt++ % 2 ? "1" : "-1") : (c < mid ? "-1" : "1"); }
+        el.style.setProperty("--tx-dir", d);
       });
       void document.body.offsetWidth;           // chốt trạng thái ẩn trước khi quan sát
       txObserver = new IntersectionObserver((ents) => {

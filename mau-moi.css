@@ -6263,3 +6263,9 @@ html[data-tpl="mau-47"] body #main-page-frame#main-page-frame .tx:not(.m47-sl), 
 /* bay vào chậm, đều, dừng êm (không có cảm giác đáp xuống) */
 html[data-tpl="mau-47"].m47-slide body #main-page-frame#main-page-frame .m47-sl, html[data-tpl="mau-47"].m47-slide body #main-page-frame#main-page-frame .m47-sl.tx, html[data-tpl="mau-47"].m47-slide body #main-page-frame#main-page-frame .m47-sl.tx.tx-in { opacity: 1 !important; transition: transform 3.4s cubic-bezier(.42, 0, .3, 1) var(--m47-d, 0ms) !important; }
 html[data-tpl="mau-47"].m47-slide body #main-page-frame#main-page-frame { overflow-x: hidden; overflow-x: clip; }
+/* ===== Mẫu 47 · hiệu ứng bay vào dùng hệ hiệu ứng chung (như các mẫu cũ): khối đứng yên chờ, tới màn hình thì bay từ cạnh trái/phải vào ===== */
+html[data-tpl="mau-47"] body #main-page-frame#main-page-frame .tx, html[data-tpl="mau-47"] body #main-page-frame#main-page-frame .tx.tx-h, html[data-tpl="mau-47"] body #main-page-frame#main-page-frame .tx.hp-write { opacity: 0 !important; transform: none !important; translate: none; clip-path: none !important; filter: none !important; transition: none !important; }
+html[data-tpl="mau-47"] body #main-page-frame#main-page-frame .tx.tx-in, html[data-tpl="mau-47"] body #main-page-frame#main-page-frame .tx.tx-h.tx-in, html[data-tpl="mau-47"] body #main-page-frame#main-page-frame .tx.hp-write.tx-in { opacity: 1 !important; animation: m47Fly 3s cubic-bezier(.42, 0, .3, 1) var(--tx-delay, 0ms) both; }
+@keyframes m47Fly { 0% { translate: calc(var(--tx-dir, -1) * 100vw) 0; } 100% { translate: 0 0; } }
+html[data-tpl="mau-47"] body #main-page-frame#main-page-frame { overflow-x: hidden; overflow-x: clip; }
+@media (prefers-reduced-motion: reduce) { html[data-tpl="mau-47"] body #main-page-frame#main-page-frame .tx.tx-in { animation: none; } }
