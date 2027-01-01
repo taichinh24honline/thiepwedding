@@ -27,6 +27,8 @@
     // Mẫu 46 (Chibi): phông chữ tròn mềm — chỉ tải khi thiệp dùng mẫu 46
     (function () { var done = 0, de = document.documentElement; function chk() { if (done || de.getAttribute("data-tpl") !== "mau-46") return; done = 1; var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Quicksand:wght@500;600;700&family=Dancing+Script:wght@600;700&display=swap"; document.head.appendChild(l); }
       chk(); try { new MutationObserver(chk).observe(de, { attributes: true, attributeFilter: ["data-tpl"] }); } catch (e) {} })();
+    (function () { var done = 0, de = document.documentElement; function chk() { if (done || de.getAttribute("data-tpl") !== "mau-47") return; done = 1; var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"; document.head.appendChild(l); }
+      chk(); try { new MutationObserver(chk).observe(de, { attributes: true, attributeFilter: ["data-tpl"] }); } catch (e) {} })();
   </script>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
@@ -1625,7 +1627,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=210" />
+  <link rel="stylesheet" href="mau-moi.css?v=213" />
   <link rel="stylesheet" href="thiep-tiec.css?v=1" />
 </head>
 <body>

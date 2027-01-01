@@ -1755,7 +1755,7 @@
     </section>
   </main>
   <footer class="lp-footer">
-    <div class="lp-footer-brand"><img class="tw-logo-full" src="logo-full.webp?v=7" alt="ThiepWedding — thiệp cưới online" width="376" height="242" loading="lazy" /></div>
+    <div class="lp-footer-brand"><img class="tw-logo-full" src="logo-full.webp?v=8" alt="ThiepWedding — thiệp cưới online" width="376" height="242" loading="lazy" /></div>
     <div class="lp-footer-links">
       <a href="dieu-khoan.html">Điều khoản &amp; Chính sách dữ liệu</a>
       <span id="footer-contact"></span>
@@ -2301,7 +2301,7 @@
     }
     window.goCat = function (k) { setCat(k, true); return false; };
     function tplThumb(tpl) {
-      if (TPL_HAS_IMG[tpl.templateId]) return (TW.kindOf(tpl.templateId) === "cuoi" ? `<span class="tw-bia" aria-hidden="true"><img src="mau/tb-${TW.esc(tpl.templateId)}.webp?v=3" alt="" loading="lazy" width="180" height="390" /><i>Bìa</i></span>` : "") + `<img src="mau/tc-${TW.esc(tpl.templateId)}.webp?v=7" alt="Mẫu thiệp ${TW.esc(tpl.title)}" loading="lazy" width="360" height="600" />`;
+      if (TPL_HAS_IMG[tpl.templateId]) return (TW.kindOf(tpl.templateId) === "cuoi" ? `<span class="tw-bia" aria-hidden="true"><img src="mau/tb-${TW.esc(tpl.templateId)}.webp?v=4" alt="" loading="lazy" width="180" height="390" /><i>Bìa</i></span>` : "") + `<img src="mau/tc-${TW.esc(tpl.templateId)}.webp?v=8" alt="Mẫu thiệp ${TW.esc(tpl.title)}" loading="lazy" width="360" height="600" />`;
       return `<div class="mini mini-${TW.esc(tpl.templateId)}" role="img" aria-label="Mẫu thiệp ${TW.esc(tpl.title)}"><span class="mb mb1"></span>
         <div class="mc"><div class="mc-seal"></div><div class="mc-k">Thiệp mời đám cưới</div><div class="mc-n">Mạnh Hùng</div><div class="mc-a">&amp;</div><div class="mc-n">Vũ Hiền</div><div class="mc-d">03 · 06 · 2027</div></div></div>`;
     }
@@ -3075,7 +3075,7 @@
         const m = it.tpl.templateId;
         S.el.querySelector(".twv-ph span").textContent = nameOf(it);
         const mini = S.el.querySelector(".twv-mini");
-        if (mini.dataset.m !== m) { mini.dataset.m = m; try { mini.innerHTML = TPL_HAS_IMG[m] && TW.kindOf(m) === "cuoi" ? `<img class="twv-poster" src="mau/tc-${TW.esc(m)}.webp?v=7" alt="" />` : (typeof tplThumb === "function" ? tplThumb(it.tpl) : ""); } catch (_) { mini.innerHTML = ""; } }
+        if (mini.dataset.m !== m) { mini.dataset.m = m; try { mini.innerHTML = TPL_HAS_IMG[m] && TW.kindOf(m) === "cuoi" ? `<img class="twv-poster" src="mau/tc-${TW.esc(m)}.webp?v=8" alt="" />` : (typeof tplThumb === "function" ? tplThumb(it.tpl) : ""); } catch (_) { mini.innerHTML = ""; } }
         if (!live) {
           // Khung bên cạnh: không giữ thiệp chạy thật (iPhone dễ hết bộ nhớ khi 3 thiệp cùng chạy)
           if ((S.url || "") && (S.url || "") !== "about:blank") { S.fr.classList.remove("on"); S.ready = false; S.shown = ""; S.want = ""; S.url = "about:blank"; try { S.fr.contentWindow.location.replace("about:blank"); } catch (_) { S.fr.src = "about:blank"; } }
