@@ -6312,3 +6312,9 @@ html[data-tpl="mau-47"] body #cover-splash#cover-splash::before { background: ur
 html[data-tpl="mau-47"] body #cover-splash#cover-splash::after { background: url("mau/lat-m47-la-1.svg?v=2") right 14px top 22px / 56px auto no-repeat, url("mau/m47-hoa-net.svg?v=2") right 6px bottom 10px / 96px auto no-repeat, linear-gradient(#e7c3c6, #e7c3c6) right 12px top 12px / calc(100% - 12px) 1px no-repeat, linear-gradient(#e7c3c6, #e7c3c6) right 12px bottom 12px / calc(100% - 12px) 1px no-repeat, linear-gradient(#e7c3c6, #e7c3c6) right 12px top 12px / 1px calc(100% - 24px) no-repeat, linear-gradient(270deg, #fdf8f7, #fbf2f0) !important; }
 html[data-tpl="mau-47"] body #cover-splash .cover-card-shell { padding-bottom: 54px !important; }
 html[data-tpl="mau-47"] body #cover-splash#cover-splash .tv-wof { display: none !important; }
+/* nền thiệp trắng (theo yêu cầu) */
+html[data-tpl="mau-47"], html[data-tpl="mau-47"] body, html[data-tpl="mau-47"] body #main-page-frame#main-page-frame,
+html[data-tpl="mau-47"] body #main-page-frame#main-page-frame > section, html[data-tpl="mau-47"] body #main-page-frame#main-page-frame > #hp-rsvp,
+html[data-tpl="mau-47"] body #main-page-frame#main-page-frame .hero-section, html[data-tpl="mau-47"] body #main-page-frame .hero-section > .m47-top { background-color: #fff !important; }
+html[data-tpl="mau-47"] body #cover-splash#cover-splash::before { background-color: #fff !important; background-image: url("mau/m47-la-1.svg?v=2"), url("mau/lat-m47-hoa-net.svg?v=2"), linear-gradient(#e7c3c6, #e7c3c6), linear-gradient(#e7c3c6, #e7c3c6), linear-gradient(#e7c3c6, #e7c3c6) !important; }
+html[data-tpl="mau-47"] body #cover-splash#cover-splash::after { background-color: #fff !important; background-image: url("mau/lat-m47-la-1.svg?v=2"), url("mau/m47-hoa-net.svg?v=2"), linear-gradient(#e7c3c6, #e7c3c6), linear-gradient(#e7c3c6, #e7c3c6), linear-gradient(#e7c3c6, #e7c3c6) !important; }
