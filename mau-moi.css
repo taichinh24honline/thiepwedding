@@ -6097,3 +6097,63 @@ html[data-tpl="mau-47"] body #main-page-frame #m47-end p span { color: var(--m47
 html[data-tpl="mau-47"] body #main-page-frame #m47-end .m47-la { position: absolute; bottom: -4px; width: 70px; opacity: .95; }
 html[data-tpl="mau-47"] body #main-page-frame #m47-end .m47-l { left: -2px; } html[data-tpl="mau-47"] body #main-page-frame #m47-end .m47-r { right: -2px; }
 /* @@M47-END@@ */
+
+/* ===== Mẫu 47 · chỉnh theo đúng bản thiết kế đã duyệt ===== */
+/* thanh tên trên cùng */
+html[data-tpl="mau-47"] body #main-page-frame .hero-section > .m47-top { position: relative; z-index: 4; height: 52px; display: flex !important; align-items: center; justify-content: center; background: #fff; border-bottom: 1px solid var(--m47-line); }
+html[data-tpl="mau-47"] body #main-page-frame .m47-top span { font: 500 21px/1 'EB Garamond', Georgia, serif; color: #262223; }
+html[data-tpl="mau-47"] body #main-page-frame .hero-section > .m47-bg { top: 22px; height: calc(var(--m47-h, 100%) + 30px); }
+html[data-tpl="mau-47"] body #main-page-frame .hero-section > .hp-hero { top: 52px; }
+html[data-tpl="mau-47"] body #main-page-frame .hero-section > .m47-la { top: calc(52px + 18%); }
+html[data-tpl="mau-47"].m47-ngang body #main-page-frame .hero-section > .hp-hero { top: auto; }
+html[data-tpl="mau-47"] #hp-menu-btn { background: transparent !important; box-shadow: none !important; border: 0 !important; top: calc(5px + env(safe-area-inset-top, 0px)) !important; }
+html[data-tpl="mau-47"] #hp-menu-btn i { background: #262223 !important; height: 2px !important; width: 21px !important; }
+/* câu chuyện: thẻ ảnh khung trắng bên trái + chữ bên phải */
+html[data-tpl="mau-47"] body #main-page-frame .hp-story-list { display: flex !important; flex-direction: column; gap: 22px; }
+html[data-tpl="mau-47"] body #main-page-frame .hp-st { display: grid !important; grid-template-columns: 50% 1fr !important; gap: 14px !important; align-items: center; margin: 0 !important; }
+html[data-tpl="mau-47"] body #main-page-frame .hp-st-line { display: none !important; }
+html[data-tpl="mau-47"] body #main-page-frame .hp-st-ph { width: 100% !important; height: auto !important; aspect-ratio: 1.25 !important; padding: 5px !important; background: #fff !important; border-radius: 10px !important; box-shadow: 0 0 0 1px var(--m47-pk3), 0 6px 16px rgba(150, 70, 90, .16) !important; transform: rotate(-2deg); margin: 0 !important; border: 0 !important; }
+html[data-tpl="mau-47"] body #main-page-frame .hp-st:nth-child(even) .hp-st-ph { transform: rotate(2deg); }
+html[data-tpl="mau-47"] body #main-page-frame .hp-st-ph .hp-st-in { border-radius: 7px !important; inset: 5px !important; }
+html[data-tpl="mau-47"] body #main-page-frame .hp-st-ph :is(.hp-st-in, img) { border-radius: 7px !important; box-shadow: none !important; border: 0 !important; }
+html[data-tpl="mau-47"] body #main-page-frame .hp-st-tx { text-align: left !important; }
+html[data-tpl="mau-47"] body #main-page-frame .hp-st-tx b { font: 500 20px/1.25 'EB Garamond', Georgia, serif !important; color: #262223 !important; }
+html[data-tpl="mau-47"] body #main-page-frame .hp-st-tx em { font: 600 12px/1.4 'Be Vietnam Pro', sans-serif !important; color: var(--m47-pk) !important; letter-spacing: .3px; }
+html[data-tpl="mau-47"] body #main-page-frame .hp-st-tx p { font: 400 12.5px/1.6 'Be Vietnam Pro', sans-serif !important; color: #5d5456 !important; margin: 4px 0 0 !important; }
+html[data-tpl="mau-47"] body #main-page-frame .m47-more { display: inline-flex; margin-top: 10px; padding: 8px 16px; border: 0; border-radius: 6px; background: var(--m47-pk); color: #fff; font: 600 12px 'Be Vietnam Pro', sans-serif; cursor: pointer; }
+html[data-tpl="mau-47"] body.view-only-mode #main-page-frame #hp-story:not(.m47-open) .hp-st:nth-child(n+2), html[data-tpl="mau-47"] body.preview-mode #main-page-frame #hp-story:not(.m47-open) .hp-st:nth-child(n+2) { display: none !important; }
+html[data-tpl="mau-47"] body:not(.view-only-mode):not(.preview-mode) #main-page-frame .m47-more { display: none !important; }
+/* mừng cưới: chữ bên trái, ô mã QR bên phải, tài khoản bên dưới */
+html[data-tpl="mau-47"] body #main-page-frame > [data-sec="gift"] { display: grid !important; grid-template-columns: 1fr 128px; column-gap: 14px; align-items: start; }
+html[data-tpl="mau-47"] body #main-page-frame > [data-sec="gift"] > * { grid-column: 1 / -1; }
+html[data-tpl="mau-47"] body #main-page-frame > [data-sec="gift"] > .card-heading { grid-column: 1; grid-row: 1; align-self: end; }
+html[data-tpl="mau-47"] body #main-page-frame > [data-sec="gift"] > .hp-gift-txt { grid-column: 1; grid-row: 2; align-self: start; }
+html[data-tpl="mau-47"] body #main-page-frame > [data-sec="gift"] > #hp-gift { display: contents !important; }
+html[data-tpl="mau-47"] body #main-page-frame .hp-gift-tabs { grid-column: 2; grid-row: 1; align-self: end; display: flex !important; gap: 4px; margin: 0 0 6px !important; }
+html[data-tpl="mau-47"] body #main-page-frame .hp-gift-tabs[hidden] { display: none !important; }
+html[data-tpl="mau-47"] body #main-page-frame .hp-gift-tabs button { flex: 1; padding: 5px 0 !important; font-size: 11px !important; font-weight: 600 !important; min-width: 0 !important; }
+html[data-tpl="mau-47"] body #main-page-frame .hp-qr { grid-column: 2; grid-row: 2; width: 128px !important; height: auto !important; margin: 0 !important; padding: 8px !important; background: #fff !important; }
+html[data-tpl="mau-47"] body #main-page-frame .hp-qr :is(img, svg) { width: 100% !important; height: auto !important; display: block; }
+html[data-tpl="mau-47"] body #main-page-frame .hp-qr-heart { transform: scale(.7); }
+html[data-tpl="mau-47"] body #main-page-frame .hp-bank { grid-column: 1 / -1; grid-row: 3; margin: 14px 0 0 !important; padding: 12px 14px !important; }
+html[data-tpl="mau-47"] body #main-page-frame .hp-bank > div { font-size: 12.5px !important; }
+/* video: một khung, bỏ ảnh nhỏ bên dưới */
+html[data-tpl="mau-47"] body #main-page-frame .hp-vid-thumbs { display: none !important; }
+/* sổ lưu bút: lời chúc lướt ngang, mũi tên hai bên, ô viết lời chúc bên dưới */
+html[data-tpl="mau-47"] body #main-page-frame #guestbook { display: flex !important; flex-direction: column; }
+html[data-tpl="mau-47"] body #main-page-frame #guestbook > .card-heading { order: 0; }
+html[data-tpl="mau-47"] body #main-page-frame #guestbook > .gb-sub { order: 1; display: block !important; margin: -4px 0 12px !important; font: 400 12.5px 'Be Vietnam Pro', sans-serif !important; color: #5d5456 !important; text-align: center; }
+html[data-tpl="mau-47"] body #main-page-frame #guestbook > .m47-gbw { order: 2; }
+html[data-tpl="mau-47"] body #main-page-frame #guestbook > .gb-form { order: 3; margin-top: 14px !important; }
+html[data-tpl="mau-47"] body #main-page-frame #guestbook > :is(.gb-count, .gb-more) { order: 4; }
+html[data-tpl="mau-47"] body #main-page-frame .m47-gbw { display: flex !important; align-items: center; gap: 2px; }
+html[data-tpl="mau-47"] body #main-page-frame .m47-ar { flex: 0 0 22px; height: 40px; border: 0; background: none; color: var(--m47-pk); font: 400 28px/1 Georgia, serif; cursor: pointer; padding: 0; }
+html[data-tpl="mau-47"] body #main-page-frame .m47-gbw > #gb-list { flex: 1; min-width: 0; display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; align-items: stretch; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; max-height: none !important; padding: 2px !important; margin: 0 !important; }
+html[data-tpl="mau-47"] body #main-page-frame .m47-gbw > #gb-list::-webkit-scrollbar { display: none; }
+html[data-tpl="mau-47"] body #main-page-frame .m47-gbw > #gb-list > * { flex: 0 0 100%; scroll-snap-align: start; margin: 0 !important; box-sizing: border-box; }
+
+/* khối trượt vào từ 2 bên cạnh thiệp */
+html[data-tpl="mau-47"].m47-slide body #main-page-frame { overflow-x: clip; }
+html[data-tpl="mau-47"].m47-slide body #main-page-frame .m47-sl { translate: var(--m47-x, -105vw) 0; transition: translate 1.35s cubic-bezier(.22, .61, .36, 1) var(--m47-d, 0ms); }
+html[data-tpl="mau-47"].m47-slide body #main-page-frame .m47-sl.m47-in { translate: 0 0; }
+@media (prefers-reduced-motion: reduce) { html[data-tpl="mau-47"].m47-slide body #main-page-frame .m47-sl { translate: 0 0; transition: none; } }

@@ -1625,7 +1625,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=186" />
+  <link rel="stylesheet" href="mau-moi.css?v=189" />
   <link rel="stylesheet" href="thiep-tiec.css?v=1" />
 </head>
 <body>
@@ -4834,13 +4834,69 @@
       if (h > 20) head.style.setProperty("--m47-h", Math.round(h) + "px");
     }
     window.addEventListener("resize", () => { try { m47Height(); } catch (_) {} });
+    function m47More() {
+      const st = document.getElementById("hp-story"); if (!st) return;
+      const open = st.classList.toggle("m47-open");
+      const b = st.querySelector(".m47-more"); if (b) b.textContent = open ? "Thu gọn ↑" : "Xem thêm →";
+      if (!open) st.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    function m47Gb(d) {
+      const gl = document.getElementById("gb-list"); if (!gl) return;
+      gl.scrollBy({ left: d * gl.clientWidth * 0.9, behavior: "smooth" });
+    }
+    // Mẫu 47: các khối trong thiệp trượt vào từ 2 bên cạnh thiệp khi lướt tới (chỉ khi xem thiệp)
+    const M47_SL = ["#hp-story .hp-st", ".hp-cd-row > div", ".m47-info > div", "#hp-family .hp-fam", '[data-sec="dress"] .schedule-row',
+      '[data-sec="venue"] > .map-box', '[data-sec="venue"] > .venue-text', '[data-sec="venue"] > .map-links', "#hp-rsvp > .m47-env", "#hp-rsvp > .hp-rsvp-txt", "#hp-rsvp > .hp-btn",
+      '[data-sec="gift"] > .hp-gift-txt', ".hp-qr", ".hp-bank", ".album-grid .ag-item", ".hp-vid", ".m47-gbw", "#guestbook > .gb-form", ".m47-sh button", "#m47-end .m47-end-n", "#m47-end p"]
+      .map((x) => "#main-page-frame " + x).join(",");
+    let m47SlOn = false;
+    function m47SlideSetup() {
+      const on = document.documentElement.getAttribute("data-tpl") === "mau-47" && document.body.classList.contains("view-only-mode") && !IS_THUMB;
+      document.documentElement.classList.toggle("m47-slide", on);
+      if (!on) return;
+      const mid = innerWidth / 2, rows = new Map();
+      document.querySelectorAll(M47_SL).forEach((el) => {
+        if (el.classList.contains("m47-sl")) return;
+        const r = el.getBoundingClientRect(), c = r.left + r.width / 2;
+        let dir = Math.abs(c - mid) < r.width * 0.15 ? 0 : (c < mid ? -1 : 1);
+        if (!dir) { const k = el.parentNode; const n = (rows.get(k) || 0) + 1; rows.set(k, n); dir = n % 2 ? -1 : 1; }
+        el.style.setProperty("--m47-x", dir < 0 ? "-105vw" : "105vw");
+        el.classList.add("m47-sl");
+      });
+      if (!m47SlOn) {
+        m47SlOn = true;
+        let raf = 0;
+        const go = () => { raf = 0; m47SlideCheck(); };
+        window.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(go); }, { passive: true });
+        window.addEventListener("resize", () => { if (!raf) raf = requestAnimationFrame(go); });
+        let n = 0; const t = setInterval(() => { m47SlideCheck(); if (++n > 40) clearInterval(t); }, 350);
+      }
+      m47SlideCheck();
+    }
+    function m47SlideCheck() {
+      if (!document.documentElement.classList.contains("m47-slide")) return;
+      const sp = document.getElementById("cover-splash");
+      if (sp && !sp.classList.contains("hidden") && getComputedStyle(sp).display !== "none") return;   // còn bìa → chờ mở thiệp
+      const lim = innerHeight * 0.92, batch = new Map();
+      document.querySelectorAll("#main-page-frame .m47-sl:not(.m47-in)").forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.height === 0 && r.width === 0) return;
+        if (r.top < lim && r.bottom > -40) {
+          const sec = el.closest("section, header") || document.body; const k = batch.get(sec) || 0; batch.set(sec, k + 1);
+          el.style.setProperty("--m47-d", Math.min(k, 6) * 140 + "ms");
+          el.classList.add("m47-in");
+        }
+      });
+    }
     function render47(CFG) {
       const on = document.documentElement.getAttribute("data-tpl") === "mau-47";
       const cd = document.getElementById("hp-cd"), hero = document.querySelector(".hp-hero");
       if (!on) {
         // đổi sang mẫu khác: trả bảng đếm ngược về đầu thiệp mẫu 27
         if (cd && hero && cd.parentNode !== hero) hero.insertBefore(cd, hero.querySelector(".hp-chev"));
-        document.documentElement.classList.remove("m47-ngang");
+        document.documentElement.classList.remove("m47-ngang", "m47-slide");
+        const w = document.getElementById("m47-gbw"), gl = document.getElementById("gb-list");
+        if (w && gl && gl.parentNode === w) { w.parentNode.insertBefore(gl, w); w.remove(); }
         return;
       }
       const head = document.querySelector('#main-page-frame > [data-sec="hero"]');
@@ -4893,9 +4949,27 @@
         <div class="m47-end-n"></div><p>Cảm ơn bạn đã là một phần trong câu chuyện<br>tình yêu của chúng mình <span>♥</span></p>
         <i class="m47-la m47-l m47-hoa" aria-hidden="true"></i><i class="m47-la m47-r m47-hoa" aria-hidden="true"></i>`);
       end.querySelector(".m47-end-n").textContent = `${nickOf(CFG, "groom") || "Mạnh Hùng"} & ${nickOf(CFG, "bride") || "Vũ Hiền"}`;
+      // thanh tên trên cùng (giống mẫu: "Hùng & Hiền" + nút danh mục)
+      if (head && !document.getElementById("m47-top")) head.insertAdjacentHTML("afterbegin", '<div id="m47-top" class="m47-top m47-only"><span></span></div>');
+      const last = (x) => String(x || "").trim().split(/\s+/).pop();
+      document.querySelector("#m47-top span").textContent = `${last(nickOf(CFG, "groom")) || "Hùng"} & ${last(nickOf(CFG, "bride")) || "Hiền"}`;
+      // câu chuyện: hiện kỷ niệm đầu tiên dạng thẻ ảnh + chữ, bấm "Xem thêm" để xem các kỷ niệm còn lại
+      const st = document.getElementById("hp-story"), first = st && st.querySelector(".hp-st .hp-st-tx");
+      if (first && st.querySelectorAll(".hp-st").length > 1 && !first.querySelector(".m47-more")) {
+        first.insertAdjacentHTML("beforeend", '<button type="button" class="m47-more" onclick="m47More()">Xem thêm →</button>');
+        first.querySelector(".m47-more").textContent = st.classList.contains("m47-open") ? "Thu gọn ↑" : "Xem thêm →";
+      }
+      // sổ lưu bút: lời chúc lướt ngang, có mũi tên hai bên
+      const gl = document.getElementById("gb-list");
+      if (gl && !document.getElementById("m47-gbw")) {
+        const w = document.createElement("div"); w.id = "m47-gbw"; w.className = "m47-gbw m47-only";
+        w.innerHTML = '<button type="button" class="m47-ar" aria-label="Lời chúc trước" onclick="m47Gb(-1)">‹</button><button type="button" class="m47-ar m47-ar-r" aria-label="Lời chúc sau" onclick="m47Gb(1)">›</button>';
+        gl.parentNode.insertBefore(w, gl); w.insertBefore(gl, w.lastChild);
+      }
       // phong bì hoa hồng ở phần xác nhận tham dự
       const rs = document.getElementById("hp-rsvp");
       if (rs && !rs.querySelector(".m47-env")) rs.insertAdjacentHTML("afterbegin", '<img class="m47-env m47-only" src="mau/m47-phong-bi.webp?v=2" alt="" aria-hidden="true" onerror="this.style.visibility=\'hidden\'">');
+      setTimeout(m47SlideSetup, 60);
     }
     // ===== MẪU 29 · TULIP GIẤY RÁCH: chữ lồng trên ảnh, đếm ngược, ảnh chú rể / cô dâu ở phần câu chuyện =====
     const m29Countdown = (() => {
