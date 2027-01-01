@@ -1629,7 +1629,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=233" />
+  <link rel="stylesheet" href="mau-moi.css?v=235" />
   <link rel="stylesheet" href="thiep-tiec.css?v=1" />
 </head>
 <body>
@@ -3026,7 +3026,7 @@
         const gl = document.getElementById("generated-link-url"); if (gl) gl.textContent = lastCreatedLink;
         upgradeGuestLink();
       }
-      openTplModal();
+      closeTplModal();   // chọn xong thì đóng bảng, xem ngay mẫu mới
       showToastBar("Đã đổi mẫu thiệp");
     }
 
@@ -4847,7 +4847,7 @@
       if (!fr) return;
       const off = () => { if (fr.classList.contains("frm-fit")) { fr.classList.remove("frm-fit"); ["--fg-t", "--fg-b"].forEach(k => fr.style.removeProperty(k)); } };
       const tpl = document.documentElement.getAttribute("data-tpl") || "";
-      if (/^mau-(20|29|45|47)$/.test(tpl) || !img.naturalWidth) return off();   // 20: khung trang trí cố định · 29: monogram giữ nguyên · 45: ảnh tràn nền · 47: có cách riêng
+      if (/^mau-(2[0-6]|29|45|47)$/.test(tpl) || !img.naturalWidth) return off();   // 20: khung trang trí cố định · 22–26: hoạ tiết nền canh theo chiều cao ảnh cố định · 29: monogram giữ nguyên · 45: ảnh tràn nền · 47: có cách riêng
       const cs = getComputedStyle(fr), F = fr.getBoundingClientRect();
       if (F.width < 20 || F.height < 20) return;
       const rad = Math.max(...["borderTopLeftRadius", "borderTopRightRadius", "borderBottomLeftRadius", "borderBottomRightRadius"].map(k => { const v = cs[k] || "0"; return v.includes("%") ? parseFloat(v) / 100 * Math.min(F.width, F.height) : parseFloat(v) || 0; }));
@@ -4860,6 +4860,21 @@
       if (gt + gb < 24 || F.height - gt - gb < 40) return off();
       fr.classList.add("frm-fit"); fr.style.setProperty("--fg-t", gt + "px"); fr.style.setProperty("--fg-b", gb + "px");
     }
+    // mẫu 22: khi sửa thiệp, nút sửa ảnh nằm dưới ảnh → dời hình đôi nhẫn trang trí xuống đúng bằng phần nút chiếm chỗ
+    function m22Shift() {
+      const hs = document.querySelector('#main-page-frame > [data-sec="hero"]'); if (!hs) return;
+      const box = hs.querySelector(":scope > .polaroid-box"), g = hs.querySelector(":scope > .photo-guide-banner"), c = hs.querySelector(":scope > .hero-edit-chips");
+      let e = 0;
+      if (document.documentElement.getAttribute("data-tpl") === "mau-22" && box && c && c.offsetHeight) {
+        const last = g && g.offsetHeight ? g : c;
+        e = Math.max(0, Math.round(last.getBoundingClientRect().bottom + (parseFloat(getComputedStyle(last).marginBottom) || 0) - box.getBoundingClientRect().bottom));
+      }
+      if (e) hs.style.setProperty("--m22-e", e + "px"); else hs.style.removeProperty("--m22-e");
+    }
+    window.addEventListener("resize", () => { try { m22Shift(); } catch (_) {} });
+    (function () { const go = () => { const hs = document.querySelector('#main-page-frame > [data-sec="hero"]'); if (!hs) return setTimeout(go, 300);
+      if (window.ResizeObserver) new ResizeObserver(() => { cancelAnimationFrame(window.__m22R); window.__m22R = requestAnimationFrame(() => { try { m22Shift(); } catch (_) {} }); }).observe(hs); };
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go(); })();
     function m47Fit() {
       const head = document.querySelector('#main-page-frame > [data-sec="hero"]');
       const fr = head && head.querySelector(".polaroid-frame-crop"), img = document.getElementById("cover-polaroid-img");
@@ -6236,7 +6251,7 @@
     // Căn lại mọi ảnh khi khung vừa hiện / đổi cỡ (lúc bìa còn che, khung ảnh chưa đo được)
     function refitAllPhotos() {
       try { m47Height(); } catch (_) {}
-      setTimeout(() => { try { frameFitToImg(); } catch (_) {} }, 60);
+      setTimeout(() => { try { frameFitToImg(); } catch (_) {} try { m22Shift(); } catch (_) {} }, 60);
       const coverImg = document.getElementById("cover-polaroid-img");
       if (coverImg && coverImg.naturalWidth && coverGeometry(coverImg)) {
         const n = normHeroCrop(coverImg, currentCfg.coverCrop);
