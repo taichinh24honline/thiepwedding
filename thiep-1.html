@@ -1625,7 +1625,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=207" />
+  <link rel="stylesheet" href="mau-moi.css?v=208" />
   <link rel="stylesheet" href="thiep-tiec.css?v=1" />
 </head>
 <body>
@@ -4852,7 +4852,7 @@
       .map((x) => "#main-page-frame " + x).join(",");
     let m47SlOn = false;
     function m47SlideSetup() {
-      const on = document.documentElement.getAttribute("data-tpl") === "mau-47" && document.body.classList.contains("view-only-mode") && !IS_THUMB;
+      const on = document.documentElement.getAttribute("data-tpl") === "mau-47" && document.body.classList.contains("view-only-mode");   // cả khung "Xem mẫu" trên trang chủ
       document.documentElement.classList.toggle("m47-slide", on);
       if (!on) return;
       const mid = innerWidth / 2, rows = new Map();
@@ -4871,7 +4871,7 @@
         const go = () => { raf = 0; m47SlideCheck(); };
         window.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(go); }, { passive: true });
         window.addEventListener("resize", () => { if (!raf) raf = requestAnimationFrame(go); });
-        let n = 0; const t = setInterval(() => { m47SlideCheck(); if (++n > 40) clearInterval(t); }, 350);
+        setInterval(() => { if (document.documentElement.classList.contains("m47-slide") && !document.hidden) m47SlideCheck(); }, 250);   // cả khi trang tự cuộn bằng cách dịch khung (khung "Xem mẫu")
       }
       m47SlideCheck();
     }
