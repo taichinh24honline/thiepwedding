@@ -1625,7 +1625,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=208" />
+  <link rel="stylesheet" href="mau-moi.css?v=209" />
   <link rel="stylesheet" href="thiep-tiec.css?v=1" />
 </head>
 <body>
@@ -3377,6 +3377,7 @@
       const openDelay = tvDoor ? 850 : window.PT && PT.isParty() ? 420 : T === "mau-2" ? 450 : T === "mau-5" ? 350 : T === "mau-4" ? 650 : T === "mau-7" ? 250 : T === "mau-10" ? 500 : T === "mau-11" || T === "mau-12" || T === "mau-15" ? 300 : T === "mau-13" ? 400 : T === "mau-16" || T === "mau-20" ? 350 : T === "mau-17" || T === "mau-21" || T === "mau-28" || T === "mau-29" || T === "mau-45" ? 300 : T === "mau-18" ? 250 : T === "mau-19" ? 200 : 850;
       splashTimers[0] = setTimeout(() => {
         splash.classList.add("opening");
+        try { m47SlideSetup(); } catch (_) {}
         startTextReveal(tvDoor && T === "mau-46" ? 3800 : 280);
         if (!tvDoor) refitAllPhotos();
       }, openDelay);
@@ -4839,7 +4840,7 @@
       const open = st.classList.toggle("m47-open");
       const b = st.querySelector(".m47-more"); if (b) b.textContent = open ? "Thu gọn ↑" : "Xem thêm →";
       if (!open) st.scrollIntoView({ behavior: "smooth", block: "start" });
-      else setTimeout(() => { try { m47SlideSetup(); m47SlideCheck(); } catch (_) {} }, 30);   // kỷ niệm vừa hiện: trượt vào ngay
+      setTimeout(() => { try { m47SlideSetup(); m47Measure(); m47SlideCheck(); } catch (_) {} }, 30);   // kỷ niệm vừa hiện: trượt vào ngay
     }
     function m47Gb(d) {
       const gl = document.getElementById("gb-list"); if (!gl) return;
@@ -4850,28 +4851,40 @@
       '[data-sec="venue"] > .map-box', '[data-sec="venue"] > .venue-text', '[data-sec="venue"] > .map-links', "#hp-rsvp > .m47-env", "#hp-rsvp > .hp-rsvp-txt", "#hp-rsvp > .hp-btn",
       '[data-sec="gift"] > .hp-gift-txt', ".hp-qr", ".hp-bank", ".album-grid .ag-item", ".hp-vid", ".m47-gbw", "#guestbook > .gb-form", ".m47-sh button", "#m47-end .m47-end-n", "#m47-end p"]
       .map((x) => "#main-page-frame " + x).join(",");
-    let m47SlOn = false;
+    let m47SlOn = false, m47Items = [], m47Base = 0;
+    // vị trí dọc của từng khối tính 1 lần (không bị ảnh hưởng bởi hiệu ứng) → khi cuộn chỉ so sánh số, không bắt máy đo lại trang (tránh giật)
+    function m47Measure() {
+      const fr = document.getElementById("main-page-frame"); if (!fr) return;
+      const absTop = (el) => { let y = 0, e = el; while (e && e !== document.body) { y += e.offsetTop || 0; e = e.offsetParent; } return y; };
+      m47Base = 0;
+      m47Items = [...document.querySelectorAll("#main-page-frame .m47-sl:not(.m47-in)")].map((el) => ({ el, y: absTop(el), h: el.offsetHeight })).filter((o) => o.h > 0);
+    }
     function m47SlideSetup() {
       const on = document.documentElement.getAttribute("data-tpl") === "mau-47" && document.body.classList.contains("view-only-mode");   // cả khung "Xem mẫu" trên trang chủ
       document.documentElement.classList.toggle("m47-slide", on);
       if (!on) return;
       const mid = innerWidth / 2, rows = new Map();
-      document.querySelectorAll(M47_SL).forEach((el) => {
-        if (el.classList.contains("m47-sl")) return;
-        const r = el.getBoundingClientRect(), c = r.left + r.width / 2;
+      const fresh = [...document.querySelectorAll(M47_SL)].filter((el) => !el.classList.contains("m47-sl"));
+      const rects = fresh.map((el) => el.getBoundingClientRect());   // đo hết trước rồi mới gắn hiệu ứng (đỡ nặng máy)
+      fresh.forEach((el, k) => {
+        const r = rects[k], c = r.left + r.width / 2;
         if (!r.width && !r.height) return;   // đang ẩn (vd. kỷ niệm chưa bấm Xem thêm) → gắn hiệu ứng khi hiện ra
         let dir = Math.abs(c - mid) < r.width * 0.15 ? 0 : (c < mid ? -1 : 1);
-        if (!dir) { const k = el.parentNode; const n = (rows.get(k) || 0) + 1; rows.set(k, n); dir = n % 2 ? -1 : 1; }
+        if (!dir) { const p = el.parentNode; const n = (rows.get(p) || 0) + 1; rows.set(p, n); dir = n % 2 ? -1 : 1; }
         el.style.setProperty("--m47-x", dir < 0 ? "-100vw" : "100vw");
         el.classList.add("m47-sl");
       });
+      m47Measure();
       if (!m47SlOn) {
         m47SlOn = true;
         let raf = 0;
         const go = () => { raf = 0; m47SlideCheck(); };
-        window.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(go); }, { passive: true });
-        window.addEventListener("resize", () => { if (!raf) raf = requestAnimationFrame(go); });
-        setInterval(() => { if (document.documentElement.classList.contains("m47-slide") && !document.hidden) m47SlideCheck(); }, 250);   // cả khi trang tự cuộn bằng cách dịch khung (khung "Xem mẫu")
+        window.m47Kick = () => { if (!raf) raf = requestAnimationFrame(go); };
+        window.addEventListener("scroll", window.m47Kick, { passive: true });
+        window.addEventListener("resize", () => { m47Measure(); window.m47Kick(); });
+        let tk = 0;
+        setInterval(() => { if (document.documentElement.classList.contains("m47-slide") && !document.hidden) { if (++tk % 7 === 0) m47Measure(); window.m47Kick(); } }, 300);
+        window.addEventListener("load", () => { m47Measure(); window.m47Kick(); });
       }
       m47SlideCheck();
     }
@@ -4889,19 +4902,18 @@
       }
     }
     function m47SlideCheck() {
-      if (!document.documentElement.classList.contains("m47-slide")) return;
+      if (!document.documentElement.classList.contains("m47-slide") || !m47Items.length) return;
       const sp = document.getElementById("cover-splash");
-      if (sp && !sp.classList.contains("hidden") && !sp.classList.contains("opening") && getComputedStyle(sp).display !== "none") return;   // còn bìa → chờ bấm mở thiệp (khối trượt vào cùng lúc 2 cánh bìa mở)
-      const lim = innerHeight * 0.97, batch = new Map();
-      document.querySelectorAll("#main-page-frame .m47-sl:not(.m47-in)").forEach((el) => {
-        const r = el.getBoundingClientRect();
-        if (r.height === 0 && r.width === 0) return;
-        if (r.top < lim && r.bottom > -40) {
-          const sec = el.closest("section, header") || document.body; const k = batch.get(sec) || 0; batch.set(sec, k + 1);
-          el.style.setProperty("--m47-d", Math.min(k, 6) * 300 + "ms");
-          el.classList.add("m47-in");
-        }
+      if (sp && !sp.classList.contains("hidden") && !sp.classList.contains("opening")) return;   // còn bìa → chờ bấm mở thiệp
+      const pos = (window.scrollY || 0) + (window.__asShift || 0), lim = pos + innerHeight * 0.97, top = pos - 40, batch = new Map(), left = [];
+      m47Items.forEach((o) => {
+        if (o.y < lim && o.y + o.h > top) {
+          const sec = o.el.closest("section, header") || document.body; const k = batch.get(sec) || 0; batch.set(sec, k + 1);
+          o.el.style.setProperty("--m47-d", Math.min(k, 6) * 300 + "ms");
+          o.el.classList.add("m47-in");
+        } else left.push(o);
       });
+      m47Items = left;
     }
     function m47Scan() {
       const i = Math.min(1, Math.max(0, hpRenderGift.i || 0));
@@ -6343,6 +6355,7 @@
     // → chữ & ảnh trôi liên tục, không nhảy từng nấc 1px (hết cảm giác "chợp chợp")
     let autoScrollPos = null, autoSetY = null;
     function autoScrollShift(px) {
+      window.__asShift = px > 0.01 ? px : 0; if (window.m47Kick) window.m47Kick();
       const fr = document.getElementById("main-page-frame");
       if (!fr) return;
       if (px > 0.01) { fr.style.transform = `translate3d(0, ${(-px).toFixed(3)}px, 0)`; fr.style.willChange = "transform"; }
