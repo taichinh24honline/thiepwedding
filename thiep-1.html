@@ -1627,7 +1627,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=219" />
+  <link rel="stylesheet" href="mau-moi.css?v=226" />
   <link rel="stylesheet" href="thiep-tiec.css?v=1" />
 </head>
 <body>
@@ -4997,7 +4997,7 @@
       // thanh tên trên cùng (giống mẫu: "Hùng & Hiền" + nút danh mục)
       if (head && !document.getElementById("m47-top")) head.insertAdjacentHTML("afterbegin", '<div id="m47-top" class="m47-top m47-only"><span></span></div>');
       const last = (x) => String(x || "").trim().split(/\s+/).pop();
-      document.querySelector("#m47-top span").textContent = `${last(nickOf(CFG, "groom")) || "Hùng"} & ${last(nickOf(CFG, "bride")) || "Hiền"}`;
+      document.querySelector("#m47-top span").textContent = `${nickOf(CFG, "groom") || "Mạnh Hùng"} & ${nickOf(CFG, "bride") || "Vũ Hiền"}`;   // đúng tên hiển thị khách đã chọn
       // câu chuyện: hiện kỷ niệm đầu tiên dạng thẻ ảnh + chữ, bấm "Xem thêm" để xem các kỷ niệm còn lại
       const st = document.getElementById("hp-story"), first = st && st.querySelector(".hp-st .hp-st-tx");
       if (first && st.querySelectorAll(".hp-st").length > 1 && !first.querySelector(".m47-more")) {
