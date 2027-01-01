@@ -1625,7 +1625,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=197" />
+  <link rel="stylesheet" href="mau-moi.css?v=203" />
   <link rel="stylesheet" href="thiep-tiec.css?v=1" />
 </head>
 <body>
@@ -4650,7 +4650,7 @@
         { k: "groom", lab: "Chú rể", bank: CFG.bankGroom, acc: String(CFG.accGroom || ""), holder: holderOf(CFG, "groom"), qr: CFG.qrGroom || "" },
         { k: "bride", lab: "Cô dâu", bank: CFG.bankBride, acc: String(CFG.accBride || ""), holder: holderOf(CFG, "bride"), qr: CFG.qrBride || "" }
       ];
-      const both = sides.every((s) => s.acc || s.qr);
+      const both = sides.every((s) => s.acc || s.qr) || document.documentElement.getAttribute("data-tpl") === "mau-47";   // mẫu 47: luôn có nút Chú rể / Cô dâu
       const cur = both ? Math.min(1, Math.max(0, hpRenderGift.i || 0)) : (sides[0].acc || sides[0].qr || !(sides[1].acc || sides[1].qr) ? 0 : 1);
       const g = sides[cur];
       const qr = g.qr || buildFallbackVietQrUrl(g.bank, g.acc, g.holder);
@@ -4665,7 +4665,7 @@
       })()}</svg>`;
       const code = qr ? `<img src="${esc(qr)}" alt="Mã QR mừng cưới" loading="lazy" decoding="async"/>` : sampleOk ? sampleQr : `<div class="hp-qr-empty">Chưa có mã QR</div>`;
       box.innerHTML = `
-        <div class="hp-gift-tabs"${sides.every((s) => s.acc || s.qr) ? "" : " hidden"}>${sides.map((s, i) => `<button type="button" class="${i === cur ? "on" : ""}" onclick="hpRenderGift.i=${i};hpRenderGift(currentCfg)">${s.lab}</button>`).join("")}</div>
+        <div class="hp-gift-tabs"${both ? "" : " hidden"}>${sides.map((s, i) => `<button type="button" class="${i === cur ? "on" : ""}" onclick="hpRenderGift.i=${i};hpRenderGift(currentCfg)">${s.lab}</button>`).join("")}</div>
         <div class="hp-qr" onclick="openQrModalByIndex(${cur})">${code}<i class="hp-qr-heart" aria-hidden="true">♥</i></div>
         <div class="hp-bank">
           <div class="hp-bank-name"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L21 6 V11 C21 16.5 17 20.5 12 22 C7 20.5 3 16.5 3 11 V6 Z" fill="#1c8b3c"/><path d="M8 11.5 L11 14.5 L16.5 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>${esc(g.bank || "Ngân hàng")}</div>
@@ -4903,6 +4903,10 @@
         }
       });
     }
+    function m47Scan() {
+      const i = Math.min(1, Math.max(0, hpRenderGift.i || 0));
+      try { openQrModalByIndex(i); } catch (_) { document.querySelector(".hp-qr")?.click(); }
+    }
     function render47(CFG) {
       const on = document.documentElement.getAttribute("data-tpl") === "mau-47";
       const cd = document.getElementById("hp-cd"), hero = document.querySelector(".hp-hero");
@@ -4910,6 +4914,8 @@
         // đổi sang mẫu khác: trả bảng đếm ngược về đầu thiệp mẫu 27
         if (cd && hero && cd.parentNode !== hero) hero.insertBefore(cd, hero.querySelector(".hp-chev"));
         document.documentElement.classList.remove("m47-ngang", "m47-slide");
+        const gt = document.querySelector('#main-page-frame > [data-sec="gift"] .hp-gift-txt');
+        if (gt && gt.dataset.m47) { gt.innerHTML = gt.dataset.m47; delete gt.dataset.m47; }
         const w = document.getElementById("m47-gbw"), gl = document.getElementById("gb-list");
         if (w && gl && gl.parentNode === w) { w.parentNode.insertBefore(gl, w); w.remove(); }
         return;
@@ -4965,6 +4971,15 @@
         <i class="m47-la m47-l m47-hoa" aria-hidden="true"></i><i class="m47-la m47-r m47-hoa" aria-hidden="true"></i>`);
       end.querySelector(".m47-end-n").textContent = `${nickOf(CFG, "groom") || "Mạnh Hùng"} & ${nickOf(CFG, "bride") || "Vũ Hiền"}`;
       document.querySelectorAll("#hp-family .hp-fam-row span").forEach((sp) => { sp.textContent = sp.textContent.replace(/:\s*$/, ""); });
+      // mừng cưới: chữ + nút quét mã bên trái, ô mã QR + tài khoản bên phải (đúng bản thiết kế)
+      const gs = document.querySelector('#main-page-frame > [data-sec="gift"]');
+      if (gs) {
+        const gt = gs.querySelector(".hp-gift-txt");
+        if (gt && !gt.dataset.m47) { gt.dataset.m47 = gt.innerHTML; }
+        if (gt) gt.textContent = "Sự hiện diện của bạn là món quà quý nhất! Nếu muốn gửi quà mừng, bạn có thể quét mã bên cạnh.";
+        if (!gs.querySelector(".m47-scan")) gs.insertAdjacentHTML("beforeend", '<button type="button" class="m47-scan m47-only" onclick="m47Scan()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4M7 12h10"/></svg>Quét mã mừng cưới</button>');
+        if (!gs.querySelector(".m47-gla")) gs.insertAdjacentHTML("afterbegin", '<i class="m47-la m47-gla m47-only" aria-hidden="true"></i>');
+      }
       // thanh tên trên cùng (giống mẫu: "Hùng & Hiền" + nút danh mục)
       if (head && !document.getElementById("m47-top")) head.insertAdjacentHTML("afterbegin", '<div id="m47-top" class="m47-top m47-only"><span></span></div>');
       const last = (x) => String(x || "").trim().split(/\s+/).pop();
