@@ -1152,12 +1152,15 @@
     /* ===== Ô MẪU THIỆP: khung bo tròn viền nâu, tên mẫu + gạch + XEM THÊM ===== */
     .tw-tpl { background: transparent !important; box-shadow: none !important; border-radius: 0 !important; overflow: visible !important; }
     .tw-tpl:hover { transform: none !important; box-shadow: none !important; }
-    .tw-tpl-img { border-radius: 18px !important; outline: 2.5px solid #7a4a2c; outline-offset: 0; box-shadow: 0 10px 22px rgba(70, 40, 25, .16); background: #f4efe9 !important; }
-    .tw-tpl-body { padding: 14px 4px 6px !important; gap: 0 !important; align-items: center; }
-    .tw-tpl-body b { font-family: 'Cormorant Garamond', 'EB Garamond', 'Playfair Display', Georgia, serif !important; font-weight: 600 !important; font-size: 17px !important; letter-spacing: 1.5px; text-transform: uppercase; color: #5b3a26 !important; line-height: 1.25; }
+    .tw-tpl-img { border-radius: 16px !important; outline: 1.6px solid #8b5e34; outline-offset: 0; background: #f4efe9 !important;
+      box-shadow: 0 2px 3px rgba(60, 35, 20, .3), 0 8px 14px rgba(60, 35, 20, .2), 0 18px 30px -8px rgba(60, 35, 20, .35); }
+    .tw-tpl-img::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: inherit;
+      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .75), inset 0 -2px 4px rgba(60, 35, 20, .18), inset 0 0 0 1px rgba(255, 240, 215, .5); }
+    .tw-tpl-body { padding: 16px 4px 6px !important; gap: 0 !important; align-items: center; }
+    .tw-tpl-body b { font-family: 'Noto Serif Display', 'Cormorant Garamond', Georgia, serif !important; font-weight: 400 !important; font-size: 15.5px !important; letter-spacing: .6px; text-transform: uppercase; color: #6b4a36 !important; line-height: 1.25; }
     .tw-tpl-body small { display: none !important; }
-    .tw-tpl-line { display: block; width: 58%; max-width: 130px; height: 2px; margin: 9px auto 8px; background: #6e4026; border-radius: 2px; }
-    .tw-tpl-more { font-family: 'Cormorant Garamond', 'EB Garamond', 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 17px; letter-spacing: 1px; color: #6e4026; text-decoration: none; text-transform: uppercase; padding: 2px 6px; }
+    .tw-tpl-line { display: block; width: 46%; max-width: 110px; height: 2px; margin: 8px auto 9px; background: #6e4026; border-radius: 2px; }
+    .tw-tpl-more { font-family: 'Noto Serif Display', 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-size: 16px; letter-spacing: .4px; color: #5b3418; text-decoration: none; text-transform: uppercase; padding: 2px 6px; }
     .tw-tpl-more:active { opacity: .7; }
     .tw-tpl-btns { display: none !important; }
 </style>
