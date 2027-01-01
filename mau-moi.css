@@ -6382,3 +6382,12 @@ html[data-tpl="mau-47"] body #main-page-frame#main-page-frame .hero-section > .m
   display: block !important; top: 52px !important; left: 0 !important; right: 0 !important; height: var(--m47-h, 100%) !important;
   background-size: cover !important; background-position: center !important; filter: blur(16px) saturate(.6) !important; opacity: 1 !important; overflow: hidden; clip-path: inset(0); }
 html[data-tpl="mau-47"] body #main-page-frame#main-page-frame .hero-section > .m47-bg::after { background: rgba(251,241,240,.78) !important; inset: -40px !important; }
+/* dải nền khớp mép trên/dưới của ảnh đang hiện; vệt mờ bắt đầu từ mép trái thật của ảnh */
+html[data-tpl="mau-47"] body #main-page-frame#main-page-frame .hero-section > .m47-bg, html[data-tpl="mau-47"].m47-ngang body #main-page-frame#main-page-frame .hero-section > .m47-bg { top: var(--m47-t, 52px) !important; height: var(--m47-fh, var(--m47-h, 100%)) !important; }
+html[data-tpl="mau-47"] body #main-page-frame#main-page-frame .polaroid-frame-crop, html[data-tpl="mau-47"].m47-ngang body #main-page-frame#main-page-frame .polaroid-frame-crop {
+  -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,0) var(--m47-l,0px), rgba(0,0,0,.1) calc(var(--m47-l,0px) + 6%), rgba(0,0,0,.3) calc(var(--m47-l,0px) + 13%), rgba(0,0,0,.6) calc(var(--m47-l,0px) + 20%), rgba(0,0,0,.85) calc(var(--m47-l,0px) + 27%), #000 calc(var(--m47-l,0px) + 35%)) !important;
+  mask-image: linear-gradient(90deg, rgba(0,0,0,0) var(--m47-l,0px), rgba(0,0,0,.1) calc(var(--m47-l,0px) + 6%), rgba(0,0,0,.3) calc(var(--m47-l,0px) + 13%), rgba(0,0,0,.6) calc(var(--m47-l,0px) + 20%), rgba(0,0,0,.85) calc(var(--m47-l,0px) + 27%), #000 calc(var(--m47-l,0px) + 35%)) !important; }
+html[data-tpl="mau-47"] body #main-page-frame#main-page-frame .hero-section > .m47-bg, html[data-tpl="mau-47"].m47-ngang body #main-page-frame#main-page-frame .hero-section > .m47-bg { right: var(--m47-r, 0px) !important; }
+/* tên "Hùng & Hiền" ở góc trái trên đầu thiệp */
+html[data-tpl="mau-47"] body #main-page-frame#main-page-frame .hero-section > .m47-top { justify-content: flex-start !important; padding-left: 18px !important; }
+html[data-tpl="mau-47"].has-back body #main-page-frame#main-page-frame .hero-section > .m47-top { padding-left: 58px !important; }

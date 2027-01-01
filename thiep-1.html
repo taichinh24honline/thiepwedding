@@ -1627,7 +1627,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=226" />
+  <link rel="stylesheet" href="mau-moi.css?v=229" />
   <link rel="stylesheet" href="thiep-tiec.css?v=1" />
 </head>
 <body>
@@ -3685,6 +3685,7 @@
       if (!g) return c;
       // cho thu nhỏ tới mức thấy đủ 4 góc ảnh kể cả trong khung tròn / bo góc (trước đây chặn ở mức vừa cạnh khung → góc ảnh vẫn bị cắt)
       c.scale = Number(Math.min(2.8, Math.max(Math.min(g.fit, shapeFitScale(img, g)) * 0.92, c.scale)).toFixed(3));
+      if (img.id === "cover-polaroid-img" && document.documentElement.getAttribute("data-tpl") === "mau-47") c.scale = Math.max(1, c.scale);   // mẫu 47: ảnh luôn phủ kín khung như thiết kế, không để khoảng trống
       const mx = Math.max(0, ((g.rw * c.scale - g.fw) / 2 / g.fw) * 100);
       const my = Math.max(0, ((g.rh * c.scale - g.fh) / 2 / g.fh) * 100);
       c.x = Math.round(Math.max(-mx, Math.min(mx, c.x)) * 10) / 10;
@@ -4835,7 +4836,35 @@
       if (document.documentElement.getAttribute("data-tpl") !== "mau-47") { head.style.removeProperty("--m47-h"); return; }
       const h = box.getBoundingClientRect().height;
       if (h > 20) head.style.setProperty("--m47-h", Math.round(h) + "px");
+      m47Fit();
     }
+    // mẫu 47: dải nền + vệt mờ tự co theo đúng mép ảnh đang hiện (khi khách thu nhỏ / kéo ảnh)
+    function m47Fit() {
+      const head = document.querySelector('#main-page-frame > [data-sec="hero"]');
+      const fr = head && head.querySelector(".polaroid-frame-crop"), img = document.getElementById("cover-polaroid-img");
+      if (!head || !fr || !img) return;
+      if (document.documentElement.getAttribute("data-tpl") !== "mau-47" || !img.naturalWidth) { ["--m47-t", "--m47-fh", "--m47-l", "--m47-r"].forEach(k => head.style.removeProperty(k)); return; }
+      const H = head.getBoundingClientRect(), F = fr.getBoundingClientRect(), B = img.getBoundingClientRect();
+      let I = B;
+      if (getComputedStyle(img).objectFit === "contain") {   // phần ảnh thật (bỏ khoảng trống của object-fit: contain)
+        const r = img.naturalWidth / img.naturalHeight, w = Math.min(B.width, B.height * r), h = Math.min(B.height, B.width / r);
+        const L = B.left + (B.width - w) / 2, T = B.top + (B.height - h) / 2;
+        I = { left: L, top: T, right: L + w, bottom: T + h };
+      }
+      if (F.width < 20 || F.height < 20) return;
+      const t = Math.max(F.top, I.top), b = Math.min(F.bottom, I.bottom), l = Math.max(F.left, I.left);
+      if (b - t < 20) return;
+      head.style.setProperty("--m47-t", Math.round(t - H.top) + "px");
+      head.style.setProperty("--m47-fh", Math.round(b - t) + "px");
+      head.style.setProperty("--m47-l", Math.max(0, Math.round(l - F.left)) + "px");
+      const rr = Math.min(F.right, I.right);   // ảnh không chạm mép phải khung → dải nền cũng dừng đúng mép ảnh
+      head.style.setProperty("--m47-r", (F.right - rr > 2 ? Math.round(H.right - rr) : 0) + "px");
+    }
+    (function () {   // theo dõi khi ảnh bìa bị kéo / phóng to-thu nhỏ
+      const go = () => { const img = document.getElementById("cover-polaroid-img"); if (!img) return setTimeout(go, 300);
+        new MutationObserver(() => { cancelAnimationFrame(window.__m47fR); window.__m47fR = requestAnimationFrame(() => { try { m47Fit(); } catch (_) {} }); }).observe(img, { attributes: true, attributeFilter: ["style", "src"] }); };
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+    })();
     window.addEventListener("resize", () => { try { m47Height(); } catch (_) {} });
     function m47More() {
       const st = document.getElementById("hp-story"); if (!st) return;
@@ -4997,7 +5026,7 @@
       // thanh tên trên cùng (giống mẫu: "Hùng & Hiền" + nút danh mục)
       if (head && !document.getElementById("m47-top")) head.insertAdjacentHTML("afterbegin", '<div id="m47-top" class="m47-top m47-only"><span></span></div>');
       const last = (x) => String(x || "").trim().split(/\s+/).pop();
-      document.querySelector("#m47-top span").textContent = `${nickOf(CFG, "groom") || "Mạnh Hùng"} & ${nickOf(CFG, "bride") || "Vũ Hiền"}`;   // đúng tên hiển thị khách đã chọn
+      document.querySelector("#m47-top span").textContent = `${last(nickOf(CFG, "groom")) || "Hùng"} & ${last(nickOf(CFG, "bride")) || "Hiền"}`;
       // câu chuyện: hiện kỷ niệm đầu tiên dạng thẻ ảnh + chữ, bấm "Xem thêm" để xem các kỷ niệm còn lại
       const st = document.getElementById("hp-story"), first = st && st.querySelector(".hp-st .hp-st-tx");
       if (first && st.querySelectorAll(".hp-st").length > 1 && !first.querySelector(".m47-more")) {
@@ -7931,7 +7960,7 @@
         back.href = "index.html";
         back.textContent = "←"; back.setAttribute("aria-label", "Quay lại chọn mẫu");
         back.style.cssText = "position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:10px;z-index:90;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:rgba(85,70,60,.82);color:#fbf7f0;font:600 18px system-ui,sans-serif;text-decoration:none;backdrop-filter:blur(6px);";
-        document.body.appendChild(back);
+        document.body.appendChild(back); document.documentElement.classList.add("has-back");
       }
 
       if (viewOnly) {
