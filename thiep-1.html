@@ -1625,7 +1625,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=193" />
+  <link rel="stylesheet" href="mau-moi.css?v=196" />
   <link rel="stylesheet" href="thiep-tiec.css?v=1" />
 </head>
 <body>
@@ -4839,6 +4839,7 @@
       const open = st.classList.toggle("m47-open");
       const b = st.querySelector(".m47-more"); if (b) b.textContent = open ? "Thu gọn ↑" : "Xem thêm →";
       if (!open) st.scrollIntoView({ behavior: "smooth", block: "start" });
+      else setTimeout(() => { try { m47SlideSetup(); m47SlideCheck(); } catch (_) {} }, 30);   // kỷ niệm vừa hiện: trượt vào ngay
     }
     function m47Gb(d) {
       const gl = document.getElementById("gb-list"); if (!gl) return;
@@ -4858,6 +4859,7 @@
       document.querySelectorAll(M47_SL).forEach((el) => {
         if (el.classList.contains("m47-sl")) return;
         const r = el.getBoundingClientRect(), c = r.left + r.width / 2;
+        if (!r.width && !r.height) return;   // đang ẩn (vd. kỷ niệm chưa bấm Xem thêm) → gắn hiệu ứng khi hiện ra
         let dir = Math.abs(c - mid) < r.width * 0.15 ? 0 : (c < mid ? -1 : 1);
         if (!dir) { const k = el.parentNode; const n = (rows.get(k) || 0) + 1; rows.set(k, n); dir = n % 2 ? -1 : 1; }
         el.style.setProperty("--m47-x", dir < 0 ? "-60vw" : "60vw");
