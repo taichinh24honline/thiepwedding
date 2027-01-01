@@ -6249,3 +6249,11 @@ html[data-tpl="mau-47"] body #main-page-frame#main-page-frame #hp-gift .hp-bank 
 html[data-tpl="mau-47"] body #main-page-frame#main-page-frame #hp-gift .hp-bank > div:not(.hp-bank-name) b { font-weight: 400 !important; font-size: 11px !important; color: #5d5456 !important; text-transform: uppercase; }
 html[data-tpl="mau-47"] body #main-page-frame#main-page-frame #hp-gift .hp-bank > div:not(.hp-bank-name) b { font-size: 10px !important; letter-spacing: 0; white-space: nowrap; }
 html[data-tpl="mau-47"] body #main-page-frame#main-page-frame #hp-gift .hp-gift-tabs { background: none !important; box-shadow: none !important; border: 0 !important; padding: 0 !important; gap: 5px !important; }
+/* trượt vào êm, không giật khi đến vị trí: dùng transform 3D (mượt trên iPhone), khối cha không nhích thêm */
+html[data-tpl="mau-47"].m47-slide body #main-page-frame#main-page-frame .m47-sl, html[data-tpl="mau-47"].m47-slide body #main-page-frame#main-page-frame .m47-sl.tx, html[data-tpl="mau-47"].m47-slide body #main-page-frame#main-page-frame .m47-sl.tx.tx-in {
+  translate: none !important; transform: translate3d(var(--m47-x, -60vw), 0, 0) !important; opacity: 0 !important; will-change: auto !important; backface-visibility: hidden;
+  transition: transform 2.6s cubic-bezier(.25, .8, .35, 1) var(--m47-d, 0ms), opacity 1.8s ease var(--m47-d, 0ms) !important; }
+html[data-tpl="mau-47"].m47-slide body #main-page-frame#main-page-frame .m47-sl.m47-in, html[data-tpl="mau-47"].m47-slide body #main-page-frame#main-page-frame .m47-sl.m47-in.tx, html[data-tpl="mau-47"].m47-slide body #main-page-frame#main-page-frame .m47-sl.m47-in.tx.tx-in { transform: translate3d(0, 0, 0) !important; opacity: 1 !important; }
+html[data-tpl="mau-47"].m47-slide body #main-page-frame#main-page-frame .tx:has(.m47-sl), html[data-tpl="mau-47"].m47-slide body #main-page-frame#main-page-frame .tx.tx-in:has(.m47-sl) { transform: none !important; transition: opacity .8s ease !important; }
+/* các phần không nhích lên/xuống khi hiện (tránh cảm giác giật, lệch chỗ) */
+html[data-tpl="mau-47"] body #main-page-frame#main-page-frame > .rv, html[data-tpl="mau-47"] body #main-page-frame#main-page-frame > .rv.rv-in { transform: none !important; translate: none !important; opacity: 1 !important; filter: none !important; transition: none !important; }
