@@ -6424,3 +6424,18 @@ html body #main-page-frame#main-page-frame .polaroid-frame-crop.frm-fit > #cover
 /* khung co theo ảnh — mẫu 29: ô chữ lồng (giữ nguyên thiết kế) dời xuống chỉ chạm mép dưới ảnh, không che mặt */
 html[data-tpl="mau-29"] body #main-page-frame .hero-section.fg-on.fg-v .m29-mono { bottom: calc(22px - var(--u) * 455) !important; }
 html[data-tpl="mau-29"] body #main-page-frame .hero-section.fg-on.fg-v > .polaroid-box { margin-bottom: calc(min(64vw, 262px) / 690 * 455 + 4px) !important; }
+/* MẪU 29 · tờ giấy Lịch trình hẹp lại 1/4 (56% → 42%), chữ thu gọn để luôn nằm trong tờ giấy */
+html[data-tpl="mau-29"] #main-page-frame#main-page-frame > section[data-sec="dress"]::after { width: 42%; }
+html[data-tpl="mau-29"] #main-page-frame#main-page-frame [data-sec="dress"] :is(.card-heading[style*="margin-top"], .schedule-list) { width: 42%; box-sizing: border-box; }
+html[data-tpl="mau-29"] #main-page-frame#main-page-frame [data-sec="dress"] .card-heading[style*="margin-top"]::after { font-size: clamp(34px, 10.5vw, 44px) !important; white-space: nowrap; text-align: center; }
+html[data-tpl="mau-29"] #main-page-frame#main-page-frame [data-sec="dress"] .schedule-list { padding-left: 4px; padding-right: 4px; }
+html[data-tpl="mau-29"] #main-page-frame#main-page-frame [data-sec="dress"] .schedule-row { padding-left: 9px; padding-right: 0; min-width: 0; }
+html[data-tpl="mau-29"] #main-page-frame#main-page-frame [data-sec="dress"] .schedule-row:nth-child(even) { padding-left: 0; padding-right: 9px; }
+html[data-tpl="mau-29"] #main-page-frame#main-page-frame [data-sec="dress"] .schedule-time { font-size: 14px; width: 86%; margin-left: -9px; padding-left: 9px; }
+html[data-tpl="mau-29"] #main-page-frame#main-page-frame [data-sec="dress"] .schedule-row:nth-child(even) .schedule-time { margin: 0 -9px 0 auto; padding: 0 9px 4px 0; }
+html[data-tpl="mau-29"] #main-page-frame#main-page-frame [data-sec="dress"] .schedule-title { font-size: 10.5px; letter-spacing: 0; line-height: 1.4; overflow-wrap: anywhere; word-break: normal; }
+html[data-tpl="mau-29"] #main-page-frame#main-page-frame [data-sec="dress"] .schedule-title::after { width: 24px; height: 21px; }
+/* mẫu 29: tên ở phần lời mời sửa được — viền nét đứt khi đang sửa thiệp */
+body:not(.view-only-mode):not(.preview-mode) #m29-names2 .nm[contenteditable] { cursor: text; outline: 1.5px dashed rgba(160, 120, 80, .55); outline-offset: 3px; border-radius: 6px; -webkit-user-select: text; user-select: text; }
+body:not(.view-only-mode):not(.preview-mode) #m29-names2 .nm[contenteditable]:focus { outline: 2px solid #c9a24f; }
+body:not(.view-only-mode):not(.preview-mode) #m29-names2 .nm[contenteditable]:empty::before { content: attr(data-ph); opacity: .45; }

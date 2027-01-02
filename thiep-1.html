@@ -1630,7 +1630,7 @@
   </style>
 
   <!-- Mẫu 6 → 15: giao diện riêng từng mẫu -->
-  <link rel="stylesheet" href="mau-moi.css?v=251" />
+  <link rel="stylesheet" href="mau-moi.css?v=254" />
   <link rel="stylesheet" href="thiep-tiec.css?v=1" />
 </head>
 <body>
@@ -5272,7 +5272,11 @@
       const WD = ["CHỦ NHẬT", "THỨ HAI", "THỨ BA", "THỨ TƯ", "THỨ NĂM", "THỨ SÁU", "THỨ BẢY"];
       const dt = new Date(+Y || 2026, (+M || 1) - 1, +D || 3);
       const [th, tm] = String(CFG.time || "18:00").split(":");
-      document.getElementById("m29-names2").textContent = `${nickOf(CFG, "groom") || "Mạnh Hùng"} & ${nickOf(CFG, "bride") || "Vũ Hiền"}`;
+      {   // tên cô dâu chú rể ở phần lời mời: chạm vào để sửa (giống tên ở đầu thiệp)
+        const n2 = document.getElementById("m29-names2");
+        n2.innerHTML = `<span class="nm" data-ed="nm.groom" data-ph="Tên chú rể">${esc(nickOf(CFG, "groom") || "Mạnh Hùng")}</span> &amp; <span class="nm" data-ed="nm.bride" data-ph="Tên cô dâu">${esc(nickOf(CFG, "bride") || "Vũ Hiền")}</span>`;
+        try { hpArmEditable(n2); } catch (_) {}
+      }
       document.getElementById("m29-time").textContent = `${(th || "18").padStart(2, "0")} GIỜ ${(tm || "00").padStart(2, "0")}, ${WD[dt.getDay()]}`;
       document.getElementById("m29-mon").textContent = `THÁNG ${M || "01"}`;
       document.getElementById("m29-day").textContent = D || "03";
