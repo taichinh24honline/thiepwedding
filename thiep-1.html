@@ -21,7 +21,7 @@
       if (q.get("thumb") === "1") document.documentElement.classList.add("thumb");
     })();
   </script>
-  <script src="thiep-tiec.js?v=6"></script>
+  <script src="thiep-tiec.js?v=7"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <script>
     // Mẫu 46 (Chibi): phông chữ tròn mềm — chỉ tải khi thiệp dùng mẫu 46
@@ -4862,7 +4862,7 @@
       };
       const tpl = document.documentElement.getAttribute("data-tpl") || "";
       { const hs1 = box.closest(".hero-section"); if (hs1) hs1.classList.toggle("ph-wide", !!img.naturalWidth && img.naturalWidth > img.naturalHeight * 1.05); }   // ảnh ngang (mẫu 46 đưa tên xuống dưới ảnh)
-      if (/^mau-(4[5-7])$/.test(tpl) || !img.naturalWidth) return off();   // 45: giữ nguyên theo yêu cầu · 46: tên nằm đè trên ảnh, co khung thì tên che mặt · 47: có cách riêng
+      if (/^mau-(3[0-4]|4[5-7])$/.test(tpl) || !img.naturalWidth) return off();   // 30–34 thôi nôi: ảnh nằm trong vòng hoa tròn · 45: giữ nguyên theo yêu cầu · 46: tên nằm đè trên ảnh, co khung thì tên che mặt · 47: có cách riêng
       const cs = getComputedStyle(fr);
       const mk = cs.webkitMaskImage || cs.maskImage || "none";
       // kích thước khung GỐC (chưa co) — ảnh luôn được đặt theo khung gốc nên thu/phóng không bị nhảy
@@ -7647,6 +7647,7 @@
       }
 
       initGifts(currentCfg);
+      try { if (hpIsTpl()) hpRenderGift(currentCfg); } catch (_) {}   // mẫu 27/47: hộp quà riêng cũng phải cập nhật ngay (STK, mã QR thật)
       persistStateNow(currentCfg);
       await syncCardToServer(currentCfg);
       const updatedEntry = giftEntries[activeQrIndex];

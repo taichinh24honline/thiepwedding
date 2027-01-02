@@ -124,7 +124,7 @@
   const isSample = (c) => !c || !c.cardId || (c.groom === WEDDING_SAMPLE[0] && c.bride === WEDDING_SAMPLE[1]);
 
   // Ảnh minh hoạ tạm cho thiệp mẫu (sẽ thay bằng ảnh thật)
-  const demoPhotos = (k) => [1, 2, 3, 4].map((n) => new URL(`mau/pt-demo-${k}-${n}.webp`, location.href).href);
+  const demoPhotos = (k) => (k === "sk" ? [1, 2, 3, 4] : [1, 2, 3, 4, 5, 6]).map((n) => new URL(`mau/pt-demo-${k}-${n}.webp?v=2`, location.href).href);   // thôi nôi & sinh nhật: ảnh thật
 
   // Thiệp mẫu / thiệp chưa có dữ liệu → điền nội dung mẫu đúng loại thiệp
   function prep(c) {
